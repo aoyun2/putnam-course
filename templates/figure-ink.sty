@@ -524,7 +524,7 @@
  \fi
 }
 \newcommand{\InkRegion}[2][inkblue]{\path[fill=white] #2;\path[ink grain=#1] #2;}
-\AtBeginDocument{\@ifpackageloaded{pgfplots}{\pgfplotsset{every axis/.append style={axis line style/.append style={postaction={decorate,decoration={ink v3 arrow}}}, tick style/.append style={ink line,line width=0.48pt}}}}{}}
+\AtBeginDocument{\@ifpackageloaded{pgfplots}{\pgfplotsset{every axis/.append style={every outer x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every outer y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},tick style/.append style={ink line,line width=0.48pt}}}}{}}
 
 % Tight glyph-shaped white halo, not a node-sized rectangular background.
 % Default dot preserves the current node text color.
