@@ -2,8 +2,6 @@
 \usepackage[mdthm,colorsec,noasy]{evan}
 \usepackage{handout}
 \usepackage{figure-ink}
-% Ink figure styles (as in the Berkeley handouts).
-\newcommand{\PacketInkPath}[2][]{\InkStroke[#1]{#2}}
 \tikzset{
   >={Stealth[length=4.6pt,width=2pt,inset=1.2pt]},
   figaxis/.style={ink arrow,draw=inkslate,line width=.35pt},
@@ -119,22 +117,26 @@ The \textbf{crux move} is the one step that makes the rest of the solution routi
 \begin{fig}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \foreach \i/\lab in {0/n,1/n+1,2/n+2,3/n+3}
-    \node (f\i) at (1.6*\i,0) {$\lab$};
-  \PacketInkPath[inkblue,line width=.6pt]{(f0.north) to[bend left=35] (f3.north)}
-  \node at (2.4,1.3) {\InkLabel[inkblue]{$n(n+3) = m$}};
-  \PacketInkPath[inkred,line width=.6pt]{(f1.south) to[bend right=40] (f2.south)}
-  \node at (2.4,-0.95) {\InkLabel[inkred]{$(n+1)(n+2) = m+2$}};
-  \begin{scope}[yshift=-2.5cm]
-    \draw[figaxis] (-0.5,0) -- (6.9,0);
-    \foreach \x in {0,5.2,6.2} \PacketInkPath[black]{(\x,0.12) -- (\x,-0.12)};
-    \node[below] at (0,-0.12) {\InkLabel{$m^2$}};
-    \node[below left=1pt and -8pt] at (5.2,-0.12) {\InkLabel{$m(m+2)$}};
-    \node[below right=1pt and -8pt] at (6.2,-0.12) {\InkLabel{$(m+1)^2$}};
-    \fill[inkred] (5.2,0) circle (1.6pt);
-    \draw[ink line,decorate,decoration={brace,amplitude=4pt}] (0,0.25) -- (5.2,0.25);
-    \node[above] at (2.6,0.4) {\InkLabel{$2m$}};
-    \draw[ink line,decorate,decoration={brace,amplitude=4pt}] (5.2,0.25) -- (6.2,0.25);
-    \node[above] at (5.7,0.4) {\InkLabel{$1$}};
+    \node (f\i) at (1.55*\i,0) {$\lab$};
+  \InkStroke[inkblue,line width=.65pt]{(f0.north) to[bend left=32] (f3.north)}
+  \node at (2.325,1.28) {\InkLabel[inkblue]{$n(n+3) = m$}};
+  \InkStroke[inkred,line width=.65pt]{(f1.south) to[bend right=38] (f2.south)}
+  \node at (2.325,-0.92) {\InkLabel[inkred]{$(n+1)(n+2) = m+2$}};
+  \begin{scope}[yshift=-2.45cm]
+    \draw[figaxis] (-0.5,0) -- (7.2,0);
+    \foreach \x in {0,4.4,6.1} \InkStroke[ink line,black]{(\x,0.11) -- (\x,-0.11)}
+    \draw[black] plot[only marks,mark=inkdot,mark size=1.6pt] coordinates {(0,0) (6.1,0)};
+    \draw[inkred] plot[only marks,mark=inkdot,mark size=1.7pt] coordinates {(4.4,0)};
+    \node[below] at (0,-0.16) {\InkLabel{$m^2$}};
+    \node[below left=0pt and -18pt] at (4.4,-0.16) {\InkLabel[inkred]{$m(m+2)$}};
+    \node[below right=0pt and -16pt] at (6.1,-0.16) {\InkLabel{$(m+1)^2$}};
+    \draw[ink guide,inkslate] (0,0.14) -- (0,0.44);
+    \draw[ink guide,inkslate] (4.4,0.14) -- (4.4,0.44);
+    \draw[ink guide,inkslate] (6.1,0.14) -- (6.1,0.44);
+    \InkStroke[inkslate,line width=0.5pt]{(0,0.44) -- (4.35,0.44)}
+    \InkStroke[inkslate,line width=0.5pt]{(4.45,0.44) -- (6.1,0.44)}
+    \node[fill=white,inner sep=2pt,font=\scriptsize] at (2.2,0.44) {\InkLabel{$2m$}};
+    \node[fill=white,inner sep=2pt,font=\scriptsize] at (5.275,0.44) {\InkLabel{$1$}};
   \end{scope}
 \end{tikzpicture}
 \figcap{Top: the outer pair and the inner pair of factors have products $m$ and $m + 2$. Bottom: $m(m+2)$ is $2m$ past $m^2$ and $1$ short of $(m+1)^2$, so it lies strictly between two consecutive squares.}
@@ -354,18 +356,21 @@ For general $r$, negate the conclusion: the total intersection is empty. That me
 
 \begin{fig}
 \begin{tikzpicture}[x=1.05cm,y=0.72cm]
-  \foreach \i in {1,...,4} \InkRegion[inkred]{(\i-0.42,-\i-0.38) rectangle (\i+0.42,-\i+0.38)};
-  \foreach \j/\lab in {1/x_1,2/x_2,3/x_3,4/x_4} \node at (\j,0.95) {$\lab$};
-  \foreach \i/\lab in {0/E_1,1/E_{j_1},2/E_{j_2},3/E_{j_3},4/E_{j_4}} \node[anchor=east] at (0.45,-\i) {$\lab$};
+  \foreach \i in {1,...,4} {
+    \InkRegion[inkred]{(\i-0.38,-\i-0.34) rectangle (\i+0.38,-\i+0.34)}
+    \InkStroke[inkred!70,line width=0.45pt]{(\i-0.38,-\i-0.34) rectangle (\i+0.38,-\i+0.34)}
+  }
+  \foreach \j/\lab in {1/x_1,2/x_2,3/x_3,4/x_4} \node at (\j,0.92) {$\lab$};
+  \foreach \i/\lab in {0/E_1,1/E_{j_1},2/E_{j_2},3/E_{j_3},4/E_{j_4}} \node[anchor=east] at (0.38,-\i) {$\lab$};
   \foreach \j in {1,...,4} \node at (\j,0) {$\in$};
   \foreach \i in {1,...,4} {
     \foreach \j in {1,...,4} {
-      \ifnum\i=\j \node at (\j,-\i) {\InkLabel{$\notin$}};
+      \ifnum\i=\j \node at (\j,-\i) {\InkLabel[inkred]{$\notin$}};
       \else \node[text=inkslate] at (\j,-\i) {$\cdot$}; \fi
     }
   }
-  \PacketInkPath[black]{(0.5,0.48) -- (4.5,0.48)}
-  \PacketInkPath[black]{(0.5,-0.5) -- (4.5,-0.5)}
+  \InkStroke[black,line width=0.5pt]{(-0.22,0.52) -- (4.42,0.52)}
+  \InkStroke[black,line width=0.45pt]{(-0.22,-0.48) -- (4.42,-0.48)}
 \end{tikzpicture}
 \figcap{The case $r = 4$. Columns are the elements of $E_1$, rows the $r + 1$ chosen sets; row $E_{j_i}$ misses $x_i$ (red). Every element of $E_1$ is missed by some row and every other element is missed by row $E_1$, so the intersection is empty. A dot means the entry does not matter.}
 \end{fig}
@@ -402,19 +407,20 @@ The \textbf{contrapositive} of ``if $A$ then $B$'' is ``if not $B$ then not $A$'
 The base case proves the first statement, and the step proves every implication $P(k) \Rightarrow P(k+1)$ at once. Following the implications from $P(n_0)$ reaches every $P(n)$ with $n \geq n_0$. Both parts are required. In the step, $k$ is arbitrary: you may use only $P(k)$ and $k \geq n_0$.
 
 \begin{fig}
-\begin{tikzpicture}[node distance=0.78cm,box/.style={minimum width=1.55cm,minimum height=0.68cm}]
-  \node[box] (a) {$P(n_0)$};
+\begin{tikzpicture}[node distance=0.98cm,box/.style={minimum width=1.62cm,minimum height=0.72cm}]
+  \node[box] (a) {\InkLabel{$P(n_0)$}};
   \node[box,right=of a] (b) {$P(n_0{+}1)$};
   \node[box,right=of b] (c) {$P(n_0{+}2)$};
-  \node[right=of c] (d) {$\cdots$};
-  \node[box,right=of d] (e) {$P(n)$};
+  \node[right=0.68cm of c] (d) {$\cdots$};
+  \node[box,right=0.68cm of d] (e) {$P(n)$};
   \begin{scope}[on background layer]
-    \InkRegion[inkblue]{([xshift=1pt,yshift=1pt]a.south west) rectangle ([xshift=-1pt,yshift=-1pt]a.north east)}
+    \InkRegion[inkblue]{(a.south west) rectangle (a.north east)}
   \end{scope}
-  \foreach \u in {a,b,c,e} \PacketInkPath[black]{(\u.south west) rectangle (\u.north east)};
-  \foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[ink arrow] (\u) -- (\v);
-  \foreach \u/\v in {a/b,b/c,c/d,d/e} \node[font=\scriptsize] at ($(\u.east)!0.5!(\v.west)+(0,0.22)$) {step};
-  \node[below=1pt of a,font=\scriptsize] {base case};
+  \InkStroke[inkblue!80,line width=0.65pt]{(a.south west) rectangle (a.north east)}
+  \foreach \u in {b,c,e} \InkStroke[black,line width=0.55pt]{(\u.south west) rectangle (\u.north east)}
+  \foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[ink arrow,shorten >=3pt,shorten <=3pt] (\u) -- (\v);
+  \foreach \u/\v in {a/b,b/c,c/d,d/e} \node[font=\scriptsize,text=inkslate] at ($(\u.east)!0.5!(\v.west)+(0,0.24)$) {step};
+  \node[below=3pt of a,font=\scriptsize,text=inkblue] {base case};
 \end{tikzpicture}
 \figcap{The base case proves the blue statement; one inductive step, proved for an arbitrary $k$, supplies every arrow.}
 \end{fig}
@@ -481,20 +487,25 @@ $P(k)$ is ``$p \mid k^p - k$''. Write the expression in $P(k+1)$ and expand it w
 \end{proof}
 
 \begin{fig}
-\begin{tikzpicture}[x=0.6cm,y=0.53cm]
+\begin{tikzpicture}[x=0.68cm,y=0.58cm]
   \foreach \n in {2,...,7} {
     \foreach \k in {1,...,\numexpr\n-1\relax} {
       \pgfmathtruncatemacro{\c}{round(\n!/(\k!*(\n-\k)!))}
       \pgfmathtruncatemacro{\divis}{(mod(\c,\n)==0)}
-      \ifnum\divis=1 \InkRegion[inkblue]{(\k-\n/2-0.42,-\n-0.4) rectangle (\k-\n/2+0.42,-\n+0.4)};
-      \else \InkRegion[inkred]{(\k-\n/2-0.42,-\n-0.4) rectangle (\k-\n/2+0.42,-\n+0.4)}; \fi
+      \ifnum\divis=1
+        \InkRegion[inkblue]{(\k-\n/2-0.38,-\n-0.36) rectangle (\k-\n/2+0.38,-\n+0.36)}
+        \InkStroke[inkblue!70,line width=0.45pt]{(\k-\n/2-0.38,-\n-0.36) rectangle (\k-\n/2+0.38,-\n+0.36)}
+      \else
+        \InkRegion[inkred]{(\k-\n/2-0.38,-\n-0.36) rectangle (\k-\n/2+0.38,-\n+0.36)}
+        \InkStroke[inkred!70,line width=0.45pt]{(\k-\n/2-0.38,-\n-0.36) rectangle (\k-\n/2+0.38,-\n+0.36)}
+      \fi
     }
   }
   \foreach \n in {0,...,7} {
-    \node[anchor=east,font=\scriptsize,text=inkslate] at (-4.7,-\n) {row $\n$};
+    \node[anchor=east,font=\scriptsize,text=inkslate] at (-4.3,-\n) {row $\n$};
     \foreach \k in {0,...,\n} {
       \pgfmathtruncatemacro{\c}{round(\n!/(\k!*(\n-\k)!))}
-      \node[font=\small] at (\k-\n/2,-\n) {$\c$};
+      \node[font=\small] at (\k-\n/2,-\n) {\InkLabel{$\c$}};
     }
   }
 \end{tikzpicture}
@@ -548,19 +559,19 @@ Draw one line: two half-planes, one of each color. Draw a second line crossing i
           % Shaded: inside exactly one of A, B.
           \LinesCell{\Ain}{\Bout}{(0,0) rectangle (4,3)}\LinesCell{\Aout}{\Bin}{(0,0) rectangle (4,3)}
         \fi
-        \PacketInkPath[black,line width=.6pt]{(-1,0) -- (5,3)}
-        \PacketInkPath[black,line width=.6pt]{(-1,6) -- (5,-3)}
+        \InkStroke[black,line width=.6pt]{(-1,0) -- (5,3)}
+        \InkStroke[black,line width=.6pt]{(-1,6) -- (5,-3)}
         \ifnum\panel>1
-          \PacketInkPath[inkred,line width=.8pt]{(-1,0.7) -- (5,1.3)}
+          \InkStroke[inkred,line width=.85pt]{(-1,0.7) -- (5,1.3)}
         \fi
       \end{scope}
-      \PacketInkPath[inkslate]{(0,0) rectangle (4,3)}
+      \InkStroke[inkslate,line width=0.55pt]{(0,0) rectangle (4,3)}
     \end{scope}
   }
   \node[font=\small] at (2,-0.45) {(a) two lines};
   \node[font=\small] at (7,-0.45) {(b) add $\ell$ (red)};
   \node[font=\small] at (12,-0.45) {(c) swap colors below $\ell$};
-  \node[font=\small] at (9.25,1.42) {\InkLabel[inkred]{$\ell$}};
+  \node[font=\small] at (8.55,1.48) {\InkLabel[inkred]{$\ell$}};
 \end{tikzpicture}
 \figcap{(a) A good coloring for two lines (shaded and white). (b) The new line $\ell$ cuts three regions in two, and the two halves of each have one color. (c) Reversing every color below $\ell$ makes neighbors across $\ell$ differ and leaves every other neighboring pair as it was.}
 \end{fig}
@@ -602,26 +613,35 @@ Is $n^2$ attained? Split the $2n$ points into two groups of $n$ and join every p
 \begin{fig}
 \begin{tikzpicture}
   \begin{scope}
-    \foreach \i in {1,2,3} { \coordinate (a\i) at (0,1.6-0.8*\i); \coordinate (b\i) at (1.8,1.6-0.8*\i); }
-    \foreach \i in {1,2,3} \foreach \j in {1,2,3} \PacketInkPath[inkslate]{(a\i) -- (b\j)};
-    \foreach \i in {1,2,3} { \fill[inkblue] (a\i) circle (1.7pt); \fill[inkred] (b\i) circle (1.7pt); }
-    \node[font=\small] at (0.9,-1.55) {(a) $n = 3$: $9$ edges, no triangle};
+    \foreach \i in {1,2,3} { \coordinate (a\i) at (0,1.6-0.8*\i); \coordinate (b\i) at (1.9,1.6-0.8*\i); }
+    \foreach \i in {1,2,3} \foreach \j in {1,2,3} \InkStroke[inkslate!85,line width=0.5pt]{(a\i) -- (b\j)}
+    \draw[inkblue] plot[only marks,mark=inkdot,mark size=1.75pt] coordinates {(a1) (a2) (a3)};
+    \draw[inkred] plot[only marks,mark=inkdot,mark size=1.75pt] coordinates {(b1) (b2) (b3)};
+    \node[font=\scriptsize,text=inkblue] at (0,1.2) {$n$};
+    \node[font=\scriptsize,text=inkred] at (1.9,1.2) {$n$};
+    \node[font=\small] at (0.95,-1.55) {(a) $n = 3$: $9$ edges, no triangle};
   \end{scope}
-  \begin{scope}[xshift=6cm]
-    \coordinate (A) at (0,0.8); \coordinate (B) at (0,-0.8);
-    \PacketInkPath[inkslate]{(1.4,-1.1) rectangle (2.6,1.1)}
-    \foreach \i/\y/\t in {1/0.7/A,2/0.25/B,3/-0.2/A,4/-0.65/B} {
-      \coordinate (c\i) at (2.0,\y);
-      \PacketInkPath[inkslate]{(c\i) -- (\t)}
-    }
-    \PacketInkPath[inkred,line width=1pt]{(A) -- (B)}
-    \foreach \i in {1,...,4} \fill[black] (c\i) circle (1.5pt);
-    \fill[inkred] (A) circle (1.8pt); \fill[inkred] (B) circle (1.8pt);
-    \node[left=2pt] at (A) {\InkLabel{$A$}}; \node[left=2pt] at (B) {\InkLabel{$B$}};
-    \node[left=1pt,font=\scriptsize] at (0,0) {\InkLabel[inkred]{$1$}};
-    \node[font=\small] at (2.0,1.35) {$G'$: $2k$ vertices};
-    \node[font=\scriptsize,align=left,anchor=west] at (2.8,0.0) {each vertex of $G'$:\\ at most one edge\\ to $\{A,B\}$};
-    \node[font=\small] at (1.7,-1.55) {(b) the inductive step};
+  \begin{scope}[xshift=5.8cm]
+    \coordinate (A) at (0,0.85); \coordinate (B) at (0,-0.85);
+    \InkRegion[inkslate]{(1.35,-1.1) rectangle (2.95,1.1)}
+    \InkStroke[inkslate!85,line width=0.55pt]{(1.35,-1.1) rectangle (2.95,1.1)}
+    \coordinate (c1) at (1.85,0.7);
+    \coordinate (c2) at (2.45,0.35);
+    \coordinate (c3) at (1.85,-0.25);
+    \coordinate (c4) at (2.45,-0.65);
+    \InkStroke[inkslate!70,line width=0.45pt]{(c1) -- (c2) -- (c3) -- (c4) -- (c2)}
+    \InkStroke[inkslate!80,line width=0.5pt]{(A) -- (c1)}
+    \InkStroke[inkslate!80,line width=0.5pt]{(B) -- (c2)}
+    \InkStroke[inkslate!80,line width=0.5pt]{(A) -- (c3)}
+    \InkStroke[inkslate!80,line width=0.5pt]{(B) -- (c4)}
+    \InkStroke[inkred,line width=1.0pt]{(A) -- (B)}
+    \draw[black] plot[only marks,mark=inkdot,mark size=1.6pt] coordinates {(c1) (c2) (c3) (c4)};
+    \draw[inkred] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(A) (B)};
+    \node[left=3pt] at (A) {\InkLabel{$A$}}; \node[left=3pt] at (B) {\InkLabel{$B$}};
+    \node[left=2pt,font=\scriptsize] at (0,0) {\InkLabel[inkred]{$1$}};
+    \node[font=\small] at (2.15,1.38) {$G'$: $2k$ vertices};
+    \node[font=\scriptsize,align=left,anchor=west] at (3.2,0.0) {each vertex of $G'$:\\ at most one edge\\ to $\{A,B\}$};
+    \node[font=\small] at (1.85,-1.55) {(b) the inductive step};
   \end{scope}
 \end{tikzpicture}
 \figcap{(a) Two groups of $n$ points with every cross pair joined: $n^2$ edges and no triangle, so the bound $n^2$ is exact. (b) Remove a joined pair $A$, $B$: the rest has at most $k^2$ edges, the pair sends at most $2k$ edges to the rest, plus the edge $AB$.}
@@ -676,14 +696,14 @@ The figure plots the right side of the step condition, $(4c-3)\,n + 3(c-1)$, for
   \addplot[ink plot,draw=inkamber,domain=1:6,samples=2] {-0.75};
   \addplot[ink plot,draw=inkred,domain=1:6,samples=2] {-3*x-3};
   \addplot[only marks,mark=inkdot,inkblue,samples at={1,...,6}] {x};
-  \addplot[only marks,mark=inkdot,inkamber,samples at={1,...,6}] {-0.75};
+  \addplot[only marks,mark=inkring,draw=inkamber,fill=white,samples at={1,...,6}] {-0.75};
   \addplot[only marks,mark=inkring,draw=inkred,fill=white,samples at={1,...,6}] {-3*x-3};
   \node[right,font=\small] at (axis cs:6.35,6.2) {\InkLabel[inkblue]{$c = 1$: value $n$}};
-  \node[right,font=\small] at (axis cs:6.35,-1.9) {\InkLabel[inkamber]{$c = \tfrac34$: value $-\tfrac34$}};
+  \node[right,font=\small] at (axis cs:6.35,-1.45) {\InkLabel[inkamber]{$c = \tfrac34$: value $-\tfrac34$}};
   \node[right,font=\small] at (axis cs:6.35,-18) {\InkLabel[inkred]{$c = 0$: value $-3n-3$}};
 \end{axis}
 \end{tikzpicture}
-\figcap{The step works where the plotted value is at least $0$ (on or above the dotted line). The original bound ($c = 0$) and $c = \tfrac34$ fail at every $n$; $c = 1$ works at every $n$. Values $c > 1$ also make the step work, but they fail the base case.}
+\figcap{The step works where the plotted value is at least $0$ (on or above the dotted line). The original bound ($c = 0$) and $c = \tfrac34$ (hollow circles) fail at every $n$; $c = 1$ (filled dots) works at every $n$. Values $c > 1$ also make the step work, but they fail the base case.}
 \end{fig}
 
 \begin{shortcuts}
@@ -744,19 +764,22 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
 
 \begin{fig}
 \begin{tikzpicture}[x=0.95cm,y=0.95cm]
-  \foreach \i in {1,...,4} { \fill[black] (\i,0) circle (1.8pt); \node[font=\small] at (\i,-0.38) {$h_\i$}; }
-  \PacketInkPath[inkblue,line width=.7pt]{(0.8,0.3) -- (0.8,0.45) -- (3.2,0.45) -- (3.2,0.3)}
-  \node[font=\scriptsize] at (2,0.7) {\InkLabel[inkblue]{$h_1,h_2,h_3$}};
-  \PacketInkPath[inkred,line width=.7pt]{(1.8,-0.65) -- (1.8,-0.8) -- (4.2,-0.8) -- (4.2,-0.65)}
-  \node[font=\scriptsize] at (3,-1.05) {\InkLabel[inkred]{$h_2,h_3,h_4$}};
-  \node[font=\small] at (2.5,-1.6) {$k = 3$: the groups share $h_2, h_3$};
+  \draw[black] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(1,0) (2,0) (3,0) (4,0)};
+  \foreach \i in {1,...,4} \node[font=\small] at (\i,-0.34) {$h_\i$};
+  \InkStroke[inkblue,line width=.75pt]{(0.8,0.26) -- (0.8,0.44) -- (3.2,0.44) -- (3.2,0.26)}
+  \node[font=\scriptsize] at (2,0.68) {\InkLabel[inkblue]{$h_1,h_2,h_3$}};
+  \InkStroke[inkred,line width=.75pt]{(1.8,-0.58) -- (1.8,-0.76) -- (4.2,-0.76) -- (4.2,-0.58)}
+  \node[font=\scriptsize] at (3,-1.00) {\InkLabel[inkred]{$h_2,h_3,h_4$}};
+  \node[font=\small] at (2.5,-1.52) {$k = 3$: the groups share $h_2, h_3$};
   \begin{scope}[xshift=6.3cm]
-    \foreach \i in {1,2} { \fill[black] (\i,0) circle (1.8pt); \node[font=\small] at (\i,-0.38) {$h_\i$}; }
-    \PacketInkPath[inkblue,line width=.7pt]{(0.75,0.3) -- (0.75,0.45) -- (1.25,0.45) -- (1.25,0.3)}
-    \node[font=\scriptsize] at (1,0.7) {\InkLabel[inkblue]{$h_1$}};
-    \PacketInkPath[inkred,line width=.7pt]{(1.75,-0.65) -- (1.75,-0.8) -- (2.25,-0.8) -- (2.25,-0.65)}
-    \node[font=\scriptsize] at (2,-1.05) {\InkLabel[inkred]{$h_2$}};
-    \node[font=\small] at (1.5,-1.6) {$k = 1$: no shared horse};
+    \draw[black] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(1,0) (2.3,0)};
+    \node[font=\small] at (1,-0.34) {$h_1$};
+    \node[font=\small] at (2.3,-0.34) {$h_2$};
+    \InkStroke[inkblue,line width=.75pt]{(0.75,0.26) -- (0.75,0.44) -- (1.25,0.44) -- (1.25,0.26)}
+    \node[font=\scriptsize] at (1,0.68) {\InkLabel[inkblue]{$h_1$}};
+    \InkStroke[inkred,line width=.75pt]{(2.05,-0.58) -- (2.05,-0.76) -- (2.55,-0.76) -- (2.55,-0.58)}
+    \node[font=\scriptsize] at (2.3,-1.00) {\InkLabel[inkred]{$h_2$}};
+    \node[font=\small] at (1.65,-1.52) {$k = 1$: no shared horse};
   \end{scope}
 \end{tikzpicture}
 \figcap{The argument needs a horse in both groups (blue bracket and red bracket). That holds for $k \ge 2$ and fails for $k = 1$, so the chain of implications breaks at its first link.}

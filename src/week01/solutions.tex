@@ -2,7 +2,6 @@
 \usepackage[mdthm,colorsec,noasy]{evan}
 \usepackage{handout}
 \usepackage{figure-ink}
-\newcommand{\PacketInkPath}[2][]{\InkStroke[#1]{#2}}
 \tikzset{
   >={Stealth[length=4.6pt,width=2pt,inset=1.2pt]},
   figaxis/.style={ink arrow,draw=inkslate,line width=.35pt},
@@ -39,20 +38,24 @@ Solutions to the graded set are added after the set has been graded.
 \end{prob}
 
 \begin{fig}
-\begin{tikzpicture}[scale=1.05]
+\begin{tikzpicture}[scale=1.1]
   \InkRegion[inkslate]{(0,0) circle (1.6)}
-  \PacketInkPath[black]{(0,0) circle (1.6)}
-  \PacketInkPath[inkblue,line width=.7pt]{(0,0.9875) ellipse (1.2589 and 0.25)}
-  \fill[black] (0,0) circle (1.5pt);
-  \node[right=2pt] at (0,0) {\InkLabel{$O$}};
-  \fill[inkgreen] (0,1.6) circle (1.8pt);
-  \node[above=2pt] at (0,1.6) {\InkLabel{$P$}};
-  \PacketInkPath[black]{(0,1.6) -- (1.2589,0.9875)}
-  \node at (0.75,1.52) {\InkLabel{$b$}};
-  \PacketInkPath[black]{(0,0) -- (-1.131,-1.131)}
-  \node[above left=-2pt] at (-0.6,-0.6) {\InkLabel{$a$}};
-  \node[right=4pt] at (1.6,0.6) {\InkLabel[inkblue]{$C$: all blue}};
-  \node[right=4pt] at (1.25,-1.15) {\InkLabel{$S$: green and blue}};
+  \draw[ink guide,inkslate!70] (1.6,0) arc[start angle=0,end angle=180,x radius=1.6,y radius=0.34];
+  \draw[ink guide,inkslate] (-1.6,0) arc[start angle=180,end angle=360,x radius=1.6,y radius=0.34];
+  \InkStroke[black,line width=0.65pt]{(0,0) circle (1.6)}
+  % Circle C at height y = 0.9875 with radius rho = 1.2589 (for b = 7/8 a)
+  \draw[ink guide,inkblue] (1.2589,0.9875) arc[start angle=0,end angle=180,x radius=1.2589,y radius=0.25];
+  \InkStroke[inkblue,line width=0.85pt]{(-1.2589,0.9875) arc[start angle=180,end angle=360,x radius=1.2589,y radius=0.25]}
+  \InkStroke[black,line width=0.55pt]{(0,1.6) -- (1.2589,0.9875)}
+  \node[above right=0pt and 2pt] at (0.62,1.30) {\InkLabel{$b$}};
+  \InkStroke[inkred!70,line width=0.55pt]{(0,0) -- (-1.131,-1.131)}
+  \node[above left=-1pt] at (-0.56,-0.56) {\InkLabel[inkred]{$a$}};
+  \draw[inkred] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(0,0)};
+  \node[right=3pt] at (0,0) {\InkLabel[inkred]{$O$}};
+  \draw[inkgreen] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(0,1.6)};
+  \node[above=3pt] at (0,1.6) {\InkLabel[inkgreen]{$P$}};
+  \node[right=5pt] at (1.55,0.68) {\InkLabel[inkblue]{$C$: all blue}};
+  \node[right=5pt] at (1.25,-1.15) {\InkLabel{$S$: green and blue}};
 \end{tikzpicture}
 \figcap{The sphere $S$ of radius $a$ about a red point $O$, a green point $P$ on it, and the circle $C$ of points of $S$ at distance $b$ from $P$. Drawn to scale with $b = \tfrac78 a$; then $C$ has radius about $0.79a$.}
 \end{fig}

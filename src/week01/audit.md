@@ -65,3 +65,10 @@ Fixes made during inspection: the pairing label moved off the blue arc; line-col
 
 - The ACPS section numbers (§1.2, §2.1–2.3, 1.2.1, 2.3.7) are from the 3rd edition table of contents as cited in the earlier handout; the ACPS PDF was not reopened for this rebuild.
 - Rendering on mobile PDF viewers.
+
+## V3 Ink Figure Audit (2026-11-30)
+
+- Replaced raw `\fill circle` dots (`notes.tex` Figs. 1, 7, 10; `solutions.tex` Fig. 1) with `plot[only marks, mark=inkdot]` markers (`O` red, `P` green, graph/sequence points in role ink colors).
+- Replaced vector curly braces (`notes.tex` Fig. 1) with `ink guide` vertical drops and `\InkStroke` dimension bars; adjusted tick spacing so $m(m+2)$ and $(m+1)^2$ have clear whitespace.
+- Updated Fig. 3 (Tomescu matrix), Fig. 4 (induction chain), Fig. 5 (Pascal's triangle with framed tiles and `\InkLabel` digits), Fig. 6 (anchored $\ell$ inside panel (b)), Fig. 7 (stippled $G'$ block with internal edges and staggered vertices), Fig. 8 (consistent hollow `inkring` markers for both failing cases), and `solutions.tex` Fig. 1 (3D sphere equator and dotted `ink guide` back half for circle $C$).
+- Verified two-pass `pdflatex` clean compilation, zero trailing-colon cutoffs, and 240 DPI visual inspection across `notes.pdf`, `pset.pdf`, and `solutions.pdf`.
