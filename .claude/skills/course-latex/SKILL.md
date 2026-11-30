@@ -57,7 +57,9 @@ The three initial pilot packets are worked references, not a scope restriction.
   translucent planes. Keep text and matrices in native Computer Modern.
 - **Crisp, direct `\figcap` prose**: write 1--2 clear sentences stating directly
   what the figure shows (plus color/dot key where needed). Do not restate theorem
-  proofs or use mannered `"X, not Y"`, `"rather than"`, or `"Schematic: ..."` phrasing. Use only the labels needed to identify objects inside a diagram.
+  proofs or use mannered `"X, not Y"`, `"rather than"`, or `"Schematic: ..."` phrasing. Use only the labels needed to identify objects inside a diagram; never repeat identical generic labels on every arrow or node in a sequence (e.g., `step`, `step`, `step` — keep only role-marking labels like `base case`).
+- **No bare `ink line`, unsafe V4 combos, or box-piercing arrows**: never use bare
+  `ink line` or undecorated `\draw` on visible strokes/arrows (`ink line` adds no V4 ink); split `ink plot,forget plot` from `only marks` `mark=inkdot|inkring` when curves carry markers; avoid `rounded corners` on `ink v3 stroke ... --cycle` and `smooth` on high-sample plots; and ensure arrows between framed boxes keep clear `shorten <=` / `shorten >=` whitespace outside borders.
 
 ## 2. Semantic Geometry & Line Textures
 - **Consistent solid lines for symmetric peers**: never assign different dash/dot patterns to symmetric peer curves, planes, or unit balls. Reserve `ink guide` (delicate dots) strictly for reference lines ($y=0$, sum $=1$), envelopes, orthogonal complements, drop/projection guides, residuals, or hidden back edges, and reserve `ink dotted` (bold circular dots) for distinct comparison curves overlaid on solid curves.

@@ -419,7 +419,6 @@ The base case proves the first statement, and the step proves every implication 
   \InkStroke[inkblue!80,line width=0.65pt]{(a.south west) rectangle (a.north east)}
   \foreach \u in {b,c,e} \InkStroke[black,line width=0.55pt]{(\u.south west) rectangle (\u.north east)}
   \foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[ink arrow,shorten >=3pt,shorten <=3pt] (\u) -- (\v);
-  \foreach \u/\v in {a/b,b/c,c/d,d/e} \node[font=\scriptsize,text=inkslate] at ($(\u.east)!0.5!(\v.west)+(0,0.24)$) {step};
   \node[below=3pt of a,font=\scriptsize,text=inkblue] {base case};
 \end{tikzpicture}
 \figcap{The base case proves the blue statement; one inductive step, proved for an arbitrary $k$, supplies every arrow.}
