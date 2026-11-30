@@ -19,8 +19,9 @@ Python package, or external raster texture is needed to compile them.
    use dashes). Keep `ylabel` horizontal (`ylabel style={rotate=-90}`, or
    `at={(axis description cs:0,1.03)}, anchor=south west}` for multi-word labels).
    `\InkStroke` automatically routes arrow/axis paths (`->`, `<-`, `arrow`,
-   `Stealth`, `figvec`, `figaxis`, `dagarr`, `shorten`) to single-pass `ink line`
-   while decorating non-arrow paths with `ink v3`.
+   `Stealth`, `figvec`, `figaxis`, `dagarr`) through `ink v3 arrow` / `ink v3 biarrow`
+   while decorating non-arrow paths with `ink v3`; `ink arrow`, `figaxis`, `figvec`,
+   `figbox`, `figdot`, and PGFPlots axes all carry tactile letterpress ink by default.
 3. Draw all regions first, then strokes, then labels. Place native `\InkLabel{$...$}`
    directly beside curves or arrowheads rather than using leader/pointer lines; its
    0.65pt white glyph outline keeps overlaps clean. For colored entries use
@@ -57,15 +58,17 @@ The grain is a 12pt vector tile with 196 stratified, jittered dots, radii
 preaction wash. Coordinates are stored directly in `templates/figure-ink.sty`.
 Builds never regenerate it.
 
-Each non-arrow `\InkStroke` uses the 100%-opaque `ink v3` rag-paper ink decoration
-(`width=0.90pt`) scaled proportionally to the active `\pgflinewidth`: slight
-sine/cosine + random width modulation (`~1.03x`), connected rag-paper edge tooth
-marks, and white rim bites (zero alpha blur halos, zero detached specks), with the
-random seed reset to `1965` per stroke. Arrow and axis paths stay crisp single-pass
-`ink line` strokes with solid Stealth arrowheads (`4.6pt` long, `2.0pt` wide). Dot
-styles come in two weights: `ink guide` (`0.70pt` round dots spaced `2.7pt`) and
-`ink dotted` (`1.35pt` bold round dots spaced `2.8pt`). Keep the same TeX/PGF
-versions for identical rendering; PDF metadata may vary between builds.
+Each non-arrow `\InkStroke` and arrow shaft uses the 100%-opaque V4 `ink v3`
+(`ink v3 arrow` / `ink v3 biarrow` on arrows) rag-paper ink decoration
+(`step=0.85pt`) scaled proportionally to the active `\pgflinewidth` (floor `0.58pt`):
+smooth sine/cosine + random width modulation, paper-drag lateral micro-drift,
+connected rag-paper edge tooth marks, and white rim bites (zero alpha blur halos,
+zero detached specks), seeded once per `tikzpicture` (`1965`) so individual strokes
+do not repeat identically. Arrowheads remain crisp Stealth tips (`4.8pt` long,
+`2.3pt` wide). Dot styles come in two circular inked weights (`ink guide` `~0.8pt`
+spaced `2.7pt`, and `ink dotted` `~1.3pt` bold spaced `2.85pt`), paired with organic
+`inkdot` and `inkring` plot markers. Keep the same TeX/PGF versions for identical
+rendering; PDF metadata may vary between builds.
 
 ## Mathematical checks for these samples
 

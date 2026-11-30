@@ -21,7 +21,7 @@
 \InkStroke[ink guide,inkamber,-{Stealth[length=4pt,width=1.8pt]},shorten >=4pt]{(2,2)--(4,2)}
 \InkStroke[ink arrow,inkblue]{(0,0)--(4,2)}
 \InkStroke[ink arrow]{(0,0)--(1,1)}
-\fill (0,0) circle (.9pt);
+\draw[black] plot[only marks,mark=inkdot,mark size=1.35pt] coordinates {(0,0)};
 \node[below left] at (0,0) {$0$};
 \node[below] at (1,0) {$v_1$};\node[below,inkred] at (3,0) {$Tv_1$};
 \node[above left] at (1,1) {$v_2$};
@@ -44,7 +44,7 @@ The parallelogram shows only a portion of the plane $U_2$.
 \InkStroke[ink arrow,inkgreen]{(0,0)--(3,0)}
 \InkStroke[ink guide,inkred]{(3,0)--(3,2)}
 \InkStroke[inkslate]{(2.8,0)--(2.8,.2)--(3,.2)}
-\fill (0,0) circle (.9pt);
+\draw[black] plot[only marks,mark=inkdot,mark size=1.35pt] coordinates {(0,0)};
 \node[below left] at (0,0) {$0$};\node[above right,inkblue] at (3,2) {$v=(3,2)$};
 \node[below,inkgreen] at (2,0) {$p=(3,0)$};
 \node[right,inkred] at (3,1) {$v-p=(0,2)$};\node[below] at (4.5,0) {$U$};

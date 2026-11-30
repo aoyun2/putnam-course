@@ -21,12 +21,13 @@ The three initial pilot packets are worked references, not a scope restriction.
   must follow their equations; grain must not imply a nonexistent region or subspace.
 - Use `inkblue`, `inkred`, `inkgreen`, `inkamber`, and `inkslate` (the matching
   `fig*` colors are also available). Assign colors by mathematical role.
-- **V3 letterpress rag-paper ink (`templates/figure-ink.sty`)**: 100% opaque ink
-  (zero alpha blur halos, zero detached specks). `\InkStroke` applies the `ink v3`
-  decoration scaled proportionally to `\pgflinewidth` on non-arrow paths while
-  keeping arrows and axes (`->`, `<-`, `arrow`, `Stealth`, `figvec`, `figaxis`,
-  `dagarr`, `shorten`) crisp single-pass `ink line` strokes; use `ink plot` for
-  solid plotted curves and `inkdot` / `inkring` for true round plot markers.
+- **V4 letterpress rag-paper ink (`templates/figure-ink.sty`)**: 100% opaque ink
+  (zero alpha blur halos, zero detached specks), seeded once per `tikzpicture` so
+  each stroke and dot varies organically. `\InkStroke` applies `ink v3` scaled to
+  `\pgflinewidth` (floor `0.58pt`) on solid strokes and `ink v3 arrow`/`ink v3 biarrow`
+  on arrows/axes (`ink arrow`, `figvec`, `figaxis`, `figdot`, `figbox`, and PGFPlots
+  axes all carry V4 ink automatically); use `ink plot` for solid plotted curves and
+  `plot[only marks, mark=inkdot|inkring]` for points/markers (never raw `\fill circle`).
 - **Circular dots only — never dashes**: never use `dashed`, `densely dashed`, or
   `densely dotted` strokes, and never wrap `ink guide` inside `\InkStroke` or
   `\PacketInkPath`. Choose between two circular-dot weights by role:

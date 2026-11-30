@@ -206,37 +206,39 @@
 \pgfpathcircle{\pgfpoint{10.9007pt}{11.4358pt}}{0.1516pt}
 \pgfpathcircle{\pgfpoint{11.6279pt}{11.5578pt}}{0.2074pt}
 \pgfusepath{fill}}
-% V3 letterpress rag-paper ink scaled proportionally to current \pgflinewidth (100% opaque, zero blur).
+% V4 letterpress rag-paper ink scaled proportionally to current \pgflinewidth (100% opaque, zero blur).
 \pgfdeclaredecoration{ink v3}{step}{%
- \state{step}[width=0.90pt]{%
+ \state{step}[width=0.85pt]{%
   \pgfscope
    \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetroundcap
    \pgf@xa=\pgfdecoratedcompleteddistance\edef\ink@d{\strip@pt\pgf@xa}%
    \pgf@xb=\pgflinewidth\edef\ink@base{\strip@pt\pgf@xb}%
-   \pgfmathparse{\ink@base*(1.03+0.09*sin(mod(\ink@d,10)*36)+0.04*cos(mod(\ink@d,4.5)*80)+0.05*(rnd-0.5))}%
+   \pgfmathparse{max(\ink@base,0.58)}\let\ink@eff\pgfmathresult
+   \pgfmathparse{\ink@base*(1.08+0.16*sin(mod(\ink@d,9)*40)+0.09*cos(mod(\ink@d,4.2)*85)+0.12*(rnd-0.5))}%
    \let\ink@w\pgfmathresult
+   \pgfmathparse{0.055*sin(mod(\ink@d,13)*27.7)+0.035*(rnd-0.5)}\let\ink@dy\pgfmathresult
    \pgfsetlinewidth{\ink@w pt}%
-   \pgfpathmoveto{\pgfpointorigin}%
-   \pgfpathlineto{\pgfpoint{0.98pt}{0pt}}%
+   \pgfpathmoveto{\pgfpoint{0pt}{\ink@dy pt}}%
+   \pgfpathlineto{\pgfpoint{0.93pt}{\ink@dy pt}}%
    \pgfusepath{stroke}%
    \pgfmathparse{rnd}%
-   \ifdim\pgfmathresult pt<0.74pt
+   \ifdim\pgfmathresult pt<0.80pt
     \pgfmathparse{rnd<0.5?-1:1}\let\ink@s\pgfmathresult
-    \pgfmathparse{\ink@s*(0.5*\ink@w-0.02*\ink@base+0.04*\ink@base*rnd)}\let\ink@yy\pgfmathresult
-    \pgfmathparse{0.90*rnd}\let\ink@xx\pgfmathresult
+    \pgfmathparse{\ink@dy+\ink@s*(0.46*\ink@w+0.06*\ink@eff*rnd)}\let\ink@yy\pgfmathresult
+    \pgfmathparse{0.85*rnd}\let\ink@xx\pgfmathresult
     \pgfmathparse{\ink@xx+0.01}\let\ink@xxe\pgfmathresult
-    \pgfmathparse{\ink@base*(0.30+0.20*rnd)}\let\ink@bw\pgfmathresult
+    \pgfmathparse{\ink@eff*(0.42+0.30*rnd)}\let\ink@bw\pgfmathresult
     \pgfsetlinewidth{\ink@bw pt}%
     \pgfpathmoveto{\pgfpoint{\ink@xx pt}{\ink@yy pt}}%
     \pgfpathlineto{\pgfpoint{\ink@xxe pt}{\ink@yy pt}}%
     \pgfusepath{stroke}%
    \fi
    \pgfmathparse{rnd}%
-   \ifdim\pgfmathresult pt<0.32pt
+   \ifdim\pgfmathresult pt<0.42pt
     \pgfmathparse{rnd<0.5?-1:1}\let\ink@sB\pgfmathresult
-    \pgfmathparse{\ink@sB*(0.5*\ink@w+0.03*\ink@base)}\let\ink@yyB\pgfmathresult
-    \pgfmathparse{0.90*rnd}\let\ink@xxB\pgfmathresult
-    \pgfmathparse{\ink@base*(0.14+0.06*rnd)}\let\ink@rB\pgfmathresult
+    \pgfmathparse{\ink@dy+\ink@sB*(0.50*\ink@w+0.02*\ink@eff)}\let\ink@yyB\pgfmathresult
+    \pgfmathparse{0.85*rnd}\let\ink@xxB\pgfmathresult
+    \pgfmathparse{\ink@eff*(0.18+0.10*rnd)}\let\ink@rB\pgfmathresult
     \pgfsetfillcolor{white}%
     \pgfpathcircle{\pgfpoint{\ink@xxB pt}{\ink@yyB pt}}{\ink@rB pt}%
     \pgfusepath{fill}%
@@ -246,46 +248,232 @@
  \state{final}{}%
 }
 
-% True circular guide dots with subtle natural weight variation; inherits stroke color cleanly.
+% Tactile shaft decoration for single-headed and double-headed arrows; skips tip zones safely on short paths.
+\pgfdeclaredecoration{ink v3 arrow}{step}{%
+ \state{step}[width=0.85pt]{%
+  \ifdim\pgfdecoratedremainingdistance>4.2pt
+   \pgfscope
+    \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetroundcap
+    \pgf@xa=\pgfdecoratedcompleteddistance\edef\ink@d{\strip@pt\pgf@xa}%
+    \pgf@xb=\pgflinewidth\edef\ink@base{\strip@pt\pgf@xb}%
+    \pgfmathparse{max(\ink@base,0.58)}\let\ink@eff\pgfmathresult
+    \pgfmathparse{\ink@base*(1.08+0.16*sin(mod(\ink@d,9)*40)+0.09*cos(mod(\ink@d,4.2)*85)+0.12*(rnd-0.5))}%
+    \let\ink@w\pgfmathresult
+    \pgfmathparse{0.055*sin(mod(\ink@d,13)*27.7)+0.035*(rnd-0.5)}\let\ink@dy\pgfmathresult
+    \pgfsetlinewidth{\ink@w pt}%
+    \pgfpathmoveto{\pgfpoint{0pt}{\ink@dy pt}}%
+    \pgfpathlineto{\pgfpoint{0.93pt}{\ink@dy pt}}%
+    \pgfusepath{stroke}%
+    \pgfmathparse{rnd}%
+    \ifdim\pgfmathresult pt<0.80pt
+     \pgfmathparse{rnd<0.5?-1:1}\let\ink@s\pgfmathresult
+     \pgfmathparse{\ink@dy+\ink@s*(0.46*\ink@w+0.06*\ink@eff*rnd)}\let\ink@yy\pgfmathresult
+     \pgfmathparse{0.85*rnd}\let\ink@xx\pgfmathresult
+     \pgfmathparse{\ink@xx+0.01}\let\ink@xxe\pgfmathresult
+     \pgfmathparse{\ink@eff*(0.42+0.30*rnd)}\let\ink@bw\pgfmathresult
+     \pgfsetlinewidth{\ink@bw pt}%
+     \pgfpathmoveto{\pgfpoint{\ink@xx pt}{\ink@yy pt}}%
+     \pgfpathlineto{\pgfpoint{\ink@xxe pt}{\ink@yy pt}}%
+     \pgfusepath{stroke}%
+    \fi
+    \pgfmathparse{rnd}%
+    \ifdim\pgfmathresult pt<0.42pt
+     \pgfmathparse{rnd<0.5?-1:1}\let\ink@sB\pgfmathresult
+     \pgfmathparse{\ink@dy+\ink@sB*(0.50*\ink@w+0.02*\ink@eff)}\let\ink@yyB\pgfmathresult
+     \pgfmathparse{0.85*rnd}\let\ink@xxB\pgfmathresult
+     \pgfmathparse{\ink@eff*(0.18+0.10*rnd)}\let\ink@rB\pgfmathresult
+     \pgfsetfillcolor{white}%
+     \pgfpathcircle{\pgfpoint{\ink@xxB pt}{\ink@yyB pt}}{\ink@rB pt}%
+     \pgfusepath{fill}%
+    \fi
+   \endpgfscope
+  \fi
+ }%
+ \state{final}{}%
+}
+
+\pgfdeclaredecoration{ink v3 biarrow}{step}{%
+ \state{step}[width=0.85pt]{%
+  \ifdim\pgfdecoratedcompleteddistance>4.2pt
+   \ifdim\pgfdecoratedremainingdistance>4.2pt
+    \pgfscope
+     \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetroundcap
+     \pgf@xa=\pgfdecoratedcompleteddistance\edef\ink@d{\strip@pt\pgf@xa}%
+     \pgf@xb=\pgflinewidth\edef\ink@base{\strip@pt\pgf@xb}%
+     \pgfmathparse{max(\ink@base,0.58)}\let\ink@eff\pgfmathresult
+     \pgfmathparse{\ink@base*(1.08+0.16*sin(mod(\ink@d,9)*40)+0.09*cos(mod(\ink@d,4.2)*85)+0.12*(rnd-0.5))}%
+     \let\ink@w\pgfmathresult
+     \pgfmathparse{0.055*sin(mod(\ink@d,13)*27.7)+0.035*(rnd-0.5)}\let\ink@dy\pgfmathresult
+     \pgfsetlinewidth{\ink@w pt}%
+     \pgfpathmoveto{\pgfpoint{0pt}{\ink@dy pt}}%
+     \pgfpathlineto{\pgfpoint{0.93pt}{\ink@dy pt}}%
+     \pgfusepath{stroke}%
+     \pgfmathparse{rnd}%
+     \ifdim\pgfmathresult pt<0.80pt
+      \pgfmathparse{rnd<0.5?-1:1}\let\ink@s\pgfmathresult
+      \pgfmathparse{\ink@dy+\ink@s*(0.46*\ink@w+0.06*\ink@eff*rnd)}\let\ink@yy\pgfmathresult
+      \pgfmathparse{0.85*rnd}\let\ink@xx\pgfmathresult
+      \pgfmathparse{\ink@xx+0.01}\let\ink@xxe\pgfmathresult
+      \pgfmathparse{\ink@eff*(0.42+0.30*rnd)}\let\ink@bw\pgfmathresult
+      \pgfsetlinewidth{\ink@bw pt}%
+      \pgfpathmoveto{\pgfpoint{\ink@xx pt}{\ink@yy pt}}%
+      \pgfpathlineto{\pgfpoint{\ink@xxe pt}{\ink@yy pt}}%
+      \pgfusepath{stroke}%
+     \fi
+     \pgfmathparse{rnd}%
+     \ifdim\pgfmathresult pt<0.42pt
+      \pgfmathparse{rnd<0.5?-1:1}\let\ink@sB\pgfmathresult
+      \pgfmathparse{\ink@dy+\ink@sB*(0.50*\ink@w+0.02*\ink@eff)}\let\ink@yyB\pgfmathresult
+      \pgfmathparse{0.85*rnd}\let\ink@xxB\pgfmathresult
+      \pgfmathparse{\ink@eff*(0.18+0.10*rnd)}\let\ink@rB\pgfmathresult
+      \pgfsetfillcolor{white}%
+      \pgfpathcircle{\pgfpoint{\ink@xxB pt}{\ink@yyB pt}}{\ink@rB pt}%
+      \pgfusepath{fill}%
+     \fi
+    \endpgfscope
+   \fi
+  \fi
+ }%
+ \state{final}{}%
+}
+
+% Organic circular guide dots with natural weight/position variation; inherits stroke color cleanly.
 \pgfdeclaredecoration{ink guide dots}{step}{%
  \state{step}[width=2.7pt]{%
   \pgfscope
    \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetroundcap
-   \pgfmathparse{0.70+0.07*rnd}\let\ink@gw\pgfmathresult
-   \pgfmathparse{0.03*(rnd-0.5)}\let\ink@gdy\pgfmathresult
+   \pgfmathparse{0.78+0.24*rnd}\let\ink@gw\pgfmathresult
+   \pgfmathparse{0.10*(rnd-0.5)}\let\ink@gdy\pgfmathresult
    \pgfsetlinewidth{\ink@gw pt}%
    \pgfpathmoveto{\pgfpoint{0pt}{\ink@gdy pt}}%
    \pgfpathlineto{\pgfpoint{0.01pt}{\ink@gdy pt}}%
    \pgfusepath{stroke}%
+   \pgfmathparse{rnd}%
+   \ifdim\pgfmathresult pt<0.60pt
+    \pgfmathparse{360*rnd}\let\ink@ga\pgfmathresult
+    \pgfmathparse{0.42*\ink@gw}\let\ink@gr\pgfmathresult
+    \pgfmathparse{\ink@gr*cos(\ink@ga)}\let\ink@gx\pgfmathresult
+    \pgfmathparse{\ink@gdy+\ink@gr*sin(\ink@ga)}\let\ink@gy\pgfmathresult
+    \pgfsetlinewidth{0.24pt}%
+    \pgfpathmoveto{\pgfpoint{\ink@gx pt}{\ink@gy pt}}%
+    \pgfpathlineto{\pgfpoint{\ink@gx pt+0.01pt}{\ink@gy pt}}%
+    \pgfusepath{stroke}%
+   \fi
   \endpgfscope
  }%
  \state{final}{}%
 }
 
-% True round solid and hollow plot markers with microscopic rag-paper rim beads.
+\pgfdeclaredecoration{ink guide arrow dots}{step}{%
+ \state{step}[width=2.7pt]{%
+  \ifdim\pgfdecoratedremainingdistance>4.5pt
+   \pgfscope
+    \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetroundcap
+    \pgfmathparse{0.78+0.24*rnd}\let\ink@gw\pgfmathresult
+    \pgfmathparse{0.10*(rnd-0.5)}\let\ink@gdy\pgfmathresult
+    \pgfsetlinewidth{\ink@gw pt}%
+    \pgfpathmoveto{\pgfpoint{0pt}{\ink@gdy pt}}%
+    \pgfpathlineto{\pgfpoint{0.01pt}{\ink@gdy pt}}%
+    \pgfusepath{stroke}%
+    \pgfmathparse{rnd}%
+    \ifdim\pgfmathresult pt<0.60pt
+     \pgfmathparse{360*rnd}\let\ink@ga\pgfmathresult
+     \pgfmathparse{0.42*\ink@gw}\let\ink@gr\pgfmathresult
+     \pgfmathparse{\ink@gr*cos(\ink@ga)}\let\ink@gx\pgfmathresult
+     \pgfmathparse{\ink@gdy+\ink@gr*sin(\ink@ga)}\let\ink@gy\pgfmathresult
+     \pgfsetlinewidth{0.24pt}%
+     \pgfpathmoveto{\pgfpoint{\ink@gx pt}{\ink@gy pt}}%
+     \pgfpathlineto{\pgfpoint{\ink@gx pt+0.01pt}{\ink@gy pt}}%
+     \pgfusepath{stroke}%
+    \fi
+   \endpgfscope
+  \fi
+ }%
+ \state{final}{}%
+}
+
+% Bold tactile circular dots for comparison curves.
+\pgfdeclaredecoration{ink dotted dots}{step}{%
+ \state{step}[width=2.85pt]{%
+  \pgfscope
+   \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetroundcap
+   \pgfmathparse{1.32+0.26*rnd}\let\ink@dw\pgfmathresult
+   \pgfmathparse{0.10*(rnd-0.5)}\let\ink@ddy\pgfmathresult
+   \pgfsetlinewidth{\ink@dw pt}%
+   \pgfpathmoveto{\pgfpoint{0pt}{\ink@ddy pt}}%
+   \pgfpathlineto{\pgfpoint{0.01pt}{\ink@ddy pt}}%
+   \pgfusepath{stroke}%
+   \@tempcnta=0
+   \loop
+    \pgfmathparse{360*rnd}\let\ink@da\pgfmathresult
+    \pgfmathparse{0.45*\ink@dw}\let\ink@dr\pgfmathresult
+    \pgfmathparse{\ink@dr*cos(\ink@da)}\let\ink@dx\pgfmathresult
+    \pgfmathparse{\ink@ddy+\ink@dr*sin(\ink@da)}\let\ink@dyy\pgfmathresult
+    \pgfsetlinewidth{0.26pt}%
+    \pgfpathmoveto{\pgfpoint{\ink@dx pt}{\ink@dyy pt}}%
+    \pgfpathlineto{\pgfpoint{\ink@dx pt+0.01pt}{\ink@dyy pt}}%
+    \pgfusepath{stroke}%
+    \advance\@tempcnta by 1
+   \ifnum\@tempcnta<2\repeat
+   \pgfmathparse{rnd}%
+   \ifdim\pgfmathresult pt<0.35pt
+    \pgfmathparse{360*rnd}\let\ink@db\pgfmathresult
+    \pgfmathparse{0.50*\ink@dw}\let\ink@dbr\pgfmathresult
+    \pgfmathparse{\ink@dbr*cos(\ink@db)}\let\ink@dbx\pgfmathresult
+    \pgfmathparse{\ink@ddy+\ink@dbr*sin(\ink@db)}\let\ink@dby\pgfmathresult
+    \pgfsetfillcolor{white}%
+    \pgfpathcircle{\pgfpoint{\ink@dbx pt}{\ink@dby pt}}{0.12pt}%
+    \pgfusepath{fill}%
+   \fi
+  \endpgfscope
+ }%
+ \state{final}{}%
+}
+
+% Pressurized organic letterpress solid and hollow plot markers.
 \pgfdeclareplotmark{inkdot}{%
  \pgfscope
-  \pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}%
+  \pgfpathcircle{\pgfpointorigin}{0.96*\pgfplotmarksize}%
+  \pgfmathparse{360*rnd}\let\ink@ca\pgfmathresult
+  \pgfmathparse{0.10*\pgfplotmarksize}\let\ink@co\pgfmathresult
+  \pgfpathcircle{\pgfpointpolar{\ink@ca}{\ink@co pt}}{0.90*\pgfplotmarksize}%
   \@tempcnta=0
   \loop
    \pgfmathparse{360*rnd}\let\ink@a\pgfmathresult
-   \pgfmathparse{\pgfplotmarksize*0.97}\let\ink@rr\pgfmathresult
-   \pgfpathcircle{\pgfpointpolar{\ink@a}{\ink@rr pt}}{0.09pt}%
+   \pgfmathparse{0.90*\pgfplotmarksize}\let\ink@rr\pgfmathresult
+   \pgfmathparse{0.18+0.10*rnd}\let\ink@br\pgfmathresult
+   \pgfpathcircle{\pgfpointpolar{\ink@a}{\ink@rr pt}}{\ink@br pt}%
    \advance\@tempcnta by 1
-  \ifnum\@tempcnta<5\repeat
+  \ifnum\@tempcnta<8\repeat
+  \pgfusepath{fill}%
+  \pgfsetfillcolor{white}%
+  \@tempcnta=0
+  \loop
+   \pgfmathparse{360*rnd}\let\ink@wa\pgfmathresult
+   \pgfmathparse{\pgfplotmarksize*1.02}\let\ink@wr\pgfmathresult
+   \pgfmathparse{0.11+0.05*rnd}\let\ink@wbr\pgfmathresult
+   \pgfpathcircle{\pgfpointpolar{\ink@wa}{\ink@wr pt}}{\ink@wbr pt}%
+   \advance\@tempcnta by 1
+  \ifnum\@tempcnta<3\repeat
   \pgfusepath{fill}%
  \endpgfscope
 }
 
 \pgfdeclareplotmark{inkring}{%
  \pgfscope
+  \pgfsetlinewidth{0.62pt}%
   \pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}%
   \pgfusepath{fill,stroke}%
-  \pgfsetroundcap\pgfsetlinewidth{0.15pt}%
+  \pgfmathparse{360*rnd}\let\ink@ra\pgfmathresult
+  \pgfmathparse{0.08*\pgfplotmarksize}\let\ink@ro\pgfmathresult
+  \pgfsetlinewidth{0.46pt}%
+  \pgfpathcircle{\pgfpointpolar{\ink@ra}{\ink@ro pt}}{0.96*\pgfplotmarksize}%
+  \pgfusepath{stroke}%
+  \pgfsetroundcap\pgfsetlinewidth{0.20pt}%
   \@tempcnta=0
   \loop
    \pgfmathparse{360*rnd}\let\ink@a\pgfmathresult
-   \pgfmathparse{\pgfplotmarksize+0.25pt}\let\ink@rr\pgfmathresult
+   \pgfmathparse{\pgfplotmarksize+0.26pt}\let\ink@rr\pgfmathresult
    \pgfmathparse{\ink@rr*cos(\ink@a)}\let\ink@bx\pgfmathresult
    \pgfmathparse{\ink@bx+0.01}\let\ink@bxe\pgfmathresult
    \pgfmathparse{\ink@rr*sin(\ink@a)}\let\ink@by\pgfmathresult
@@ -293,31 +481,50 @@
    \pgfpathlineto{\pgfpoint{\ink@bxe pt}{\ink@by pt}}%
    \pgfusepath{stroke}%
    \advance\@tempcnta by 1
-  \ifnum\@tempcnta<3\repeat
+  \ifnum\@tempcnta<6\repeat
  \endpgfscope
 }
 
 \tikzset{
- ink line/.style={line width=.46pt,line cap=round,line join=round},
- ink arrow/.style={ink line,-{Stealth[length=4.6pt,width=2.0pt,inset=1.2pt]}},
+ every picture/.append style={execute at begin picture={\pgfmathsetseed{1965}}},
+ ink line/.style={line width=.50pt,line cap=round,line join=round},
+ ink v3 stroke/.style={ink line,postaction={decorate,decoration={ink v3}}},
+ ink v3 arrow/.style={ink line,postaction={decorate,decoration={ink v3 arrow}}},
+ ink v3 biarrow/.style={ink line,postaction={decorate,decoration={ink v3 biarrow}}},
+ ink arrow/.style={ink line,-{Stealth[length=4.8pt,width=2.3pt,inset=1.2pt]},postaction={decorate,decoration={ink v3 arrow}}},
  ink guide/.style={decorate,decoration={ink guide dots}},
- ink guide arrow/.style={line width=.72pt,line cap=round,dash pattern=on 0.05pt off 2.7pt,-{Stealth[length=4.6pt,width=2.0pt,inset=1.2pt]}},
- ink dotted/.style={line width=1.35pt,line cap=round,dash pattern=on 0.05pt off 2.8pt},
+ ink guide arrow/.style={-{Stealth[length=4.6pt,width=2.1pt,inset=1.2pt]},postaction={decorate,decoration={ink guide arrow dots}}},
+ ink dotted/.style={decorate,decoration={ink dotted dots}},
  ink grain/.style={preaction={fill=#1,fill opacity=.05},pattern=inkgrain,pattern color=#1},
  ink grain/.default=inkblue,
- ink v3 stroke/.style={ink line,postaction={decorate,decoration={ink v3}}},
- ink plot/.style={ink v3 stroke}
+ ink plot/.style={ink v3 stroke},
+ % Override sterile handout.sty figure styles whenever figure-ink is loaded
+ figaxis/.style={ink arrow,draw=inkslate,line width=.45pt},
+ figvec/.style={ink arrow,draw=inkblue,line width=.75pt},
+ figvecsub/.style={ink arrow,draw=inkslate,line width=.55pt},
+ figguide/.style={ink guide,draw=inkslate},
+ figbox/.style={ink v3 stroke,draw=black!85,fill=white,line width=0.48pt,inner sep=4.5pt,align=center},
+ figpanel/.style={ink v3 stroke,draw=black!50,fill=none,line width=0.45pt},
+ figdot/.style={draw=none,fill=none,inner sep=0pt,minimum size=4pt,path picture={\draw[ink line] plot[only marks,mark=inkdot,mark size=1.45pt] coordinates {(path picture bounding box.center)};}}
 }
-% Deterministic seed per stroke; arrows/axes stay crisp single-pass vector strokes.
+% Tactile V4 stroke router: ink arrow/figaxis/figvec already include ink v3 arrow; avoid double-decorating.
 \newcommand{\InkStroke}[2][]{%
- \begingroup\pgfmathsetseed{1965}%
- \ifnum\pdfmatch{(->|<-|arrow|Stealth|figvec|figaxis|dagarr|shorten)}{\detokenize{#1}}=1
+ \ifnum\pdfmatch{(ink arrow|figaxis|figvec|ink guide|ink dotted|ink v3)}{\detokenize{#1}}=1
   \draw[ink line,#1] #2;
  \else
-  \draw[ink v3 stroke,#1] #2;
+  \ifnum\pdfmatch{(<-)}{\detokenize{#1}}=1
+   \draw[ink v3 biarrow,#1] #2;
+  \else
+   \ifnum\pdfmatch{(->|arrow|Stealth|dagarr)}{\detokenize{#1}}=1
+    \draw[ink v3 arrow,#1] #2;
+   \else
+    \draw[ink v3 stroke,#1] #2;
+   \fi
+  \fi
  \fi
- \endgroup}
+}
 \newcommand{\InkRegion}[2][inkblue]{\path[fill=white] #2;\path[ink grain=#1] #2;}
+\AtBeginDocument{\@ifpackageloaded{pgfplots}{\pgfplotsset{every axis/.append style={axis line style/.append style={postaction={decorate,decoration={ink v3 arrow}}}, tick style/.append style={ink line,line width=0.48pt}}}}{}}
 
 % Tight glyph-shaped white halo, not a node-sized rectangular background.
 % Default dot preserves the current node text color.
