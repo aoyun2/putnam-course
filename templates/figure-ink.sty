@@ -3,6 +3,172 @@
 \ProvidesPackage{figure-ink}[2026/11/23 Reproducible ink figure samples]
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta,patterns,decorations,decorations.pathmorphing}
+
+% Guard against decorating empty paths (e.g. PGFPlots every tick on xtick=\empty).
+\let\ink@orig@dec@path\tikz@lib@dec@decorate@path
+\def\tikz@lib@dec@decorate@path{%
+  \pgfgetpath\ink@tmp@path
+  \ifx\ink@tmp@path\pgfutil@empty\else\ink@orig@dec@path\fi
+}
+
+% Organic rag-paper Stealth arrowhead (keeps PGF Stealth bounds/metrics, replaces smooth vector polygon with inked flanks).
+\pgfdeclarearrow{
+  name = Stealth,
+  defaults = {
+    length  = +3pt 4.5 .8,
+    width'  = +0pt .75,
+    inset'  = +0pt 0.325,
+    line width = +0pt 1 1,
+  },
+  setup code = {
+    \pgf@x\pgfarrowlength
+    \advance\pgf@x by-\pgfarrowinset
+    \pgf@x.25\pgf@x
+    \ifdim\pgf@x<\pgfarrowlinewidth
+      \pgfarrowlinewidth\pgf@x
+    \fi
+    \pgfmathdivide@{\pgf@sys@tonumber\pgfarrowlength}{\pgf@sys@tonumber\pgfarrowwidth}%
+    \let\pgf@temp@quot\pgfmathresult
+    \pgf@x\pgfmathresult pt%
+    \pgf@x\pgfmathresult\pgf@x
+    \pgf@x4\pgf@x
+    \advance\pgf@x by1pt%
+    \pgfmathsqrt@{\pgf@sys@tonumber\pgf@x}%
+    \pgf@xc\pgfmathresult\pgfarrowlinewidth
+    \pgf@xc.5\pgf@xc
+    \pgf@xa\pgf@temp@quot\pgfarrowlinewidth
+    \pgf@ya.5\pgfarrowwidth
+    \csname pgfmathatan2@\endcsname{\pgfmath@tonumber\pgfarrowlength}{\pgfmath@tonumber\pgf@ya}%
+    \pgf@yb\pgfmathresult pt%
+    \csname pgfmathatan2@\endcsname{\pgfmath@tonumber\pgfarrowinset}{\pgfmath@tonumber\pgf@ya}%
+    \pgf@ya\pgfmathresult pt%
+    \advance\pgf@yb by-\pgf@ya
+    \pgf@yb.5\pgf@yb
+    \pgfmathtan@{\pgf@sys@tonumber\pgf@yb}%
+    \pgfmathreciprocal@{\pgfmathresult}%
+    \pgf@yc\pgfmathresult\pgfarrowlinewidth
+    \pgf@yc.5\pgf@yc
+    \advance\pgf@ya by\pgf@yb
+    \pgfmathsincos@{\pgf@sys@tonumber\pgf@ya}%
+    \pgf@ya\pgfmathresulty\pgf@yc
+    \pgf@yb\pgfmathresultx\pgf@yc
+    \ifdim\pgfarrowinset=0pt\pgf@ya.5\pgfarrowlinewidth\fi
+    \pgfmathdivide@{\pgf@sys@tonumber\pgfarrowinset}{\pgf@sys@tonumber\pgfarrowwidth}%
+    \let\pgf@temp@quot\pgfmathresult
+    \pgf@x\pgfmathresult pt%
+    \pgf@x\pgfmathresult\pgf@x
+    \pgf@x4\pgf@x
+    \advance\pgf@x by1pt%
+    \pgfmathsqrt@{\pgf@sys@tonumber\pgf@x}%
+    \pgf@yc\pgfmathresult\pgfarrowlinewidth
+    \pgf@yc.5\pgf@yc
+    \pgfutil@tempdima\pgfarrowlength
+    \advance\pgfutil@tempdima by-\pgf@xc
+    \advance\pgfutil@tempdima by-\pgf@ya
+    \pgfutil@tempdimb.5\pgfarrowwidth
+    \advance\pgfutil@tempdimb by-\pgf@yb
+    \ifpgfarrowroundjoin
+      \pgfarrowssetbackend{\pgf@ya\advance\pgf@x by-.5\pgfarrowlinewidth}
+    \else
+      \pgfarrowssetbackend{0pt}
+    \fi
+    \ifpgfarrowharpoon
+      \pgfarrowssetlineend{\pgfarrowinset\advance\pgf@x by\pgf@yc\advance\pgf@x by.5\pgfarrowlinewidth}
+    \else
+      \pgfarrowssetlineend{\pgfarrowinset\advance\pgf@x by\pgf@yc\advance\pgf@x by-.25\pgfarrowlinewidth}
+      \ifpgfarrowreversed
+        \ifdim\pgfinnerlinewidth>0pt
+          \pgfarrowssetlineend{\pgfarrowinset}
+        \else
+          \pgfarrowssetlineend{\pgfutil@tempdima\advance\pgf@x by\pgf@ya\advance\pgf@x by-.25\pgfarrowlinewidth}
+        \fi
+      \fi
+    \fi
+    \ifpgfarrowroundjoin
+      \pgfarrowssettipend{\pgfutil@tempdima\advance\pgf@x by\pgf@ya\advance\pgf@x by.5\pgfarrowlinewidth}
+    \else
+      \pgfarrowssettipend{\pgfarrowlength\ifpgfarrowharpoon\advance\pgf@x by\pgf@xa\fi}
+    \fi
+    \pgfarrowshullpoint{\pgfarrowlength\ifpgfarrowroundjoin\else\ifpgfarrowharpoon\advance\pgf@x by\pgf@xa\fi\fi}{\ifpgfarrowharpoon-.5\pgfarrowlinewidth\else0pt\fi}%
+    \pgfarrowsupperhullpoint{0pt}{.5\pgfarrowwidth}%
+    \pgfarrowshullpoint{\pgfarrowinset}{\ifpgfarrowharpoon-.5\pgfarrowlinewidth\else 0pt\fi}%
+    \pgfarrowssetvisualbackend{\pgfarrowinset}
+    \advance\pgfarrowinset by\pgf@yc
+    \pgfarrowssavethe\pgfutil@tempdima
+    \pgfarrowssavethe\pgfutil@tempdimb
+    \pgfarrowssavethe\pgfarrowlinewidth
+    \pgfarrowssavethe\pgf@ya
+    \pgfarrowssavethe\pgfarrowinset
+  },
+  drawing code = {
+    \pgfsetdash{}{+0pt}%
+    \pgfsetmiterjoin\pgfsetroundcap
+    \ifdim\pgfarrowlinewidth=\pgflinewidth\else\pgfsetlinewidth{+\pgfarrowlinewidth}\fi
+    \pgf@x\pgfutil@tempdima\advance\pgf@x by\pgf@ya\edef\ink@xt{\strip@pt\pgf@x}%
+    \edef\ink@xb{\strip@pt\pgf@ya}%
+    \edef\ink@yb{\strip@pt\pgfutil@tempdimb}%
+    \edef\ink@xi{\strip@pt\pgfarrowinset}%
+    \pgfpathmoveto{\pgfqpoint{\pgfutil@tempdima\advance\pgf@x by\pgf@ya}{0pt}}%
+    % Subdivide upper flank with subtle rag-paper tooth while preserving sharp Stealth tip & wings
+    \@tempcnta=1
+    \loop
+      \pgfmathparse{0.2*\@tempcnta}\let\ink@t\pgfmathresult
+      \pgfmathparse{\ink@xt+\ink@t*(\ink@xb-\ink@xt)}\let\ink@px\pgfmathresult
+      \pgfmathparse{\ink@t*\ink@yb+0.024*sin(\@tempcnta*125)+0.018*(rnd-0.5)}\let\ink@py\pgfmathresult
+      \pgfpathlineto{\pgfpoint{\ink@px pt}{\ink@py pt}}%
+      \advance\@tempcnta by 1
+    \ifnum\@tempcnta<5\repeat
+    \pgfpathlineto{\pgfqpoint{\pgf@ya}{\pgfutil@tempdimb}}%
+    \pgfmathparse{0.5*(\ink@xb+\ink@xi)+0.018*(rnd-0.5)}\let\ink@wx\pgfmathresult
+    \pgfmathparse{0.5*\ink@yb+0.018*(rnd-0.5)}\let\ink@wy\pgfmathresult
+    \pgfpathlineto{\pgfpoint{\ink@wx pt}{\ink@wy pt}}%
+    \pgfpathlineto{\pgfqpoint{\pgfarrowinset}{0pt}}%
+    \ifpgfarrowharpoon\else
+      \pgfmathparse{0.5*(\ink@xb+\ink@xi)+0.018*(rnd-0.5)}\let\ink@wxB\pgfmathresult
+      \pgfmathparse{-0.5*\ink@yb+0.018*(rnd-0.5)}\let\ink@wyB\pgfmathresult
+      \pgfpathlineto{\pgfpoint{\ink@wxB pt}{\ink@wyB pt}}%
+      \pgfpathlineto{\pgfqpoint{\pgf@ya}{-\pgfutil@tempdimb}}%
+      \@tempcnta=4
+      \loop
+        \pgfmathparse{0.2*\@tempcnta}\let\ink@t\pgfmathresult
+        \pgfmathparse{\ink@xt+\ink@t*(\ink@xb-\ink@xt)}\let\ink@px\pgfmathresult
+        \pgfmathparse{-\ink@t*\ink@yb+0.024*cos(\@tempcnta*110)+0.018*(rnd-0.5)}\let\ink@py\pgfmathresult
+        \pgfpathlineto{\pgfpoint{\ink@px pt}{\ink@py pt}}%
+        \advance\@tempcnta by -1
+      \ifnum\@tempcnta>0\repeat
+    \fi
+    \pgfpathclose
+    \ifpgfarrowopen\pgfusepathqstroke\else\ifdim\pgfarrowlinewidth>0pt\pgfusepathqfillstroke\else\pgfusepathqfill\fi\fi
+    % Crisp outer paper-fiber micro-beads along flanks (zero interior holes, sharp point preserved)
+    \ifpgfarrowopen\else
+      \@tempcnta=1
+      \loop
+        \pgfmathparse{0.18+0.15*\@tempcnta+0.04*(rnd-0.5)}\let\ink@t\pgfmathresult
+        \pgfmathparse{\ink@xt+\ink@t*(\ink@xb-\ink@xt)+0.02*(rnd-0.5)}\let\ink@px\pgfmathresult
+        \pgfmathparse{\ink@t*\ink@yb+0.02+0.04*rnd}\let\ink@py\pgfmathresult
+        \pgfmathparse{0.055+0.035*rnd}\let\ink@br\pgfmathresult
+        \pgfpathcircle{\pgfpoint{\ink@px pt}{\ink@py pt}}{\ink@br pt}%
+        \ifpgfarrowharpoon\else
+          \pgfmathparse{\ink@xt+\ink@t*(\ink@xb-\ink@xt)+0.02*(rnd-0.5)}\let\ink@pxB\pgfmathresult
+          \pgfmathparse{-\ink@t*\ink@yb-0.02-0.04*rnd}\let\ink@pyB\pgfmathresult
+          \pgfmathparse{0.055+0.035*rnd}\let\ink@brB\pgfmathresult
+          \pgfpathcircle{\pgfpoint{\ink@pxB pt}{\ink@pyB pt}}{\ink@brB pt}%
+        \fi
+        \advance\@tempcnta by 1
+      \ifnum\@tempcnta<6\repeat
+      \pgfusepathqfill
+    \fi
+  },
+  parameters = {
+    \the\pgfarrowlinewidth,%
+    \the\pgfarrowlength,%
+    \the\pgfarrowwidth,%
+    \the\pgfarrowinset,%
+    \ifpgfarrowharpoon h\fi%
+    \ifpgfarrowopen o\fi%
+    \ifpgfarrowroundjoin j\fi%
+  },
+}
 \definecolor{inkblue}{HTML}{1862AD}
 \definecolor{inkred}{HTML}{CC342E}
 \definecolor{inkgreen}{HTML}{198053}
@@ -206,46 +372,50 @@
 \pgfpathcircle{\pgfpoint{10.9007pt}{11.4358pt}}{0.1516pt}
 \pgfpathcircle{\pgfpoint{11.6279pt}{11.5578pt}}{0.2074pt}
 \pgfusepath{fill}}
-% V4 letterpress rag-paper ink scaled proportionally to current \pgflinewidth (100% opaque, zero blur).
+% V5 bounded rag-paper ink scaled to grain size (never over-inks thick strokes; 100% opaque, zero blur).
+\def\ink@vthree@step{%
+ \pgfscope
+  \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetshortenstart{0pt}\pgfsetshortenend{0pt}\pgfsetroundcap
+  \pgf@xa=\pgfdecoratedcompleteddistance\edef\ink@d{\strip@pt\pgf@xa}%
+  \pgf@xb=\pgflinewidth\edef\ink@base{\strip@pt\pgf@xb}%
+  \pgfmathparse{min(max(\ink@base,0.48),0.62)}\let\ink@eff\pgfmathresult
+  \pgfmathparse{\ink@base*(1.02+0.08*sin(mod(\ink@d,9)*40)+0.05*cos(mod(\ink@d,4.2)*85)+0.07*(rnd-0.5))}%
+  \let\ink@w\pgfmathresult
+  \pgfmathparse{0.038*sin(mod(\ink@d,13)*27.7)+0.022*(rnd-0.5)}\let\ink@dy\pgfmathresult
+  \pgfsetlinewidth{\ink@w pt}%
+  \pgfpathmoveto{\pgfpoint{0pt}{\ink@dy pt}}%
+  \pgfpathlineto{\pgfpoint{0.93pt}{\ink@dy pt}}%
+  \pgfusepath{stroke}%
+  \pgfmathparse{rnd}%
+  \ifdim\pgfmathresult pt<0.72pt
+   \pgfmathparse{rnd<0.5?-1:1}\let\ink@s\pgfmathresult
+   \pgfmathparse{\ink@dy+\ink@s*(0.45*\ink@w+0.04*\ink@eff*rnd)}\let\ink@yy\pgfmathresult
+   \pgfmathparse{0.85*rnd}\let\ink@xx\pgfmathresult
+   \pgfmathparse{\ink@xx+0.01}\let\ink@xxe\pgfmathresult
+   \pgfmathparse{\ink@eff*(0.30+0.20*rnd)}\let\ink@bw\pgfmathresult
+   \pgfsetlinewidth{\ink@bw pt}%
+   \pgfpathmoveto{\pgfpoint{\ink@xx pt}{\ink@yy pt}}%
+   \pgfpathlineto{\pgfpoint{\ink@xxe pt}{\ink@yy pt}}%
+   \pgfusepath{stroke}%
+  \fi
+  \pgfmathparse{rnd}%
+  \ifdim\pgfmathresult pt<0.36pt
+   \pgfmathparse{rnd<0.5?-1:1}\let\ink@sB\pgfmathresult
+   \pgfmathparse{\ink@dy+\ink@sB*(0.49*\ink@w+0.02*\ink@eff)}\let\ink@yyB\pgfmathresult
+   \pgfmathparse{0.85*rnd}\let\ink@xxB\pgfmathresult
+   \pgfmathparse{\ink@eff*(0.14+0.07*rnd)}\let\ink@rB\pgfmathresult
+   \pgfsetfillcolor{white}%
+   \pgfpathcircle{\pgfpoint{\ink@xxB pt}{\ink@yyB pt}}{\ink@rB pt}%
+   \pgfusepath{fill}%
+  \fi
+ \endpgfscope
+}
+
 \pgfdeclaredecoration{ink v3}{step}{%
  \state{step}[width=0.85pt]{%
   \ifdim\dimexpr\pgfdecoratedcompleteddistance+0.01pt\relax>\pgf@shorten@start@additional\relax
    \ifdim\pgfdecoratedremainingdistance>\pgf@shorten@end@additional\relax
-    \pgfscope
-     \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetshortenstart{0pt}\pgfsetshortenend{0pt}\pgfsetroundcap
-     \pgf@xa=\pgfdecoratedcompleteddistance\edef\ink@d{\strip@pt\pgf@xa}%
-   \pgf@xb=\pgflinewidth\edef\ink@base{\strip@pt\pgf@xb}%
-   \pgfmathparse{max(\ink@base,0.58)}\let\ink@eff\pgfmathresult
-   \pgfmathparse{\ink@base*(1.08+0.16*sin(mod(\ink@d,9)*40)+0.09*cos(mod(\ink@d,4.2)*85)+0.12*(rnd-0.5))}%
-   \let\ink@w\pgfmathresult
-   \pgfmathparse{0.055*sin(mod(\ink@d,13)*27.7)+0.035*(rnd-0.5)}\let\ink@dy\pgfmathresult
-   \pgfsetlinewidth{\ink@w pt}%
-   \pgfpathmoveto{\pgfpoint{0pt}{\ink@dy pt}}%
-   \pgfpathlineto{\pgfpoint{0.93pt}{\ink@dy pt}}%
-   \pgfusepath{stroke}%
-   \pgfmathparse{rnd}%
-   \ifdim\pgfmathresult pt<0.80pt
-    \pgfmathparse{rnd<0.5?-1:1}\let\ink@s\pgfmathresult
-    \pgfmathparse{\ink@dy+\ink@s*(0.46*\ink@w+0.06*\ink@eff*rnd)}\let\ink@yy\pgfmathresult
-    \pgfmathparse{0.85*rnd}\let\ink@xx\pgfmathresult
-    \pgfmathparse{\ink@xx+0.01}\let\ink@xxe\pgfmathresult
-    \pgfmathparse{\ink@eff*(0.42+0.30*rnd)}\let\ink@bw\pgfmathresult
-    \pgfsetlinewidth{\ink@bw pt}%
-    \pgfpathmoveto{\pgfpoint{\ink@xx pt}{\ink@yy pt}}%
-    \pgfpathlineto{\pgfpoint{\ink@xxe pt}{\ink@yy pt}}%
-    \pgfusepath{stroke}%
-   \fi
-   \pgfmathparse{rnd}%
-   \ifdim\pgfmathresult pt<0.42pt
-    \pgfmathparse{rnd<0.5?-1:1}\let\ink@sB\pgfmathresult
-    \pgfmathparse{\ink@dy+\ink@sB*(0.50*\ink@w+0.02*\ink@eff)}\let\ink@yyB\pgfmathresult
-    \pgfmathparse{0.85*rnd}\let\ink@xxB\pgfmathresult
-    \pgfmathparse{\ink@eff*(0.18+0.10*rnd)}\let\ink@rB\pgfmathresult
-    \pgfsetfillcolor{white}%
-    \pgfpathcircle{\pgfpoint{\ink@xxB pt}{\ink@yyB pt}}{\ink@rB pt}%
-    \pgfusepath{fill}%
-   \fi
-    \endpgfscope
+    \ink@vthree@step
    \fi
   \fi
  }%
@@ -257,41 +427,7 @@
  \state{step}[width=0.85pt]{%
   \ifdim\dimexpr\pgfdecoratedcompleteddistance+0.01pt\relax>\pgf@shorten@start@additional\relax
    \ifdim\pgfdecoratedremainingdistance>\dimexpr\pgf@shorten@end@additional+4.2pt\relax
-    \pgfscope
-     \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetshortenstart{0pt}\pgfsetshortenend{0pt}\pgfsetroundcap
-    \pgf@xa=\pgfdecoratedcompleteddistance\edef\ink@d{\strip@pt\pgf@xa}%
-    \pgf@xb=\pgflinewidth\edef\ink@base{\strip@pt\pgf@xb}%
-    \pgfmathparse{max(\ink@base,0.58)}\let\ink@eff\pgfmathresult
-    \pgfmathparse{\ink@base*(1.08+0.16*sin(mod(\ink@d,9)*40)+0.09*cos(mod(\ink@d,4.2)*85)+0.12*(rnd-0.5))}%
-    \let\ink@w\pgfmathresult
-    \pgfmathparse{0.055*sin(mod(\ink@d,13)*27.7)+0.035*(rnd-0.5)}\let\ink@dy\pgfmathresult
-    \pgfsetlinewidth{\ink@w pt}%
-    \pgfpathmoveto{\pgfpoint{0pt}{\ink@dy pt}}%
-    \pgfpathlineto{\pgfpoint{0.93pt}{\ink@dy pt}}%
-    \pgfusepath{stroke}%
-    \pgfmathparse{rnd}%
-    \ifdim\pgfmathresult pt<0.80pt
-     \pgfmathparse{rnd<0.5?-1:1}\let\ink@s\pgfmathresult
-     \pgfmathparse{\ink@dy+\ink@s*(0.46*\ink@w+0.06*\ink@eff*rnd)}\let\ink@yy\pgfmathresult
-     \pgfmathparse{0.85*rnd}\let\ink@xx\pgfmathresult
-     \pgfmathparse{\ink@xx+0.01}\let\ink@xxe\pgfmathresult
-     \pgfmathparse{\ink@eff*(0.42+0.30*rnd)}\let\ink@bw\pgfmathresult
-     \pgfsetlinewidth{\ink@bw pt}%
-     \pgfpathmoveto{\pgfpoint{\ink@xx pt}{\ink@yy pt}}%
-     \pgfpathlineto{\pgfpoint{\ink@xxe pt}{\ink@yy pt}}%
-     \pgfusepath{stroke}%
-    \fi
-    \pgfmathparse{rnd}%
-    \ifdim\pgfmathresult pt<0.42pt
-     \pgfmathparse{rnd<0.5?-1:1}\let\ink@sB\pgfmathresult
-     \pgfmathparse{\ink@dy+\ink@sB*(0.50*\ink@w+0.02*\ink@eff)}\let\ink@yyB\pgfmathresult
-     \pgfmathparse{0.85*rnd}\let\ink@xxB\pgfmathresult
-     \pgfmathparse{\ink@eff*(0.18+0.10*rnd)}\let\ink@rB\pgfmathresult
-     \pgfsetfillcolor{white}%
-     \pgfpathcircle{\pgfpoint{\ink@xxB pt}{\ink@yyB pt}}{\ink@rB pt}%
-     \pgfusepath{fill}%
-    \fi
-    \endpgfscope
+    \ink@vthree@step
    \fi
   \fi
  }%
@@ -302,41 +438,7 @@
  \state{step}[width=0.85pt]{%
   \ifdim\pgfdecoratedcompleteddistance>\dimexpr\pgf@shorten@start@additional+4.2pt\relax
    \ifdim\pgfdecoratedremainingdistance>\dimexpr\pgf@shorten@end@additional+4.2pt\relax
-    \pgfscope
-     \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetshortenstart{0pt}\pgfsetshortenend{0pt}\pgfsetroundcap
-     \pgf@xa=\pgfdecoratedcompleteddistance\edef\ink@d{\strip@pt\pgf@xa}%
-     \pgf@xb=\pgflinewidth\edef\ink@base{\strip@pt\pgf@xb}%
-     \pgfmathparse{max(\ink@base,0.58)}\let\ink@eff\pgfmathresult
-     \pgfmathparse{\ink@base*(1.08+0.16*sin(mod(\ink@d,9)*40)+0.09*cos(mod(\ink@d,4.2)*85)+0.12*(rnd-0.5))}%
-     \let\ink@w\pgfmathresult
-     \pgfmathparse{0.055*sin(mod(\ink@d,13)*27.7)+0.035*(rnd-0.5)}\let\ink@dy\pgfmathresult
-     \pgfsetlinewidth{\ink@w pt}%
-     \pgfpathmoveto{\pgfpoint{0pt}{\ink@dy pt}}%
-     \pgfpathlineto{\pgfpoint{0.93pt}{\ink@dy pt}}%
-     \pgfusepath{stroke}%
-     \pgfmathparse{rnd}%
-     \ifdim\pgfmathresult pt<0.80pt
-      \pgfmathparse{rnd<0.5?-1:1}\let\ink@s\pgfmathresult
-      \pgfmathparse{\ink@dy+\ink@s*(0.46*\ink@w+0.06*\ink@eff*rnd)}\let\ink@yy\pgfmathresult
-      \pgfmathparse{0.85*rnd}\let\ink@xx\pgfmathresult
-      \pgfmathparse{\ink@xx+0.01}\let\ink@xxe\pgfmathresult
-      \pgfmathparse{\ink@eff*(0.42+0.30*rnd)}\let\ink@bw\pgfmathresult
-      \pgfsetlinewidth{\ink@bw pt}%
-      \pgfpathmoveto{\pgfpoint{\ink@xx pt}{\ink@yy pt}}%
-      \pgfpathlineto{\pgfpoint{\ink@xxe pt}{\ink@yy pt}}%
-      \pgfusepath{stroke}%
-     \fi
-     \pgfmathparse{rnd}%
-     \ifdim\pgfmathresult pt<0.42pt
-      \pgfmathparse{rnd<0.5?-1:1}\let\ink@sB\pgfmathresult
-      \pgfmathparse{\ink@dy+\ink@sB*(0.50*\ink@w+0.02*\ink@eff)}\let\ink@yyB\pgfmathresult
-      \pgfmathparse{0.85*rnd}\let\ink@xxB\pgfmathresult
-      \pgfmathparse{\ink@eff*(0.18+0.10*rnd)}\let\ink@rB\pgfmathresult
-      \pgfsetfillcolor{white}%
-      \pgfpathcircle{\pgfpoint{\ink@xxB pt}{\ink@yyB pt}}{\ink@rB pt}%
-      \pgfusepath{fill}%
-     \fi
-    \endpgfscope
+    \ink@vthree@step
    \fi
   \fi
  }%
@@ -502,7 +604,7 @@
 }
 
 \tikzset{
- every picture/.append style={execute at begin picture={\pgfmathsetseed{1965}}},
+ every picture/.append style={>={Stealth[length=4.4pt,width=2.2pt,inset=1.1pt]},execute at begin picture={\pgfmathsetseed{1965}}},
  ink line/.style={line width=.50pt,line cap=round,line join=round},
  ink v3 stroke/.style={ink line,postaction={decorate,decoration={ink v3}}},
  ink v3 arrow/.style={ink line,postaction={decorate,decoration={ink v3 arrow}}},
@@ -540,7 +642,10 @@
  \fi
 }
 \newcommand{\InkRegion}[2][inkblue]{\path[fill=white] #2;\path[ink grain=#1] #2;}
-\AtBeginDocument{\@ifpackageloaded{pgfplots}{\pgfplotsset{every axis/.append style={every outer x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every outer y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},tick style/.append style={ink line,line width=0.48pt}}}}{}}
+\AtBeginDocument{%
+ \@ifpackageloaded{pgfplots}{\pgfplotsset{every axis/.append style={every outer x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every outer y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every tick/.append style={ink v3 stroke,line width=0.46pt}}}}{}%
+ \@ifpackageloaded{tikz-cd}{\tikzcdset{arrow style=tikz,diagrams={>={Stealth[length=4.0pt,width=2.0pt,inset=1.0pt]}},every arrow/.append style={ink v3 arrow}}}{}%
+}
 
 % Tight glyph-shaped white halo, not a node-sized rectangular background.
 % Default dot preserves the current node text color.
