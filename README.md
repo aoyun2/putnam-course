@@ -1,6 +1,6 @@
 # Olympiad and Putnam Problem Solving
 
-A self-directed problem-solving course covering olympiad mathematics in all four areas (algebra, combinatorics, geometry, number theory) with the emphasis of the William Lowell Putnam Mathematical Competition, run from 23 November 2026 to 21 August 2027. After that, weekly sets of past Putnam and olympiad problems continue until the Putnam in December 2027.
+A self-directed problem-solving course covering olympiad mathematics in all four areas (algebra, combinatorics, geometry, number theory) with the emphasis of the William Lowell Putnam Mathematical Competition, run from 21 December 2026 to 21 August 2027. After that, weekly sets of past Putnam and olympiad problems continue until the Putnam in December 2027.
 
 **Course website:** https://aoyun2.github.io/putnam-course/
 
@@ -41,7 +41,7 @@ The full week-by-week schedule is in the [syllabus](syllabus.pdf).
 
 | Week | Topic | Problem set | Quiz |
 |---|---|---|---|
-| 1 | Contradiction; ordinary induction | due Sun 29 Nov | Mon 30 Nov |
+| 1 | Contradiction; ordinary induction | due Sun 27 Dec | Mon 28 Dec |
 
 ## Repository layout
 

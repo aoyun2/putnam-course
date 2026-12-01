@@ -1,7 +1,7 @@
 # Course profile: Olympiad and Putnam Problem Solving
 
 - **Student:** Aaron Xiong (self-study; graded by Claude as instructor).
-- **Dates:** 23 November 2026 to 21 August 2027 (37 weeks; finals weeks 14–20 Dec 2026 and 10–16 May 2027 have no work). Afterwards, weekly past-problem sets until the Putnam in December 2027.
+- **Dates:** 21 December 2026 to 21 August 2027 (34 weeks; the finals week 10–16 May 2027 has no work). The course was paused for Aaron's December 2026 finals and restarted on 21 December; three pairs of related weeks were merged to keep the 21 August end (recorded 1 Dec 2026). Afterwards, weekly past-problem sets until the Putnam in December 2027.
 - **Syllabus:** `src/syllabus.tex` (version of 18 Nov 2026). The schedule table there is the topic sequence.
 - **Goal:** a top-100 finish on the Putnam.
 - **Sources:** Gelca and Andreescu, *Putnam and Beyond* (main text); Zeitz, *The Art and Craft of Problem Solving*; Engel, *Problem-Solving Strategies*; for each area the books listed in the syllabus; past Putnam, USAMO, IMO and IMO Shortlist papers. The books are Aaron's private copies on the course's private artifact; they are never committed to this repository.
