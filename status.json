@@ -38,17 +38,17 @@
     }
   },
   "items": {
-    "week01-notes": {
-      "kind": "material",
-      "id": "891414512238"
+    "week01-pset": {
+      "kind": "assignment",
+      "id": "898009711742"
     },
     "syllabus": {
       "kind": "material",
       "id": "900327445547"
     },
-    "week01-pset": {
-      "kind": "assignment",
-      "id": "898009711742"
+    "week01-notes": {
+      "kind": "material",
+      "id": "891414512238"
     }
   }
 }
