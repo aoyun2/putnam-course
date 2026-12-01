@@ -1,0 +1,352 @@
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #555555;
+  --rule: #d4d4d4;
+  --rule-strong: #a8a8a8;
+  --link: #0000cc;
+  --visited: #551a8b;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616;
+    --fg: #e8e8e8;
+    --muted: #a0a0a0;
+    --rule: #333333;
+    --rule-strong: #525252;
+    --link: #8ab4ff;
+    --visited: #c9a6ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 44px 32px 84px;
+}
+
+h1 {
+  font-size: 1.9em;
+  font-weight: normal;
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.25em;
+  font-weight: normal;
+  margin: 38px 0 12px;
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 4px;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+a:visited {
+  color: var(--visited);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+.sub,
+.pending,
+footer {
+  color: var(--muted);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 20px;
+  margin: 16px 0 24px;
+}
+
+dt {
+  font-style: italic;
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+}
+
+ul {
+  padding-left: 1.3em;
+}
+
+ul li {
+  margin: 4px 0;
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 0.9em;
+}
+
+.tablewrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 18px 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+thead th {
+  font-weight: normal;
+  font-style: italic;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule-strong);
+  padding-top: 6px;
+  padding-bottom: 8px;
+}
+
+col.col-week {
+  width: 3.4rem;
+}
+
+col.col-dates {
+  width: 9.2rem;
+}
+
+col.col-topic {
+  width: auto;
+}
+
+col.col-mat-wide {
+  width: 18rem;
+}
+
+col.col-mat-med {
+  width: 19.5rem;
+}
+
+col.col-mat-short {
+  width: 11.5rem;
+}
+
+td.week {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+td.dates {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 0.94em;
+}
+
+.ref {
+  color: var(--muted);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+
+.pending {
+  font-style: italic;
+  font-size: 0.93em;
+}
+
+span.nw,
+td.nw {
+  white-space: nowrap;
+}
+
+.mat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.95em;
+  line-height: 1.42;
+}
+
+.mat-list li {
+  margin: 0;
+}
+
+.mat-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 0;
+  line-height: 1.45;
+}
+
+.mat-links .sep {
+  color: var(--muted);
+  margin: 0 0.42em;
+  user-select: none;
+}
+
+th.unit {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.02em;
+  color: var(--fg);
+  padding: 26px 0 8px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+tbody tr:first-child th.unit {
+  padding-top: 12px;
+}
+
+tr:has(+ tr th.unit) td {
+  border-bottom-color: transparent;
+}
+
+tr.break td {
+  color: var(--muted);
+  font-style: italic;
+}
+
+tr.exam td.topic {
+  font-weight: 600;
+}
+
+ul.courses {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+ul.courses li {
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+ul.courses li > a {
+  font-size: 1.05em;
+}
+
+ul.courses .course-meta {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.94em;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 26px 18px 56px;
+    font-size: 16px;
+  }
+
+  dl {
+    grid-template-columns: 1fr;
+    gap: 2px 0;
+  }
+
+  dt {
+    margin-top: 10px;
+  }
+
+  dt:first-child {
+    margin-top: 0;
+  }
+
+  .ref {
+    white-space: normal;
+  }
+
+  table.schedule thead,
+  table.schedule colgroup {
+    display: none;
+  }
+
+  table.schedule,
+  table.schedule tbody,
+  table.schedule tr,
+  table.schedule td,
+  table.schedule th.unit {
+    display: block;
+    width: 100%;
+  }
+
+  table.schedule tbody tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  table.schedule tbody tr:has(th.unit) {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  table.schedule td {
+    padding: 2px 0;
+    border-bottom: 0;
+  }
+
+  table.schedule td:empty {
+    display: none;
+  }
+
+  table.schedule td.week,
+  table.schedule td.dates {
+    display: inline;
+    font-size: 0.88em;
+  }
+
+  table.schedule td.week:not(:empty)::before {
+    content: "Week ";
+  }
+
+  table.schedule td.week:not(:empty) + td.dates::before {
+    content: " \00b7  ";
+  }
+
+  table.schedule td.topic {
+    margin-top: 3px;
+  }
+
+  table.schedule td.mat {
+    margin-top: 5px;
+  }
+}

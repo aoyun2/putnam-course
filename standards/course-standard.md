@@ -34,3 +34,12 @@ Review correctness, coverage, instructional sequence, independent practice, and 
 Record commands, results, visual checks, and limitations. For a missing tool or source, record the blocked check and the exact remaining action. Critical correctness defects prevent a packet from being marked verified.
 
 Inspect the files actually made public (`main`: HTML, PDFs, sources). Follow handout-standard section 5b for graded work. Removing a link does not remove a file from publication. Never commit a book, a scan, or an unposted quiz or test to `main`. Do not silently remove existing public content during an audit; report it and handle remediation within Aaron's scope.
+
+## Website layout
+
+Course pages use the shared `assets/site.css` (`Palatino` serif typography, `60rem` max-width, light and dark mode rules, offset hairline link underlines), carried over from `aoyun2/berkeley`:
+
+- Give the schedule table explicit `<colgroup>` column proportions (`col-week`, `col-dates`, `col-topic`, `col-mat-wide`) so long topic descriptions never crush the `Materials` column.
+- Format posted weekly materials (notes, problem set due dates, extra practice solutions, quiz times) as a structured vertical `.mat-list` with non-breaking `.nw` date/time spans, never comma-separated prose breaking mid-phrase.
+- Stack `.schedule` rows cleanly on narrow viewports (`<= 720px`) so mobile and split-screen views have zero horizontal overflow (`scrollWidth <= innerWidth`).
+- Verify HTML/CSS changes visually in a real browser across desktop (`1280px`), split-screen (`768px`), and mobile (`390px`) in both light and dark color schemes, with zero 404 assets.
