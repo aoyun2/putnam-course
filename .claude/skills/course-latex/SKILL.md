@@ -28,6 +28,11 @@ The three initial pilot packets are worked references, not a scope restriction.
   on arrows/axes (`ink arrow`, `figvec`, `figaxis`, `figdot`, `figbox`, and PGFPlots
   axes all carry V4 ink automatically); use `ink plot` for solid plotted curves and
   `plot[only marks, mark=inkdot|inkring]` for points/markers (never raw `\fill circle`).
+- **Glyph halos, never label boxes**: a label over stipple, a fill or a line uses
+  `\InkLabel{...}`; never `fill=white` on a label node. Move a label off a
+  dimension line (`above=1pt`) rather than patching the line. Any style that draws
+  (node shapes, edges, trajectories) includes an ink style and has an `ink` name.
+  Run `python3 scripts/check_ink.py` on the source: 0 findings.
 - **Circular dots only — never dashes**: never use `dashed`, `densely dashed`, or
   `densely dotted` strokes, and never wrap `ink guide` inside `\InkStroke` or
   `\PacketInkPath`. Choose between two circular-dot weights by role:

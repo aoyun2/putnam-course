@@ -64,10 +64,13 @@ Each non-arrow `\InkStroke` and arrow shaft uses the 100%-opaque V4 `ink v3`
 smooth sine/cosine + random width modulation, paper-drag lateral micro-drift,
 connected rag-paper edge tooth marks, and white rim bites (zero alpha blur halos,
 zero detached specks), seeded once per `tikzpicture` (`1965`) so individual strokes
-do not repeat identically. Arrowheads remain crisp Stealth tips (`4.8pt` long,
-`2.3pt` wide). Dot styles come in two circular inked weights (`ink guide` `~0.8pt`
-spaced `2.7pt`, and `ink dotted` `~1.3pt` bold spaced `2.85pt`), paired with organic
-`inkdot` and `inkring` plot markers. Keep the same TeX/PGF versions for identical
+do not repeat identically. Arrowheads are inked Stealth heads (`ink arrow`: `4.8pt`
+long, `2.3pt` wide) drawn one at a time, so no two are identical: uneven flanks, wings a
+little off true, a thin round-joined outline that blunts the points, beads of bleed and
+white paper-fibre bites. Dot styles come in two circular inked weights (`ink guide`
+`~0.8pt` spaced `2.7pt`, and `ink dotted` `~1.3pt` bold spaced `2.85pt`), paired with
+`inkdot` (an uneven, slightly out-of-round blot with a bead and bites) and `inkring`
+(the same uneven outline; pass `fill=white` for a hollow ring) plot markers. Keep the same TeX/PGF versions for identical
 rendering; PDF metadata may vary between builds.
 
 ## Mathematical checks for these samples

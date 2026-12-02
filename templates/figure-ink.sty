@@ -1,6 +1,6 @@
 % Deterministic vector grain; generated once with Python Random(1965).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{figure-ink}[2026/11/23 Reproducible ink figure samples]
+\ProvidesPackage{figure-ink}[2026/12/02 Reproducible ink figure samples]
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta,patterns,decorations,decorations.pathmorphing}
 
@@ -11,7 +11,33 @@
   \ifx\ink@tmp@path\pgfutil@empty\else\ink@orig@dec@path\fi
 }
 
-% Organic rag-paper Stealth arrowhead (keeps PGF Stealth bounds/metrics, replaces smooth vector polygon with inked flanks).
+% Flank of the inked arrowhead from the tip (0 offset) to a wing point; #1 = +1 upper.
+\def\ink@flank#1#2#3{%
+  \@tempcntb=1
+  \loop
+    \pgfmathparse{\the\@tempcntb/7}\let\ink@t\pgfmathresult
+    \pgfmathparse{\ink@yb*sin(180*\ink@t)*(0.015+0.22*(rnd-0.5))}\let\ink@o\pgfmathresult
+    \pgfmathparse{\ink@xt+\ink@t*(#2-\ink@xt)+\ink@nx*\ink@o}\let\ink@px\pgfmathresult
+    \pgfmathparse{\ink@t*#3+#1*\ink@ny*\ink@o}\let\ink@py\pgfmathresult
+    \pgfpathlineto{\pgfpoint{\ink@px pt}{\ink@py pt}}%
+    \advance\@tempcntb by 1
+  \ifnum\@tempcntb<7\repeat
+}
+% Lower flank traced from the wing back to the tip.
+\def\ink@flankback#1#2{%
+  \@tempcntb=6
+  \loop
+    \pgfmathparse{\the\@tempcntb/7}\let\ink@t\pgfmathresult
+    \pgfmathparse{\ink@yb*sin(180*\ink@t)*(0.015+0.22*(rnd-0.5))}\let\ink@o\pgfmathresult
+    \pgfmathparse{\ink@xt+\ink@t*(#1-\ink@xt)+\ink@nx*\ink@o}\let\ink@px\pgfmathresult
+    \pgfmathparse{\ink@t*#2-\ink@ny*\ink@o}\let\ink@py\pgfmathresult
+    \pgfpathlineto{\pgfpoint{\ink@px pt}{\ink@py pt}}%
+    \advance\@tempcntb by -1
+  \ifnum\@tempcntb>0\repeat
+}
+% Inked Stealth arrowhead. Keeps the PGF Stealth bounds, tip and line end, and draws each head separately
+% (cache = false), so no two heads are identical: uneven flanks, wings a little off true, a thin round-joined
+% outline that blunts the points as pressed ink does, beads of bleed outside the flanks and white paper-fibre bites.
 \pgfdeclarearrow{
   name = Stealth,
   defaults = {
@@ -93,6 +119,10 @@
     \pgfarrowsupperhullpoint{0pt}{.5\pgfarrowwidth}%
     \pgfarrowshullpoint{\pgfarrowinset}{\ifpgfarrowharpoon-.5\pgfarrowlinewidth\else 0pt\fi}%
     \pgfarrowssetvisualbackend{\pgfarrowinset}
+    \pgf@xb\pgfarrowinset
+    \pgfarrowssavethe\pgf@xb
+    \pgfarrowssavethe\pgfarrowlength
+    \pgfarrowssavethe\pgfarrowwidth
     \advance\pgfarrowinset by\pgf@yc
     \pgfarrowssavethe\pgfutil@tempdima
     \pgfarrowssavethe\pgfutil@tempdimb
@@ -102,63 +132,76 @@
   },
   drawing code = {
     \pgfsetdash{}{+0pt}%
-    \pgfsetmiterjoin\pgfsetroundcap
-    \ifdim\pgfarrowlinewidth=\pgflinewidth\else\pgfsetlinewidth{+\pgfarrowlinewidth}\fi
-    \pgf@x\pgfutil@tempdima\advance\pgf@x by\pgf@ya\edef\ink@xt{\strip@pt\pgf@x}%
-    \edef\ink@xb{\strip@pt\pgf@ya}%
-    \edef\ink@yb{\strip@pt\pgfutil@tempdimb}%
-    \edef\ink@xi{\strip@pt\pgfarrowinset}%
-    \pgfpathmoveto{\pgfqpoint{\pgfutil@tempdima\advance\pgf@x by\pgf@ya}{0pt}}%
-    % Subdivide upper flank with subtle rag-paper tooth while preserving sharp Stealth tip & wings
-    \@tempcnta=1
-    \loop
-      \pgfmathparse{0.2*\@tempcnta}\let\ink@t\pgfmathresult
-      \pgfmathparse{\ink@xt+\ink@t*(\ink@xb-\ink@xt)}\let\ink@px\pgfmathresult
-      \pgfmathparse{\ink@t*\ink@yb+0.024*sin(\@tempcnta*125)+0.018*(rnd-0.5)}\let\ink@py\pgfmathresult
-      \pgfpathlineto{\pgfpoint{\ink@px pt}{\ink@py pt}}%
-      \advance\@tempcnta by 1
-    \ifnum\@tempcnta<5\repeat
-    \pgfpathlineto{\pgfqpoint{\pgf@ya}{\pgfutil@tempdimb}}%
-    \pgfmathparse{0.5*(\ink@xb+\ink@xi)+0.018*(rnd-0.5)}\let\ink@wx\pgfmathresult
-    \pgfmathparse{0.5*\ink@yb+0.018*(rnd-0.5)}\let\ink@wy\pgfmathresult
-    \pgfpathlineto{\pgfpoint{\ink@wx pt}{\ink@wy pt}}%
-    \pgfpathlineto{\pgfqpoint{\pgfarrowinset}{0pt}}%
+    \pgfsetroundjoin\pgfsetroundcap
+    % Visual outline = the declared hull (tip at the length, wings at half the width, notch at the inset),
+    % pulled in by half of the thin outline stroke.
+    \pgfmathparse{min(\strip@pt\pgfarrowlinewidth,0.30)}\let\ink@ow\pgfmathresult
+    \pgfmathparse{\strip@pt\pgfarrowlength-0.5*\ink@ow}\let\ink@xt\pgfmathresult
+    \pgfmathparse{0.5*\ink@ow}\let\ink@xb\pgfmathresult
+    \pgfmathparse{0.5*\strip@pt\pgfarrowwidth-0.5*\ink@ow}\let\ink@yb\pgfmathresult
+    \edef\ink@xi{\strip@pt\pgf@xb}%
+    \pgfmathparse{\ink@xt-\ink@xb}\let\ink@L\pgfmathresult
+    \pgfmathparse{sqrt(\ink@L*\ink@L+\ink@yb*\ink@yb)}\let\ink@D\pgfmathresult
+    \pgfmathparse{\ink@yb/\ink@D}\let\ink@nx\pgfmathresult
+    \pgfmathparse{\ink@L/\ink@D}\let\ink@ny\pgfmathresult
+    % Pressed-ink outline: flanks bow outward unevenly, wings and notch sit a little off true.
+    \pgfmathparse{\ink@xb+0.10*\ink@yb*(rnd-0.5)}\let\ink@wxA\pgfmathresult
+    \pgfmathparse{\ink@yb*(1+0.12*(rnd-0.5))}\let\ink@wyA\pgfmathresult
+    \pgfmathparse{\ink@xb+0.10*\ink@yb*(rnd-0.5)}\let\ink@wxB\pgfmathresult
+    \pgfmathparse{-\ink@yb*(1+0.12*(rnd-0.5))}\let\ink@wyB\pgfmathresult
+    \pgfpathmoveto{\pgfpoint{\ink@xt pt}{0pt}}%
+    \ink@flank{1}{\ink@wxA}{\ink@wyA}%
+    \pgfpathlineto{\pgfpoint{\ink@wxA pt}{\ink@wyA pt}}%
+    \pgfmathparse{0.5*(\ink@xb+\ink@xi)+0.10*\ink@yb*(rnd-0.5)}\let\ink@mx\pgfmathresult
+    \pgfmathparse{0.5*\ink@wyA+0.10*\ink@yb*(rnd-0.5)}\let\ink@my\pgfmathresult
+    \pgfpathlineto{\pgfpoint{\ink@mx pt}{\ink@my pt}}%
+    \pgfmathparse{\ink@xi+0.12*\ink@yb*(rnd-0.5)}\let\ink@ix\pgfmathresult
+    \pgfpathlineto{\pgfpoint{\ink@ix pt}{0pt}}%
     \ifpgfarrowharpoon\else
-      \pgfmathparse{0.5*(\ink@xb+\ink@xi)+0.018*(rnd-0.5)}\let\ink@wxB\pgfmathresult
-      \pgfmathparse{-0.5*\ink@yb+0.018*(rnd-0.5)}\let\ink@wyB\pgfmathresult
+      \pgfmathparse{0.5*(\ink@xb+\ink@xi)+0.10*\ink@yb*(rnd-0.5)}\let\ink@mx\pgfmathresult
+      \pgfmathparse{0.5*\ink@wyB+0.10*\ink@yb*(rnd-0.5)}\let\ink@my\pgfmathresult
+      \pgfpathlineto{\pgfpoint{\ink@mx pt}{\ink@my pt}}%
       \pgfpathlineto{\pgfpoint{\ink@wxB pt}{\ink@wyB pt}}%
-      \pgfpathlineto{\pgfqpoint{\pgf@ya}{-\pgfutil@tempdimb}}%
-      \@tempcnta=4
-      \loop
-        \pgfmathparse{0.2*\@tempcnta}\let\ink@t\pgfmathresult
-        \pgfmathparse{\ink@xt+\ink@t*(\ink@xb-\ink@xt)}\let\ink@px\pgfmathresult
-        \pgfmathparse{-\ink@t*\ink@yb+0.024*cos(\@tempcnta*110)+0.018*(rnd-0.5)}\let\ink@py\pgfmathresult
-        \pgfpathlineto{\pgfpoint{\ink@px pt}{\ink@py pt}}%
-        \advance\@tempcnta by -1
-      \ifnum\@tempcnta>0\repeat
+      \ink@flankback{\ink@wxB}{\ink@wyB}%
     \fi
     \pgfpathclose
-    \ifpgfarrowopen\pgfusepathqstroke\else\ifdim\pgfarrowlinewidth>0pt\pgfusepathqfillstroke\else\pgfusepathqfill\fi\fi
-    % Crisp outer paper-fiber micro-beads along flanks (zero interior holes, sharp point preserved)
+    \pgfsetlinewidth{\ink@ow pt}%
+    \ifpgfarrowopen\pgfusepathqstroke\else\pgfusepathqfillstroke\fi
     \ifpgfarrowopen\else
-      \@tempcnta=1
+      % Ink that bled past the edge: a few beads hugging the flanks.
+      \@tempcnta=0
       \loop
-        \pgfmathparse{0.18+0.15*\@tempcnta+0.04*(rnd-0.5)}\let\ink@t\pgfmathresult
-        \pgfmathparse{\ink@xt+\ink@t*(\ink@xb-\ink@xt)+0.02*(rnd-0.5)}\let\ink@px\pgfmathresult
-        \pgfmathparse{\ink@t*\ink@yb+0.02+0.04*rnd}\let\ink@py\pgfmathresult
-        \pgfmathparse{0.055+0.035*rnd}\let\ink@br\pgfmathresult
-        \pgfpathcircle{\pgfpoint{\ink@px pt}{\ink@py pt}}{\ink@br pt}%
-        \ifpgfarrowharpoon\else
-          \pgfmathparse{\ink@xt+\ink@t*(\ink@xb-\ink@xt)+0.02*(rnd-0.5)}\let\ink@pxB\pgfmathresult
-          \pgfmathparse{-\ink@t*\ink@yb-0.02-0.04*rnd}\let\ink@pyB\pgfmathresult
-          \pgfmathparse{0.055+0.035*rnd}\let\ink@brB\pgfmathresult
-          \pgfpathcircle{\pgfpoint{\ink@pxB pt}{\ink@pyB pt}}{\ink@brB pt}%
-        \fi
+        \pgfmathparse{0.22+0.6*rnd}\let\ink@t\pgfmathresult
+        \pgfmathparse{rnd<0.5?1:-1}\let\ink@s\pgfmathresult
+        \pgfmathparse{0.07+0.06*rnd}\let\ink@r\pgfmathresult
+        \pgfmathparse{\ink@xt-\ink@t*\ink@L+\ink@nx*(0.55*\ink@r+0.04)}\let\ink@px\pgfmathresult
+        \pgfmathparse{\ink@s*(\ink@t*\ink@yb+\ink@ny*(0.55*\ink@r+0.04))}\let\ink@py\pgfmathresult
+        \pgfpathcircle{\pgfpoint{\ink@px pt}{\ink@py pt}}{\ink@r pt}%
         \advance\@tempcnta by 1
-      \ifnum\@tempcnta<6\repeat
+      \ifnum\@tempcnta<3\repeat
+      \pgfusepathqfill
+      % Paper fibres that took no ink: small white bites in the flanks and one speck inside.
+      \pgfsetfillcolor{white}%
+      \@tempcnta=0
+      \loop
+        \pgfmathparse{0.25+0.55*rnd}\let\ink@t\pgfmathresult
+        \pgfmathparse{\@tempcnta==1?-1:1}\let\ink@s\pgfmathresult
+        \pgfmathparse{0.09+0.06*rnd}\let\ink@r\pgfmathresult
+        \pgfmathparse{\ink@xt-\ink@t*\ink@L+\ink@nx*0.35*\ink@r}\let\ink@px\pgfmathresult
+        \pgfmathparse{\ink@s*(\ink@t*\ink@yb+\ink@ny*0.35*\ink@r)}\let\ink@py\pgfmathresult
+        \pgfpathcircle{\pgfpoint{\ink@px pt}{\ink@py pt}}{\ink@r pt}%
+        \advance\@tempcnta by 1
+      \ifnum\@tempcnta<3\repeat
+      \pgfmathparse{rnd}%
+      \ifdim\pgfmathresult pt<0.6pt
+        \pgfmathparse{\ink@xb+(0.35+0.3*rnd)*\ink@L}\let\ink@px\pgfmathresult
+        \pgfmathparse{0.25*\ink@yb*(rnd-0.5)}\let\ink@py\pgfmathresult
+        \pgfpathcircle{\pgfpoint{\ink@px pt}{\ink@py pt}}{0.06pt}%
+      \fi
       \pgfusepathqfill
     \fi
   },
+  cache = false,
   parameters = {
     \the\pgfarrowlinewidth,%
     \the\pgfarrowlength,%
@@ -549,57 +592,65 @@
 }
 
 % Pressurized organic letterpress solid and hollow plot markers.
+% Pressed ink dot: an uneven, slightly out-of-round blot with a bead of bleed and paper-fibre bites.
+\def\ink@blot#1{% #1 = radius in pt (number); appends a closed irregular outline to the path
+ \pgfmathparse{360*rnd}\let\ink@ph\pgfmathresult
+ \pgfmathparse{0.05*(rnd-0.5)}\let\ink@el\pgfmathresult
+ \@tempcntb=0
+ \loop
+  \pgfmathparse{\the\@tempcntb*12}\let\ink@th\pgfmathresult
+  \pgfmathparse{#1*(1+0.045*(rnd-0.5)+0.035*sin(3*\ink@th+\ink@ph)+0.025*sin(5*\ink@th+2*\ink@ph)+\ink@el*cos(2*\ink@th))}\let\ink@rr\pgfmathresult
+  \ifnum\@tempcntb=0
+   \pgfpathmoveto{\pgfpointpolar{\ink@th}{\ink@rr pt}}%
+  \else
+   \pgfpathlineto{\pgfpointpolar{\ink@th}{\ink@rr pt}}%
+  \fi
+  \advance\@tempcntb by 1
+ \ifnum\@tempcntb<30\repeat
+ \pgfpathclose
+}
 \pgfdeclareplotmark{inkdot}{%
  \pgfscope
-  \pgfpathcircle{\pgfpointorigin}{0.96*\pgfplotmarksize}%
-  \pgfmathparse{360*rnd}\let\ink@ca\pgfmathresult
-  \pgfmathparse{0.10*\pgfplotmarksize}\let\ink@co\pgfmathresult
-  \pgfpathcircle{\pgfpointpolar{\ink@ca}{\ink@co pt}}{0.90*\pgfplotmarksize}%
-  \@tempcnta=0
-  \loop
-   \pgfmathparse{360*rnd}\let\ink@a\pgfmathresult
-   \pgfmathparse{0.90*\pgfplotmarksize}\let\ink@rr\pgfmathresult
-   \pgfmathparse{0.18+0.10*rnd}\let\ink@br\pgfmathresult
-   \pgfpathcircle{\pgfpointpolar{\ink@a}{\ink@rr pt}}{\ink@br pt}%
-   \advance\@tempcnta by 1
-  \ifnum\@tempcnta<8\repeat
+  \pgfsetroundjoin
+  \pgfmathparse{\strip@pt\pgfplotmarksize}\let\ink@R\pgfmathresult
+  \ink@blot{\ink@R*0.95}%
+  \pgfmathparse{360*rnd}\let\ink@a\pgfmathresult
+  \pgfmathparse{0.15*\ink@R+0.06*rnd}\let\ink@br\pgfmathresult
+  \pgfpathcircle{\pgfpointpolar{\ink@a}{0.93*\ink@R pt}}{\ink@br pt}%
   \pgfusepath{fill}%
   \pgfsetfillcolor{white}%
   \@tempcnta=0
   \loop
    \pgfmathparse{360*rnd}\let\ink@wa\pgfmathresult
-   \pgfmathparse{\pgfplotmarksize*1.02}\let\ink@wr\pgfmathresult
-   \pgfmathparse{0.11+0.05*rnd}\let\ink@wbr\pgfmathresult
+   \pgfmathparse{0.09+0.05*rnd}\let\ink@wbr\pgfmathresult
+   \pgfmathparse{0.95*\ink@R+0.35*\ink@wbr}\let\ink@wr\pgfmathresult
    \pgfpathcircle{\pgfpointpolar{\ink@wa}{\ink@wr pt}}{\ink@wbr pt}%
    \advance\@tempcnta by 1
-  \ifnum\@tempcnta<3\repeat
+  \ifnum\@tempcnta<2\repeat
+  \pgfmathparse{rnd}%
+  \ifdim\pgfmathresult pt<0.55pt
+   \pgfmathparse{360*rnd}\let\ink@wa\pgfmathresult
+   \pgfpathcircle{\pgfpointpolar{\ink@wa}{0.35*\ink@R pt}}{0.07pt}%
+  \fi
   \pgfusepath{fill}%
  \endpgfscope
 }
 
+% Pressed ink ring: an uneven circle filled with the current fill colour (pass fill=white for a hollow ring).
 \pgfdeclareplotmark{inkring}{%
  \pgfscope
-  \pgfsetlinewidth{0.62pt}%
-  \pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}%
+  \pgfsetroundjoin
+  \pgfmathparse{\strip@pt\pgfplotmarksize}\let\ink@R\pgfmathresult
+  \pgfsetlinewidth{0.60pt}%
+  \ink@blot{\ink@R}%
   \pgfusepath{fill,stroke}%
-  \pgfmathparse{360*rnd}\let\ink@ra\pgfmathresult
-  \pgfmathparse{0.08*\pgfplotmarksize}\let\ink@ro\pgfmathresult
-  \pgfsetlinewidth{0.46pt}%
-  \pgfpathcircle{\pgfpointpolar{\ink@ra}{\ink@ro pt}}{0.96*\pgfplotmarksize}%
+  \pgfsetlinewidth{0.30pt}%
+  \ink@blot{\ink@R*1.03}%
   \pgfusepath{stroke}%
-  \pgfsetroundcap\pgfsetlinewidth{0.20pt}%
-  \@tempcnta=0
-  \loop
-   \pgfmathparse{360*rnd}\let\ink@a\pgfmathresult
-   \pgfmathparse{\pgfplotmarksize+0.26pt}\let\ink@rr\pgfmathresult
-   \pgfmathparse{\ink@rr*cos(\ink@a)}\let\ink@bx\pgfmathresult
-   \pgfmathparse{\ink@bx+0.01}\let\ink@bxe\pgfmathresult
-   \pgfmathparse{\ink@rr*sin(\ink@a)}\let\ink@by\pgfmathresult
-   \pgfpathmoveto{\pgfpoint{\ink@bx pt}{\ink@by pt}}%
-   \pgfpathlineto{\pgfpoint{\ink@bxe pt}{\ink@by pt}}%
-   \pgfusepath{stroke}%
-   \advance\@tempcnta by 1
-  \ifnum\@tempcnta<6\repeat
+  \pgfsetfillcolor{white}%
+  \pgfmathparse{360*rnd}\let\ink@wa\pgfmathresult
+  \pgfpathcircle{\pgfpointpolar{\ink@wa}{\ink@R pt+0.18pt}}{0.09pt}%
+  \pgfusepath{fill}%
  \endpgfscope
 }
 

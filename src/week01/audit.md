@@ -72,3 +72,10 @@ Fixes made during inspection: the pairing label moved off the blue arc; line-col
 - Replaced vector curly braces (`notes.tex` Fig. 1) with `ink guide` vertical drops and `\InkStroke` dimension bars; adjusted tick spacing so $m(m+2)$ and $(m+1)^2$ have clear whitespace.
 - Updated Fig. 3 (Tomescu matrix), Fig. 4 (induction chain), Fig. 5 (Pascal's triangle with framed tiles and `\InkLabel` digits), Fig. 6 (anchored $\ell$ inside panel (b)), Fig. 7 (stippled $G'$ block with internal edges and staggered vertices), Fig. 8 (consistent hollow `inkring` markers for both failing cases), and `solutions.tex` Fig. 1 (3D sphere equator and dotted `ink guide` back half for circle $C$).
 - Verified two-pass `pdflatex` clean compilation, zero trailing-colon cutoffs, and 240 DPI visual inspection across `notes.pdf`, `pset.pdf`, and `solutions.pdf`.
+
+## Ink figure pass (2026-12-02)
+
+- `templates/figure-ink.sty` replaced from `aoyun2/berkeley`: each Stealth arrowhead is now drawn on its own (uneven flanks, wings a little off true, thin round-joined outline, bleed beads, paper-fibre bites), and `inkdot` / `inkring` draw an uneven, out-of-round outline instead of a perfect circle.
+- `notes.tex` Fig. 2 (squeeze): the labels $2m$ and $1$ sat on white boxes cut into the dimension lines. They now sit above the lines on the `\InkLabel` glyph halo; no filled label boxes remain.
+- New `scripts/check_ink.py` (same rules as the Berkeley checker): `python3 scripts/check_ink.py src samples` reports 0 findings.
+- Rebuilt `notes.pdf` (17 pages), `solutions.pdf` (3), `pset.pdf` (2) and `samples/ink-figures/samples.pdf` twice each with `TEXINPUTS=.:../../templates//:`; page counts unchanged, 0 overfull boxes. Inspected the squeeze figure at 200 DPI.
