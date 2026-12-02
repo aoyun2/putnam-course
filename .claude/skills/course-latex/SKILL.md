@@ -63,8 +63,8 @@ The three initial pilot packets are worked references, not a scope restriction.
 - **Crisp, direct `\figcap` prose**: write 1--2 clear sentences stating directly
   what the figure shows (plus color/dot key where needed). Do not restate theorem
   proofs or use mannered `"X, not Y"`, `"rather than"`, or `"Schematic: ..."` phrasing. Use only the labels needed to identify objects inside a diagram; never repeat identical generic labels on every arrow or node in a sequence (e.g., `step`, `step`, `step` — keep only role-marking labels like `base case`).
-- **No bare `ink line`, unsafe V4 combos, or box-piercing arrows**: never use bare
-  `ink line` or undecorated `\draw` on visible strokes/arrows (`ink line` adds no V4 ink); split `ink plot,forget plot` from `only marks` `mark=inkdot|inkring` when curves carry markers; avoid `rounded corners` on `ink v3 stroke ... --cycle` and `smooth` on high-sample plots; ensure arrows between framed boxes keep clear `shorten <=` / `shorten >=` whitespace outside borders; and give every drawn node border `figbox`, `figpanel`, or `ink v3 stroke` (letterpress `Stealth` arrowheads, PGFPlots ticks, and `tikz-cd` arrows are inked globally by `figure-ink.sty`, with paper-fiber tooth bounded at `0.48pt–0.62pt` so bold curves never fuzz).
+- **No bare `ink line`, unsafe V4 combos, or box-piercing / shaftless arrows**: never use bare
+  `ink line` or undecorated `\draw` on visible strokes/arrows (`ink line` adds no V4 ink); use `decorate` (never `postaction={decorate}`) on dotted arrows such as `ink guide arrow` so no solid shaft shows underneath; split `ink plot,forget plot` from `only marks` `mark=inkdot|inkring` when curves carry markers; avoid `rounded corners` on `ink v3 stroke ... --cycle` and `smooth` on high-sample plots; ensure arrows between framed boxes keep clear `shorten <=` / `shorten >=` whitespace outside borders; **keep minimum visible arrow shafts ($\ge 10\text{ pt}$)** by using `right=of ...` with `node distance >= 6.5–8 mm` instead of hardcoded box coordinates (`check_ink.py` flags `< 7 pt`); and give every drawn node border `figbox`, `figpanel`, or `ink v3 stroke` (letterpress `Stealth` arrowheads, PGFPlots ticks, and `tikz-cd` arrows are inked globally by `figure-ink.sty`, with paper-fiber tooth bounded at `0.48pt–0.62pt` so bold curves never fuzz).
 
 ## 2. Semantic Geometry & Line Textures
 - **Consistent solid lines for symmetric peers**: never assign different dash/dot patterns to symmetric peer curves, planes, or unit balls. Reserve `ink guide` (delicate dots) strictly for reference lines ($y=0$, sum $=1$), envelopes, orthogonal complements, drop/projection guides, residuals, or hidden back edges, and reserve `ink dotted` (bold circular dots) for distinct comparison curves overlaid on solid curves.
@@ -75,11 +75,11 @@ The three initial pilot packets are worked references, not a scope restriction.
 - Use `\begin{tikzcd}...\end{tikzcd}` with plain math nodes, thin arrows, generous `column sep`, and `"{...}"` around any arrow label with a comma `,`.
 - Put genuine `\begin{pmatrix}...\end{pmatrix}` / `\begin{bmatrix}...\end{bmatrix}` inside display math (`\begin{minipage}{Xcm}\[...\]\end{minipage}` inside a TikZ `\node`).
 
-## 4. `pgfplots` & `tabularx` Conventions
+## 4. `pgfplots` & Code Reference Table Conventions
 - Always include `bar shift=0pt` on multi-series `ybar` plots.
 - **Never rotate y-axis labels (`ylabel`)**: always keep `ylabel` horizontal with `ylabel style={rotate=-90}` for short math symbols (`$y$`, `$s_j$`, `$R^2$`), and `ylabel style={rotate=-90, at={(axis description cs:0,1.03)}, anchor=south west}` flush above the y-axis for multi-word or equation labels (`Probability`, `Density`, `Stack count`, `Residual ...`).
 - Keep interior annotations clear of inward axis tick marks, use `axis lines*=left` with a subtle hairline or dotted $y=0$ line when curves cross zero, and use borderless legends (`draw=none,fill=none`).
-- For `tabularx` code breakdown tables, use `>{\raggedright\arraybackslash}X` on the explanation column, flush `\cmidrule{1-3}` dividers, and execution order.
+- For code breakdown tables, never use `tabularx` (it breaks `\lstinline`). Use `tabular` (or `longtable` with `\endfirsthead`/`\endhead` for $>8$ rows), bold monospace (`inconsolata`), syntax-highlighted `HandoutR` (`alsoletter={_.}`), `HandoutPy`, `HandoutSQL`, monochrome `plain` console output, `\coderowsep` horizontal dividers, and `breaklines=false` `\rcd@...@` / `\pycd@...@` / `\sqlcd@...@` tokens with zero orphaned wraps, teaching the general API (syntax, key options, rules, pitfalls) rather than a single hardcoded example.
 
 ## 5. Build, Verification & Anti-Cutoff Audit
 1. **TEXINPUTS**: Always compile with `.` first:
