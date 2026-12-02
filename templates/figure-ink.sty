@@ -519,10 +519,30 @@
  \state{final}{}%
 }
 
-\pgfdeclaredecoration{ink guide arrow dots}{step}{%
+\pgfdeclaredecoration{ink guide arrow dots}{initial}{%
+ \state{initial}[width=0pt,next state=step]{%
+  \ifx\pgf@arrows@start\pgfutil@empty\else
+   \pgfscope
+    \pgfsetarrowsend{}\pgfsetshortenstart{0pt}\pgfsetshortenend{0pt}%
+    \pgfpathmoveto{\pgfpoint{\pgf@shorten@start@additional}{0pt}}%
+    \pgfpathlineto{\pgfpoint{\dimexpr\pgf@shorten@start@additional+0.2pt\relax}{0pt}}%
+    \pgfusepath{stroke}%
+   \endpgfscope
+  \fi
+ }%
  \state{step}[width=2.7pt]{%
-  \ifdim\dimexpr\pgfdecoratedcompleteddistance+0.01pt\relax>\pgf@shorten@start@additional\relax
-   \ifdim\pgfdecoratedremainingdistance>\dimexpr\pgf@shorten@end@additional+4.5pt\relax
+  \ifx\pgf@arrows@start\pgfutil@empty
+   \let\ink@ga@start=\pgf@shorten@start@additional
+  \else
+   \edef\ink@ga@start{\the\dimexpr\pgf@shorten@start@additional+4.5pt\relax}%
+  \fi
+  \ifx\pgf@arrows@end\pgfutil@empty
+   \let\ink@ga@end=\pgf@shorten@end@additional
+  \else
+   \edef\ink@ga@end{\the\dimexpr\pgf@shorten@end@additional+4.5pt\relax}%
+  \fi
+  \ifdim\dimexpr\pgfdecoratedcompleteddistance+0.01pt\relax>\ink@ga@start\relax
+   \ifdim\pgfdecoratedremainingdistance>\ink@ga@end\relax
     \pgfscope
      \pgfsetarrowsstart{}\pgfsetarrowsend{}\pgfsetshortenstart{0pt}\pgfsetshortenend{0pt}\pgfsetroundcap
      \pgfmathparse{0.78+0.24*rnd}\let\ink@gw\pgfmathresult
@@ -546,7 +566,16 @@
    \fi
   \fi
  }%
- \state{final}{}%
+ \state{final}{%
+  \ifx\pgf@arrows@end\pgfutil@empty\else
+   \pgfscope
+    \pgfsetarrowsstart{}\pgfsetshortenstart{0pt}\pgfsetshortenend{0pt}%
+    \pgfpathmoveto{\pgfpoint{\dimexpr-\pgf@shorten@end@additional-0.2pt\relax}{0pt}}%
+    \pgfpathlineto{\pgfpoint{-\pgf@shorten@end@additional}{0pt}}%
+    \pgfusepath{stroke}%
+   \endpgfscope
+  \fi
+ }%
 }
 
 % Bold tactile circular dots for comparison curves.
@@ -662,7 +691,7 @@
  ink v3 biarrow/.style={ink line,postaction={decorate,decoration={ink v3 biarrow}}},
  ink arrow/.style={ink line,-{Stealth[length=4.8pt,width=2.3pt,inset=1.2pt]},postaction={decorate,decoration={ink v3 arrow}}},
  ink guide/.style={decorate,decoration={ink guide dots}},
- ink guide arrow/.style={-{Stealth[length=4.6pt,width=2.1pt,inset=1.2pt]},postaction={decorate,decoration={ink guide arrow dots}}},
+ ink guide arrow/.style={-{Stealth[length=4.6pt,width=2.1pt,inset=1.2pt]},decorate,decoration={ink guide arrow dots}},
  ink dotted/.style={decorate,decoration={ink dotted dots}},
  ink grain/.style={preaction={fill=#1,fill opacity=.05},pattern=inkgrain,pattern color=#1},
  ink grain/.default=inkblue,
