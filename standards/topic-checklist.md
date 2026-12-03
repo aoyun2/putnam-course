@@ -283,26 +283,28 @@ Sources in brackets are where the item appears in the course books; P&B sections
 
 ## Unit 9: Linear and abstract algebra
 
-**Week 28. Linear algebra; groups and rings; functional equations** [P&B 2.3, 2.4, 3.4.1; Engel 11]
+**Week 28. Linear algebra** [P&B 2.3; EGMO App. A]
 - Matrix operations, determinants (Vandermonde, circulant, block, tridiagonal), inverses, linear systems
 - Vector spaces, bases, rank, trace; eigenvalues and eigenvectors; Cayley–Hamilton; Perron–Frobenius
-- Binary operations; groups, subgroups, Lagrange's theorem, orders of elements; rings and fields; finite fields
-- Functional equations: substitutions, injectivity and surjectivity, Cauchy's equation, fixed points
 - Spectral theorem (real symmetric and Hermitian); trace and determinant as sum and product of eigenvalues; integer matrices with integer inverses (det ±1)
 - Skew-symmetric determinants and the Pfaffian; Gershgorin's theorem; the matrix determinant lemma (rank one plus diagonal); Cauchy and Hilbert determinants; Cramer's rule
 - Idempotent and nilpotent matrices; functions of matrices by power series; the matrix-tree theorem; perfect matchings and determinants (Tutte matrix)
+- Cauchy–Binet formula; det(I − AB) = det(I − BA) and AB, BA have the same characteristic polynomial; minimal polynomial; Sylvester's criterion for positive definiteness; Hadamard's determinant inequality and Hadamard matrices; orthogonal matrices, reflections and the Cayley transform; Hankel determinants (statement)
+- Diagonally dominant matrices are invertible; tr(AB) = tr(BA) and AB − BA ≠ I; a one-sided inverse of a square matrix is two-sided; det(I_n + AB) = det(I_m + BA); perturbation by A − tI and density of invertible matrices; factor-theorem evaluation of determinants (vanishing when two variables are equal); det(I + tA²) ≥ 0 for real skew-symmetric A and conjugate pairs of eigenvalues
+
+**Week 29. Groups, rings and fields; functional equations** [P&B 2.4, 3.4.1; Engel 11, 14.5]
+- Binary operations; groups, subgroups, Lagrange's theorem, orders of elements; rings and fields; finite fields
+- Functional equations: substitutions, injectivity and surjectivity, Cauchy's equation, fixed points
 - Functional equations: quadratic (d'Alembert) equation, multiplicative and logarithmic Cauchy equations, pairing an equation with a transformed copy, orbits of iteration, the parallelogram law; Zorn's lemma and Hamel bases (non-linear solutions of Cauchy's equation)
 - Groups: conditions forcing commutativity
-- Cauchy–Binet formula; det(I − AB) = det(I − BA) and AB, BA have the same characteristic polynomial; minimal polynomial; Sylvester's criterion for positive definiteness; Hadamard's determinant inequality and Hadamard matrices; orthogonal matrices, reflections and the Cayley transform; Hankel determinants (statement)
 - Characters of finite abelian groups and the discrete Fourier transform
 - Cauchy's theorem for groups; Sylow's theorems (statement); the structure theorem for finite abelian groups; a finite subset of a group closed under the operation is a subgroup; Cayley graphs
 - Fields: finite fields exist for every prime power, the multiplicative group is cyclic, irreducible polynomials over F_p exist; field extensions, degree and conjugates (statement level)
 - Functional equations: Jensen's equation; involutions; shifting to f − f(0); g(x) = f(x)/x; logarithms to turn multiplicative into additive; constructions on prime factorizations; endgame for f(x)² = x² (pointwise trap)
-- Diagonally dominant matrices are invertible; tr(AB) = tr(BA) and AB − BA ≠ I; a one-sided inverse of a square matrix is two-sided; det(I_n + AB) = det(I_m + BA); perturbation by A − tI and density of invertible matrices; factor-theorem evaluation of determinants (vanishing when two variables are equal); det(I + tA²) ≥ 0 for real skew-symmetric A and conjugate pairs of eigenvalues
 
 ## Unit 10: Analysis II
 
-**Week 29. Limits, continuity and derivatives** [P&B 3.2.1–3.2.6]
+**Week 30. Limits, continuity and derivatives** [P&B 3.2.1–3.2.6]
 - Limits of functions; continuity; uniform continuity; the intermediate value property; Darboux's theorem
 - Derivatives; L'Hôpital's rule; Rolle, Lagrange and Cauchy mean value theorems
 - Convex functions
@@ -311,7 +313,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Continuous injective functions are strictly monotone; repeated Rolle's theorem with an exponential multiplier (e^{cx}f); convex duality (Legendre–Fenchel; supporting lines); Bernstein's theorem on totally monotone functions (statement)
 - Lagrange multipliers done rigorously: compactness, boundary cases, ∇g ≠ 0
 
-**Week 30. Integrals** [P&B 3.2.7–3.2.10, 4.1.5]
+**Week 31. Integrals** [P&B 3.2.7–3.2.10, 4.1.5]
 - Indefinite and definite integrals; integration tricks (symmetry substitution x → a + b − x, differentiation under the integral sign)
 - Riemann sums; improper integrals; the Gamma and Beta functions; Wallis's product; Stirling's formula
 - Inequalities for integrals; integrals in geometry (areas, volumes, arc length)
@@ -321,7 +323,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Simpson's rule and the trapezoid rule (exactness for cubics, error terms); Pappus's centroid theorem for solids of revolution
 - Order statistics (the distribution of the maximum and the median of uniform samples); Sylvester's four-point problem; random points on a circle or sphere (semicircle and hemisphere arguments)
 
-**Week 31. Series of functions; multivariable calculus; differential equations** [P&B 3.2.11, 3.3, 3.4.2–3.4.4]
+**Week 32. Series of functions; multivariable calculus; differential equations** [P&B 3.2.11, 3.3, 3.4.2–3.4.4]
 - Taylor series with remainder; power series; Fourier series; irrationality of e and π
 - Partial derivatives, Lagrange multipliers; multiple integrals, change of variables, Fubini; Green's, Stokes' and the divergence theorems
 - First- and higher-order ODEs; problems solved with ODE techniques
@@ -334,16 +336,16 @@ Sources in brackets are where the item appears in the course books; P&B sections
 
 ## Unit 11: Geometry II
 
-**Week 32. Inversion** [EGMO 8; GR 5]
+**Week 33. Inversion** [EGMO 8; GR 5]
 - Definition and properties of inversion (lines and circles, angles, distances under inversion); inverting around a well-chosen point; orthogonal circles; √(bc) inversion
 - Ptolemy's inequality by inversion; Pappus chain; Steiner's porism (statement)
 - Coaxal circles; Feuerbach's theorem by inversion; mixtilinear incircles by inversion
 
-**Week 33. Complex numbers and barycentric coordinates** [EGMO 6–7]
+**Week 34. Complex numbers and barycentric coordinates** [EGMO 6–7]
 - Complex numbers: unit-circle setup, collinearity and concyclicity criteria, foot of a perpendicular, intersection of chords, incenter parametrization with a², b², c²; rotations and spiral similarities as multiplications
 - Barycentric coordinates: setup, area formula, displacement vectors, distance formula, perpendicularity, circles, Conway's notation; the standard centers in coordinates
 
-**Week 34. Projective geometry; conics; three dimensions** [EGMO 9; GR 6; P&B 4.1.3–4.1.4; Prasolov]
+**Week 35. Projective geometry; conics; three dimensions** [EGMO 9; GR 6; P&B 4.1.3–4.1.4; Prasolov]
 - Cross-ratio, harmonic conjugates, poles and polars; Desargues, Pappus, Pascal, Brianchon
 - Conics and other plane curves; coordinate geometry in three and more dimensions
 - Brocard's theorem (polar of the diagonal intersection); the Newton–Gauss line and the Gauss–Bodenmiller theorem
@@ -359,9 +361,9 @@ Every chapter and section of every course book is assigned to a week, or marked 
 | Book | Section | Week |
 |---|---|---|
 | P&B | 1.1–1.2 / 1.2 strong induction / 1.3 / 1.4 / 1.5 | 1 / 2 / 3 / 4 / 5 |
-| P&B | 2.1 / 2.2.1–2.2.3 / 2.2.4–2.2.6 / 2.3 / 2.4 | 13 / 14 / 15 / 28 / 28 |
-| P&B | 3.1 / 3.2.1–3.2.6 / 3.2.7–3.2.10 / 3.2.11 / 3.3 / 3.4.1 / 3.4.2–3.4.4 | 16 / 29 / 30 / 31 / 31 / 28 / 31 |
-| P&B | 4.1.1–4.1.2, 4.1.6 / 4.1.3–4.1.4 / 4.1.5 / 4.2 | 19 / 34 / 30 / 15 |
+| P&B | 2.1 / 2.2.1–2.2.3 / 2.2.4–2.2.6 / 2.3 / 2.4 | 13 / 14 / 15 / 28 / 29 |
+| P&B | 3.1 / 3.2.1–3.2.6 / 3.2.7–3.2.10 / 3.2.11 / 3.3 / 3.4.1 / 3.4.2–3.4.4 | 16 / 30 / 31 / 32 / 32 / 29 / 32 |
+| P&B | 4.1.1–4.1.2, 4.1.6 / 4.1.3–4.1.4 / 4.1.5 / 4.2 | 19 / 35 / 31 / 15 |
 | P&B | 5.1.1 / 5.1.2 / 5.1.3 / 5.2.1–5.2.2 / 5.2.3–5.2.6 / 5.2.7, 5.3.1–5.3.2 / 5.3.3–5.3.4 | 9 / 4 / 8 / 6 / 7 / 8 / 22 |
 | P&B | 6.1.1 / 6.1.2 / 6.1.3 / 6.1.4 / 6.1.5 / 6.2.1, 6.2.3 / 6.2.2 / 6.2.4, 6.3 | 10 / 11 / 27 / 24 / 26 / 10 / 12 / 11 |
 | ACPS | 1, 2.1–2.3 / 2.4 / 3.1 / 3.2 / 3.3 / 3.4 | 1 / 2 / 5 / 4 / 3 / 5 |
@@ -369,20 +371,20 @@ Every chapter and section of every course book is assigned to a week, or marked 
 | ACPS | 5.1 / 5.2, 5.5 / 5.3 / 5.4 | 10 / 13 / 16 / 14 |
 | ACPS | 6.1–6.2 / 6.3 / 6.4 | 10 / 11 / 12 |
 | ACPS | 7.1 / 7.2 / 7.3 / 7.4 / 7.5 | 6 / 7 / 23 / 22 / 21 (sums of two squares), 7 (combinatorial Fermat), 1 (prime-valued polynomials) |
-| ACPS | 8.1–8.3 / 8.4 / 8.5 (inversion: 32) | 17 / 18 / 19 |
-| ACPS | 9.1–9.3 / 9.4 | 29–30 / 31 |
-| Engel | 1–2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 13 | 5 / 4 / 3 / 10–12 / 6–9 / 13 / 1–2 / 16 / 14–15 / 28 / 25 |
+| ACPS | 8.1–8.3 / 8.4 / 8.5 (inversion: 33) | 17 / 18 / 19 |
+| ACPS | 9.1–9.3 / 9.4 | 30–31 / 32 |
+| Engel | 1–2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 13 | 5 / 4 / 3 / 10–12 / 6–9 / 13 / 1–2 / 16 / 14–15 / 29 / 25 |
 | Engel | 12.1–12.2 / 12.3 | 19 / 17–18 |
-| Engel | 14.1 / 14.2 / 14.3 / 14.4 / 14.5 / 14.6 | 24 / 4 / 2 / 22 / 28 / 8 |
-| PFTB | 1, 2, 3, 6 / 4 / 5 / 7 / 8, 9 / 10, 13 / 11 / 12 / 14 / 15 / 16 / 17 / 18, 20 / 19 | 13 / 9 / 21 / 26 / 12 / 27 / 20 / 14 / 27 / 4 / 3 and 31 / 6 / 30 / 21 |
+| Engel | 14.1 / 14.2 / 14.3 / 14.4 / 14.5 / 14.6 | 24 / 4 / 2 / 22 / 29 / 8 |
+| PFTB | 1, 2, 3, 6 / 4 / 5 / 7 / 8, 9 / 10, 13 / 11 / 12 / 14 / 15 / 16 / 17 / 18, 20 / 19 | 13 / 9 / 21 / 26 / 12 / 27 / 20 / 14 / 27 / 4 / 3 and 32 / 6 / 31 / 21 |
 | 104 NT | ch. 1: divisibility to Bézout, numerical systems / modular arithmetic to Euler / linear Diophantine, floor, Legendre / multiplicative functions, divisors, perfect / Fermat and Mersenne numbers; problems | 6 / 7 / 8 / 23 / 6; by topic |
 | NTSEP | 1.1–1.5, 1.7 / 1.6 / 2 / 3 / 4 / 5 / 6.1–6.4 / 6.5 / 7.1–7.2, 7.4 / 7.3 / 8.1, 8.2.1 / 8.2.2–8.3 / 9.1 / 9.2 / 9.3 / 10 / 11 | 6 / 8 / 8 / 8 / 6 / 1–5 / 23 / 8 / 7 / 20 / 8 / 22 / 21 / 6 / 12 and 16 / 9 / by topic |
 | Path | 1–2 / 3–4 / 5 / 6 / 7 / 8 / 9 | 10 / 10 / 12 / 11 / 10 / 12 / by topic |
 | 102 | all problems | by topic (weeks 10–12, 24–27) |
-| EGMO | 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / App. A | 17 / 18 / 18 / 19 / 18–19 / 33 / 33 / 32 / 34 / 19 and 34 / 34 / 28 |
-| GR | 1 / 2 / 3.1–3.3 / 3.4–3.9 / 4 / 5 / 6 | 17–18 / 18 / 18 / 34 / 19 / 32 / 34 |
-| Prasolov | 1–6 / 7–8 / 9–11 / 12 / 13–19 / 20 / 21 / 22, 24–26 / 23 / 27 / 28 / 29–30 | 17–18 / 19 / 19 / 18 / 19 / 4 / 3 / 27 / 5 / 1–2 / 32 / 34 |
-| H&W | 1–2, 22 / 3, 10–11 / 4 / 5, 6.1–6.4, 6.6, 6.9 / 6.5, 6.7, 6.10–6.13, 12, 20 / 6.8, 7, 8.3 / 9 / 13 / 16, 18 / 19 / 21 / 23 / 24 | 6 / 22 / 6 and 13 / 7 / 21 / 20 / 6 (Nim: 25) / 22 / 23 / 12 / 12 and 21 / 3 and 31 / 27 |
+| EGMO | 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / App. A | 17 / 18 / 18 / 19 / 18–19 / 34 / 34 / 33 / 35 / 19 and 35 / 35 / 28 |
+| GR | 1 / 2 / 3.1–3.3 / 3.4–3.9 / 4 / 5 / 6 | 17–18 / 18 / 18 / 35 / 19 / 33 / 35 |
+| Prasolov | 1–6 / 7–8 / 9–11 / 12 / 13–19 / 20 / 21 / 22, 24–26 / 23 / 27 / 28 / 29–30 | 17–18 / 19 / 19 / 18 / 19 / 4 / 3 / 27 / 5 / 1–2 / 33 / 35 |
+| H&W | 1–2, 22 / 3, 10–11 / 4 / 5, 6.1–6.4, 6.6, 6.9 / 6.5, 6.7, 6.10–6.13, 12, 20 / 6.8, 7, 8.3 / 9 / 13 / 16, 18 / 19 / 21 / 23 / 24 | 6 / 22 / 6 and 13 / 7 / 21 / 20 / 6 (Nim: 25) / 22 / 23 / 12 / 12 and 21 / 3 and 32 / 27 |
 | H&W | out of scope: 5.8 (regular 17-gon), 6.14–6.15, 8.5–8.9 (Bauer, Leudesdorf), 9.10–9.13 (measure zero, normal numbers), 14–15 (quadratic fields, ideals), 17 (Dirichlet series beyond ζ), 19.12–19.15 (Rogers–Ramanujan), 20.6–20.13 (quaternions), 22.10–22.20 (analytic prime theory) | research-level; statements only where a week above names them |
 | Diestel | 1.1–1.6, 1.8 / 1.9 / 2.1–2.2 / 2.5 / 3.1, 3.3 / 4.1–4.2, 4.4 / 5.1–5.3 / 6.2 / 7.1 / 8.1 / 9.1–9.2 / 10.1 / 11.1–11.3 | 24 / 27 / 24 / 4 / 24 / 24 / 24 / 24 (statement) / 26 / 3 / 26 / 24 / 26 |
 | Diestel | out of scope: 1.7, 2.3–2.4, 3.2, 3.4–3.5, 4.3, 4.5–4.6, 5.4–5.5, 6.1, 6.3–6.6, 7.2–7.5, 8.2–8.8, 9.3–9.4, 10.2–10.3, 11.4, 12 | graph minors, flows, infinite graphs, regularity: not used in olympiad or Putnam problems |
