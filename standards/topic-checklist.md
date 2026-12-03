@@ -32,6 +32,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Defining objects recursively; proving properties of recursively defined sequences
 - P&B 1.2 strong-induction example (24th Putnam: increasing f with f(2) = 2, f(mn) = f(m)f(n) for coprime m, n); multiplicative functions defined; Erdős's theorem on increasing multiplicative functions (statement)
 - Fibonacci numbers by induction: Binet's formula, the matrix form, Cassini's identity, F_m | F_n when m | n, gcd(F_m, F_n) = F_gcd(m,n), Zeckendorf representation (P&B 23); Engel 8 intro identities 1–15
+- Josephus problem (recursion on n); the Thue–Morse sequence
 
 **Week 3. Pigeonhole principle** [P&B 1.3; ACPS 3.3; Engel 4]
 - Basic and generalized (strong) forms; averaging form
@@ -39,11 +40,15 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Erdős–Szekeres theorem on monotone subsequences
 - Dirichlet's approximation theorem; pigeonhole on fractional parts
 - Infinite pigeonhole principle
+- Pigeonhole in geometry (partitioning a region); digit constructions (a multiple of n written with 0s and 1s); eventually periodic finite-state sequences
+- Kronecker's theorem: {nα} is dense in [0, 1) for irrational α
 
 **Week 4. Extremal principle; ordered sets; infinite descent** [P&B 1.4, 5.1.2; ACPS 3.2; Engel 3]
 - Choosing a maximal or minimal object; well-ordering arguments
 - Partial and total orders; chains and antichains; Dilworth's and Mirsky's theorems (statement and proof)
 - Fermat's infinite descent; √2 and x⁴ + y⁴ = z² by descent
+- Greedy algorithms; Egyptian fractions (every positive rational is a sum of distinct unit fractions)
+- Knaster–Tarski fixed point theorem for monotone set maps; Helly's theorem for intervals on a line (stabbing intervals)
 
 **Week 5. Invariants and monovariants; coloring proofs** [P&B 1.5; ACPS 3.4; Engel 1–2]
 - Invariants (parity, sums, products, residues); monovariants and termination of processes
@@ -56,10 +61,12 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Divisibility rules, division algorithm, gcd and lcm, Euclidean algorithm, Bézout's identity
 - Unique factorization; infinitely many primes; Bertrand's postulate (statement and use)
 - Representation in base b; digit sums and divisibility tests
+- Irrationality of √n for non-square n; Mersenne and Fermat numbers (gcd of Fermat numbers); Niven numbers; Bonse's inequality (statement)
 
 **Week 7. Modular arithmetic** [104 NT 1; P&B 5.2.3–5.2.6; H&W 5–6]
 - Congruences, inverses, complete and reduced residue systems
 - Fermat's little theorem, Euler's theorem, Wilson's theorem; Euler's totient function (formula)
+- Carmichael numbers and Korselt's criterion; Fermat pseudoprimes
 
 **Week 8. CRT; linear Diophantine equations; factoring; floor** [104 NT 1; NTSEP; P&B 5.1.3, 5.2.7, 5.3.1–5.3.2]
 - Chinese remainder theorem (construction and uniqueness)
@@ -67,6 +74,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Pythagorean triples (parametrization)
 - Factoring tricks: Simon's favorite factoring trick, sums and differences of powers, Sophie Germain identity
 - Floor function identities (Hermite's identity), Legendre's formula for v_p(n!)
+- Beatty's theorem (complementary Beatty sequences)
 
 **Week 9. Lifting the exponent; integer sequences** [104 NT; PFTB 4; P&B 5.1.1]
 - Lifting the exponent lemma (odd p and p = 2)
@@ -81,6 +89,8 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Bijective proofs; double counting; counting strategies (complement, case splits, symmetry)
 - Binomial identities: Pascal, Vandermonde, hockey stick, absorption, alternating sums
 - Lattice paths; Catalan numbers (ballot problem, reflection principle, and the main bijections: Dyck paths, parenthesizations, triangulations, binary trees)
+- Compositions (into parts 1 and 2, Fibonacci count; into parts at least 2); k-subsets with no two consecutive elements, C(n−k+1, k)
+- Multinomial (Mississippi) formula; Chu–Vandermonde identity
 
 **Week 11. Inclusion–exclusion; permutations; probability** [Path 6; P&B 6.1.2, 6.2.4, 6.3; Engel 5]
 - Inclusion–exclusion; derangements; surjections and Stirling numbers of the second kind
@@ -88,12 +98,16 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Burnside's lemma (counting under symmetry)
 - Probability: equally likely cases, conditional probability, independence, relations among probabilities, geometric probability
 - Expected value; linearity of expectation; indicator variables; expected-value recurrences; random walks and the gambler's ruin
+- Law of total probability; Bayes' formula; complement rule
+- Records (left-to-right maxima) of a random permutation and the harmonic number H_n
+- Expected waiting time for a coin-flip pattern; best-of-n series by recursion; random walk with unit steps in random directions (expected squared distance)
 
 **Week 12. Recurrences; generating functions** [Path 5, 8; P&B 6.2.2, 3.1.2]
 - Linear recurrences with constant coefficients (characteristic equation, repeated roots, inhomogeneous terms); Fibonacci identities
 - Ordinary and exponential generating functions; roots-of-unity filter
 - Catalan numbers by generating functions; Bell numbers
 - Integer partitions: Ferrers diagrams, conjugation, Euler's odd-parts/distinct-parts theorem, generating functions for partitions
+- Prouhet–Tarry–Escott problem and the Thue–Morse partition (equal power sums)
 
 ## Unit 4: Algebra I
 
@@ -103,18 +117,27 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - AM–GM (weighted), power means, Bernoulli, Young
 - Rearrangement, Chebyshev's sum inequality, Schur, Muirhead, majorization and Karamata
 - Jensen's inequality (convexity defined here); tangent line trick; smoothing; Abel summation
+- Irrationality and linear independence of surds (1, √2, √3 over Q); denesting radicals; Lagrange's identity; the sum-of-cubes identity x³ + y³ + z³ − 3xyz
+- Nesbitt, Maclaurin and Newton inequalities; Aczél, Popoviciu, Carlson and Huygens inequalities
+- Equality cases of AM–GM and Cauchy–Schwarz; smoothing for convex functions (and strict smoothing)
 
 **Week 14. Polynomials I** [P&B 2.2.1–2.2.3; Engel 10]
 - Division algorithm, remainder and factor theorems; roots and multiplicities; roots and the derivative
 - Vieta's formulas; symmetric polynomials and Newton's identities
 - Lagrange interpolation; finite differences and polynomials taking integer values
 - Rational root theorem; integer polynomials (a − b | P(a) − P(b))
+- Fundamental theorem of algebra; the logarithmic derivative p′/p = Σ 1/(x − x_i); multiplicity of a root in p′
+- Iterates of integer polynomials: P(a) = b, P(b) = c, P(c) = a is impossible (USAMO 1974); cycles of integer-polynomial iterates have length at most 2
 
 **Week 15. Polynomials II; complex numbers and trigonometry** [P&B 2.2.4–2.2.6, 4.2; PFTB 11–12]
 - Location of zeros (bounds, Descartes' rule of signs, Rolle); irreducibility (Gauss's lemma, Eisenstein's criterion, mod p reduction)
 - Chebyshev polynomials
 - Complex numbers: Euler's formula, de Moivre, roots of unity, cyclotomic polynomials
 - Trigonometric identities, trigonometric substitutions, telescoping sums and products in trigonometry
+- Gauss–Lucas theorem (roots of p′ lie in the convex hull of the roots of p); bounds on root moduli (Cauchy bound; increasing positive coefficients)
+- Rouché's theorem; Perron's and Cohn's irreducibility criteria; |a₀| prime and larger than the other coefficients
+- Integer polynomials with all roots on the unit circle are products of cyclotomic polynomials (Kronecker)
+- Markov's inequality for polynomial derivatives (|p′| ≤ 4 on [−1, 1] for |p| ≤ 1, degree 2); Bernstein's inequality; extremal property of Chebyshev polynomials; T_n(½(x + 1/x)) = ½(xⁿ + x⁻ⁿ)
 
 ## Unit 5: Analysis I
 
@@ -123,22 +146,32 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Limits: squeeze, monotone convergence, Bolzano–Weierstrass, Cauchy sequences, lim sup and lim inf, Stolz–Cesàro
 - Series: comparison, ratio, root, integral and alternating tests; Abel and Dirichlet tests; rearrangements
 - Telescoping sums and products
+- Fixed-point method for recursive limits; contractions; uniqueness of the fixed point of cos x
+- e = lim (1 + 1/n)ⁿ; Cesàro means; Cauchy's criterion; absolute convergence implies convergence; Leibniz test; d'Alembert's ratio test
+- Engel and alternating Engel expansions of reals (greedy series of reciprocals)
 
 ## Unit 6: Geometry I
 
 **Week 17. Angles** [EGMO 1; GR 1]
 - Angle chasing, cyclic quadrilaterals, the inscribed angle theorem, tangents, directed angles mod 180°
 - Similar triangles; the incenter/excenter lemma; Miquel's theorem; the Simson line
+- Reim's theorem; antiparallel lines; the Iran incenter lemma; the shooting lemma
+- Pitot's theorem; the butterfly theorem; Napoleon's theorem; Morley's theorem; Varignon's theorem; Pompeiu's theorem; the Steiner line
 
 **Week 18. Power of a point; concurrence; centers** [EGMO 2–4; GR 1–2]
 - Power of a point, radical axis and radical center
 - Ceva and Menelaus (with trigonometric forms); triangle centers, Euler line, nine-point circle
 - Law of sines and law of cosines; Stewart's theorem; areas (Heron, the sine formula)
+- Feuerbach's theorem; Gergonne and Nagel points; Carnot's theorem; Brahmagupta's formula; the Steiner–Lehmus theorem
+- Ratio lemma; prism lemma; perpendicularity criterion (EFFT); Apollonian circles; Fagnano's problem (the orthic triangle has least perimeter)
 
 **Week 19. Similarity transformations; coordinates and vectors** [EGMO 4, 10; GR 4; P&B 4.1.1–4.1.2, 4.1.6]
 - Ptolemy's theorem and inequality; spiral similarity; homothety
 - Vectors, dot and cross products, coordinates of lines and circles, the shoelace formula
 - Isogonal conjugates and symmedians
+- Monge's theorem (centers of homothety of three circles); the Fermat point (Steiner problem); Brocard points; the Lemoine (symmedian) point; the first isogonality lemma
+- The A-Humpty and A-Dumpty points; mixtilinear incircles
+- Geometric inequalities: Euler (R ≥ 2r), Weitzenböck, Hadwiger–Finsler, Erdős–Mordell, Ptolemy's inequality
 
 ## Unit 7: Number theory II
 
@@ -147,18 +180,24 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Orders modulo n; primitive roots and when they exist; the structure of (Z/pZ)*
 - Primes dividing values of polynomials (Schur's theorem); prime divisors of cyclotomic values; infinitely many primes ≡ 1 mod n
 - Hensel's lemma
+- Prime divisors of Fermat numbers (≡ 1 mod 2^{n+1}); the order of 2 modulo p
 
 **Week 21. Quadratic residues** [104 NT; H&W 6; PFTB 19]
 - Quadratic residues, Euler's criterion, Legendre and Jacobi symbols, quadratic reciprocity
 - Primes ≡ 1 mod 4 (−1 is a residue); Fermat's theorem on sums of two squares; Thue's lemma; Gaussian integers
+- Gauss's lemma for the Legendre symbol; Lagrange's four-square theorem; Legendre's three-square theorem (statement); Waring's problem (statement)
 
 **Week 22. Diophantine equations** [NTSEP 8; H&W 14; 104 NT; P&B 5.3.3–5.3.4]
 - Pell's equation (fundamental solution, all solutions); continued fractions
 - Vieta jumping
 - General methods: modular obstructions, size and bounding, factoring, descent
+- The Markov equation x² + y² + z² = 3xyz; Fermat's last theorem for n = 4 by descent; Catalan's conjecture (Mihăilescu, statement)
+- Farey sequences and best rational approximations; Liouville's theorem and Liouville numbers
+- Exponential Diophantine equations by modular arguments (e.g. 2^x + 8^y = 1 type)
 
 **Week 23. Arithmetic functions** [NTSEP; H&W 16]
 - Multiplicative functions, τ, σ, φ, Dirichlet convolution, Möbius inversion; perfect numbers
+- The Euclid–Euler theorem on even perfect numbers; τ(n) is odd exactly for squares (the locker problem)
 
 ## Unit 8: Combinatorics II
 
@@ -166,20 +205,31 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Paths, cycles, trees, bipartite graphs, Euler circuits, Hamiltonian cycles (Dirac's theorem)
 - Euler's formula for planar graphs
 - Matchings, Hall's theorem, König's theorem; graph coloring; tournaments (Rédei's theorem)
+- Menger's theorem; Kuratowski's theorem (statement); Tutte's 1-factor theorem; Petersen's theorem; Ore's theorem
+- Brooks' theorem; Vizing's theorem (statement); Cayley's formula and Prüfer codes
+- Tournaments: Hamiltonian paths, score sequences (Landau's theorem), transitivity criterion by sums of squares of scores; the Petersen graph; the Moore bound
 
 **Week 25. Games and processes** [Engel 1, 13; 102]
 - Invariants and monovariants in games and processes
 - Winning and losing positions; Nim and the Sprague–Grundy theorem; strategy stealing; pairing and symmetry strategies
+- Wythoff's game; Chomp and Hex (strategy stealing); common-knowledge puzzles; hat-guessing and weighing (information) problems
 
 **Week 26. Extremal combinatorics** [Diestel 7, 9; P&B 6.1.5; PFTB]
 - Turán's theorem; Ramsey's theorem and bounds; Schur's theorem; van der Waerden's theorem (statement)
 - Sperner's theorem, the LYM inequality, Erdős–Ko–Rado
 - The probabilistic method (basic form; alterations; Lovász local lemma)
+- Markov's and Chebyshev's inequalities in probability; the second moment method
+- Kővári–Sós–Turán (Zarankiewicz problem)
 
 **Week 27. Linear algebra method; constructions; combinatorial geometry** [PFTB 10, 13; 102; P&B 6.1.3]
 - Rank arguments over R and F₂; the polynomial method
 - Construction problems
 - Combinatorial geometry: convex hull, general position, Helly's theorem, Pick's theorem, the Sylvester–Gallai theorem
+- Oddtown and Eventown (all four parity variants); Fisher's inequality (uniform and nonuniform); the de Bruijn–Erdős theorem (n points, not collinear, determine at least n lines)
+- Graham–Pollak theorem; Frankl–Wilson and Ray-Chaudhuri–Wilson theorems; Lindström's theorem; equal-sum and equal-union subfamilies
+- Techniques: dimension counting, squaring a dependence, incidence and Gram matrices, positive definiteness, eigenvalues and walk counting, lights-out toggling over F₂
+- Combinatorial Nullstellensatz; Chevalley–Warning; the Erdős–Ginzburg–Ziv theorem; covering a cube minus one vertex by hyperplanes (Alon–Füredi)
+- Odd distances, equiangular lines, two-distance sets, packing complete bipartite graphs; tiling a rectangle by squares (Dehn: sides commensurable)
 
 ## Unit 9: Linear and abstract algebra
 
@@ -188,6 +238,11 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Vector spaces, bases, rank, trace; eigenvalues and eigenvectors; Cayley–Hamilton; Perron–Frobenius
 - Binary operations; groups, subgroups, Lagrange's theorem, orders of elements; rings and fields; finite fields
 - Functional equations: substitutions, injectivity and surjectivity, Cauchy's equation, fixed points
+- Spectral theorem (real symmetric and Hermitian); trace and determinant as sum and product of eigenvalues; integer matrices with integer inverses (det ±1)
+- Skew-symmetric determinants and the Pfaffian; Gershgorin's theorem; the matrix determinant lemma (rank one plus diagonal); Cauchy and Hilbert determinants; Cramer's rule
+- Idempotent and nilpotent matrices; functions of matrices by power series; the matrix-tree theorem; perfect matchings and determinants (Tutte matrix)
+- Functional equations: quadratic (d'Alembert) equation, multiplicative and logarithmic Cauchy equations, pairing an equation with a transformed copy, orbits of iteration, the parallelogram law; Zorn's lemma and Hamel bases (non-linear solutions of Cauchy's equation)
+- Groups: conditions forcing commutativity
 
 ## Unit 10: Analysis II
 
@@ -195,23 +250,52 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Limits of functions; continuity; uniform continuity; the intermediate value property; Darboux's theorem
 - Derivatives; L'Hôpital's rule; Rolle, Lagrange and Cauchy mean value theorems
 - Convex functions
+- Extreme value theorem and compactness arguments; Brouwer's fixed point theorem (dimension 1 by IVT; statement in general); the Weierstrass approximation theorem (statement and use, e.g. vanishing moments)
+- Leibniz's rule for the nth derivative of a product; Jordan's inequality (sin x ≥ 2x/π on [0, π/2])
 
 **Week 30. Integrals** [P&B 3.2.7–3.2.10, 4.1.5]
 - Indefinite and definite integrals; integration tricks (symmetry substitution x → a + b − x, differentiation under the integral sign)
 - Riemann sums; improper integrals; the Gamma and Beta functions; Wallis's product; Stirling's formula
 - Inequalities for integrals; integrals in geometry (areas, volumes, arc length)
+- Chebyshev's integral inequality; symmetrization with double integrals; error bounds for Riemann sums; Hilbert's and Steffensen's inequalities
+- Euler substitutions; average distances; Archimedes' hat-box theorem; Crofton's formula
+- Continuous probability with integrals: densities, uniform random points on an interval, square or sphere
 
 **Week 31. Series of functions; multivariable calculus; differential equations** [P&B 3.2.11, 3.3, 3.4.2–3.4.4]
 - Taylor series with remainder; power series; Fourier series; irrationality of e and π
 - Partial derivatives, Lagrange multipliers; multiple integrals, change of variables, Fubini; Green's, Stokes' and the divergence theorems
 - First- and higher-order ODEs; problems solved with ODE techniques
+- Parseval's identity; Weyl's equidistribution criterion; van der Corput's difference theorem
+- Sturm's comparison principle; the Euler–Cauchy equation; the Laplace transform; Gronwall-type uniqueness for integral equations
+- Fubini–Tonelli; the Hessian and the second derivative test; the Gauss–Bonnet theorem (P&B 3.3.3); irrationality of at least one of e + π and eπ
 
 ## Unit 11: Geometry II
 
 **Week 32. Inversion** [EGMO 8; GR 5]
+- Definition and properties of inversion (lines and circles, angles, distances under inversion); inverting around a well-chosen point; orthogonal circles; √(bc) inversion
+- Ptolemy's inequality by inversion; Pappus chain; Steiner's porism (statement)
+- Coaxal circles; Feuerbach's theorem by inversion; mixtilinear incircles by inversion
 
 **Week 33. Complex numbers and barycentric coordinates** [EGMO 6–7]
+- Complex numbers: unit-circle setup, collinearity and concyclicity criteria, foot of a perpendicular, intersection of chords, incenter parametrization with a², b², c²; rotations and spiral similarities as multiplications
+- Barycentric coordinates: setup, area formula, displacement vectors, distance formula, perpendicularity, circles, Conway's notation; the standard centers in coordinates
 
 **Week 34. Projective geometry; conics; three dimensions** [EGMO 9; GR 6; P&B 4.1.3–4.1.4; Prasolov]
 - Cross-ratio, harmonic conjugates, poles and polars; Desargues, Pappus, Pascal, Brianchon
 - Conics and other plane curves; coordinate geometry in three and more dimensions
+- Brocard's theorem (polar of the diagonal intersection); the Newton–Gauss line and the Gauss–Bodenmiller theorem
+- Chasles; affine and projective transformations; spherical triangles (Girard's area formula)
+
+## Sources swept
+
+Swept on 2 Dec 2026 for named results, classic problems and techniques, and merged above:
+- All course books (automated extraction of named theorems, lemmas, inequalities, identities, formulas, criteria, principles and problems from the text of P&B, ACPS, Engel, PFTB, 104 NT, NTSEP, Path, 102, EGMO, GR, Prasolov, H&W, Diestel; competition-relevant items kept), and the full table of contents of P&B.
+- E. Chen, *Unofficial syllabus for math olympiads* and *Lemmas in AoPS geometry*.
+- P.-S. Loh, CMU Putnam seminar (21-295, 2016) lectures: polynomials, number theory, calculus, functional equations, inequalities, convergence, recursions, linear algebra, combinatorics, integer polynomials, probability, bare hands, geometry.
+- Y. Zhao, *Algebraic techniques in combinatorics* and *Polynomials* (IMO 2008 training).
+- J. Matoušek, *Thirty-three miniatures* (table of contents); L. M. Lovász, *Oddtown, Eventown, and Fisher's inequality*.
+
+Research-level material in the reference books (graph minors, Hadwiger's conjecture, analytic number theory beyond statements) is not listed; it does not appear in olympiad or Putnam problems.
+
+Each week's run repeats the sweep for its own topic: the cited book sections (step 1 of the workflow in `CLAUDE.md`) and the standard handouts on that topic (E. Chen, Y. Zhao, P.-S. Loh, MIT 18.A34 problem sets, AoPS lecture threads), and adds what is missing here.
+
