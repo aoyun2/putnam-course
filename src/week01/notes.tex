@@ -709,6 +709,36 @@ The figure plots the right side of the step condition, $(4c-3)\,n + 3(c-1)$, for
   \ii \textbf{Finding the strengthening.} Put a parameter in the statement (here $c$), run the inductive step with the parameter, and read off which values make the step and the base case both work. In \ilink{ex-wallis}{the product bound} this took one expansion and one line of algebra.
 \end{shortcuts}
 
+The next example needs a strengthened statement too, and it shows two more features: an induction that starts at its second case, and an induction whose hypothesis must hold for every $n$, because the step uses it at a different $n$.
+
+\begin{example*}[P\&B 1.2; 5th Putnam (1942): towers against iterated factorials]\target{ex-towers}
+  For an integer $n \geq 3$ let $f_1(n) = n$ and $f_{m+1}(n) = n^{f_m(n)}$, so $f_m(n)$ is a tower of $m$ copies of $n$. Let $g_0(n) = n$ and $g_{m+1}(n) = (g_m(n))!$, so $g_m(n) = n!!\cdots!$ with $m$ factorials. Prove that for every $m \geq 1$,
+  \[ f_m(n) < g_m(n) < f_{m+1}(n). \]
+\end{example*}
+
+Get your hands dirty with $n = 3$: $f_1 = 3$, $g_1 = 6$, $f_2 = 27$, $g_2 = 720$, $f_3 = 3^{27} \approx 7.6 \cdot 10^{12}$. So $3 < 6 < 27 < 720 < 3^{27}$, as claimed for $m = 1$ and $m = 2$.
+
+\begin{ideabox}
+  Both sides grow by one operation per step: $f_{m+1} = n^{f_m}$ and $g_{m+1} = g_m!$. So the left inequality follows from $f_m < g_m$ once we know $t! > n^t$ for the relevant $t = g_m$, and that holds as soon as $t$ is large: the factors of $t!$ above $n^2$ outnumber everything else. For the right inequality we would like $g_{m+1} = g_m!$ to be at most a power $n^{E}$ with $E \leq f_{m+1}$, and knowing only $g_m < f_{m+1}$ does not give such an $E$: the step needs more information than the statement carries. Wishful thinking suggests the product $G_m = g_0 g_1 \cdots g_m$, because $t! \leq t^t$ turns a factorial into a power with the product in the exponent.
+\end{ideabox}
+
+\begin{proof}
+  Fix $n \geq 3$ in Steps 1--3; Step 4 needs all $n$ at once.
+  \begin{steps}
+    \ii \textbf{Two facts.} (a) $n \cdot n! < n^n$: the factors $1 \cdot 2 < n$ and $3, 4, \dots, n$ are each at most $n$, so $n! < n^{n-1}$. (b) If $t > 2n^2$, then $t! > n^t$: the $t - n^2$ factors $n^2 + 1, \dots, t$ of $t!$ each exceed $n^2$, so $t! > (n^2)^{t - n^2} = n^t \cdot n^{t - 2n^2} > n^t$.
+    \ii \textbf{Left inequality.} For $m = 1$: $n < n!$. For $m = 2$: $g_2 = (n!)! \geq (2n)! > (n+1)(n+2)\cdots(2n) > n^n = f_2$, since $n! \geq 2n$. For $m \geq 2$, $g_m \geq g_2 \geq (2n)! > 2n^2$. Assume $f_k < g_k$ for some $k \geq 2$. By fact (b) with $t = g_k$, $g_{k+1} = g_k! > n^{g_k} > n^{f_k} = f_{k+1}$. This is ordinary induction on $m$ starting at $m = 2$; the case $m = 1$ was checked separately.
+    \ii \textbf{Right inequality, reduced to a stronger statement.} Let $G_m(n) = g_0(n) g_1(n) \cdots g_m(n)$. Since every factor is at least $3$, $g_m < G_m$, so it suffices to prove $G_m < f_{m+1}$. For $m = 1$: $G_1 = n \cdot n! < n^n = f_2$ by fact (a). The step will use the lemma of Step~4: $G_{k+1} < n^{G_k}$. Given the lemma and $G_k < f_{k+1}$, we get $G_{k+1} < n^{G_k} < n^{f_{k+1}} = f_{k+2}$.
+    \ii \textbf{The lemma: $G_m(n) < n^{G_{m-1}(n)}$ for all $m \geq 1$ and all $n \geq 3$.} Induct on $m$; the statement for each $m$ is about every $n \geq 3$. For $m = 1$ it says $n \cdot n! < n^n$, fact (a). Assume it for $m = k$ and every $n \geq 3$. Since $g_{i+1}(n) = g_i(n!)$,
+    \[ G_{k+1}(n) = n \cdot g_0(n!) g_1(n!) \cdots g_k(n!) = n \cdot G_k(n!) < n \cdot (n!)^{G_{k-1}(n!)}, \]
+    by the hypothesis applied at $n!$ in place of $n$ (allowed, because $n! \geq 3$ and the hypothesis covers every value). Now $G_{k-1}(n!) = g_1(n) \cdots g_k(n) =: E \geq 1$, so $n \cdot (n!)^E \leq (n \cdot n!)^E < (n^n)^E = n^{nE} = n^{G_k(n)}$, using fact (a). This is the lemma for $m = k + 1$.
+  \end{steps}
+\end{proof}
+
+\begin{trapbox}
+  \ii \textbf{The hypothesis must cover the value where you use it.} Step~4 applies the hypothesis at $n!$, not at $n$. If the statement were ``for this fixed $n$, $G_m < n^{G_{m-1}}$'', the step would have nothing to use. When a statement has two variables and the step changes the one you are not inducting on, put ``for all'' of that variable inside the statement you induct on.
+  \ii \textbf{The step can need a larger start than the statement.} Fact (b) needs $t > 2n^2$, which fails for $t = g_1 = n!$ when $n = 3$ ($6 < 18$). So the left inequality was proved directly for $m = 1$ and $m = 2$, and the step was used only from $k = 2$ on.
+\end{trapbox}
+
 \subsubsection*{Way 5: generalize, then induct}
 A special statement can be harder to prove than a general one, because the special numbers hide the pattern that the step needs. Replace a fixed number by a variable and induct on the variable.
 
@@ -799,7 +829,8 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
   \ii \textbf{Irrationality and rational roots:} lowest terms, clear denominators, check parity (\ilink{ex-parity}{the $x^5 + x + 1$ example}).
   \ii \textbf{The number of objects in a hypothesis} tells you how many objects to build (\ilink{ex-tomescu}{Tomescu's problem}).
   \ii \textbf{Inductive step:} find $P(k)$ inside $P(k+1)$ (\ilink{thm-fermat}{Fermat}); remove a piece and count what it adds (\ilink{ex-mantel}{Mantel}); prove the contrapositive when it is easier to induct on.
-  \ii \textbf{If the step fails,} add a parameter and solve for it (\ilink{ex-wallis}{the product bound}), or turn a fixed number into a variable (\ilink{ex-radical}{the nested radical}).
+  \ii \textbf{If the step fails,} add a parameter and solve for it (\ilink{ex-wallis}{the product bound}), prove a bound for a larger quantity such as a product (\ilink{ex-towers}{towers against factorials}), or turn a fixed number into a variable (\ilink{ex-radical}{the nested radical}).
+  \ii \textbf{When the step uses the hypothesis at another value} (at $n!$ instead of $n$, say), put ``for all $n$'' inside the statement you induct on (\ilink{ex-towers}{towers against factorials}).
 \end{shortcuts}
 
 \section{Problem set}
@@ -831,6 +862,26 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
 \begin{prob}\target{prob-X4}\textbf{X4 (P\&B 12).}\ Prove that $\abs{\sin nx} \leq n\abs{\sin x}$ for any real number $x$ and positive integer $n$.\end{prob}
 \begin{prob}\target{prob-X5}\textbf{X5 (P\&B 15).}\ Let $n \geq 6$ be an integer. Show that $\left(\frac n3\right)^n < n! < \left(\frac n2\right)^n$.\end{prob}
 \begin{prob}\target{prob-X6}\textbf{X6 (P\&B 20).}\ Let $x_1, \dots, x_n, y_1, \dots, y_m$ be positive integers, $n, m > 1$. Assume that $x_1 + \dots + x_n = y_1 + \dots + y_m < mn$. Prove that in the equality $x_1 + \dots + x_n = y_1 + \dots + y_m$ one can suppress some (but not all) terms in such a way that the equality is still satisfied.\end{prob}
+\begin{prob}\target{prob-X7}\textbf{X7 (P\&B 5).}\ The union of nine planar surfaces, each of area equal to $1$, has a total area equal to $5$. Prove that the overlap of some two of these surfaces has an area greater than or equal to $\frac19$.\end{prob}
+\begin{prob}\target{prob-X8}\textbf{X8 (P\&B 11; Engel 8.17).}\ Prove for all positive integers $n$ the identity $\frac{1}{n+1} + \frac{1}{n+2} + \dots + \frac{1}{2n} = 1 - \frac12 + \frac13 - \dots + \frac{1}{2n-1} - \frac{1}{2n}$.\end{prob}
+\begin{prob}\target{prob-X9}\textbf{X9 (P\&B 13).}\ Prove that for any real numbers $x_1, x_2, \dots, x_n$, $n \geq 1$, \[ \abs{\sin x_1} + \abs{\sin x_2} + \dots + \abs{\sin x_n} + \abs{\cos(x_1 + x_2 + \dots + x_n)} \geq 1. \]\end{prob}
+\begin{prob}\target{prob-X10}\textbf{X10 (P\&B 21).}\ Prove that any function defined on the entire real axis can be written as the sum of two functions whose graphs admit centers of symmetry.\end{prob}
+\begin{prob}\target{prob-X11}\textbf{X11 (P\&B 22).}\ Prove that for any positive integer $n \geq 2$ there is a positive integer $m$ that can be written simultaneously as a sum of $2, 3, \dots, n$ squares of nonzero integers.\end{prob}
+\begin{prob}\target{prob-X12}\textbf{X12 (Engel 8.3).}\ Every road in Sikinia is one-way. Every pair of cities is connected by exactly one direct road. Show that there exists a city which can be reached from every other city either directly or via at most one other city.\end{prob}
+\begin{prob}\target{prob-X13}\textbf{X13 (Engel 8.4).}\ Show by induction that $f(n) = \sum_{k=0}^{n} \binom{n+k}{k} \frac{1}{2^k} = 2^n$.\end{prob}
+\begin{prob}\target{prob-X14}\textbf{X14 (Engel 8.7).}\ We build an exponential tower $\sqrt2^{\sqrt2^{\cdot^{\cdot^{\cdot}}}}$ by defining $a_0 = 1$ and $a_{n+1} = \sqrt2^{\,a_n}$ for $n \geq 0$. Show that the sequence $a_n$ is monotonically increasing and bounded above by $2$.\end{prob}
+\begin{prob}\target{prob-X15}\textbf{X15 (Engel 8.9).}\ A map can be properly colored with two colors if and only if all of its vertices have even degree.\end{prob}
+\begin{prob}\target{prob-X16}\textbf{X16 (Engel 8.16).}\ Prove that $1 < \frac{1}{n+1} + \frac{1}{n+2} + \dots + \frac{1}{3n+1} < 2$.\end{prob}
+\begin{prob}\target{prob-X17}\textbf{X17 (Engel 8.18).}\ Prove that $(n+1)(n+2) \cdots 2n = 2^n \cdot 1 \cdot 3 \cdot 5 \cdots (2n-1)$ for all positive integers $n$.\end{prob}
+\begin{prob}\target{prob-X18}\textbf{X18 (Engel 8.21).}\ $2n + 1$ points on the unit circle on the same side of a diameter are given. Prove that $\abs{\overrightarrow{OP_1} + \dots + \overrightarrow{OP_{2n+1}}} \geq 1$.\end{prob}
+\begin{prob}\target{prob-X19}\textbf{X19 (Engel 8.23).}\ A graph with $n$ vertices, $k$ edges, and no tetrahedron satisfies $k \leq n^2/3$.\end{prob}
+\begin{prob}\target{prob-X20}\textbf{X20 (Engel 8.26).}\ In an $m \times n$ matrix of real numbers, we mark at least $p$ of the largest numbers ($p \leq m$) in every column, and at least $q$ of the largest numbers ($q \leq n$) in every row. Prove that at least $pq$ numbers are marked twice.\end{prob}
+\begin{prob}\target{prob-X21}\textbf{X21 (Engel 8.28).}\ Let $n = 2^k$. Prove that we can select $n$ integers from any $2n - 1$ integers such that their sum is divisible by $n$.\end{prob}
+\begin{prob}\target{prob-X22}\textbf{X22 (Engel 8.30).}\ A knight is located at the (black) origin of an infinite chessboard. How many squares can it reach after exactly $n$ moves?\end{prob}
+\begin{prob}\target{prob-X23}\textbf{X23 (Engel 8.32; Tournament of Towns 1988).}\ An infinite chessboard has the shape of the first quadrant. Is it possible to write a positive integer into each square, such that each row and each column contains each positive integer exactly once?\end{prob}
+\begin{prob}\target{prob-X24}\textbf{X24 (Engel 8.33).}\ Find the sum of all fractions $\frac{1}{xy}$ such that $\gcd(x, y) = 1$, $x \leq n$, $y \leq n$, $x + y > n$.\end{prob}
+\begin{prob}\target{prob-X25}\textbf{X25 (Engel 8.37).}\ All numbers of the form $1007, 10017, 100117, 1001117, \dots$ (the digits $100$, then any number of $1$s, then $7$) are divisible by $53$.\end{prob}
+\begin{prob}\target{prob-X26}\textbf{X26 (Engel 8.38).}\ All numbers of the form $12008, 120308, 1203308, \dots$ (the digits $120$, then any number of $3$s, then $08$) are divisible by $19$.\end{prob}
 
 \section*{Hints for the extra practice}
 Try each problem before reading its hint. The graded problems have no printed hints; ask for one if you need it (it lowers that problem's maximum to 7).
@@ -846,5 +897,45 @@ Try each problem before reading its hint. The graded problems have no printed hi
 \par\medskip\noindent\textbf{\hyperlink{prob-X5}{X5}} After using the hypothesis, both inequalities reduce to bounds on $\left(1 + \frac1n\right)^n$.
 
 \par\medskip\noindent\textbf{\hyperlink{prob-X6}{X6}} Induct on $m + n$. Move the largest terms $x_1 \geq y_1$ together: $(x_1 - y_1) + x_2 + \dots + x_n = y_2 + \dots + y_m$.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X7}{X7}} If a point lies in exactly $k \geq 1$ of the surfaces, compare $1$ with $k - \binom k2$. Add this up over the whole plane.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X8}{X8}} Both sides start equal at $n = 1$. Compare what each side gains from $n$ to $n + 1$.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X9}{X9}} Write $S = x_1 + \dots + x_{n-1}$ and expand $\cos S = \cos\big((S + x_n) - x_n\big)$.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X10}{X10}} Look for $g$ symmetric about $(0, 0)$ and $h = f - g$ symmetric about $(1, 0)$. Translate both conditions into one equation for $g$ relating $g(x)$ and $g(x - 2)$.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X11}{X11}} $5^2 = 3^2 + 4^2$. What does multiplying a sum of squares by $25$ allow you to do?
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X12}{X12}} Add one city to a configuration that already has such a city $H$. Split the old cities by whether they have a road into $H$.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X13}{X13}} Use $\binom{n+1+k}{k} = \binom{n+k}{k} + \binom{n+k}{k-1}$ and show $f(n+1) = 2f(n)$; two leftover terms cancel.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X14}{X14}} The map $t \mapsto \sqrt2^{\,t}$ is increasing, and it sends $2$ to $2$.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X15}{X15}} Necessity: go around a vertex. Sufficiency: induct on the number of edges; remove a closed path and recolor its inside, as in \ilink{ex-lines}{the coloring of regions of lines}.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X16}{X16}} Going from $n$ to $n + 1$ removes $\frac1{n+1}$ and adds three terms. Pair the outer two of them.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X17}{X17}} Compute how each side changes from $n$ to $n + 1$.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X18}{X18}} Go from $2n + 1$ to $2n + 3$ points by adding the two outermost points. Their sum points along the bisector of the angle they span.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X19}{X19}} If the graph has a triangle, remove its three vertices: each other vertex is joined to at most two of them. If it has none, use the argument of \ilink{ex-mantel}{Mantel's theorem}.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X20}{X20}} Induct on $m + n$. Look at the largest number that is marked only once, and delete its row or its column.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X21}{X21}} From $2^{k+2} - 1$ integers, pick three disjoint groups of $2^k$, each with sum divisible by $2^k$. Two of the three quotients have the same parity.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X22}{X22}} Compute $n = 1, 2, 3, 4$. From $n = 3$ on, the reachable squares fill an octagon; describe it by three inequalities and a parity condition.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X23}{X23}} Build the $2^{k+1} \times 2^{k+1}$ corner from the $2^k \times 2^k$ corner and a shifted copy.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X24}{X24}} Compute $n = 2, 3$ and guess. From $n$ to $n + 1$, the fractions $\frac{1}{x(n+1-x)}$ leave and $\frac{1}{x(n+1)}$, $\frac{1}{(n+1-x)(n+1)}$ enter.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X25}{X25}} Subtract consecutive numbers of the list.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X26}{X26}} Subtract consecutive numbers of the list.
 
 \end{document}

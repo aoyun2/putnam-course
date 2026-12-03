@@ -20,10 +20,8 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Five ways to find the inductive step: P(k) inside P(k+1), choosing the variable, remove a piece, strengthening, generalizing
 - Euclid's lemma, p | C(p, j), Fermat's little theorem by induction; Mantel's theorem
 - Induction errors: smallest case of the step, missing base case, step valid only from some point, circular step, two variables
-- Open (sweep of 2 Dec 2026), to add before the restart on 21 Dec:
-  - P&B 1.2 worked example (5th Putnam): iterated powers f_m(n) < n!!⋯! < f_{m+1}(n), three combined inductions with a strengthening
-  - P&B exercises 5, 11, 13, 21, 22 (not yet in the graded set or extra practice)
-  - Engel 8 problems other than 1, 2, 5, 8, 12, 13, 25: assign to Week 1 or Week 2 extra practice, or defer by topic (e.g. 8.6, IMO 1988, to Week 22)
+- P&B 1.2 worked example (5th Putnam 1942): towers against iterated factorials (strengthening to a product; hypothesis used at n!)
+- Exercises (all of P&B 1.1–1.2 up to strong induction and the Engel 8 problems placed here): graded set and extra practice X1–X26; Engel 8.20 (any square removed from a 2^n × 2^n board) generalizes graded Problem 11 and is added to the extra practice after the set is graded
 
 **Week 2. Strong induction; forward–backward induction; recursion** [P&B 1.2; ACPS 2.3–2.4; Engel 8]
 - Strong induction; induction with several base cases
@@ -34,6 +32,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Fibonacci numbers by induction: Binet's formula, the matrix form, Cassini's identity, F_m | F_n when m | n, gcd(F_m, F_n) = F_gcd(m,n), Zeckendorf representation (P&B 23); Engel 8 intro identities 1–15
 - Josephus problem (recursion on n); the Thue–Morse sequence
 - Strategies (ACPS 2.4): draw a picture, recast the problem, change the point of view; working backwards (Engel 14.3)
+- Deferred exercises: P&B 23, 24 (after strong induction); Engel 8.10, 8.11, 8.14, 8.15, 8.19, 8.22, 8.24, 8.27, 8.29, 8.34, 8.39 (strong induction, recursions and Fibonacci-type sequences)
 
 **Week 3. Pigeonhole principle** [P&B 1.3; ACPS 3.3; Engel 4]
 - Basic and generalized (strong) forms; averaging form
@@ -105,6 +104,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Young tableaux and the hook length formula
 - Regions formed by lines and by chords of a circle (Moser's circle problem); parking functions ((n + 1)^{n−1})
 - Catalan objects: plane trees, non-crossing chords, stair-step tilings, coin stacks; the central binomial series (1 − 4x)^{−1/2}
+- Deferred exercises: Engel 8.31 (regions cut by lines and by chords)
 
 **Week 11. Inclusion–exclusion; permutations; probability** [Path 6; P&B 6.1.2, 6.2.4, 6.3; Engel 5]
 - Inclusion–exclusion; derangements; surjections and Stirling numbers of the second kind
@@ -230,6 +230,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Farey sequences and best rational approximations; Liouville's theorem and Liouville numbers
 - Exponential Diophantine equations by modular arguments (e.g. 2^x + 8^y = 1 type)
 - Conjugate numbers a ± b√d (Engel 14.4); Hurwitz's bound |α − p/q| < 1/(√5 q²) (statement); the transcendence of e
+- Deferred exercises: Engel 8.6 (IMO 1988, by Vieta jumping)
 
 **Week 23. Arithmetic functions** [NTSEP; H&W 16]
 - Multiplicative functions, τ, σ, φ, Dirichlet convolution, Möbius inversion; perfect numbers
@@ -280,6 +281,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Carathéodory's and Radon's theorems; Sperner's lemma and Brouwer's fixed point theorem in the plane
 - Unit distances (at most O(n^{3/2})) by Zarankiewicz counting; the Szemerédi–Trotter theorem and the crossing lemma (statements)
 - Error-correcting codes: Hamming distance, perfect codes; Lindsey's lemma
+- Deferred exercises: Engel 8.35 (n points, not all collinear, determine at least n lines)
 
 ## Unit 9: Linear and abstract algebra
 
