@@ -58,6 +58,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Coloring proofs and tiling problems (checkerboard and more general colorings)
 - Semi-invariants for games and algorithms
 - Symmetry as a tactic (ACPS 3.1): geometric and algebraic symmetry; symmetric configurations and symmetric strategies
+- Tiling arguments: checkerboard and multi-color colorings, roots-of-unity weights, Klein four-group colorings; de Bruijn's brick theorems; a rectangle tiled by rectangles each with an integer side has an integer side; knight's tours
 
 ## Unit 2: Number theory I
 
@@ -89,6 +90,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Zsigmondy's theorem (statement and use)
 - Integer-valued sequences and functions; integrality of recursively defined sequences
 - The Frobenius identity (a + b)^p ≡ a^p + b^p mod p and (x − 1)^p = x^p − 1 over F_p; sums of powers modulo p; harmonic sums modulo p; 2^{n−1} ≡ −1 mod n has no solution n > 1
+- H_n = 1 + 1/2 + ⋯ + 1/n is never an integer for n > 1; non-integrality of similar harmonic-type sums
 
 ## Unit 3: Combinatorics I
 
@@ -101,6 +103,8 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Multinomial (Mississippi) formula; Chu–Vandermonde identity
 - Encodings (ACPS 6.2): balls in urns, information management; Fubini's principle (counting in two ways, Path 7)
 - Young tableaux and the hook length formula
+- Regions formed by lines and by chords of a circle (Moser's circle problem); parking functions ((n + 1)^{n−1})
+- Catalan objects: plane trees, non-crossing chords, stair-step tilings, coin stacks; the central binomial series (1 − 4x)^{−1/2}
 
 **Week 11. Inclusion–exclusion; permutations; probability** [Path 6; P&B 6.1.2, 6.2.4, 6.3; Engel 5]
 - Inclusion–exclusion; derangements; surjections and Stirling numbers of the second kind
@@ -124,6 +128,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Jacobi's triple product identity (statement and use); Euler's pentagonal number theorem
 - The exponential formula for exponential generating functions; alternating (zigzag) permutations and Euler zigzag numbers
 - ∏(1 + x^{2^n}) = 1/(1 − x) and binary expansions; the generalized binomial theorem; constant-term extraction by averaging over the unit circle; snake oil
+- Uniqueness of base representations (balanced ternary, base −2 and −4); subset sums divisible by p by roots of unity (IMO 1995)
 
 ## Unit 4: Algebra I
 
@@ -159,6 +164,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Integer polynomials with all roots on the unit circle are products of cyclotomic polynomials (Kronecker)
 - Markov's inequality for polynomial derivatives (|p′| ≤ 4 on [−1, 1] for |p| ≤ 1, degree 2); Bernstein's inequality; extremal property of Chebyshev polynomials; T_n(½(x + 1/x)) = ½(xⁿ + x⁻ⁿ)
 - Niven's theorem (rational multiples of π with rational sine or cosine); the Eneström–Kakeya theorem
+- Extended Eisenstein criterion and Eisenstein over Z[i]; the argument principle; algebraic degree and minimal polynomials of roots
 
 ## Unit 5: Analysis I
 
@@ -178,6 +184,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Similar triangles; the incenter/excenter lemma; Miquel's theorem; the Simson line
 - Reim's theorem; antiparallel lines; the Iran incenter lemma; the shooting lemma
 - Pitot's theorem; the butterfly theorem; Napoleon's theorem; Morley's theorem; Varignon's theorem; Pompeiu's theorem; the Steiner line
+- O and H are isogonal conjugates; the diameter of the incircle lemma (BD = CX) and the Nagel line; Casey's theorem; the Sawayama–Thébault theorem
 
 **Week 18. Power of a point; concurrence; centers** [EGMO 2–4; GR 1–2]
 - Power of a point, radical axis and radical center
@@ -196,6 +203,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - The A-Humpty and A-Dumpty points; mixtilinear incircles
 - Geometric inequalities: Euler (R ≥ 2r), Weitzenböck, Hadwiger–Finsler, Erdős–Mordell, Ptolemy's inequality
 - Geometric constructions with straightedge and compass; loci (Prasolov 7–8)
+- Symmedian constructions (tangents at B and C meet on the A-symmedian); the transversal theorem
 
 ## Unit 7: Number theory II
 
@@ -240,6 +248,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Tournaments: Hamiltonian paths, score sequences (Landau's theorem), transitivity criterion by sums of squares of scores; the Petersen graph; the Moore bound
 - The five color theorem; four color theorem (statement); max-flow min-cut (statement)
 - Euler's formula on surfaces V − E + F = 2 − 2g (statement); the Gale–Ryser theorem on 0–1 matrices with given row and column sums
+- Domino tilings and the Kasteleyn / Fisher–Temperley formula (statement)
 
 **Week 25. Games and processes** [Engel 1, 13; 102]
 - Invariants and monovariants in games and processes
@@ -289,6 +298,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Cauchy's theorem for groups; Sylow's theorems (statement); the structure theorem for finite abelian groups; a finite subset of a group closed under the operation is a subgroup; Cayley graphs
 - Fields: finite fields exist for every prime power, the multiplicative group is cyclic, irreducible polynomials over F_p exist; field extensions, degree and conjugates (statement level)
 - Functional equations: Jensen's equation; involutions; shifting to f − f(0); g(x) = f(x)/x; logarithms to turn multiplicative into additive; constructions on prime factorizations; endgame for f(x)² = x² (pointwise trap)
+- Diagonally dominant matrices are invertible; tr(AB) = tr(BA) and AB − BA ≠ I; a one-sided inverse of a square matrix is two-sided; det(I_n + AB) = det(I_m + BA); perturbation by A − tI and density of invertible matrices; factor-theorem evaluation of determinants (vanishing when two variables are equal); det(I + tA²) ≥ 0 for real skew-symmetric A and conjugate pairs of eigenvalues
 
 ## Unit 10: Analysis II
 
@@ -339,6 +349,8 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Brocard's theorem (polar of the diagonal intersection); the Newton–Gauss line and the Gauss–Bodenmiller theorem
 - Chasles; affine and projective transformations; spherical triangles (Girard's area formula)
 - The Cayley–Menger determinant (volume of a tetrahedron from edge lengths)
+- The cyclic quadrilateral configuration: the diagonal triangle is self-polar, O is its orthocenter, the Miquel point is the inverse of the diagonal intersection; the Euler point of a cyclic quadrilateral
+- Projective transformations that fix a circle; affine transformations to an equilateral triangle; the principle of duality
 
 ## Section map of the course books
 
@@ -381,11 +393,10 @@ Completed on 2 Dec 2026, and merged above:
 - **Course books.** Every chapter and section of all thirteen books is assigned in the section map; named theorems, lemmas, inequalities, identities, formulas, criteria, principles and problems were extracted from the full text of each book and the competition-relevant ones kept.
 - **E. Chen:** *Unofficial syllabus for math olympiads*, *Lemmas in AoPS geometry*, *Olympiad inequalities*, *Introduction to functional equations*, *Monsters*, *Orders modulo a prime*, *The Chinese remainder theorem*, *Expected uses of probability*, *Summation*, *SOS*, *Lagrange multipliers done correctly*, *How to use directed angles*, *The incenter/excenter lemma*, *Mixtilinear incircles*.
 - **P.-S. Loh:** CMU Putnam seminar 2016, all 14 lectures; MOP handouts on combinatorics of sets, extremal combinatorics, convexity, advanced methods in combinatorics, graph theory and designs, combinatorial gems, extremal graph theory, algebraic methods in combinatorics, collinearity and concurrence, number theory, sequences, functional equations.
-- **Y. Zhao:** *Algebraic techniques in combinatorics*; *Polynomials*.
+- **Y. Zhao:** all 21 olympiad handouts on yufeizhao.com/olympiad: integer polynomials, inequalities, polynomials, determinants, linear algebra tricks for the Putnam, bijections, algebraic techniques in combinatorics, tiling, counting in two ways, the three combinatorics lecture sets, lemmas in Euclidean geometry, cyclic quadrilaterals, three lemmas in geometry, power of a point, circles (and its prelude), similarity, a^n ± 1, modular arithmetic.
 - **J. Matoušek:** *Thirty-three miniatures*; **L. M. Lovász:** *Oddtown, Eventown, and Fisher's inequality*.
 - **The Putnam itself:** the official-style solutions in Kedlaya's Putnam archive for every year 2000–2025 (312 problems), read for every theorem, lemma, identity and technique they use.
 
-Not reachable on 2 Dec 2026: Y. Zhao's *Cyclotomic polynomials* and *Lemmas in Euclidean geometry* (server error). Each week's run tries them again for its topic.
 
 Research-level material in the reference books (graph minors, Hadwiger's conjecture, analytic number theory beyond statements) is not listed; it does not appear in olympiad or Putnam problems.
 
