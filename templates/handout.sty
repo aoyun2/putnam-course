@@ -158,6 +158,16 @@
   morestring=[b]",
   literate={-}{-}1
 }
+\lstdefinelanguage{HandoutGleam}{
+  sensitive=true,
+  alsoletter={_.},
+  morekeywords=[1]{pub,fn,let,case,if,type,import,as,use,assert,todo,panic,echo,const,opaque},
+  morekeywords=[2]{list.map,list.filter,list.append,list.length,list.flatten,list.fold,list.reverse,list.count,list.find,list.find_map,list.key_find,list.try_map,list.try_fold,list.zip,dict.new,dict.from_list,dict.get,dict.keys,dict.merge,dict.each,int.absolute_value,int.max,int.to_float,int.to_string,float.random,float.truncate,result.map,result.map_error,result.replace_error,result.try,result.unwrap,string.inspect,string.join,string.length,string.pad_end,string.replace,string.split,string.starts_with,io.println,abs,random},
+  morekeywords=[3]{True,False,Ok,Error,Some,None,Nil,Int,Float,String,Bool,List,Dict,Option,Result},
+  morecomment=[l]{//},
+  morestring=[b]",
+  literate={|>}{{\textcolor{codeop}{\textbf{|>}}}}2 {->}{{\textcolor{codeop}{\textbf{->}}}}2 {<-}{{\textcolor{codeop}{\textbf{<-}}}}2 {..}{{\textcolor{codeop}{\textbf{..}}}}2 {-}{-}1
+}
 \lstdefinestyle{hcode}{basicstyle=\ttfamily\small\color{codeid},columns=fullflexible,keepspaces=true,showstringspaces=false,
   identifierstyle=\color{codeid},keywordstyle=\color{codekw}\bfseries,keywordstyle=[2]\color{codefn}\bfseries,
   keywordstyle=[3]\color{codelit}\bfseries,commentstyle=\color{codecm}\itshape,stringstyle=\color{codestr},
@@ -170,10 +180,12 @@
 \lstnewenvironment{py}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutPy,#1}}{\endminipage\endgraf\smallskip}
 \lstnewenvironment{rcode}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutR,#1}}{\endminipage\endgraf\smallskip}
 \lstnewenvironment{sql}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutSQL,#1}}{\endminipage\endgraf\smallskip}
+\lstnewenvironment{gleam}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutGleam,#1}}{\endminipage\endgraf\smallskip}
 \lstnewenvironment{plain}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language={},basicstyle=\ttfamily\small\color{codeid},identifierstyle=\color{codeid},keywordstyle={},keywordstyle=[2]{},keywordstyle=[3]{},commentstyle={},stringstyle={},#1}}{\endminipage\endgraf\smallskip}
 \newcommand{\cd}[1]{\texttt{#1}}
 \newcommand{\rcd}{\lstinline[style=hcodeinline,language=HandoutR]}
 \newcommand{\pycd}{\lstinline[style=hcodeinline,language=HandoutPy]}
 \newcommand{\sqlcd}{\lstinline[style=hcodeinline,language=HandoutSQL]}
+\newcommand{\gleamcd}{\lstinline[style=hcodeinline,language=HandoutGleam]}
 \newcommand{\coderowsep}{\arrayrulecolor{black!15}\midrule\arrayrulecolor{black}}
 \endinput
