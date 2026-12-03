@@ -13,6 +13,7 @@ For each packet, record in `audit.md`:
 - The week or review interval and the source sections actually examined (book, section and problem numbers).
 - Observable learning objectives: what the student should explain, derive, implement, debug, or interpret independently.
 - A mapping from each required objective to instruction, a worked example where needed, and an independent practice opportunity. Identify omissions explicitly.
+- Coverage of `standards/topic-checklist.md`: every item for the week with the handout anchor that teaches it, and every named result, technique or trick found in the week's sources that was added to the checklist.
 - Prerequisites and new terminology. Restate only the earlier facts needed for the task.
 - Provenance (book number and original competition) and status of every problem: graded, extra practice, or used as a worked example; and whether its solution may be published yet.
 - Validation evidence and unresolved findings, with severity and concrete acceptance criteria.

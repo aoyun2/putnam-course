@@ -17,6 +17,11 @@ Read [the course profile](course-profile.md) and [the course standard](standards
 ## Required workflow
 
 1. Establish the week, its sources (book sections and problem numbers), learning objectives, prerequisites from earlier weeks, and the graded set. Record missing evidence rather than inventing coverage.
+   - Take the week's items from [the topic checklist](standards/topic-checklist.md). The handout covers every item: statement or definition, proof, worked example, traps.
+   - Read every cited section of the week's sources, including its worked examples and exercises, and list each named result, technique or trick they use. Add any that the checklist lacks to the checklist and to the handout. Nothing in the week's sources may be left out.
+   - Every worked example in the cited sections appears in the handout (as an example, or adapted with its source given).
+   - Every exercise in the cited sections is used: in the graded set, in the extra practice (with a hint and a published solution), or deferred to a named later week whose topic it needs (recorded in the checklist under that week).
+   - In `audit.md`, list every checklist item with the anchor that covers it, and every worked example and exercise of the cited sections with where it went.
 2. Preserve required mathematical detail. When revising, never delete existing content (problems, examples, sections); add alongside it unless Aaron asks for a removal.
 3. Use the ink figures in `templates/figure-ink.sty` as the LaTeX skill describes. Verify every figure's geometry or data by computation, and inspect every changed figure at 240 DPI.
 4. Verify every computation and every quoted problem statement. Record commands, results and unchecked items in `src/weekNN/audit.md`.

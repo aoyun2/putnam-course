@@ -189,7 +189,9 @@ Start each problem on a new page.
 The finals week 10--16 May has no work. Quiz~20, which would fall in that week, is given on Monday 17 May.
 Units rotate through the four olympiad areas and the two Putnam areas (algebra and analysis),
 so that each area comes back before it is forgotten. Within each area the topics are in the order
-in which they build on each other. The pace can change according to your scores.
+in which they build on each other. The pace can change according to your scores. Each week's
+handout covers every result and technique listed for that week in the course's
+\href{https://github.com/aoyun2/putnam-course/blob/main/standards/topic-checklist.md}{topic checklist}.
 
 \begin{longtable}{@{}p{0.075\linewidth}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
   \toprule
@@ -198,70 +200,70 @@ in which they build on each other. The pace can change according to your scores.
   \endhead
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 1: Methods of Proof and Strategies}} \\*
   1 & 21--27 Dec & Contradiction; ordinary induction & P\&B 1.1--1.2; ACPS 2; Engel 8 \\
-  2 & 28 Dec--3 Jan & Strong induction; forward--backward induction; recursion & P\&B 1.2; ACPS 2.3--2.4; Engel 8 \\
-  3 & 4--10 Jan & Pigeonhole principle (basic and strong forms) & P\&B 1.3; ACPS 3.3; Engel 4 \\
-  4 & 11--17 Jan & Extremal principle; ordered sets; infinite descent & P\&B 1.4; ACPS 3.2; Engel 3 \\
-  5 & 18--24 Jan & Invariants and monovariants; coloring proofs & P\&B 1.5; ACPS 3.4; Engel 1--2 \\
+  2 & 28 Dec--3 Jan & Strong induction; forward--backward induction; recursion; Cauchy (forward--backward) proof of AM--GM & P\&B 1.2; ACPS 2.3--2.4; Engel 8 \\
+  3 & 4--10 Jan & Pigeonhole principle (basic and strong forms); Erd\H{o}s--Szekeres theorem; Dirichlet's approximation theorem & P\&B 1.3; ACPS 3.3; Engel 4 \\
+  4 & 11--17 Jan & Extremal principle; ordered sets; infinite descent; Dilworth's and Mirsky's theorems & P\&B 1.4, 5.1.2; ACPS 3.2; Engel 3 \\
+  5 & 18--24 Jan & Invariants and monovariants; coloring proofs; tilings & P\&B 1.5; ACPS 3.4; Engel 1--2 \\
   & Sat 23 Jan & \textbf{Unit 1 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 2: Number Theory I}} \\*
-  6 & 25--31 Jan & Divisibility; gcd; Euclidean algorithm; B\'ezout's identity; unique factorization & 104 NT 1; NTSEP 1; P\&B 5.2 \\
+  6 & 25--31 Jan & Divisibility; gcd; Euclidean algorithm; B\'ezout's identity; unique factorization; Bertrand's postulate; base-$b$ representation and digit sums & 104 NT 1; NTSEP 1; P\&B 5.2.1--5.2.2 \\
   7 & 1--7 Feb & Modular arithmetic; inverses; Fermat's, Euler's and Wilson's theorems & 104 NT 1; P\&B 5.2; H\&W 5--6 \\
-  8 & 8--14 Feb & Chinese remainder theorem (construction and uniqueness); linear Diophantine equations; factoring tricks (Simon's favorite factoring trick, sums and differences of powers); floor function; Legendre's formula & 104 NT 1; NTSEP; P\&B 5.1, 5.3 \\
-  9 & 15--21 Feb & Lifting the exponent lemma; integer sequences & 104 NT; PFTB 4; P\&B 5.1 \\
+  8 & 8--14 Feb & Chinese remainder theorem (construction and uniqueness); linear Diophantine equations; factoring tricks (Simon's favorite factoring trick, sums and differences of powers); floor function; Legendre's formula; Chicken McNugget theorem; Pythagorean triples; Hermite's identity & 104 NT 1; NTSEP; P\&B 5.1.3, 5.2.7, 5.3.1--5.3.2 \\
+  9 & 15--21 Feb & Lifting the exponent lemma; integer sequences; Lucas's, Kummer's, Wolstenholme's and Zsigmondy's theorems & 104 NT; PFTB 4; P\&B 5.1 \\
   & Sat 20 Feb & \textbf{Unit 2 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 3: Combinatorics I}} \\*
-  10 & 22--28 Feb & Bijections; double counting; binomial coefficients and identities & Path 1--4; P\&B 6.2.1; 102 \\
-  11 & 1--7 Mar & Inclusion--exclusion; probability & Path 6; P\&B 6.2.4, 6.3 \\
-  12 & 8--14 Mar & Recurrences; generating functions (ordinary and exponential) & Path 5, 8; P\&B 6.2.2 \\
+  10 & 22--28 Feb & Bijections; double counting; binomial coefficients and identities; stars and bars; lattice paths; Catalan numbers; ballot problem and reflection principle & Path 1--4; P\&B 6.1.1, 6.2.1, 6.2.3; 102 \\
+  11 & 1--7 Mar & Inclusion--exclusion; probability; derangements; Stirling numbers; permutations (cycles, sign, inversions); Burnside's lemma; expected value; random walks & Path 6; P\&B 6.1.2, 6.2.4, 6.3; Engel 5 \\
+  12 & 8--14 Mar & Recurrences; generating functions (ordinary and exponential); roots-of-unity filter; Fibonacci identities; Bell numbers; integer partitions & Path 5, 8; P\&B 6.2.2 \\
   & Sat 13 Mar & \textbf{Unit 3 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 4: Algebra I}} \\*
-  13 & 15--21 Mar & Identities; $x^2 \geq 0$; substitutions; Cauchy--Schwarz; triangle inequality; AM--GM; other classical inequalities & P\&B 2.1.1--2.1.7; PFTB 1--2; Engel 7 \\
-  14 & 22--28 Mar & Polynomials; Vieta's formulas; roots and the derivative & P\&B 2.2.1--2.2.3; Engel 10 \\
-  15 & 29 Mar--4 Apr & Location of zeros; irreducibility; Chebyshev polynomials & P\&B 2.2.4--2.2.6; PFTB 11--12 \\
+  13 & 15--21 Mar & Identities; $x^2 \geq 0$; substitutions; Cauchy--Schwarz; triangle inequality; AM--GM; other classical inequalities; power means; H\"older; Minkowski; rearrangement; Chebyshev; Schur; Muirhead; Karamata; Jensen; tangent line trick; Abel summation & P\&B 2.1.1--2.1.7; PFTB 1--2; Engel 7 \\
+  14 & 22--28 Mar & Polynomials; Vieta's formulas; roots and the derivative; symmetric polynomials and Newton's identities; Lagrange interpolation; finite differences; rational root theorem & P\&B 2.2.1--2.2.3; Engel 10 \\
+  15 & 29 Mar--4 Apr & Location of zeros; irreducibility; Chebyshev polynomials; complex numbers, roots of unity, cyclotomic polynomials; trigonometric identities and substitutions & P\&B 2.2.4--2.2.6, 4.2; PFTB 11--12 \\
   & Sat 3 Apr & \textbf{Unit 4 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 5: Analysis I: Sequences and Series}} \\*
-  16 & 5--11 Apr & Patterns; linear recurrences; limits of sequences; series; telescoping & P\&B 3.1.1--3.1.6; Engel 9 \\
+  16 & 5--11 Apr & Patterns; linear recurrences; limits of sequences; series; telescoping; Stolz--Ces\`aro; $\limsup$ and $\liminf$; convergence tests & P\&B 3.1.1--3.1.6; Engel 9 \\
   & Sat 10 Apr & \textbf{Unit 5 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 6: Geometry I}} \\*
-  17 & 12--18 Apr & Angle chasing; similar triangles; circle theorems; directed angles mod $180^\circ$ & EGMO 1; GR 1 \\
-  18 & 19--25 Apr & Power of a point; radical axis and radical center; Ceva's and Menelaus' theorems (Euclidean and trigonometric forms); triangle centers; nine-point circle; Euler line & EGMO 2--4; GR 1--2 \\
-  19 & 26 Apr--2 May & Ptolemy's theorem; spiral similarity; homothety; vectors, coordinates and trigonometry in geometry & EGMO 4, 10; GR 4; P\&B 4.1--4.2 \\
+  17 & 12--18 Apr & Angle chasing; similar triangles; circle theorems; directed angles mod $180^\circ$; incenter/excenter lemma; Miquel's theorem; Simson line & EGMO 1; GR 1 \\
+  18 & 19--25 Apr & Power of a point; radical axis and radical center; Ceva's and Menelaus' theorems (Euclidean and trigonometric forms); triangle centers; nine-point circle; Euler line; law of sines and cosines; Stewart's theorem; areas & EGMO 2--4; GR 1--2 \\
+  19 & 26 Apr--2 May & Ptolemy's theorem; spiral similarity; homothety; vectors, coordinates and trigonometry in geometry; isogonal conjugates and symmedians & EGMO 4, 10; GR 4; P\&B 4.1.1--4.1.2, 4.1.6 \\
   & Sat 1 May & \textbf{Unit 6 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 7: Number Theory II}} \\*
-  20 & 3--9 May & $p$-adic valuations; $v_p$ notation; the ultrametric inequality; orders; primitive roots; the structure of $(\ZZ/p\ZZ)^*$ & 104 NT; NTSEP; H\&W 6 \\
+  20 & 3--9 May & $p$-adic valuations; $v_p$ notation; the ultrametric inequality; orders; primitive roots; the structure of $(\ZZ/p\ZZ)^*$; Schur's theorem on prime divisors of polynomials; primes $\equiv 1 \pmod n$; Hensel's lemma & 104 NT; NTSEP; H\&W 6 \\
   & 10--16 May & Finals week: no work & \\
-  21 & 17--23 May & Quadratic residues; Legendre symbol; quadratic reciprocity & 104 NT; H\&W 6; PFTB 19 \\
-  22 & 24--30 May & Pell's equation (fundamental solution, all solutions); Vieta jumping & NTSEP 8; H\&W 14; 104 NT \\
-  23 & 31 May--6 Jun & Multiplicative functions; Euler's $\varphi$; M\"obius inversion & NTSEP; H\&W 16 \\
+  21 & 17--23 May & Quadratic residues; Legendre symbol; quadratic reciprocity; Jacobi symbol; sums of two squares; Gaussian integers & 104 NT; H\&W 6; PFTB 19 \\
+  22 & 24--30 May & Pell's equation (fundamental solution, all solutions); Vieta jumping; continued fractions; modular and size arguments & NTSEP 8; H\&W 14; 104 NT; P\&B 5.3.3--5.3.4 \\
+  23 & 31 May--6 Jun & Multiplicative functions; Euler's $\varphi$; M\"obius inversion; Dirichlet convolution & NTSEP; H\&W 16 \\
   & Sat 5 Jun & \textbf{Unit 7 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 8: Combinatorics II}} \\*
-  24 & 7--13 Jun & Graph theory: paths, cycles, trees, bipartite graphs, Euler's formula; matchings and Hall's theorem; graph coloring & Diestel 1, 2, 4, 5; P\&B 6.1.4 \\
-  25 & 14--20 Jun & Invariants and monovariants in games and processes & Engel 1, 13; 102 \\
-  26 & 21--27 Jun & Extremal combinatorics: Tur\'an's theorem, Ramsey theory; the probabilistic method (basic form; Lov\'asz local lemma) & Diestel 7, 9; P\&B 6.1.5; PFTB \\
-  27 & 28 Jun--4 Jul & The linear algebra method (rank arguments; the polynomial method); construction problems & PFTB 10, 13; 102 \\
+  24 & 7--13 Jun & Graph theory: paths, cycles, trees, bipartite graphs, Euler's formula; matchings and Hall's theorem; graph coloring; Euler circuits; Hamiltonian cycles; K\H{o}nig's theorem; tournaments & Diestel 1, 2, 4, 5; P\&B 6.1.4 \\
+  25 & 14--20 Jun & Invariants and monovariants in games and processes; Nim and the Sprague--Grundy theorem; strategy stealing & Engel 1, 13; 102 \\
+  26 & 21--27 Jun & Extremal combinatorics: Tur\'an's theorem, Ramsey theory; the probabilistic method (basic form; Lov\'asz local lemma); Schur's and van der Waerden's theorems; Sperner's theorem; LYM; Erd\H{o}s--Ko--Rado & Diestel 7, 9; P\&B 6.1.5; PFTB \\
+  27 & 28 Jun--4 Jul & The linear algebra method (rank arguments; the polynomial method); construction problems; combinatorial geometry (convex hull, Helly, Pick, Sylvester--Gallai) & PFTB 10, 13; 102; P\&B 6.1.3 \\
   & Sat 3 Jul & \textbf{Unit 8 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 9: Linear and Abstract Algebra}} \\*
-  28 & 5--11 Jul & Matrices; determinants; inverses; linear systems; vector spaces; eigenvalues; Cayley--Hamilton; Perron--Frobenius; groups and rings; functional equations & P\&B 2.3, 2.4, 3.4.1; Engel 11 \\
+  28 & 5--11 Jul & Matrices; determinants; inverses; linear systems; vector spaces; eigenvalues; Cayley--Hamilton; Perron--Frobenius; groups and rings; functional equations; finite fields; Cauchy's functional equation & P\&B 2.3, 2.4, 3.4.1; Engel 11 \\
   & Sat 10 Jul & \textbf{Unit 9 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 10: Analysis II: Calculus}} \\*
-  29 & 12--18 Jul & Limits; continuity; intermediate value property; derivatives; mean value theorem; convexity & P\&B 3.2.1--3.2.6 \\
-  30 & 19--25 Jul & Integrals; Riemann sums; integral inequalities & P\&B 3.2.7--3.2.10 \\
-  31 & 26 Jul--1 Aug & Taylor series; multivariable calculus; differential equations & P\&B 3.2.11, 3.3, 3.4.2--3.4.4 \\
+  29 & 12--18 Jul & Limits; continuity; intermediate value property; derivatives; mean value theorem; convexity; uniform continuity; Darboux's theorem; L'H\^opital's rule & P\&B 3.2.1--3.2.6 \\
+  30 & 19--25 Jul & Integrals; Riemann sums; integral inequalities; improper integrals; Gamma and Beta functions; Wallis's product; Stirling's formula; integrals in geometry & P\&B 3.2.7--3.2.10, 4.1.5 \\
+  31 & 26 Jul--1 Aug & Taylor series; multivariable calculus; differential equations; Fourier series; Lagrange multipliers; Green's and Stokes' theorems & P\&B 3.2.11, 3.3, 3.4.2--3.4.4 \\
   & Sat 31 Jul & \textbf{Unit 10 test} (3 hours, 6 problems) & \\
   \midrule
   \multicolumn{4}{@{}p{\linewidth}@{}}{\textbf{Unit 11: Geometry II}} \\*
   32 & 2--8 Aug & Inversion & EGMO 8; GR 5 \\
   33 & 9--15 Aug & Complex numbers (the unit-circle method); barycentric coordinates (setup, distance formula, collinearity and concurrence) & EGMO 6--7 \\
-  34 & 16--22 Aug & Projective geometry: harmonic conjugates, poles and polars, Pascal's theorem; conics; geometry in three dimensions & EGMO 9; GR 6; P\&B 4.1.3--4.1.4; Prasolov \\
+  34 & 16--22 Aug & Projective geometry: harmonic conjugates, poles and polars, Pascal's theorem; conics; geometry in three dimensions; cross-ratio; Desargues, Pappus and Brianchon & EGMO 9; GR 6; P\&B 4.1.3--4.1.4; Prasolov \\
   \midrule
   & Sat 21 Aug & \textbf{Final exam: mock Putnam} (2 $\times$ 3 hours; covers all units, including Unit 11) & \\
   \bottomrule
