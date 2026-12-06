@@ -70,7 +70,18 @@
 \mdfdefinestyle{mdredbox}{linewidth=0.5pt,skipabove=7pt,skipbelow=2pt,innertopmargin=3pt,innerbottommargin=5pt,nobreak=true,backgroundcolor=Salmon!5,linecolor=RawSienna}
 % "The question." box at the start of a section: what problem the section solves.
 \mdfdefinestyle{qboxstyle}{nobreak=true,linewidth=0pt,backgroundcolor=black!5,innertopmargin=6pt,innerbottommargin=6pt,skipabove=4pt,skipbelow=8pt}
-\newenvironment{qbox}{\begin{mdframed}[style=qboxstyle]\textbf{The question.}\ }{\end{mdframed}}
+\newcounter{qboxnum}
+\newenvironment{qbox}{\refstepcounter{qboxnum}\begin{mdframed}[style=qboxstyle]\hypertarget{qbox-\arabic{qboxnum}}{}\textbf{The question.}\ }{\end{mdframed}}
+% Return to the most recent question box: \revisit or \revisit[ (part 1)].
+\newcommand{\revisit}[1][]{\par\medskip\noindent\textbf{\hyperlink{qbox-\arabic{qboxnum}}{Let us revisit the question above}#1.}\ }
+% A list never starts on the line of a theorem, example, definition or proof heading:
+\makeatletter
+\newcommand{\hb@listbreak}{\if@inlabel\leavevmode\par\vspace{-\partopsep}\vspace{-\parskip}\fi}
+\AtBeginEnvironment{steps}{\hb@listbreak}
+\AtBeginEnvironment{enumerate}{\hb@listbreak}
+\AtBeginEnvironment{itemize}{\hb@listbreak}
+\AtBeginEnvironment{description}{\hb@listbreak}
+\makeatother
 % "The idea" box: free text explaining how to find the argument (standard, Section 3).
 %   \begin{ideabox} sentences, a small worked case, or a picture \end{ideabox}
 % (motive is the old labelled version, kept only so older files still compile; do not use it.)
@@ -91,7 +102,18 @@
 \newcommand{\method}[1]{\par\Needspace{7\baselineskip}\medskip\noindent{\color{NavyBlue}\textbf{#1}}\ }
 % Figures: \begin{fig} tikz \figcap{caption} \end{fig}
 \newenvironment{fig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\medskip}
-\newcommand{\figcap}[1]{\par\vspace{4pt}\begin{minipage}{0.90\linewidth}\small\centering #1\end{minipage}}
+\newcommand{\figcap}[1]{%
+  \par\vspace{4pt}%
+  \sbox0{\small #1}%
+  \ifdim\wd0>0.90\linewidth
+    \begin{minipage}{0.90\linewidth}\small\tolerance=1000\emergencystretch=1.5em\setlength{\parfillskip}{0pt plus 1fil}#1\end{minipage}%
+  \else
+    \begin{minipage}{0.90\linewidth}\small\centering #1\end{minipage}%
+  \fi
+}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
 % A problem (or solution) that cannot split across pages:
 %   \begin{prob}\textbf{HW11 P2.}\ statement...\end{prob}
 \newenvironment{prob}{\par\bigskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}

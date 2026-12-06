@@ -16,7 +16,7 @@
   \@tempcntb=1
   \loop
     \pgfmathparse{\the\@tempcntb/7}\let\ink@t\pgfmathresult
-    \pgfmathparse{\ink@yb*sin(180*\ink@t)*(0.015+0.22*(rnd-0.5))}\let\ink@o\pgfmathresult
+    \pgfmathparse{\ink@yb*sin(180*\ink@t)*(0.01+0.12*(rnd-0.5))}\let\ink@o\pgfmathresult
     \pgfmathparse{\ink@xt+\ink@t*(#2-\ink@xt)+\ink@nx*\ink@o}\let\ink@px\pgfmathresult
     \pgfmathparse{\ink@t*#3+#1*\ink@ny*\ink@o}\let\ink@py\pgfmathresult
     \pgfpathlineto{\pgfpoint{\ink@px pt}{\ink@py pt}}%
@@ -28,7 +28,7 @@
   \@tempcntb=6
   \loop
     \pgfmathparse{\the\@tempcntb/7}\let\ink@t\pgfmathresult
-    \pgfmathparse{\ink@yb*sin(180*\ink@t)*(0.015+0.22*(rnd-0.5))}\let\ink@o\pgfmathresult
+    \pgfmathparse{\ink@yb*sin(180*\ink@t)*(0.01+0.12*(rnd-0.5))}\let\ink@o\pgfmathresult
     \pgfmathparse{\ink@xt+\ink@t*(#1-\ink@xt)+\ink@nx*\ink@o}\let\ink@px\pgfmathresult
     \pgfmathparse{\ink@t*#2-\ink@ny*\ink@o}\let\ink@py\pgfmathresult
     \pgfpathlineto{\pgfpoint{\ink@px pt}{\ink@py pt}}%
@@ -168,30 +168,30 @@
     \pgfsetlinewidth{\ink@ow pt}%
     \ifpgfarrowopen\pgfusepathqstroke\else\pgfusepathqfillstroke\fi
     \ifpgfarrowopen\else
-      % Ink that bled past the edge: a few beads hugging the flanks.
-      \@tempcnta=0
-      \loop
-        \pgfmathparse{0.22+0.6*rnd}\let\ink@t\pgfmathresult
-        \pgfmathparse{rnd<0.5?1:-1}\let\ink@s\pgfmathresult
-        \pgfmathparse{0.07+0.06*rnd}\let\ink@r\pgfmathresult
-        \pgfmathparse{\ink@xt-\ink@t*\ink@L+\ink@nx*(0.55*\ink@r+0.04)}\let\ink@px\pgfmathresult
-        \pgfmathparse{\ink@s*(\ink@t*\ink@yb+\ink@ny*(0.55*\ink@r+0.04))}\let\ink@py\pgfmathresult
-        \pgfpathcircle{\pgfpoint{\ink@px pt}{\ink@py pt}}{\ink@r pt}%
-        \advance\@tempcnta by 1
-      \ifnum\@tempcnta<3\repeat
-      \pgfusepathqfill
-      % Paper fibres that took no ink: small white bites in the flanks and one speck inside.
-      \pgfsetfillcolor{white}%
+      % Ink that bled past the edge: tight beads hugging the flanks.
       \@tempcnta=0
       \loop
         \pgfmathparse{0.25+0.55*rnd}\let\ink@t\pgfmathresult
-        \pgfmathparse{\@tempcnta==1?-1:1}\let\ink@s\pgfmathresult
-        \pgfmathparse{0.09+0.06*rnd}\let\ink@r\pgfmathresult
-        \pgfmathparse{\ink@xt-\ink@t*\ink@L+\ink@nx*0.35*\ink@r}\let\ink@px\pgfmathresult
-        \pgfmathparse{\ink@s*(\ink@t*\ink@yb+\ink@ny*0.35*\ink@r)}\let\ink@py\pgfmathresult
+        \pgfmathparse{rnd<0.5?1:-1}\let\ink@s\pgfmathresult
+        \pgfmathparse{0.04+0.035*rnd}\let\ink@r\pgfmathresult
+        \pgfmathparse{\ink@xt-\ink@t*\ink@L+\ink@nx*(0.40*\ink@r+0.02)}\let\ink@px\pgfmathresult
+        \pgfmathparse{\ink@s*(\ink@t*\ink@yb+\ink@ny*(0.40*\ink@r+0.02))}\let\ink@py\pgfmathresult
         \pgfpathcircle{\pgfpoint{\ink@px pt}{\ink@py pt}}{\ink@r pt}%
         \advance\@tempcnta by 1
-      \ifnum\@tempcnta<3\repeat
+      \ifnum\@tempcnta<2\repeat
+      \pgfusepathqfill
+      % Paper fibres that took no ink: subtle edge bite only, keeping arrow silhouette crisp at normal zoom.
+      \pgfsetfillcolor{white}%
+      \@tempcnta=0
+      \loop
+        \pgfmathparse{0.28+0.48*rnd}\let\ink@t\pgfmathresult
+        \pgfmathparse{\@tempcnta==1?-1:1}\let\ink@s\pgfmathresult
+        \pgfmathparse{0.05+0.035*rnd}\let\ink@r\pgfmathresult
+        \pgfmathparse{\ink@xt-\ink@t*\ink@L+\ink@nx*0.45*\ink@r}\let\ink@px\pgfmathresult
+        \pgfmathparse{\ink@s*(\ink@t*\ink@yb+\ink@ny*0.45*\ink@r)}\let\ink@py\pgfmathresult
+        \pgfpathcircle{\pgfpoint{\ink@px pt}{\ink@py pt}}{\ink@r pt}%
+        \advance\@tempcnta by 1
+      \ifnum\@tempcnta<2\repeat
       \pgfmathparse{rnd}%
       \ifdim\pgfmathresult pt<0.6pt
         \pgfmathparse{\ink@xb+(0.35+0.3*rnd)*\ink@L}\let\ink@px\pgfmathresult
@@ -422,31 +422,31 @@
   \pgf@xa=\pgfdecoratedcompleteddistance\edef\ink@d{\strip@pt\pgf@xa}%
   \pgf@xb=\pgflinewidth\edef\ink@base{\strip@pt\pgf@xb}%
   \pgfmathparse{min(max(\ink@base,0.48),0.62)}\let\ink@eff\pgfmathresult
-  \pgfmathparse{\ink@base*(1.02+0.08*sin(mod(\ink@d,9)*40)+0.05*cos(mod(\ink@d,4.2)*85)+0.07*(rnd-0.5))}%
+  \pgfmathparse{\ink@base*(1.00+0.045*sin(mod(\ink@d,9)*40)+0.025*cos(mod(\ink@d,4.2)*85)+0.035*(rnd-0.5))}%
   \let\ink@w\pgfmathresult
-  \pgfmathparse{0.038*sin(mod(\ink@d,13)*27.7)+0.022*(rnd-0.5)}\let\ink@dy\pgfmathresult
+  \pgfmathparse{0.018*sin(mod(\ink@d,13)*27.7)+0.010*(rnd-0.5)}\let\ink@dy\pgfmathresult
   \pgfsetlinewidth{\ink@w pt}%
   \pgfpathmoveto{\pgfpoint{0pt}{\ink@dy pt}}%
   \pgfpathlineto{\pgfpoint{0.93pt}{\ink@dy pt}}%
   \pgfusepath{stroke}%
   \pgfmathparse{rnd}%
-  \ifdim\pgfmathresult pt<0.72pt
+  \ifdim\pgfmathresult pt<0.35pt
    \pgfmathparse{rnd<0.5?-1:1}\let\ink@s\pgfmathresult
-   \pgfmathparse{\ink@dy+\ink@s*(0.45*\ink@w+0.04*\ink@eff*rnd)}\let\ink@yy\pgfmathresult
+   \pgfmathparse{\ink@dy+\ink@s*(0.36*\ink@w+0.02*\ink@eff*rnd)}\let\ink@yy\pgfmathresult
    \pgfmathparse{0.85*rnd}\let\ink@xx\pgfmathresult
    \pgfmathparse{\ink@xx+0.01}\let\ink@xxe\pgfmathresult
-   \pgfmathparse{\ink@eff*(0.30+0.20*rnd)}\let\ink@bw\pgfmathresult
+   \pgfmathparse{\ink@eff*(0.18+0.12*rnd)}\let\ink@bw\pgfmathresult
    \pgfsetlinewidth{\ink@bw pt}%
    \pgfpathmoveto{\pgfpoint{\ink@xx pt}{\ink@yy pt}}%
    \pgfpathlineto{\pgfpoint{\ink@xxe pt}{\ink@yy pt}}%
    \pgfusepath{stroke}%
   \fi
   \pgfmathparse{rnd}%
-  \ifdim\pgfmathresult pt<0.36pt
+  \ifdim\pgfmathresult pt<0.18pt
    \pgfmathparse{rnd<0.5?-1:1}\let\ink@sB\pgfmathresult
-   \pgfmathparse{\ink@dy+\ink@sB*(0.49*\ink@w+0.02*\ink@eff)}\let\ink@yyB\pgfmathresult
+   \pgfmathparse{\ink@dy+\ink@sB*(0.52*\ink@w+0.01*\ink@eff)}\let\ink@yyB\pgfmathresult
    \pgfmathparse{0.85*rnd}\let\ink@xxB\pgfmathresult
-   \pgfmathparse{\ink@eff*(0.14+0.07*rnd)}\let\ink@rB\pgfmathresult
+   \pgfmathparse{\ink@eff*(0.08+0.04*rnd)}\let\ink@rB\pgfmathresult
    \pgfsetfillcolor{white}%
    \pgfpathcircle{\pgfpoint{\ink@xxB pt}{\ink@yyB pt}}{\ink@rB pt}%
    \pgfusepath{fill}%
@@ -685,7 +685,7 @@
 
 \tikzset{
  every picture/.append style={>={Stealth[length=4.4pt,width=2.2pt,inset=1.1pt]},execute at begin picture={\pgfmathsetseed{1965}}},
- ink line/.style={line width=.50pt,line cap=round,line join=round},
+ ink line/.style={line width=.60pt,line cap=round,line join=round},
  ink v3 stroke/.style={ink line,postaction={decorate,decoration={ink v3}}},
  ink v3 arrow/.style={ink line,postaction={decorate,decoration={ink v3 arrow}}},
  ink v3 biarrow/.style={ink line,postaction={decorate,decoration={ink v3 biarrow}}},
@@ -693,16 +693,16 @@
  ink guide/.style={decorate,decoration={ink guide dots}},
  ink guide arrow/.style={-{Stealth[length=4.6pt,width=2.1pt,inset=1.2pt]},decorate,decoration={ink guide arrow dots}},
  ink dotted/.style={decorate,decoration={ink dotted dots}},
- ink grain/.style={preaction={fill=#1,fill opacity=.05},pattern=inkgrain,pattern color=#1},
+ ink grain/.style={preaction={fill=#1,fill opacity=.07},pattern=inkgrain,pattern color=#1!38},
  ink grain/.default=inkblue,
  ink plot/.style={ink v3 stroke},
  % Override sterile handout.sty figure styles whenever figure-ink is loaded
- figaxis/.style={ink arrow,draw=inkslate,line width=.45pt},
- figvec/.style={ink arrow,draw=inkblue,line width=.75pt},
- figvecsub/.style={ink arrow,draw=inkslate,line width=.55pt},
+ figaxis/.style={ink arrow,draw=inkslate,line width=.55pt},
+ figvec/.style={ink arrow,draw=inkblue,line width=.88pt},
+ figvecsub/.style={ink arrow,draw=inkslate,line width=.65pt},
  figguide/.style={ink guide,draw=inkslate},
- figbox/.style={ink v3 stroke,draw=black!85,fill=white,line width=0.48pt,inner sep=4.5pt,align=center},
- figpanel/.style={ink v3 stroke,draw=black!50,fill=none,line width=0.45pt},
+ figbox/.style={ink v3 stroke,draw=black!85,fill=white,line width=0.60pt,inner sep=4.5pt,align=center},
+ figpanel/.style={ink v3 stroke,draw=black!55,fill=none,line width=0.55pt},
  figdot/.style={draw=none,fill=none,inner sep=0pt,minimum size=4pt,path picture={\draw[ink line] plot[only marks,mark=inkdot,mark size=1.45pt] coordinates {(path picture bounding box.center)};}}
 }
 % Tactile V4 stroke router: ink arrow/figaxis/figvec already include ink v3 arrow; avoid double-decorating.

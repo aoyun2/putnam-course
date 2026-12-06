@@ -558,10 +558,10 @@ Draw one line: two half-planes, one of each color. Draw a second line crossing i
           % Shaded: inside exactly one of A, B.
           \LinesCell{\Ain}{\Bout}{(0,0) rectangle (4,3)}\LinesCell{\Aout}{\Bin}{(0,0) rectangle (4,3)}
         \fi
-        \InkStroke[black,line width=.6pt]{(-1,0) -- (5,3)}
-        \InkStroke[black,line width=.6pt]{(-1,6) -- (5,-3)}
+        \InkStroke[black,line width=.6pt]{(0,0.5) -- (4,2.5)}
+        \InkStroke[black,line width=.6pt]{(1,3) -- (3,0)}
         \ifnum\panel>1
-          \InkStroke[inkred,line width=.85pt]{(-1,0.7) -- (5,1.3)}
+          \InkStroke[inkred,line width=.85pt]{(0,0.8) -- (4,1.2)}
         \fi
       \end{scope}
       \InkStroke[inkslate,line width=0.55pt]{(0,0) rectangle (4,3)}
@@ -673,8 +673,15 @@ This is false for every $n$, so the step fails.
   Let $P(n)$ be the statement ``$Q_n \le 1/\sqrt{3n+1}$'', for $n \geq 1$. It implies the claim, since $1/\sqrt{3n+1} < 1/\sqrt{3n}$.
   \begin{steps}
     \ii Base case: $Q_1 = \tfrac12 = 1/\sqrt{4}$, so $P(1)$ holds with equality.
-    \ii Assume $Q_k \le 1/\sqrt{3k+1}$. Then $Q_{k+1} = Q_k \cdot \frac{2k+1}{2k+2} \le \frac{2k+1}{(2k+2)\sqrt{3k+1}}$.
-    \ii So it suffices to show $\frac{2k+1}{(2k+2)\sqrt{3k+1}} \le \frac{1}{\sqrt{3k+4}}$. Both sides are positive, so this is equivalent to the inequality between their squares, which after clearing denominators is $(2k+1)^2(3k+4) \le (2k+2)^2(3k+1)$.
+    \ii Assume $Q_k \le 1/\sqrt{3k+1}$. Then
+    \[
+      Q_{k+1} = Q_k \cdot \frac{2k+1}{2k+2} \le \frac{2k+1}{(2k+2)\sqrt{3k+1}}.
+    \]
+    \ii So it suffices to show
+    \[
+      \frac{2k+1}{(2k+2)\sqrt{3k+1}} \le \frac{1}{\sqrt{3k+4}}.
+    \]
+    Both sides are positive, so this is equivalent to the inequality between their squares, which after clearing denominators is $(2k+1)^2(3k+4) \le (2k+2)^2(3k+1)$.
     \ii Expanding gives $12k^3 + 28k^2 + 19k + 4 \le 12k^3 + 28k^2 + 20k + 4$, which holds because $k \ge 0$. This proves $P(k+1)$.
   \end{steps}
 \end{proof}
@@ -726,7 +733,11 @@ Get your hands dirty with $n = 3$: $f_1 = 3$, $g_1 = 6$, $f_2 = 27$, $g_2 = 720$
   Fix $n \geq 3$ in Steps 1--3; Step 4 needs all $n$ at once.
   \begin{steps}
     \ii \textbf{Two facts.} (a) $n \cdot n! < n^n$: the factors $1 \cdot 2 < n$ and $3, 4, \dots, n$ are each at most $n$, so $n! < n^{n-1}$. (b) If $t > 2n^2$, then $t! > n^t$: the $t - n^2$ factors $n^2 + 1, \dots, t$ of $t!$ each exceed $n^2$, so $t! > (n^2)^{t - n^2} = n^t \cdot n^{t - 2n^2} > n^t$.
-    \ii \textbf{Left inequality.} For $m = 1$: $n < n!$. For $m = 2$: $g_2 = (n!)! \geq (2n)! > (n+1)(n+2)\cdots(2n) > n^n = f_2$, since $n! \geq 2n$. For $m \geq 2$, $g_m \geq g_2 \geq (2n)! > 2n^2$. Assume $f_k < g_k$ for some $k \geq 2$. By fact (b) with $t = g_k$, $g_{k+1} = g_k! > n^{g_k} > n^{f_k} = f_{k+1}$. This is ordinary induction on $m$ starting at $m = 2$; the case $m = 1$ was checked separately.
+    \ii \textbf{Left inequality.} For $m = 1$, $n < n!$. For $m = 2$, since $n! \geq 2n$,
+    \[
+      g_2 = (n!)! \geq (2n)! > (n+1)(n+2)\cdots(2n) > n^n = f_2.
+    \]
+    For $m \geq 2$, $g_m \geq g_2 \geq (2n)! > 2n^2$. Assume $f_k < g_k$ for some $k \geq 2$. By fact (b) with $t = g_k$, $g_{k+1} = g_k! > n^{g_k} > n^{f_k} = f_{k+1}$. This is ordinary induction on $m$ starting at $m = 2$; the case $m = 1$ was checked separately.
     \ii \textbf{Right inequality, reduced to a stronger statement.} Let $G_m(n) = g_0(n) g_1(n) \cdots g_m(n)$. Since every factor is at least $3$, $g_m < G_m$, so it suffices to prove $G_m < f_{m+1}$. For $m = 1$: $G_1 = n \cdot n! < n^n = f_2$ by fact (a). The step will use the lemma of Step~4: $G_{k+1} < n^{G_k}$. Given the lemma and $G_k < f_{k+1}$, we get $G_{k+1} < n^{G_k} < n^{f_{k+1}} = f_{k+2}$.
     \ii \textbf{The lemma: $G_m(n) < n^{G_{m-1}(n)}$ for all $m \geq 1$ and all $n \geq 3$.} Induct on $m$; the statement for each $m$ is about every $n \geq 3$. For $m = 1$ it says $n \cdot n! < n^n$, fact (a). Assume it for $m = k$ and every $n \geq 3$. Since $g_{i+1}(n) = g_i(n!)$,
     \[ G_{k+1}(n) = n \cdot g_0(n!) g_1(n!) \cdots g_k(n!) = n \cdot G_k(n!) < n \cdot (n!)^{G_{k-1}(n!)}, \]
@@ -784,6 +795,7 @@ Get your hands dirty: for $N = 2, 3, 5, 10, 15$ the left side is about $1.414$, 
   The more general statement is easier to prove, because its inductive hypothesis is stronger. The number $3$ in the problem was the value of $m + 1$ at $m = 2$; seeing that is the crux move.
 \end{remark*}
 
+\Needspace{10\baselineskip}
 \subsubsection*{Edge cases and traps}
 
 \begin{example*}[A false proof that all horses have one color]\target{ex-horses}
@@ -846,7 +858,10 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
 \begin{prob}\target{prob-7}\textbf{Problem 7 (P\&B 7).}\ Show that there does not exist a strictly increasing function $f \colon \NN \to \NN$ satisfying $f(2) = 3$ and $f(mn) = f(m) f(n)$ for all $m, n \in \NN$.\end{prob}
 \begin{prob}\target{prob-8}\textbf{Problem 8 (P\&B 10; Hungary 1999).}\ Let $n > 1$ be an arbitrary real number and let $k$ be the number of positive prime numbers less than or equal to $n$. Select $k + 1$ positive integers such that none of them divides the product of all the others. Prove that there exists a number among the chosen $k + 1$ that is bigger than $n$.\end{prob}
 \begin{prob}\target{prob-9}\textbf{Problem 9 (Engel 8.2).}\ There are $n$ identical cars on a circular track. Among all of them, they have just enough gas for one car to complete a lap. Show that there is a car which can complete a lap by collecting gas from the other cars on its way around.\end{prob}
-\begin{prob}\target{prob-10}\textbf{Problem 10 (P\&B 16).}\ Let $n$ be a positive integer. Prove that $1 + \frac{1}{2^3} + \frac{1}{3^3} + \dots + \frac{1}{n^3} < \frac32$.\end{prob}
+\begin{prob}\target{prob-10}\textbf{Problem 10 (P\&B 16).}\ Let $n$ be a positive integer. Prove that
+\[
+  1 + \frac{1}{2^3} + \frac{1}{3^3} + \dots + \frac{1}{n^3} < \frac32.
+\]\end{prob}
 \begin{prob}\target{prob-11}\textbf{Problem 11 (P\&B 18).}\ Prove that for any $n \geq 1$, a $2^n \times 2^n$ checkerboard with a $1 \times 1$ corner square removed can be tiled by L-shaped pieces made of three unit squares.\end{prob}
 \begin{prob}\target{prob-12}\textbf{Problem 12 (P\&B 17; USAMO 2003).}\ Prove that for any positive integer $n$ there exists an $n$-digit number (a) divisible by $2^n$ and containing only the digits $2$ and $3$; (b) divisible by $5^n$ and containing only the digits $5, 6, 7, 8, 9$.\end{prob}
 \begin{prob}\target{prob-13}\textbf{Challenge 13 (P\&B 9; Austrian--Polish 1982).}\ Show that the interval $[0, 1]$ cannot be partitioned into two disjoint sets $A$ and $B$ such that $B = A + a$ for some real number $a$.\end{prob}
@@ -860,18 +875,30 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
 \begin{prob}\target{prob-X2}\textbf{X2 (P\&B 8; Canadian Mathematical Olympiad 2002).}\ Determine all functions $f \colon \NN \to \NN$ satisfying $x f(y) + y f(x) = (x + y) f(x^2 + y^2)$ for all positive integers $x$ and $y$.\end{prob}
 \begin{prob}\target{prob-X3}\textbf{X3 (Engel 8.13; Tournament of Towns).}\ The sequence $a_n$ is defined by $a_0 = 9$ and $a_{n+1} = 3a_n^4 + 4a_n^3$ for $n \geq 0$. Show that $a_{10}$ contains more than $1000$ nines in decimal notation.\end{prob}
 \begin{prob}\target{prob-X4}\textbf{X4 (P\&B 12).}\ Prove that $\abs{\sin nx} \leq n\abs{\sin x}$ for any real number $x$ and positive integer $n$.\end{prob}
-\begin{prob}\target{prob-X5}\textbf{X5 (P\&B 15).}\ Let $n \geq 6$ be an integer. Show that $\left(\frac n3\right)^n < n! < \left(\frac n2\right)^n$.\end{prob}
+\begin{prob}\target{prob-X5}\textbf{X5 (P\&B 15).}\ Let $n \geq 6$ be an integer. Show that
+\[
+  \left(\frac n3\right)^n < n! < \left(\frac n2\right)^n.
+\]\end{prob}
 \begin{prob}\target{prob-X6}\textbf{X6 (P\&B 20).}\ Let $x_1, \dots, x_n, y_1, \dots, y_m$ be positive integers, $n, m > 1$. Assume that $x_1 + \dots + x_n = y_1 + \dots + y_m < mn$. Prove that in the equality $x_1 + \dots + x_n = y_1 + \dots + y_m$ one can suppress some (but not all) terms in such a way that the equality is still satisfied.\end{prob}
 \begin{prob}\target{prob-X7}\textbf{X7 (P\&B 5).}\ The union of nine planar surfaces, each of area equal to $1$, has a total area equal to $5$. Prove that the overlap of some two of these surfaces has an area greater than or equal to $\frac19$.\end{prob}
-\begin{prob}\target{prob-X8}\textbf{X8 (P\&B 11; Engel 8.17).}\ Prove for all positive integers $n$ the identity $\frac{1}{n+1} + \frac{1}{n+2} + \dots + \frac{1}{2n} = 1 - \frac12 + \frac13 - \dots + \frac{1}{2n-1} - \frac{1}{2n}$.\end{prob}
+\begin{prob}\target{prob-X8}\textbf{X8 (P\&B 11; Engel 8.17).}\ Prove for all positive integers $n$ the identity
+\[
+  \frac{1}{n+1} + \frac{1}{n+2} + \dots + \frac{1}{2n} = 1 - \frac12 + \frac13 - \dots + \frac{1}{2n-1} - \frac{1}{2n}.
+\]\end{prob}
 \begin{prob}\target{prob-X9}\textbf{X9 (P\&B 13).}\ Prove that for any real numbers $x_1, x_2, \dots, x_n$, $n \geq 1$, \[ \abs{\sin x_1} + \abs{\sin x_2} + \dots + \abs{\sin x_n} + \abs{\cos(x_1 + x_2 + \dots + x_n)} \geq 1. \]\end{prob}
 \begin{prob}\target{prob-X10}\textbf{X10 (P\&B 21).}\ Prove that any function defined on the entire real axis can be written as the sum of two functions whose graphs admit centers of symmetry.\end{prob}
 \begin{prob}\target{prob-X11}\textbf{X11 (P\&B 22).}\ Prove that for any positive integer $n \geq 2$ there is a positive integer $m$ that can be written simultaneously as a sum of $2, 3, \dots, n$ squares of nonzero integers.\end{prob}
 \begin{prob}\target{prob-X12}\textbf{X12 (Engel 8.3).}\ Every road in Sikinia is one-way. Every pair of cities is connected by exactly one direct road. Show that there exists a city which can be reached from every other city either directly or via at most one other city.\end{prob}
-\begin{prob}\target{prob-X13}\textbf{X13 (Engel 8.4).}\ Show by induction that $f(n) = \sum_{k=0}^{n} \binom{n+k}{k} \frac{1}{2^k} = 2^n$.\end{prob}
+\begin{prob}\target{prob-X13}\textbf{X13 (Engel 8.4).}\ Show by induction that
+\[
+  f(n) = \sum_{k=0}^{n} \binom{n+k}{k} \frac{1}{2^k} = 2^n.
+\]\end{prob}
 \begin{prob}\target{prob-X14}\textbf{X14 (Engel 8.7).}\ We build an exponential tower $\sqrt2^{\sqrt2^{\cdot^{\cdot^{\cdot}}}}$ by defining $a_0 = 1$ and $a_{n+1} = \sqrt2^{\,a_n}$ for $n \geq 0$. Show that the sequence $a_n$ is monotonically increasing and bounded above by $2$.\end{prob}
 \begin{prob}\target{prob-X15}\textbf{X15 (Engel 8.9).}\ A map can be properly colored with two colors if and only if all of its vertices have even degree.\end{prob}
-\begin{prob}\target{prob-X16}\textbf{X16 (Engel 8.16).}\ Prove that $1 < \frac{1}{n+1} + \frac{1}{n+2} + \dots + \frac{1}{3n+1} < 2$.\end{prob}
+\begin{prob}\target{prob-X16}\textbf{X16 (Engel 8.16).}\ Prove that
+\[
+  1 < \frac{1}{n+1} + \frac{1}{n+2} + \dots + \frac{1}{3n+1} < 2.
+\]\end{prob}
 \begin{prob}\target{prob-X17}\textbf{X17 (Engel 8.18).}\ Prove that $(n+1)(n+2) \cdots 2n = 2^n \cdot 1 \cdot 3 \cdot 5 \cdots (2n-1)$ for all positive integers $n$.\end{prob}
 \begin{prob}\target{prob-X18}\textbf{X18 (Engel 8.21).}\ $2n + 1$ points on the unit circle on the same side of a diameter are given. Prove that $\abs{\overrightarrow{OP_1} + \dots + \overrightarrow{OP_{2n+1}}} \geq 1$.\end{prob}
 \begin{prob}\target{prob-X19}\textbf{X19 (Engel 8.23).}\ A graph with $n$ vertices, $k$ edges, and no tetrahedron satisfies $k \leq n^2/3$.\end{prob}
@@ -892,7 +919,7 @@ Try each problem before reading its hint. The graded problems have no printed hi
 
 \par\medskip\noindent\textbf{\hyperlink{prob-X3}{X3}} Factor $a_{n+1} + 1$ as a polynomial in $a_n$; it has $(a_n + 1)^2$ as a factor. Count the nines at the end.
 
-\par\medskip\noindent\textbf{\hyperlink{prob-X4}{X4}} Do $n = 2$ first: $\abs{\sin 2x} = 2\abs{\sin x}\abs{\cos x}$. Then expand $\sin(k+1)x$ with the addition formula.
+\par\medskip\noindent\textbf{\hyperlink{prob-X4}{X4}} Do $n = 2$ first: $\abs{\sin 2x} = 2\abs{\sin x}\abs{\cos x}$. Then expand $\sin(k+1)x = \sin kx\cos x + \cos kx\sin x$.
 
 \par\medskip\noindent\textbf{\hyperlink{prob-X5}{X5}} After using the hypothesis, both inequalities reduce to bounds on $\left(1 + \frac1n\right)^n$.
 

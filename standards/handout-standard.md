@@ -6,6 +6,15 @@ Every handout, review packet, problem set, quiz, test and solutions file of this
 
 **Origin.** This standard is adapted from the handout standard of Aaron's Berkeley handouts repository (`aoyun2/berkeley`, `standards/handout-standard.md`). When that standard changes, carry the change over here unless it concerns only a Berkeley course.
 
+## 0. Pedagogical Craft & Anti-Regression
+The strongest learning materials combine the best teaching habits from **Evan Chen** (*Infinitely Large Napkin*, *OTIS*, *EGMO*), **Brilliant.org**, **USACO Guide**, and **USAMO Guide**:
+
+- **Concrete before abstract (Evan Chen).** Introduce a small, transparent example *before* a formal definition or theorem so every hypothesis feels inevitable rather than arbitrary. Beside major theorems, state one crisp example showing what fails when a key hypothesis is dropped.
+- **Human discovery blueprints (Evan Chen).** Explain proofs in the order someone actually discovers them: natural first attempt $\to$ exact snag $\to$ unlocking move $\to$ fluent full-sentence steps. Write warm, connected mathematical prose—never choppy 4-word micro-sentences or empty label templates (`Want`/`Know`/`Key step`).
+- **Visual-first mental models & active micro-checks (Brilliant.org).** Let annotated V4-inked diagrams, side-by-side before/after state snapshots, and clean plots carry invariants directly alongside equations, verified for crisp legibility at both default zoom (96 DPI) and 240 DPI. Pair common misconception points with brief plug-back sanity checks so the reader verifies intuition actively.
+- **Decision maps & complete full-sentence solutions (USAMO Guide).** Include a compact **Method-Selection Decision Map** ("If you see $X$, reach for $Y$") in cumulative reviews. Every solution must open with the strategic choice (`\idea`), show every intermediate computation in complete sentences (`\begin{steps}`), and end with an explicit sanity/edge check—**never** compress worked solutions into 2–3 line telegraphic stubs.
+- **Anti-rigidity & anti-regression.** Optional framing boxes (`qbox`, `ideabox`, `trapbox`, `shortcuts`) exist purely to clarify; omit any box that adds no insight, and present information directly foremost whenever a question wrapper is unnecessary. **Never degrade prose or derivations merely to satisfy a linter**: fix `inline-computation` or page-break flags by rewriting smoothly at natural clause boundaries—never leave mid-sentence `\[...\]` fragments, orphan punctuation, stranded headings, or ugly centered caption widows.
+
 **Reference.** `standards/reference/math110-quiz-minpoly-geneig.pdf` is the model for page layout, figures, worked computations, Shortcuts and Traps. Do **not** copy its Want / Know / Key step labels; explain ideas as described under "Explaining where an idea comes from".
 
 ## 1. Scope
@@ -14,7 +23,7 @@ Every handout, review packet, problem set, quiz, test and solutions file of this
 - **Real problems first.** Worked examples and extra practice come from real competitions (Putnam, USAMO, IMO, IMO Shortlist, national olympiads, Tournament of Towns) and from the course books' problems, each with its source; invent problems only to fill a gap.
 
 ## 2. Organization
-- Each section opens with **"The question."**: a concrete task with a small example. Good: "Is $n(n+1)(n+2)(n+3)$ ever a perfect square? Try $n = 1, 2, 3$." Bad: "How does one show that a number is not a square?"
+- **Optional `"The question."` opener (`qbox`)**: Open a section with `"The question."` (`qbox`) *only* when a specific motivating task or concrete mathematical puzzle genuinely clarifies why the section's theorem or technique is needed. Never wrap checklists, reference tables, summaries, or strategy guides in artificial `"The question."` boxes — present the information directly foremost in the simplest, clearest way. Use `\revisit` only at the end of a section that actually opened with a `qbox`.
 - **Group results by the argument that proves them.** Explain and prove each central argument once. Results that follow from it come right after, each with a short explicit derivation and no repeated motivation.
 - **State useful criteria explicitly**, even when they are hidden inside a theorem. Example: for subspaces U, W of V, any two of dim U + dim W = dim V, U ∩ W = {0}, U + W = V imply the third.
 - **No forward references.** Never use a term, notation or result before the handout defines or proves it. A fact that needs later material goes in the later section. A cut-down handout must not point to a section that was cut. Earlier weeks may be used: name the fact and the week, and restate the part that is needed.

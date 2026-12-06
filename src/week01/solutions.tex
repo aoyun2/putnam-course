@@ -49,7 +49,7 @@ Solutions to the graded set are added after the set has been graded.
   \InkStroke[black,line width=0.55pt]{(0,1.6) -- (1.2589,0.9875)}
   \node[above right=0pt and 2pt] at (0.62,1.30) {\InkLabel{$b$}};
   \InkStroke[inkred!70,line width=0.55pt]{(0,0) -- (-1.131,-1.131)}
-  \node[above left=-1pt] at (-0.56,-0.56) {\InkLabel[inkred]{$a$}};
+  \node[below right=2pt] at (-0.58,-0.60) {\InkLabel[inkred]{$a$}};
   \draw[inkred] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(0,0)};
   \node[right=3pt] at (0,0) {\InkLabel[inkred]{$O$}};
   \draw[inkgreen] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(0,1.6)};
@@ -65,7 +65,7 @@ Solutions to the graded set are added after the set has been graded.
 \begin{steps}
   \ii A constant function $f = K$ works: both sides equal $(x+y)K$.
   \ii Let $f$ satisfy the equation and suppose $f$ is not constant. Then some $a, b$ have $f(a) < f(b)$. The differences $f(b) - f(a)$ over all such pairs are positive integers, so by well-ordering we can choose a pair with $f(b) - f(a)$ smallest.
-  \ii Let $c = a^2 + b^2$. The equation with $x = a$, $y = b$ gives $f(c) = \dfrac{a f(b) + b f(a)}{a+b}$, hence
+  \ii Let $c = a^2 + b^2$. The equation with $x = a$, $y = b$ gives $f(c) = \frac{a f(b) + b f(a)}{a+b}$, hence
   \[ f(c) - f(a) = \frac{a\,(f(b) - f(a))}{a+b} > 0, \qquad f(b) - f(c) = \frac{b\,(f(b) - f(a))}{a+b} > 0. \]
   \ii So $f(a) < f(c)$ and $0 < f(c) - f(a) < f(b) - f(a)$, which contradicts the choice of the pair. Hence $f$ is constant.
 \end{steps}
@@ -82,19 +82,30 @@ Solutions to the graded set are added after the set has been graded.
 \end{prob}
 
 \begin{prob}\target{sol-X4}\textbf{\xlink{week01}{prob-X4}{X4} (P\&B 12).}\ $\abs{\sin nx} \leq n \abs{\sin x}$ for every real $x$ and every integer $n \geq 1$.\par
-\idea{The addition formula writes $\sin(k+1)x$ in terms of $\sin kx$ and $\sin x$, and both cosines that appear have absolute value at most $1$.}
+\idea{Expanding $\sin(k+1)x = \sin kx\cos x + \cos kx\sin x$ writes $\sin(k+1)x$ in terms of $\sin kx$ and $\sin x$, and both cosines have absolute value at most $1$.}
 \begin{steps}
   \ii Fix $x$ and induct on $n$. For $n = 1$ both sides equal $\abs{\sin x}$.
-  \ii Assume $\abs{\sin kx} \leq k\abs{\sin x}$. By the addition formula, $\sin(k+1)x = \sin kx \cos x + \cos kx \sin x$.
+  \ii Assume $\abs{\sin kx} \leq k\abs{\sin x}$. Expanding $\sin(k+1)x$ gives $\sin(k+1)x = \sin kx \cos x + \cos kx \sin x$.
   \ii By the triangle inequality and $\abs{\cos x}, \abs{\cos kx} \leq 1$,
   \[ \abs{\sin(k+1)x} \leq \abs{\sin kx} + \abs{\sin x} \leq k\abs{\sin x} + \abs{\sin x} = (k+1)\abs{\sin x}. \]
 \end{steps}
 \end{prob}
 
-\begin{prob}\target{sol-X5}\textbf{\xlink{week01}{prob-X5}{X5} (P\&B 15).}\ $\left(\frac n3\right)^n < n! < \left(\frac n2\right)^n$ for every integer $n \geq 6$.\par
-\idea{The ratio of consecutive terms of $(n/c)^n$ is $\frac{n+1}{c}\left(1 + \frac1n\right)^n$, and the ratio of consecutive factorials is $n + 1$. So each step reduces to comparing $\left(1 + \frac1n\right)^n$ with $c$, and $2 \leq \left(1 + \frac1n\right)^n < 3$.}
+\begin{prob}\target{sol-X5}\textbf{\xlink{week01}{prob-X5}{X5} (P\&B 15).}\ For every integer $n \geq 6$,
+\[
+  \left(\frac n3\right)^n < n! < \left(\frac n2\right)^n.
+\]
+\idea{The ratio of consecutive terms of $(n/c)^n$ is $((n+1)/c)\,(1 + 1/n)^n$, and the ratio of consecutive factorials is $n + 1$. So each step reduces to comparing $(1 + 1/n)^n$ with $c$, using $2 \leq (1 + 1/n)^n < 3$.}
 \begin{steps}
-  \ii \textbf{The bounds $2 \leq (1 + \frac1n)^n < 3$ for $n \geq 1$.} By the binomial theorem, $(1+\frac1n)^n = \sum_{j=0}^{n} \binom nj n^{-j}$. The terms $j = 0, 1$ give $1 + 1 = 2$ and the rest are nonnegative, so the sum is at least $2$. For $j \geq 1$, $\binom nj n^{-j} = \frac{1}{j!}\cdot\frac{n(n-1)\cdots(n-j+1)}{n^j} \leq \frac{1}{j!} \leq \frac{1}{2^{j-1}}$, so the sum is at most $1 + \sum_{j \ge 1} 2^{1-j} = 3$, with strict inequality because the terms with $j > n$ are missing from the finite sum.
+  \ii \textbf{The bounds $2 \leq (1 + 1/n)^n < 3$ for $n \geq 1$.} By the binomial theorem,
+  \[
+    \left(1 + \frac1n\right)^n = \sum_{j=0}^{n} \binom nj n^{-j}.
+  \]
+  The terms $j = 0, 1$ give $1 + 1 = 2$ and the rest are nonnegative, so the sum is at least $2$. For every $j \geq 1$,
+  \[
+    \binom nj n^{-j} = \frac{1}{j!}\cdot\frac{n(n-1)\cdots(n-j+1)}{n^j} \leq \frac{1}{j!} \leq \frac{1}{2^{j-1}},
+  \]
+  so the sum is at most $1 + \sum_{j \ge 1} 2^{1-j} = 3$, with strict inequality because the terms with $j > n$ are missing from the finite sum.
   \ii \textbf{Lower bound, for all $n \geq 1$.} For $n = 1$: $\frac13 < 1$. If $(k/3)^k < k!$, then
   \[ \left(\tfrac{k+1}{3}\right)^{k+1} = \tfrac{k+1}{3}\left(\tfrac k3\right)^k \left(1 + \tfrac1k\right)^k < \tfrac{k+1}{3} \cdot k! \cdot 3 = (k+1)!. \]
   \ii \textbf{Upper bound, for $n \geq 6$.} For $n = 6$: $6! = 720 < 729 = 3^6$. If $k \geq 6$ and $k! < (k/2)^k$, then
@@ -117,28 +128,44 @@ Solutions to the graded set are added after the set has been graded.
 \end{prob}
 
 \begin{prob}\target{sol-X7}\textbf{\xlink{week01}{prob-X7}{X7} (P\&B 5).}\ Nine surfaces of area $1$ whose union has area $5$: some two overlap in area at least $\frac19$.\par
-\idea{Inclusion--exclusion stopped after two terms gives a lower bound for the area of a union: $\text{area}(\bigcup A_i) \geq \sum \text{area}(A_i) - \sum_{i<j} \text{area}(A_i \cap A_j)$. Here that forces the $36$ pairwise overlaps to add up to at least $4$, and $4/36 = 1/9$.}
+\idea{Inclusion--exclusion stopped after two terms gives a lower bound for the area of a union:
+\[
+  \operatorname{area}\Bigl(\bigcup A_i\Bigr) \geq \sum \operatorname{area}(A_i) - \sum_{i<j} \operatorname{area}(A_i \cap A_j).
+\]
+Here that forces the $36$ pairwise overlaps to add up to at least $4$, and $4/36 = 1/9$.}
 \begin{steps}
   \ii For a point $P$ of the plane let $k(P)$ be the number of the surfaces $A_1, \dots, A_9$ that contain $P$. If $k \geq 1$, then $k - \binom k2 \leq 1$, because $\binom k2 \geq k - 1$ (both sides equal $0$ at $k = 1$, and for $k \geq 2$, $\binom k2 = \frac{k(k-1)}{2} \geq k - 1$). If $k = 0$, then $k - \binom k2 = 0$.
-  \ii So at every point, $k(P) - \binom{k(P)}{2} \leq [P \in A_1 \cup \dots \cup A_9]$, where $[\,\cdot\,]$ is $1$ if the statement holds and $0$ otherwise. Integrating over the plane: $k(P)$ integrates to $\sum \text{area}(A_i) = 9$, $\binom{k(P)}{2}$ counts the pairs $i < j$ with $P \in A_i \cap A_j$ and integrates to $\sum_{i<j} \text{area}(A_i \cap A_j)$, and the right side integrates to $5$.
-  \ii Hence $9 - \sum_{i<j} \text{area}(A_i \cap A_j) \leq 5$, so the $\binom92 = 36$ overlaps have total area at least $4$. If each were less than $\frac19$, the total would be less than $\frac{36}{9} = 4$, a contradiction.
+  \ii So at every point, $k(P) - \binom{k(P)}{2} \leq [P \in A_1 \cup \dots \cup A_9]$, where $[\,\cdot\,]$ is $1$ if the statement holds and $0$ otherwise. Integrating over the plane: $k(P)$ integrates to $\sum \operatorname{area}(A_i) = 9$, $\binom{k(P)}{2}$ counts the pairs $i < j$ with $P \in A_i \cap A_j$ and integrates to $\sum_{i<j} \operatorname{area}(A_i \cap A_j)$, and the right side integrates to $5$.
+  \ii Hence $9 - \sum_{i<j} \operatorname{area}(A_i \cap A_j) \leq 5$, so the $\binom92 = 36$ overlaps have total area at least $4$. If each were less than $\frac19$, the total would be less than $\frac{36}{9} = 4$, a contradiction.
 \end{steps}
 \end{prob}
 
-\begin{prob}\target{sol-X8}\textbf{\xlink{week01}{prob-X8}{X8} (P\&B 11; Engel 8.17).}\ $\frac{1}{n+1} + \dots + \frac{1}{2n} = 1 - \frac12 + \dots - \frac{1}{2n}$.\par
+\begin{prob}\target{sol-X8}\textbf{\xlink{week01}{prob-X8}{X8} (P\&B 11; Engel 8.17).}\ For all $n \geq 1$,
+\[
+  \frac{1}{n+1} + \dots + \frac{1}{2n} = 1 - \frac12 + \dots - \frac{1}{2n}.
+\]
 \idea{Call the left side $g(n)$ and the right side $f(n)$. Both are equal at $n = 1$, so it is enough to show that they change by the same amount from $n$ to $n + 1$.}
 \begin{steps}
   \ii $n = 1$: $g(1) = \frac12$ and $f(1) = 1 - \frac12 = \frac12$.
-  \ii $f(n+1) - f(n) = \frac{1}{2n+1} - \frac{1}{2n+2}$: two new terms appear.
-  \ii $g(n+1) - g(n) = \frac{1}{2n+1} + \frac{1}{2n+2} - \frac{1}{n+1} = \frac{1}{2n+1} - \frac{1}{2n+2}$: the term $\frac{1}{n+1}$ leaves and two terms enter, and $\frac{1}{2n+2} - \frac{1}{n+1} = -\frac{1}{2n+2}$.
+  \ii Two new terms appear in $f$:
+  \[
+    f(n+1) - f(n) = \frac{1}{2n+1} - \frac{1}{2n+2}.
+  \]
+  \ii In $g$, the term $\frac{1}{n+1}$ leaves while two terms enter:
+  \[
+    g(n+1) - g(n) = \frac{1}{2n+1} + \frac{1}{2n+2} - \frac{1}{n+1} = \frac{1}{2n+1} - \frac{1}{2n+2}.
+  \]
   \ii So if $g(n) = f(n)$ then $g(n+1) = f(n+1)$, and the identity holds for all $n \geq 1$ by induction.
 \end{steps}
 \end{prob}
 
 \begin{prob}\target{sol-X9}\textbf{\xlink{week01}{prob-X9}{X9} (P\&B 13).}\ $\abs{\sin x_1} + \dots + \abs{\sin x_n} + \abs{\cos(x_1 + \dots + x_n)} \geq 1$.\par
-\idea{The left side can only decrease when the last variable is dropped: $\abs{\sin x_n} + \abs{\cos(S + x_n)} \geq \abs{\cos S}$, by the subtraction formula for cosine. Dropping variables one by one ends at $\abs{\cos 0} = 1$.}
+\idea{The left side can only decrease when the last variable is dropped: $\abs{\sin x_n} + \abs{\cos(S + x_n)} \geq \abs{\cos S}$, by expanding $\cos\bigl((S + x_n) - x_n\bigr)$. Dropping variables one by one ends at $\abs{\cos 0} = 1$.}
 \begin{steps}
-  \ii \textbf{Key inequality.} For all real $S, x$: $\abs{\cos S} = \abs{\cos(S + x)\cos x + \sin(S + x)\sin x} \leq \abs{\cos(S + x)} + \abs{\sin x}$, using $\abs{\cos x}, \abs{\sin(S+x)} \leq 1$.
+  \ii \textbf{Key inequality.} For all real $S, x$, using $\abs{\cos x}, \abs{\sin(S+x)} \leq 1$,
+  \[
+    \abs{\cos S} = \abs{\cos(S + x)\cos x + \sin(S + x)\sin x} \leq \abs{\cos(S + x)} + \abs{\sin x}.
+  \]
   \ii Let $L_n$ be the left side for $x_1, \dots, x_n$, and let $L_0 = \abs{\cos 0} = 1$. With $S = x_1 + \dots + x_{n-1}$ and $x = x_n$, Step~1 gives $L_n \geq L_{n-1}$ for $n \geq 1$.
   \ii By induction on $n$, $L_n \geq L_0 = 1$.
 \end{steps}
@@ -150,8 +177,15 @@ Solutions to the graded set are added after the set has been graded.
   \ii Let $\varphi(x) = f(x) + f(2 - x)$. Note $\varphi(2 - x) = \varphi(x)$.
   \ii Define $g$ on $[-1, 1]$ by $g(x) = 0$ for $-1 < x < 1$, $g(1) = f(1)$, $g(-1) = -f(1)$. For $x > 1$ define $g(x) = g(x - 2) + \varphi(x)$; this defines $g$ on $(1, 3]$ from $(-1, 1]$, then on $(3, 5]$, and so on, so by induction $g$ is defined on all of $(1, \infty)$. For $x < -1$ define $g(x) = -g(-x)$.
   \ii $g$ is odd: on $(-1, 1)$ it is $0$, at $\pm1$ it is $\pm f(1)$, and for $\abs{x} > 1$ oddness is the definition.
-  \ii $g(x) - g(x - 2) = \varphi(x)$ for every $x$. For $x > 1$ this is the definition. For $x = 1$: $g(1) - g(-1) = 2f(1) = \varphi(1)$. For $x < 1$: $2 - x > 1$, so by oddness and the definition at $2 - x$, $g(x) - g(x - 2) = -g(-x) + g(2 - x) = \varphi(2 - x) = \varphi(x)$.
-  \ii Let $h = f - g$. Then $h(2 - x) + h(x) = \varphi(x) - g(2 - x) - g(x) = \varphi(x) - \big(g(x) - g(x - 2)\big) = 0$, using $g(2 - x) = -g(x - 2)$. So $h$ is symmetric about $(1, 0)$, $g$ about $(0, 0)$, and $f = g + h$.
+  \ii $g(x) - g(x - 2) = \varphi(x)$ for every $x$. For $x > 1$ this is the definition. For $x = 1$, $g(1) - g(-1) = 2f(1) = \varphi(1)$. For $x < 1$, $2 - x > 1$, so by oddness and the definition at $2 - x$,
+  \[
+    g(x) - g(x - 2) = -g(-x) + g(2 - x) = \varphi(2 - x) = \varphi(x).
+  \]
+  \ii Let $h = f - g$. Using $g(2 - x) = -g(x - 2)$,
+  \[
+    h(2 - x) + h(x) = \varphi(x) - g(2 - x) - g(x) = \varphi(x) - \big(g(x) - g(x - 2)\big) = 0.
+  \]
+  So $h$ is symmetric about $(1, 0)$, $g$ about $(0, 0)$, and $f = g + h$.
 \end{steps}
 \end{prob}
 
@@ -181,7 +215,10 @@ Solutions to the graded set are added after the set has been graded.
   \ii $f(0) = 1$.
   \ii By Pascal's rule $\binom{n+1+k}{k} = \binom{n+k}{k} + \binom{n+k}{k-1}$ (with $\binom{n}{-1} = 0$),
   \[ f(n+1) = \sum_{k=0}^{n+1} \binom{n+k}{k} 2^{-k} + \sum_{k=1}^{n+1} \binom{n+k}{k-1} 2^{-k} = A + B. \]
-  \ii $A = f(n) + \binom{2n+1}{n+1} 2^{-(n+1)}$. In $B$ put $j = k - 1$: $B = \frac12 \sum_{j=0}^{n} \binom{n+1+j}{j} 2^{-j} = \frac12 \Big(f(n+1) - \binom{2n+2}{n+1} 2^{-(n+1)}\Big)$.
+  \ii $A = f(n) + \binom{2n+1}{n+1} 2^{-(n+1)}$. In $B$, setting $j = k - 1$ gives
+  \[
+    B = \frac12 \sum_{j=0}^{n} \binom{n+1+j}{j} 2^{-j} = \frac12 \Bigl(f(n+1) - \binom{2n+2}{n+1} 2^{-(n+1)}\Bigr).
+  \]
   \ii Since $\binom{2n+2}{n+1} = 2\binom{2n+1}{n+1}$, the two correction terms are $\binom{2n+1}{n+1}2^{-(n+1)}$ and $-\frac12 \cdot 2\binom{2n+1}{n+1} 2^{-(n+1)}$, and they cancel. So $f(n+1) = f(n) + \frac12 f(n+1)$, that is, $f(n+1) = 2f(n)$, and $f(n) = 2^n$ by induction.
 \end{steps}
 \end{prob}
@@ -206,14 +243,24 @@ Solutions to the graded set are added after the set has been graded.
 \end{steps}
 \end{prob}
 
-\begin{prob}\target{sol-X16}\textbf{\xlink{week01}{prob-X16}{X16} (Engel 8.16).}\ $1 < \frac{1}{n+1} + \dots + \frac{1}{3n+1} < 2$.\par
+\begin{prob}\target{sol-X16}\textbf{\xlink{week01}{prob-X16}{X16} (Engel 8.16).}\ For every positive integer $n$,
+\[
+  1 < \frac{1}{n+1} + \dots + \frac{1}{3n+1} < 2.
+\]
 \idea{The upper bound is a count: $2n + 1$ terms, none larger than $\frac{1}{n+1}$. For the lower bound, the sum increases with $n$: going to $n + 1$ removes $\frac{1}{n+1}$ and adds three terms whose sum is larger.}
 \begin{steps}
   \ii Let $S(n)$ be the sum. It has $2n + 1$ terms, the largest being $\frac{1}{n+1}$ and the others smaller, so $S(n) < \frac{2n+1}{n+1} < 2$.
   \ii $S(1) = \frac12 + \frac13 + \frac14 = \frac{13}{12} > 1$.
-  \ii $S(n+1) - S(n) = \frac{1}{3n+2} + \frac{1}{3n+3} + \frac{1}{3n+4} - \frac{1}{n+1}$. Since $(3n+2)(3n+4) = (3n+3)^2 - 1 < (3n+3)^2$,
-  \[ \frac{1}{3n+2} + \frac{1}{3n+4} = \frac{6n+6}{(3n+2)(3n+4)} > \frac{6n+6}{(3n+3)^2} = \frac{2}{3n+3}. \]
-  So $S(n+1) - S(n) > \frac{3}{3n+3} - \frac{1}{n+1} = 0$.
+  \ii Taking the difference gives
+  \[
+    S(n+1) - S(n) = \frac{1}{3n+2} + \frac{1}{3n+3} + \frac{1}{3n+4} - \frac{1}{n+1}.
+  \]
+  Since $(3n+2)(3n+4) = (3n+3)^2 - 1 < (3n+3)^2$,
+  \[
+    \frac{1}{3n+2} + \frac{1}{3n+4} = \frac{6n+6}{(3n+2)(3n+4)} > \frac{6n+6}{(3n+3)^2} = \frac{2}{3n+3},
+    \qquad\text{so}\qquad
+    S(n+1) - S(n) > \frac{3}{3n+3} - \frac{1}{n+1} = 0.
+  \]
   \ii By induction $S(n) \geq S(1) > 1$ for all $n \geq 1$.
 \end{steps}
 \end{prob}
@@ -222,7 +269,10 @@ Solutions to the graded set are added after the set has been graded.
 \idea{Both sides are multiplied by the same factor, $2(2n+1)$, when $n$ becomes $n + 1$.}
 \begin{steps}
   \ii $n = 1$: both sides are $2$.
-  \ii Left side: $(n+2)\cdots(2n+2) = \frac{(2n+1)(2n+2)}{n+1} \cdot (n+1)\cdots 2n = 2(2n+1) \cdot (n+1)\cdots 2n$.
+  \ii Left side:
+  \[
+    (n+2)\cdots(2n+2) = \frac{(2n+1)(2n+2)}{n+1} \cdot (n+1)\cdots 2n = 2(2n+1) \cdot (n+1)\cdots 2n.
+  \]
   \ii Right side: $2^{n+1} \cdot 1 \cdot 3 \cdots (2n+1) = 2(2n+1) \cdot 2^n \cdot 1 \cdot 3 \cdots (2n-1)$.
   \ii So equality for $n$ gives equality for $n + 1$.
 \end{steps}
@@ -240,13 +290,20 @@ Solutions to the graded set are added after the set has been graded.
 \end{prob}
 
 \begin{prob}\target{sol-X19}\textbf{\xlink{week01}{prob-X19}{X19} (Engel 8.23).}\ A graph on $n$ vertices with no four vertices joined pairwise has at most $n^2/3$ edges.\par
-\idea{As in \xlink{week01}{ex-mantel}{Mantel's theorem}, remove a small piece that carries few edges. If the graph has a triangle, remove it: every other vertex is joined to at most two of its vertices, since three would complete a tetrahedron. This removes at most $2n + 3$ edges when going from $n + 3$ vertices to $n$, and $\frac{n^2}{3} + 2n + 3 = \frac{(n+3)^2}{3}$. If there is no triangle, Mantel's argument works.}
+\idea{As in \xlink{week01}{ex-mantel}{Mantel's theorem}, remove a small piece that carries few edges. If the graph has a triangle, remove it: every other vertex is joined to at most two of its vertices, since three would complete a tetrahedron. This removes at most $2n + 3$ edges when going from $n + 3$ vertices to $n$, and $n^2/3 + 2n + 3 = (n+3)^2/3$. If there is no triangle, Mantel's argument works.}
 \begin{steps}
-  \ii \textbf{Triangle-free graphs on $N$ vertices have at most $N^2/3$ edges.} Induct separately over even and odd $N$, from $N$ to $N + 2$. $N = 1$: $0$ edges. $N = 2$: $1 \leq \frac43$. Given $N + 2$ vertices, remove the two ends $A, B$ of an edge (with no edges, there is nothing to prove). Each other vertex is joined to at most one of $A, B$, so at most $\frac{N^2}{3} + N + 1$ edges, and $\frac{(N+2)^2}{3} - \frac{N^2}{3} - N - 1 = \frac{N + 1}{3} > 0$.
+  \ii \textbf{Triangle-free graphs on $N$ vertices have at most $N^2/3$ edges.} Induct separately over even and odd $N$, from $N$ to $N + 2$. $N = 1$: $0$ edges. $N = 2$: $1 \leq \frac43$. Given $N + 2$ vertices, remove the two ends $A, B$ of an edge (with no edges, there is nothing to prove). Each other vertex is joined to at most one of $A, B$, so there are at most $N^2/3 + N + 1$ edges, and
+  \[
+    \frac{(N+2)^2}{3} - \frac{N^2}{3} - N - 1 = \frac{N + 1}{3} > 0.
+  \]
   \ii \textbf{The statement.} Induct separately over the three residues of $n$ mod $3$, from $n$ to $n + 3$. Bases: $n = 1, 2, 3$ allow at most $0, 1, 3$ edges, and $0 \leq \frac13$, $1 \leq \frac43$, $3 \leq 3$.
-  \ii Let $G$ have $n + 3$ vertices and no tetrahedron. If $G$ has no triangle, Step~1 gives at most $\frac{(n+3)^2}{3}$ edges.
-  \ii Otherwise remove the three vertices of a triangle $XYZ$. The rest has at most $\frac{n^2}{3}$ edges by the hypothesis. Each of the other $n$ vertices is joined to at most two of $X, Y, Z$, and $XYZ$ has $3$ edges, so $G$ has at most $\frac{n^2}{3} + 2n + 3 = \frac{(n+3)^2}{3}$ edges.
-  \ii The bound is exact when $3 \mid n$: split the vertices into three groups of $\frac n3$ and join every pair from different groups. That gives $3 \cdot \frac{n^2}{9} = \frac{n^2}{3}$ edges, and any four vertices include two in the same group.
+  \ii Let $G$ have $n + 3$ vertices and no tetrahedron. If $G$ has no triangle, Step~1 gives at most $(n+3)^2/3$ edges.
+  \ii Otherwise remove the three vertices of a triangle $XYZ$. The rest has at most $n^2/3$ edges by the hypothesis. Each of the other $n$ vertices is joined to at most two of $X, Y, Z$, and $XYZ$ has $3$ edges, so $G$ has at most
+  \[
+    \frac{n^2}{3} + 2n + 3 = \frac{(n+3)^2}{3}
+  \]
+  edges.
+  \ii The bound is exact when $3 \mid n$: split the vertices into three groups of $n/3$ and join every pair from different groups. That gives $3 \cdot (n^2/9) = n^2/3$ edges, and any four vertices include two in the same group.
 \end{steps}
 \end{prob}
 
@@ -275,9 +332,9 @@ Solutions to the graded set are added after the set has been graded.
 \begin{steps}
   \ii Let $R_n$ be the set of squares reachable in exactly $n$ moves and $O_n$ the set of $(x, y)$ with $\abs x \leq 2n$, $\abs y \leq 2n$, $\abs x + \abs y \leq 3n$ and $x + y \equiv n \pmod 2$. Since a move changes $x$ by at most $2$, $y$ by at most $2$, $\abs x + \abs y$ by at most $3$, and $x + y$ by an odd number, induction on $n$ gives $R_n \subseteq O_n$.
   \ii $R_0, R_1, R_2$ have $1$, $8$ and $33$ squares (the $8$ moves, and for $n = 2$ the set $O_2$ minus the four squares $(\pm2, \pm2)$, which a knight cannot reach in two moves). For $n = 3$, a direct check of the $76$ squares of $O_3$ (shown in the figure) gives $R_3 = O_3$.
-  \ii \textbf{$O_{n+1} \subseteq R_{n+1}$ when $O_n = R_n$, for $n \geq 3$.} $O_{n+1}$ and the set of moves are symmetric under the eight symmetries of the square, so take $(x, y) \in O_{n+1}$ with $x \geq y \geq 0$. Then $x \leq 2n + 2$ and $y \leq \frac{x + y}{2} \leq \frac{3n + 3}{2}$.
+  \ii \textbf{$O_{n+1} \subseteq R_{n+1}$ when $O_n = R_n$, for $n \geq 3$.} $O_{n+1}$ and the set of moves are symmetric under the eight symmetries of the square, so take $(x, y) \in O_{n+1}$ with $x \geq y \geq 0$. Then $x \leq 2n + 2$ and $y \leq (x + y)/2 \leq (3n + 3)/2$.
   \begin{itemize}
-    \ii If $x \geq 2$ and $y \geq 1$, use $(x - 2, y - 1)$: $0 \leq x - 2 \leq 2n$, $0 \leq y - 1 \leq \frac{3n+1}{2} \leq 2n$, and $(x - 2) + (y - 1) \leq 3n$.
+    \ii If $x \geq 2$ and $y \geq 1$, use $(x - 2, y - 1)$: $0 \leq x - 2 \leq 2n$, $0 \leq y - 1 \leq (3n+1)/2 \leq 2n$, and $(x - 2) + (y - 1) \leq 3n$.
     \ii If $y = 0$, use $(x - 2, -1)$: $\abs{x - 2} \leq 2n$ and $\abs{x - 2} + 1 \leq \max(2n + 1, 3) \leq 3n$.
     \ii Otherwise $x < 2$ and $y \geq 1$, so $(x, y) = (1, 1)$; use $(-1, 0)$.
   \end{itemize}
@@ -300,19 +357,27 @@ Solutions to the graded set are added after the set has been graded.
 \begin{prob}\target{sol-X23}\textbf{\xlink{week01}{prob-X23}{X23} (Engel 8.32; Tournament of Towns 1988).}\ Yes: the quadrant can be filled so that every row and every column contains every positive integer exactly once.\par
 \idea{Double the filled corner at each step. If the $2^k \times 2^k$ corner $A_k$ uses $1, \dots, 2^k$ once in each row and column, put $A_k$ and $B_k = A_k + 2^k$ in a $2 \times 2$ block pattern; each new row and column then uses $1, \dots, 2^{k+1}$ once. Each corner extends the previous one, so together they fill the quadrant.}
 \begin{steps}
-  \ii Let $A_0 = (1)$ and $A_{k+1} = \begin{pmatrix} B_k & A_k \\ A_k & B_k \end{pmatrix}$, where $B_k$ is $A_k$ with $2^k$ added to every entry. Index the quadrant so that the block $A_k$ in the lower left of $A_{k+1}$ sits at the corner square; then each $A_{k+1}$ contains $A_k$ at the corner, and the union of all $A_k$ fills the quadrant.
+  \ii Let $A_0 = (1)$ and define recursively
+  \[
+    A_{k+1} = \begin{pmatrix} B_k & A_k \\ A_k & B_k \end{pmatrix},
+  \]
+  where $B_k$ is $A_k$ with $2^k$ added to every entry. Index the quadrant so that the block $A_k$ in the lower left of $A_{k+1}$ sits at the corner square; then each $A_{k+1}$ contains $A_k$ at the corner, and the union of all $A_k$ fills the quadrant.
   \ii By induction each row and column of $A_k$ contains $1, \dots, 2^k$ once each: a row of $A_{k+1}$ is a row of $A_k$ followed by a row of $B_k$, which together contain $1, \dots, 2^k$ and $2^k + 1, \dots, 2^{k+1}$ once each, and columns are the same.
   \ii A row of the quadrant is the union of the corresponding rows of $A_k$ for $k$ large, so it contains each positive integer exactly once; the same holds for columns.
 \end{steps}
 \end{prob}
 
 \begin{prob}\target{sol-X24}\textbf{\xlink{week01}{prob-X24}{X24} (Engel 8.33).}\ The sum of $\frac{1}{xy}$ over $\gcd(x, y) = 1$, $x, y \leq n$, $x + y > n$ equals $1$.\par
-\idea{The sum for $n = 1, 2, 3$ is $1$. From $n$ to $n + 1$, the pairs with $x + y = n + 1$ leave and the pairs with a coordinate $n + 1$ enter, and $\frac{1}{x(n+1-x)} = \frac{1}{x(n+1)} + \frac{1}{(n+1-x)(n+1)}$ matches them exactly.}
+\idea{The sum for $n = 1, 2, 3$ is $1$. From $n$ to $n + 1$, the pairs with $x + y = n + 1$ leave and the pairs with a coordinate $n + 1$ enter, and the partial-fraction split matches them exactly.}
 \begin{steps}
   \ii $n = 1$: only $(1, 1)$, sum $1$.
   \ii Pairs counted for $n$ but not for $n + 1$: those with $x + y = n + 1$ and $\gcd(x, y) = 1$, that is, $(x, n + 1 - x)$ with $\gcd(x, n+1) = 1$.
   \ii Pairs counted for $n + 1$ but not for $n$: those with $x = n + 1$ or $y = n + 1$ (then $x + y > n + 1$ automatically), that is, $(n + 1, y)$ and $(x, n + 1)$ with $1 \leq x, y \leq n$ coprime to $n + 1$. The pair $(n+1, n+1)$ is excluded because $\gcd(n+1, n+1) > 1$.
-  \ii For each $x$ with $1 \leq x \leq n$ and $\gcd(x, n+1) = 1$, also $\gcd(n + 1 - x, n + 1) = 1$, and the leaving term $\frac{1}{x(n+1-x)}$ equals the sum of the entering terms $\frac{1}{x(n+1)} + \frac{1}{(n+1-x)(n+1)}$. As $x$ runs over these values, each entering term occurs once. So the sum does not change, and it equals $1$ for all $n$ by induction.
+  \ii For each $x$ with $1 \leq x \leq n$ and $\gcd(x, n+1) = 1$, also $\gcd(n + 1 - x, n + 1) = 1$, and the leaving term splits cleanly into the two entering terms:
+  \[
+    \frac{1}{x(n+1-x)} = \frac{1}{x(n+1)} + \frac{1}{(n+1-x)(n+1)}.
+  \]
+  As $x$ runs over these values, each entering term occurs once. So the sum does not change, and it equals $1$ for all $n$ by induction.
 \end{steps}
 \end{prob}
 

@@ -101,3 +101,9 @@ Required by the topic checklist (`standards/topic-checklist.md`, Week 1) and wor
 
 **Build note.** `templates/handout.sty` loads `inconsolata`, which is not installed in the build workspace and cannot be installed there (TeX Live too old for `tlmgr`). Week 1 sets no typewriter text, so the PDFs were built with an empty local stub of the package (outside the repository); `pdffonts` confirms no typewriter font in any of the three PDFs, so the output is the same as with the real package.
 
+
+## Standards, Typography & Zoomed-Out Figure Sync (2026-12-06)
+
+- Synced `templates/figure-ink.sty`, `templates/handout.sty` (single-line centered / multi-line justified `\figcap`, `\widowpenalty`/`\clubpenalty=10000`, `\qboxnum`/`\revisit`, `\hb@listbreak`), and `standards/handout-standard.md` (Section 0 pedagogical craft & anti-rigidity) from `aoyun2/berkeley`.
+- Fixed all 51 `check_handout.py` findings across `src/week01/notes.tex`, `src/week01/solutions.tex`, and `week01/{notes,solutions}.pdf` (exact box-clipped line endpoints on p11 line-coloring figure clearing 12 `label-on-line` hits; `\Needspace{10\baselineskip}` on `Edge cases and traps` clearing p15 `heading-at-bottom`; nudged `$a$` off the sphere radius in `solutions.pdf` p1; moved all long inline computations and matrix expressions into display math; replaced vague trig formula names with explicit identities).
+- Rebuilt `week01/{notes,pset,solutions}.pdf` via two-pass `pdflatex` (`overfull=0` on all three); `check_handout.py` and `scripts/check_ink.py` both report `0 findings`, verified visually at 96 DPI.
