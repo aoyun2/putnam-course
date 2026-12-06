@@ -25,7 +25,7 @@
 This is the first week, so nothing comes from an earlier week. The proofs below use only the following facts about integers and polynomials, which come from earlier courses.
 
 \begin{enumerate}[label=(T\arabic*),leftmargin=2.6em,itemsep=8pt]
-  \ii \target{T1}\tool{Division with remainder.} For integers $x$ and $d \geq 1$ there are unique integers $q$ and $r$ with $x = qd + r$ and $0 \leq r < d$.
+  \ii \target{T1}\tool{Division with remainder.} For integers $x$ and $d \geq 1$ there are unique integers $q$ and $r$ with $x = qd + r$ and $0 \leq r < d$. We write $d \mid x$ when $r = 0$ ($d$ divides $x$); two integers are \textbf{relatively prime} (\textbf{coprime}) when their greatest common divisor $\gcd(a,b)$ equals~$1$.
   \why{Take $q$ to be the largest integer with $qd \leq x$; then $r = x - qd$ satisfies $0 \leq r < d$, because $(q+1)d > x$.}
 
   \ii \target{T2}\tool{Well-ordering principle.} Every nonempty set of positive integers has a smallest element. (This is an axiom of the integers; it is equivalent to the induction principle of \Cref{sec:induction}.)
@@ -582,8 +582,8 @@ Draw one line: two half-planes, one of each color. Draw a second line crossing i
 \subsubsection*{Way 3: remove a piece, use the hypothesis, put the piece back}
 In a graph or a configuration, the natural direction is often from size $k+1$ down to size $k$: start with an arbitrary object of size $k+1$, remove a well-chosen piece, apply $P(k)$ to what is left, then count what the removed piece can add.
 
-\begin{definition*}[Graph, triangle]
-  A \textbf{graph} is a set of points (\textbf{vertices}) with some pairs joined by segments (\textbf{edges}). A \textbf{triangle} is three vertices joined pairwise.
+\begin{definition*}[Graph, degree, triangle]
+  A \textbf{graph} is a set of points (\textbf{vertices}) with some pairs joined by segments (\textbf{edges}). The \textbf{degree} of a vertex is the number of edges meeting it. A \textbf{triangle} is three vertices joined pairwise.
 \end{definition*}
 
 \begin{example*}[Engel 8.1; Mantel's theorem]\target{ex-mantel}
@@ -893,15 +893,15 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
 \[
   f(n) = \sum_{k=0}^{n} \binom{n+k}{k} \frac{1}{2^k} = 2^n.
 \]\end{prob}
-\begin{prob}\target{prob-X14}\textbf{X14 (Engel 8.7).}\ We build an exponential tower $\sqrt2^{\sqrt2^{\cdot^{\cdot^{\cdot}}}}$ by defining $a_0 = 1$ and $a_{n+1} = \sqrt2^{\,a_n}$ for $n \geq 0$. Show that the sequence $a_n$ is monotonically increasing and bounded above by $2$.\end{prob}
-\begin{prob}\target{prob-X15}\textbf{X15 (Engel 8.9).}\ A map can be properly colored with two colors if and only if all of its vertices have even degree.\end{prob}
+\begin{prob}\target{prob-X14}\textbf{X14 (Engel 8.7).}\ We build an exponential tower $\sqrt2^{\sqrt2^{\cdot^{\cdot^{\cdot}}}}$ by defining $a_0 = 1$ and $a_{n+1} = \sqrt2^{\,a_n}$ for $n \geq 0$. Show that the sequence $a_n$ is monotonically increasing ($a_0 < a_1 < a_2 < \dots$) and bounded above by $2$.\end{prob}
+\begin{prob}\target{prob-X15}\textbf{X15 (Engel 8.9).}\ A map can be properly colored with two colors (no two regions sharing an edge receive the same color) if and only if all of its vertices have even degree.\end{prob}
 \begin{prob}\target{prob-X16}\textbf{X16 (Engel 8.16).}\ Prove that
 \[
   1 < \frac{1}{n+1} + \frac{1}{n+2} + \dots + \frac{1}{3n+1} < 2.
 \]\end{prob}
 \begin{prob}\target{prob-X17}\textbf{X17 (Engel 8.18).}\ Prove that $(n+1)(n+2) \cdots 2n = 2^n \cdot 1 \cdot 3 \cdot 5 \cdots (2n-1)$ for all positive integers $n$.\end{prob}
 \begin{prob}\target{prob-X18}\textbf{X18 (Engel 8.21).}\ $2n + 1$ points on the unit circle on the same side of a diameter are given. Prove that $\abs{\overrightarrow{OP_1} + \dots + \overrightarrow{OP_{2n+1}}} \geq 1$.\end{prob}
-\begin{prob}\target{prob-X19}\textbf{X19 (Engel 8.23).}\ A graph with $n$ vertices, $k$ edges, and no tetrahedron satisfies $k \leq n^2/3$.\end{prob}
+\begin{prob}\target{prob-X19}\textbf{X19 (Engel 8.23).}\ A graph with $n$ vertices, $k$ edges, and no tetrahedron (four vertices joined pairwise) satisfies $k \leq n^2/3$.\end{prob}
 \begin{prob}\target{prob-X20}\textbf{X20 (Engel 8.26).}\ In an $m \times n$ matrix of real numbers, we mark at least $p$ of the largest numbers ($p \leq m$) in every column, and at least $q$ of the largest numbers ($q \leq n$) in every row. Prove that at least $pq$ numbers are marked twice.\end{prob}
 \begin{prob}\target{prob-X21}\textbf{X21 (Engel 8.28).}\ Let $n = 2^k$. Prove that we can select $n$ integers from any $2n - 1$ integers such that their sum is divisible by $n$.\end{prob}
 \begin{prob}\target{prob-X22}\textbf{X22 (Engel 8.30).}\ A knight is located at the (black) origin of an infinite chessboard. How many squares can it reach after exactly $n$ moves?\end{prob}
