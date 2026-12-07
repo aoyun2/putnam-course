@@ -60,7 +60,7 @@ Solutions to the graded set are added after the set has been graded.
 \figcap{The sphere $S$ of radius $a$ about a red point $O$, a green point $P$ on it, and the circle $C$ of points of $S$ at distance $b$ from $P$. Drawn to scale with $b = \tfrac78 a$; then $C$ has radius about $0.79a$.}
 \end{fig}
 
-\begin{prob}\target{sol-X2}\textbf{\xlink{week01}{prob-X2}{X2} (P\&B 8; Canadian MO 2002).}\ The functions $f \colon \NN \to \NN$ with $x f(y) + y f(x) = (x+y) f(x^2+y^2)$ for all $x, y \in \NN$ are exactly the constant functions.\par
+\begin{prob}\target{sol-X2}\textbf{\xlink{week01}{prob-X2}{X2} (P\&B 8; Canadian MO 2002).}\ The functions $f \colon \NN \to \NN$ (where $\NN = \{1, 2, 3, \dots\}$) with $x f(y) + y f(x) = (x+y) f(x^2+y^2)$ for all $x, y \in \NN$ are exactly the constant functions.\par
 \idea{The equation says $f(x^2+y^2)$ is a weighted average of $f(x)$ and $f(y)$ with positive weights, so it lies strictly between them when they differ. That shrinks a positive integer gap, which is impossible forever.}
 \begin{steps}
   \ii A constant function $f = K$ works: both sides equal $(x+y)K$.
@@ -128,7 +128,7 @@ Solutions to the graded set are added after the set has been graded.
 \end{prob}
 
 \begin{prob}\target{sol-X7}\textbf{\xlink{week01}{prob-X7}{X7} (P\&B 5).}\ Nine surfaces of area $1$ whose union has area $5$: some two overlap in area at least $\frac19$.\par
-\idea{Inclusion--exclusion stopped after two terms gives a lower bound for the area of a union:
+\idea{Adding the individual areas of $A_1, \dots, A_9$ counts every point belonging to $k \geq 1$ sets $k$ times instead of once, and subtracting all pairwise overlaps overcorrects by $\binom{k}{2} \geq k - 1$:
 \[
   \operatorname{area}\Bigl(\bigcup A_i\Bigr) \geq \sum \operatorname{area}(A_i) - \sum_{i<j} \operatorname{area}(A_i \cap A_j).
 \]
@@ -278,7 +278,7 @@ Here that forces the $36$ pairwise overlaps to add up to at least $4$, and $4/36
 \end{steps}
 \end{prob}
 
-\begin{prob}\target{sol-X18}\textbf{\xlink{week01}{prob-X18}{X18} (Engel 8.21).}\ $2n + 1$ unit vectors in an open half-plane have a sum of length at least $1$.\par
+\begin{prob}\target{sol-X18}\textbf{\xlink{week01}{prob-X18}{X18} (Engel 8.21).}\ Given $2n + 1$ points $P_1, \dots, P_{2n+1}$ on the unit circle centered at $O$, all lying in an open half-plane bounded by a diameter (strictly on one side of that diameter), the sum $\overrightarrow{OP_1} + \dots + \overrightarrow{OP_{2n+1}}$ has length at least $1$.\par
 \idea{Add the points two at a time, always the two outermost. Their sum points along the bisector of the angle they span, and every other vector lies inside that angle, which is less than $180^\circ$. So the new pair makes an acute angle with the old sum and cannot shorten it.}
 \begin{steps}
   \ii For $n = 0$ the sum is one unit vector.
@@ -307,13 +307,13 @@ Here that forces the $36$ pairwise overlaps to add up to at least $4$, and $4/36
 \end{steps}
 \end{prob}
 
-\begin{prob}\target{sol-X20}\textbf{\xlink{week01}{prob-X20}{X20} (Engel 8.26).}\ If in every column at least $p$ of the largest entries are marked and in every row at least $q$ of the largest, then at least $pq$ entries are marked twice. We assume the entries are distinct, so ``the largest entries'' of a row or column is well defined.\par
+\begin{prob}\target{sol-X20}\textbf{\xlink{week01}{prob-X20}{X20} (Engel 8.26).}\ In an $m \times n$ matrix with distinct entries, if in every column at least $p$ of the largest entries ($0 \le p \le m$) are marked and in every row at least $q$ of the largest ($0 \le q \le n$), then at least $pq$ entries are marked twice.\par
 \idea{Take the largest entry $M$ that is marked only once, say marked in its column but not in its row. Every entry of its row marked for the row is larger than $M$, so it is marked twice. Delete that row: the smaller matrix still satisfies the hypothesis with $p - 1$ in place of $p$, so it has $(p - 1)q$ doubly marked entries, and the deleted row contributes $q$ more.}
 \begin{steps}
-  \ii Induct on $m + n$, for all $p, q$ at once. If $p = 0$ or $q = 0$ there is nothing to prove.
-  \ii If every marked entry is marked twice, then the $n$ columns contain at least $np \geq pq$ doubly marked entries.
+  \ii Induct on $m + n$ (with $m, n \geq 1$), for all $0 \leq p \leq m$ and $0 \leq q \leq n$ at once. If $p = 0$ or $q = 0$, there is nothing to prove. If $m = 1$, then $p = 1$ (since $p \neq 0$) and every column's sole entry is marked for its column, so every row-marked entry (at least $q = pq$) is marked twice; the case $n = 1$ is symmetric.
+  \ii Assume now $m, n \geq 2$ and $p, q \geq 1$. If every marked entry is marked twice, then the $n$ columns contain at least $np \geq pq$ doubly marked entries.
   \ii Otherwise let $M$ be the largest entry that is marked exactly once. Suppose $M$ is marked as one of the largest in its column but not in its row (the other case is the same with rows and columns exchanged). The row of $M$ has at least $q$ marked entries, they are the largest entries of that row, and $M$ is not among them, so each is larger than $M$; being larger than $M$, none is marked exactly once, so each is marked twice.
-  \ii Delete the row of $M$. In each column, the marked entries that remain are still the largest of what remains, and at least $p - 1$ remain. Each row is unchanged. By the hypothesis applied to the $(m - 1) \times n$ matrix with $p - 1$ and $q$, at least $(p-1)q$ entries in it are marked twice.
+  \ii Delete the row of $M$. Since $m \geq 2$, this leaves an $(m - 1) \times n$ matrix with $m - 1 \geq 1$. In each column, the marked entries that remain are still the largest of what remains, and at least $p - 1 \geq 0$ remain. Each row is unchanged. By the hypothesis applied to the $(m - 1) \times n$ matrix with $p - 1$ and $q$, at least $(p-1)q$ entries in it are marked twice.
   \ii Adding the $q$ doubly marked entries of the deleted row gives at least $(p - 1)q + q = pq$.
 \end{steps}
 \end{prob}
@@ -373,7 +373,7 @@ Here that forces the $36$ pairwise overlaps to add up to at least $4$, and $4/36
   \ii $n = 1$: only $(1, 1)$, sum $1$.
   \ii Pairs counted for $n$ but not for $n + 1$: those with $x + y = n + 1$ and $\gcd(x, y) = 1$, that is, $(x, n + 1 - x)$ with $\gcd(x, n+1) = 1$.
   \ii Pairs counted for $n + 1$ but not for $n$: those with $x = n + 1$ or $y = n + 1$ (then $x + y > n + 1$ automatically), that is, $(n + 1, y)$ and $(x, n + 1)$ with $1 \leq x, y \leq n$ coprime to $n + 1$. The pair $(n+1, n+1)$ is excluded because $\gcd(n+1, n+1) > 1$.
-  \ii For each $x$ with $1 \leq x \leq n$ and $\gcd(x, n+1) = 1$, also $\gcd(n + 1 - x, n + 1) = 1$, and the leaving term splits cleanly into the two entering terms:
+  \ii For each $x$ with $1 \leq x \leq n$ and $\gcd(x, n+1) = 1$, also $\gcd(n + 1 - x, n + 1) = 1$, and the leaving term splits into the two entering terms:
   \[
     \frac{1}{x(n+1-x)} = \frac{1}{x(n+1)} + \frac{1}{(n+1-x)(n+1)}.
   \]

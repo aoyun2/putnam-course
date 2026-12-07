@@ -748,6 +748,201 @@ def check_colon_tics(path):
     return found
 
 
+def _extract_braced_args(text, cmd):
+    """Yield (start_pos, inner_text) for \\cmd{...} handling nested braces."""
+    pat = re.compile(r"\\" + re.escape(cmd) + r"\s*\{")
+    for m in pat.finditer(text):
+        i = m.end()
+        depth = 1
+        while i < len(text) and depth > 0:
+            ch = text[i]
+            if ch == "\\" and i + 1 < len(text):
+                i += 2
+                continue
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+            i += 1
+        if depth == 0:
+            yield m.start(), text[m.end() : i - 1]
+
+
+def _visible_caption_text(raw):
+    s = raw
+    for _ in range(3):
+        s = re.sub(r"\\(?:xlink)\{[^{}]*\}\{[^{}]*\}\{[^{}]*\}\{([^{}]*)\}", r"\1", s)
+        s = re.sub(r"\\(?:ilink|xweek|href|hyperlink)\{[^{}]*\}(?:\{[^{}]*\})?\{([^{}]*)\}", r"\1", s)
+        s = re.sub(r"\\hyperref\[[^\]]*\]\{([^{}]*)\}", r"\1", s)
+        s = re.sub(r"\\(?:textbf|emph|cd|vocab|texttt|mathrm)\{([^{}]*)\}", r"\1", s)
+    return " ".join(s.split())
+
+
+EXTERNAL_TERMS = [
+    ("level set", re.compile(r"\blevel\s+sets?\b", re.I)),
+    ("level line", re.compile(r"\blevel\s+lines?\b", re.I)),
+    ("involution", re.compile(r"\binvolutions?\b", re.I)),
+    ("hyperbola", re.compile(r"\bhyperbolas?\b", re.I)),
+    ("parabola", re.compile(r"\bparabolas?\b", re.I)),
+    ("asymptote", re.compile(r"\basymptotes?\b", re.I)),
+    ("linear predictor", re.compile(r"\blinear\s+predictors?\b", re.I)),
+    ("Frobenius norm", re.compile(r"\bFrobenius\s+norm\b", re.I)),
+    ("C3 linearization", re.compile(r"\bC3\s+linearization\b", re.I)),
+    ("Rayleigh", re.compile(r"\bRayleigh\b", re.I)),
+    ("Intermediate Value Theorem", re.compile(r"\bIntermediate\s+Value\s+Theorem\b", re.I)),
+    ("Extreme Value Theorem", re.compile(r"\bExtreme\s+Value\s+Theorem\b", re.I)),
+    ("Mean Value Theorem", re.compile(r"\bMean\s+Value\s+Theorem\b", re.I)),
+    ("Rolle's theorem", re.compile(r"\bRolle(?:'s)?\s+theorem\b", re.I)),
+    ("Cauchy sequence", re.compile(r"\bCauchy\s+sequences?\b", re.I)),
+    ("uniformly continuous", re.compile(r"\buniform(?:ly)?\s+continu(?:ous|ity)\b", re.I)),
+    ("Bolzano-Weierstrass", re.compile(r"\bBolzano\b|\bWeierstrass\b", re.I)),
+    ("Gramian", re.compile(r"\bGramians?\b", re.I)),
+    ("Hermitian", re.compile(r"\bHermitian\b", re.I)),
+    ("Hilbert space", re.compile(r"\bHilbert\s+spaces?\b", re.I)),
+    ("Banach space", re.compile(r"\bBanach\s+spaces?\b", re.I)),
+    ("homeomorphism", re.compile(r"\bhomeomorphi(?:c|sms?)\b", re.I)),
+    ("diffeomorphism", re.compile(r"\bdiffeomorphi(?:c|sms?)\b", re.I)),
+    ("Sylvester", re.compile(r"\bSylvester\b", re.I)),
+    ("Cholesky", re.compile(r"\bCholesky\b", re.I)),
+    ("Courant-Fischer", re.compile(r"\bCourant\b", re.I)),
+    ("Weyl", re.compile(r"\bWeyl\b", re.I)),
+    ("Bezout", re.compile(r"\bB(?:e|é)zout\b", re.I)),
+    ("Chinese Remainder Theorem", re.compile(r"\bChinese\s+Remainder\b", re.I)),
+    ("Euler's totient", re.compile(r"\bEuler(?:'s)?\s+totient\b", re.I)),
+    ("Fermat's little theorem", re.compile(r"\bFermat(?:'s)?\s+little\b", re.I)),
+    ("Dirichlet", re.compile(r"\bDirichlet\b", re.I)),
+    ("Mantel's theorem", re.compile(r"\bMantel\b", re.I)),
+    ("Turan's theorem", re.compile(r"\bTur(?:a|á)n\b", re.I)),
+    ("bipartite", re.compile(r"\bbipartite\b", re.I)),
+    ("Gibbs phenomenon", re.compile(r"\bGibbs\b", re.I)),
+    ("hypergeometric", re.compile(r"\bhypergeometric\b", re.I)),
+    ("Lipschitz", re.compile(r"\bLipschitz\b", re.I)),
+    ("Picard", re.compile(r"\bPicard\b", re.I)),
+    ("Wronskian", re.compile(r"\bWronskian\b", re.I)),
+    ("blocked randomization", re.compile(r"\bblocked\s+randomization\b", re.I)),
+    ("breadth-first search", re.compile(r"\bbreadth-first\s+search\b", re.I)),
+    ("piecewise smooth", re.compile(r"\bpiecewise\s+smooth\b", re.I)),
+    ("causal consistency", re.compile(r"\bcausal\s+consistency\b", re.I)),
+    ("falsy/truthy", re.compile(r"\b(?:falsy|truthy)\b", re.I)),
+]
+
+
+def check_notation_and_captions(path):
+    """Flag noncanonical Math 110 notation, bloated captions, caption-only jargon, undefined external terms, orphan qboxes, and draft leaks."""
+    raw = open(path, encoding="utf-8").read()
+    no_comments = re.sub(r"(?<!\\)%.*", lambda m: " " * len(m.group()), raw)
+    lines = no_comments.splitlines()
+    found = []
+    norm = os.path.abspath(path).replace("\\", "/").lower()
+
+    # 1. Canonical Math 110 notation (\nul and \range instead of \ker and \im, unless \im is imaginary part).
+    if "/math110/" in norm:
+        has_im_imag = bool(re.search(r"\\DeclareMathOperator\*?\{\\im\}\{Im\}", no_comments))
+        for i, ln in enumerate(lines, 1):
+            if re.search(r"\\ker\b", ln):
+                found.append((i, "noncanonical-notation: use \\nul instead of \\ker in Math 110", ln.strip()[:80]))
+            if not has_im_imag and re.search(r"\\im\b", ln):
+                found.append((i, "noncanonical-notation: use \\range instead of \\im in Math 110", ln.strip()[:80]))
+
+    # 2. Tight captions (<=220 visible chars and <=2 sentences), short panel sub-labels, and AI prose patterns.
+    captions = list(_extract_braced_args(no_comments, "figcap"))
+    cap_spans = []
+    cap_part_rx = re.compile(r",\s*(?:giving|yielding|forcing|leaving|confirming|ensuring|preserving)\b")
+    cap_filler_rx = re.compile(
+        r"\b(?:with concrete(?:\s+[\w$\\{}]+)*\s+examples?|coinciding visually|shown visually|for visual clarity)\b",
+        re.I,
+    )
+    for pos, body in captions:
+        ln = no_comments.count("\n", 0, pos) + 1
+        vis = _visible_caption_text(body)
+        vis_abbr = re.sub(r"\b(Prop|Thm|Def|Ex|Ch|Fig|Sec|vs)\.~?", r"\1 ", vis)
+        vis_abbr = vis_abbr.replace("i.e.", "ie").replace("e.g.", "eg")
+        sents = [s for s in re.split(r"(?<=[.?!])\s+", vis_abbr) if s.strip()]
+        if len(vis) > 220 or len(sents) > 2:
+            found.append((ln, f"caption-too-long ({len(vis)}ch, {len(sents)}s)", vis[:80]))
+        if cap_part_rx.search(body):
+            found.append((ln, "ai-prose-pattern: trailing participial in caption", vis[:80]))
+        if cap_filler_rx.search(body):
+            found.append((ln, "ai-prose-pattern: filler phrase in caption", vis[:80]))
+        cap_spans.append((ln, vis))
+
+    # Cramped (a)-(d) panel sub-labels inside tikzpicture (multi-line \\ or >55 visible chars) & legend swatch lines.
+    swatch_rx = re.compile(
+        r"\\InkStroke(?:\[[^\]]*\])?\{\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)\s*--\s*\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)\}"
+        r"\s*\n\s*\\node\[[^\]]*\banchor\s*=\s*west\b[^\]]*\]\s*at\s*\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)",
+        re.M,
+    )
+    for tm in re.finditer(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", no_comments, re.S):
+        tbody = tm.group(0)
+        for nm in re.finditer(r"\\node(?:\s*\[[^\]]*\])?(?:\s*\([^)]*\))?(?:\s*at\s*\([^)]*\))?\s*\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\s*;", tbody, re.S):
+            nbody = nm.group(1).strip()
+            vis_n = _visible_caption_text(re.sub(r"\\InkLabel(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}", r"\1", nbody))
+            if re.match(r"^\([a-d]\)\s+", vis_n):
+                clean_math = re.sub(r"\\begin\{[bpvBV]?(?:small)?matrix\}.*?\\end\{[bpvBV]?(?:small)?matrix\}", "", nbody, flags=re.S)
+                if r"\\" in clean_math or len(vis_n) > 55:
+                    nln = no_comments.count("\n", 0, tm.start() + nm.start()) + 1
+                    found.append((nln, f"cramped-panel-label ({len(vis_n)}ch)", vis_n[:80]))
+        for sm in swatch_rx.finditer(tbody):
+            x1, y1, x2, y2, nx, ny = (float(g) for g in sm.groups())
+            if abs(y1 - y2) < 1e-6 and 0.12 <= abs(x2 - x1) <= 0.70 and abs(ny - y1) <= 0.08 and 0 <= nx - max(x1, x2) <= 0.35:
+                sln = no_comments.count("\n", 0, tm.start() + sm.start()) + 1
+                found.append((sln, "redundant-legend-swatch: use colored \\InkLabel beside curves instead", sm.group(0).splitlines()[0][:80]))
+
+    # Strip tikzpictures and captions from prose when checking whether a term is defined outside captions.
+    prose = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", lambda m: "\n" * m.group().count("\n"), no_comments, flags=re.S)
+    prose_nocap = re.sub(r"\\figcap\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", prose, flags=re.S)
+    prose_lines = prose_nocap.splitlines()
+
+    # 3. AI prose patterns in running text: gerund-opener chains & filler adverbs.
+    nocode_prose = re.sub(r"\\begin\{(py|rcode|sql|plain|lstlisting|gleam)\}.*?\\end\{\1\}",
+                          lambda m: "\n" * m.group().count("\n"), prose, flags=re.S)
+    gerund_chain_rx = re.compile(
+        r"(?:^|[.!?]\s+|\\figcap\{|\\ii\s+)"
+        r"(?:Writing|Setting|Taking|Noting|Applying|Comparing|Multiplying|Dividing|Substituting|"
+        r"Expanding|Factoring|Adding|Subtracting|Shifting|Scaling|Combining|Solving|Evaluating|Choosing)"
+        r"\b[^.\n]{1,180},\s*(?:so|giving|yielding|leaving|forcing)\b"
+    )
+    filler_adv_rx = re.compile(r"\bcleanly\b|\bimmediately\s+(?:yields|gives)\b", re.I)
+    for m in gerund_chain_rx.finditer(nocode_prose):
+        ln = nocode_prose.count("\n", 0, m.start()) + 1
+        found.append((ln, "ai-prose-pattern: gerund-chain sentence", m.group(0).strip()[:80]))
+    for i, ln in enumerate(nocode_prose.splitlines(), 1):
+        fm = filler_adv_rx.search(ln)
+        if fm:
+            found.append((i, f"ai-prose-pattern: '{fm.group(0)}'", ln.strip()[:80]))
+
+    # 3. Orphan qboxes (every qbox must resolve via \qlink inside the same section/subsection).
+    for qm in re.finditer(r"\\begin\{qbox\}.*?\\end\{qbox\}", no_comments, re.S):
+        qln = no_comments.count("\n", 0, qm.start()) + 1
+        tail = no_comments[qm.end():]
+        nxt = re.search(r"\\(?:sub)?section\*?\{", tail)
+        scope = tail[:nxt.start()] if nxt else tail
+        if not re.search(r"\\qlink\{", scope):
+            qhead = re.sub(r"\s+", " ", qm.group(0)).strip()[:80]
+            found.append((qln, "orphan-qbox: every qbox must resolve via \\qlink in the same subsection", qhead))
+
+    # 4. Scratch-pad / repository-meta / answer-key leaks outside code blocks.
+    nocode = re.sub(r"\\begin\{(py|rcode|sql|plain|lstlisting|gleam)\}.*?\\end\{\1\}",
+                    lambda m: "\n" * m.group().count("\n"), prose, flags=re.S)
+    leak_rx = re.compile(r"\?\s*Wait:|included in the repository|past-due review material|\(true\)\.")
+    for i, ln in enumerate(nocode.splitlines(), 1):
+        if leak_rx.search(ln):
+            found.append((i, "draft-or-repo-leak", ln.strip()[:80]))
+
+    def_clues = re.compile(r"=|\\int|\\sum|\\le|\\ge|\\to|\bmeans\b|\bis (?:the|a|an)\b|\bkeeps\b|\bbecause\b|\(|---|\\textbf\{|\\vocab\{")
+    for label, rx in EXTERNAL_TERMS:
+        in_caps = [(ln, vis) for ln, vis in cap_spans if rx.search(vis)]
+        in_prose = [i + 1 for i, ln in enumerate(prose_lines) if rx.search(ln)]
+        if in_caps and not in_prose:
+            found.append((in_caps[0][0], f"caption-only-jargon: '{label}' is undefined in body text", in_caps[0][1][:80]))
+        elif in_prose:
+            first_ln = in_prose[0]
+            window = "\n".join(prose_lines[max(0, first_ln - 3) : min(len(prose_lines), first_ln + 5)])
+            if not def_clues.search(window):
+                found.append((first_ln, f"undefined-external-term: define '{label}' inline on first use", prose_lines[first_ln - 1].strip()[:80]))
+    return found
+
+
 def main():
     files = []
     for p in sys.argv[1:]:
@@ -760,7 +955,19 @@ def main():
     for f in files:
         if "/exercises/" in f or "/solutions/" in f and f.endswith(".py"):
             continue
-        res = check_pdf(f) if f.endswith(".pdf") else check_tex(f) + check_references(f) + check_banned(f) + check_ink(f) + check_unlinked_weeks(f) + check_colon_tics(f) if f.endswith(".tex") else []
+        res = (
+            check_pdf(f)
+            if f.endswith(".pdf")
+            else check_tex(f)
+            + check_references(f)
+            + check_banned(f)
+            + check_ink(f)
+            + check_unlinked_weeks(f)
+            + check_colon_tics(f)
+            + check_notation_and_captions(f)
+            if f.endswith(".tex")
+            else []
+        )
         if os.path.basename(f) == "handout.tex":
             res += check_figures(f)
         for where, kind, text in res:

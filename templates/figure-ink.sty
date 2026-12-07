@@ -2,7 +2,9 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{figure-ink}[2026/12/02 Reproducible ink figure samples]
 \RequirePackage{tikz}
-\usetikzlibrary{arrows.meta,patterns,decorations,decorations.pathmorphing}
+\RequirePackage{graphicx}
+\RequirePackage{etoolbox}
+\usetikzlibrary{arrows.meta,patterns,decorations,decorations.pathmorphing,backgrounds}
 
 % Guard against decorating empty paths (e.g. PGFPlots every tick on xtick=\empty).
 \let\ink@orig@dec@path\tikz@lib@dec@decorate@path
@@ -201,6 +203,16 @@
 \definecolor{inkgreen}{HTML}{198053}
 \definecolor{inkamber}{HTML}{C77A14}
 \definecolor{inkslate}{HTML}{727C88}
+\def\ink@mode@strokes{strokes}
+\def\ink@mode@fills{fills}
+\def\ink@mode@final{final}
+\newif\ifink@use@stipple
+\ink@use@stippletrue
+\ifdefined\InkPipelineMode
+  \ifx\InkPipelineMode\ink@mode@strokes\ink@use@stipplefalse\fi
+  \ifx\InkPipelineMode\ink@mode@final\ink@use@stipplefalse\fi
+\fi
+\ifink@use@stipple
 \pgfdeclarepatternformonly{inkgrain}{\pgfpoint{0pt}{0pt}}{\pgfpoint{12pt}{12pt}}{\pgfpoint{12pt}{12pt}}{%
 \pgfpathcircle{\pgfpoint{0.4988pt}{0.3409pt}}{0.1613pt}
 \pgfpathcircle{\pgfpoint{1.4835pt}{0.5937pt}}{0.1491pt}
@@ -399,6 +411,9 @@
 \pgfpathcircle{\pgfpoint{10.9007pt}{11.4358pt}}{0.1516pt}
 \pgfpathcircle{\pgfpoint{11.6279pt}{11.5578pt}}{0.2074pt}
 \pgfusepath{fill}}
+\else
+\pgfdeclarepatternformonly{inkgrain}{\pgfpoint{0pt}{0pt}}{\pgfpoint{12pt}{12pt}}{\pgfpoint{12pt}{12pt}}{}
+\fi
 % V5 bounded rag-paper ink scaled to grain size (never over-inks thick strokes; clamps to segment end).
 \def\ink@vthree@step{%
  \pgf@xc=\pgfdecoratedinputsegmentremainingdistance
@@ -682,6 +697,7 @@
  \fi
 }
 \newcommand{\InkRegion}[2][inkblue]{\path[fill=white] #2;\path[ink grain=#1] #2;}
+\newcommand{\InkClear}[2][]{\path[fill=white,#1] #2;}
 \AtBeginDocument{%
  \@ifpackageloaded{pgfplots}{\pgfplotsset{every axis/.append style={every outer x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every outer y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every tick/.append style={ink v3 stroke,line width=0.46pt}}}}{}%
  \@ifpackageloaded{tikz-cd}{\tikzcdset{arrow style=tikz,diagrams={>={Stealth[length=4.0pt,width=2.0pt,inset=1.0pt]}},every arrow/.append style={ink v3 arrow}}}{}%
@@ -697,3 +713,202 @@
   \InkStamp{-.65}{0}{#2}\InkStamp{-.60}{-.25}{#2}\InkStamp{-.46}{-.46}{#2}\InkStamp{-.25}{-.60}{#2}%
   \InkStamp{0}{-.65}{#2}\InkStamp{.25}{-.60}{#2}\InkStamp{.46}{-.46}{#2}\InkStamp{.60}{-.25}{#2}%
  }}\textcolor{#1}{#2}}}
+
+% ---- Layered physical ink pipeline (\InkPipelineMode = strokes | fills | final) ----
+\pgfdeclarelayer{inkbg}
+\pgfsetlayers{inkbg,background,main}
+\newcounter{ink@figid}
+\newif\ifink@skip@pic
+\ink@skip@picfalse
+\newif\ifink@in@root
+\ink@in@rootfalse
+\newif\ifink@this@is@root
+\ink@this@is@rootfalse
+\AtBeginDocument{%
+  \@ifpackageloaded{tikz-cd}{\AtBeginEnvironment{tikzcd}{\ink@skip@pictrue}}{}%
+}
+
+\ifdefined\InkPipelineMode
+  \def\ink@mode@strokes{strokes}
+  \def\ink@mode@fills{fills}
+  \def\ink@mode@final{final}
+
+  \ifx\InkPipelineMode\ink@mode@strokes
+    \pgfdeclareplotmark{inkdot}{\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}\pgfusepath{fill}}
+    \pgfdeclareplotmark{inkring}{\pgfsetlinewidth{0.62pt}\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}\pgfusepath{fill,stroke}}
+    \tikzset{
+      >={Stealth[length=4.8pt,width=2.5pt,inset=1.2pt]},
+      ink line/.style={line width=.52pt,line cap=round,line join=round},
+      ink v3 stroke/.style={ink line},
+      ink v3 arrow/.style={ink line,-{Stealth[length=4.8pt,width=2.5pt,inset=1.2pt]}},
+      ink v3 biarrow/.style={ink line,{Stealth[length=4.8pt,width=2.5pt,inset=1.2pt]}-{Stealth[length=4.8pt,width=2.5pt,inset=1.2pt]}},
+      ink arrow/.style={ink line,-{Stealth[length=5.0pt,width=2.6pt,inset=1.25pt]}},
+      ink guide/.style={line width=.78pt,line cap=round,dash pattern=on 0.05pt off 2.7pt},
+      ink guide arrow/.style={ink guide,-{Stealth[length=4.6pt,width=2.3pt,inset=1.15pt]}},
+      ink dotted/.style={line width=.72pt,line cap=round,dash pattern=on 0.05pt off 2.4pt},
+      ink grain/.style={fill opacity=0},
+      ink grain/.default=inkblue,
+      ink plot/.style={ink line},
+      figbox/.style={ink line,draw=black!85,fill=white,line width=0.48pt,inner sep=4.5pt,align=center},
+      figpanel/.style={ink line,draw=black!50,fill=none,line width=0.45pt},
+      figdot/.style={draw=none,fill=none,inner sep=0pt,minimum size=4pt,path picture={\draw[ink line] plot[only marks,mark=inkdot,mark size=1.45pt] coordinates {(path picture bounding box.center)};}}
+    }
+    \renewcommand{\InkRegion}[2][inkblue]{\path[fill opacity=0,draw opacity=0] #2;}
+    \renewcommand{\InkClear}[2][]{}
+    \renewcommand{\InkLabel}[2][.]{\leavevmode\mbox{\pgfsetfillopacity{0}\pgfsetstrokeopacity{0}\textcolor{#1}{#2}}}
+    \AtBeginDocument{%
+      \tikzset{
+        figaxis/.style={ink arrow,draw=inkslate,line width=.50pt},
+        figvec/.style={ink arrow,draw=inkblue,line width=.75pt},
+        figvecsub/.style={ink arrow,draw=inkslate,line width=.55pt},
+        figguide/.style={ink guide,draw=inkslate},
+        every node/.append style={text opacity=0}
+      }%
+      \@ifpackageloaded{pgfplots}{%
+        \pgfplotsset{every axis/.append style={%
+          every outer x axis line/.append style={ink v3 arrow},%
+          every outer y axis line/.append style={ink v3 arrow},%
+          every inner x axis line/.append style={ink v3 arrow},%
+          every inner y axis line/.append style={ink v3 arrow},%
+          every tick/.append style={ink line,line width=0.46pt},%
+          tick label style={text opacity=0},%
+          label style={text opacity=0},%
+          extra y tick style={tick label style={text opacity=0}},%
+          extra x tick style={tick label style={text opacity=0}}%
+        }}%
+      }{}%
+    }
+  \fi
+
+  \ifx\InkPipelineMode\ink@mode@fills
+    \pgfdeclareplotmark{inkdot}{\pgfsetfillopacity{0}\pgfsetstrokeopacity{0}\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}\pgfusepath{fill}}
+    \pgfdeclareplotmark{inkring}{\pgfsetfillopacity{0}\pgfsetstrokeopacity{0}\pgfsetlinewidth{0.62pt}\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}\pgfusepath{fill,stroke}}
+    \tikzset{
+      >={Stealth[length=4.8pt,width=2.5pt,inset=1.2pt]},
+      ink line/.style={line width=.52pt,line cap=round,line join=round,draw opacity=0,fill opacity=0},
+      ink v3 stroke/.style={ink line},
+      ink v3 arrow/.style={ink line,-{Stealth[length=4.8pt,width=2.5pt,inset=1.2pt]}},
+      ink v3 biarrow/.style={ink line,{Stealth[length=4.8pt,width=2.5pt,inset=1.2pt]}-{Stealth[length=4.8pt,width=2.5pt,inset=1.2pt]}},
+      ink arrow/.style={ink line,-{Stealth[length=5.0pt,width=2.6pt,inset=1.25pt]}},
+      ink guide/.style={line width=.78pt,line cap=round,draw opacity=0,fill opacity=0},
+      ink guide arrow/.style={ink guide,-{Stealth[length=4.6pt,width=2.3pt,inset=1.15pt]}},
+      ink dotted/.style={line width=.72pt,line cap=round,draw opacity=0,fill opacity=0},
+      ink plot/.style={draw opacity=0},
+      figbox/.style={draw opacity=0,fill=white,fill opacity=1,line width=0.48pt,inner sep=4.5pt,align=center},
+      figpanel/.style={draw opacity=0,fill=none,fill opacity=0,line width=0.45pt},
+      figdot/.style={draw=none,fill=none,inner sep=0pt,minimum size=4pt}
+    }
+    \renewcommand{\InkStroke}[2][]{\draw[ink line,#1,draw opacity=0,fill opacity=0] #2;}
+    \renewcommand{\InkRegion}[2][inkblue]{\path[fill=white,draw=none] #2;\path[ink grain=#1,draw=none] #2;}
+    \renewcommand{\InkLabel}[2][.]{\leavevmode\mbox{\pgfsetfillopacity{0}\pgfsetstrokeopacity{0}\textcolor{#1}{#2}}}
+    \AtBeginDocument{%
+      \tikzset{
+        figaxis/.style={ink arrow,draw=inkslate,line width=.50pt,draw opacity=0,fill opacity=0},
+        figvec/.style={ink arrow,draw=inkblue,line width=.75pt,draw opacity=0,fill opacity=0},
+        figvecsub/.style={ink arrow,draw=inkslate,line width=.55pt,draw opacity=0,fill opacity=0},
+        figguide/.style={ink guide,draw=inkslate,draw opacity=0,fill opacity=0},
+        every node/.append style={text opacity=0}
+      }%
+      \@ifpackageloaded{pgfplots}{%
+        \pgfplotsset{every axis/.append style={%
+          axis line style={draw opacity=0},%
+          tick style={draw opacity=0},%
+          every outer x axis line/.append style={ink v3 arrow,draw opacity=0,fill opacity=0},%
+          every outer y axis line/.append style={ink v3 arrow,draw opacity=0,fill opacity=0},%
+          every inner x axis line/.append style={ink v3 arrow,draw opacity=0,fill opacity=0},%
+          every inner y axis line/.append style={ink v3 arrow,draw opacity=0,fill opacity=0},%
+          every tick/.append style={ink line,line width=0.46pt,draw opacity=0,fill opacity=0},%
+          tick label style={text opacity=0},%
+          label style={text opacity=0},%
+          extra y tick style={tick style={draw opacity=0},tick label style={text opacity=0}},%
+          extra x tick style={tick style={draw opacity=0},tick label style={text opacity=0}}%
+        }}%
+      }{}%
+    }
+  \fi
+
+  \ifx\InkPipelineMode\ink@mode@final
+    \pgfdeclareplotmark{inkdot}{\pgfsetfillopacity{0}\pgfsetstrokeopacity{0}\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}\pgfusepath{fill}}
+    \pgfdeclareplotmark{inkring}{\pgfsetfillopacity{0}\pgfsetstrokeopacity{0}\pgfsetlinewidth{0.62pt}\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}\pgfusepath{fill,stroke}}
+    \tikzset{
+      ink line/.style={draw opacity=0,fill opacity=0},
+      ink v3 stroke/.style={draw opacity=0,fill opacity=0},
+      ink v3 arrow/.style={draw opacity=0,fill opacity=0},
+      ink v3 biarrow/.style={draw opacity=0,fill opacity=0},
+      ink arrow/.style={draw opacity=0,fill opacity=0},
+      ink guide/.style={draw opacity=0,fill opacity=0},
+      ink guide arrow/.style={draw opacity=0,fill opacity=0},
+      ink dotted/.style={draw opacity=0,fill opacity=0},
+      ink grain/.style={fill opacity=0,draw opacity=0},
+      ink plot/.style={draw opacity=0,fill opacity=0},
+      figbox/.style={draw opacity=0,fill opacity=0,inner sep=4.5pt,align=center},
+      figpanel/.style={draw opacity=0,fill opacity=0},
+      figdot/.style={draw=none,fill=none,inner sep=0pt,minimum size=4pt}
+    }
+    \renewcommand{\InkStroke}[2][]{\path[#1,draw opacity=0,fill opacity=0] #2;}
+    \renewcommand{\InkRegion}[2][inkblue]{\path[fill opacity=0,draw opacity=0] #2;}
+    \renewcommand{\InkClear}[2][]{}
+    \AtBeginDocument{%
+      \tikzset{
+        figaxis/.style={draw opacity=0,fill opacity=0},
+        figvec/.style={draw opacity=0,fill opacity=0},
+        figvecsub/.style={draw opacity=0,fill opacity=0},
+        figguide/.style={draw opacity=0,fill opacity=0},
+        every node/.append style={text opacity=1}
+      }%
+      \@ifpackageloaded{pgfplots}{%
+        \pgfplotsset{every axis/.append style={%
+          axis line style={draw opacity=0},%
+          tick style={draw opacity=0},%
+          every outer x axis line/.append style={draw opacity=0},%
+          every outer y axis line/.append style={draw opacity=0},%
+          every inner x axis line/.append style={draw opacity=0},%
+          every inner y axis line/.append style={draw opacity=0},%
+          every tick/.append style={draw opacity=0},%
+          extra y tick style={tick style={draw opacity=0}},%
+          extra x tick style={tick style={draw opacity=0}}%
+        }}%
+      }{}%
+      \@ifpackageloaded{tikz-cd}{\tikzcdset{every arrow/.append style={draw opacity=1,fill opacity=1,line width=.52pt,line cap=round,line join=round}}}{}%
+      \tikzset{
+        every picture/.append style={%
+          execute at begin picture={%
+            \ink@this@is@rootfalse
+            \ifpgfrememberpicturepositiononpage\else\ifink@skip@pic\else
+              \ifink@in@root\else
+                \ink@this@is@roottrue
+                \ink@in@roottrue
+                \stepcounter{ink@figid}%
+                \edef\ink@myfigid{\theink@figid}%
+                \typeout{INKFIG=\ink@myfigid}%
+              \fi
+              \pgfsetfillopacity{0}\pgfsetstrokeopacity{0}%
+              \tikzset{every node/.append style={draw opacity=0,fill opacity=0,text opacity=1}}%
+            \fi\fi
+          },
+          execute at end picture={%
+            \ifink@this@is@root
+              \ifdefined\InkAssetDir
+                \edef\ink@asset@file{\InkAssetDir/fig-\ink@myfigid.png}%
+                \IfFileExists{\ink@asset@file}{%
+                  \ifdim\pgf@picmaxx>\pgf@picminx
+                    \edef\ink@x{\the\dimexpr\pgf@picminx-4pt\relax}%
+                    \edef\ink@y{\the\dimexpr\pgf@picminy-4pt\relax}%
+                    \edef\ink@w{\the\dimexpr\pgf@picmaxx-\pgf@picminx+8pt\relax}%
+                    \edef\ink@h{\the\dimexpr\pgf@picmaxy-\pgf@picminy+8pt\relax}%
+                    \begin{pgfonlayer}{inkbg}%
+                      \pgftransformreset
+                      \node[overlay,anchor=south west,inner sep=0pt,outer sep=0pt,draw opacity=1,fill opacity=1,text opacity=1] at (\ink@x,\ink@y) {%
+                        \pgfsetfillopacity{1}\pgfsetstrokeopacity{1}\includegraphics[width=\ink@w,height=\ink@h]{\ink@asset@file}%
+                      };%
+                    \end{pgfonlayer}%
+                  \fi
+                }{}%
+              \fi
+            \fi
+          }
+        }
+      }%
+    }
+  \fi
+\fi
