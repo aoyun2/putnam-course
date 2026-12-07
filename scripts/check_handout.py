@@ -334,6 +334,49 @@ def check_pdf(path):
             nxt = pages[i + 1][0]["text"] if pages[i + 1] else ""
             if gap > (BOTTOM - TOP) / 3 and not nxt.startswith("§"):
                 found.append((n, "blank-space", f"{gap:.0f}pt empty; next page starts: {nxt[:40]}"))
+        # Undefined cross-references ('??' in rendered PDF text)
+        page_txt = doc[i].get_text("text")
+        for m in re.finditer(r"(?<![?!])\?\?(?![?!])", page_txt):
+            ctx = page_txt[max(0, m.start() - 20):m.end() + 20].replace("\n", " ")
+            found.append((n, "undefined-ref", ctx))
+        # Right-margin overflow (>10pt past standard right margin) and \figcap 1-2 word widow lines
+        for b in doc[i].get_text("dict")["blocks"]:
+            blines = b.get("lines", [])
+            for bl in blines:
+                for s in bl["spans"]:
+                    t = s["text"].strip()
+                    if t and TOP < s["bbox"][1] and s["bbox"][3] < BOTTOM and s["bbox"][2] > PAGE_W - 44:
+                        found.append((n, "right-margin-overflow", f"x1={s['bbox'][2]:.1f}pt: {t[:50]}"))
+            if len(blines) >= 2:
+                sizes = [s["size"] for bl in blines for s in bl["spans"] if s["text"].strip()]
+                if sizes and max(sizes) <= 9.2 and max(sizes) >= 8.7:
+                    x0_prev = blines[-2]["bbox"][0]
+                    w_prev = blines[-2]["bbox"][2] - blines[-2]["bbox"][0]
+                    w_last = blines[-1]["bbox"][2] - blines[-1]["bbox"][0]
+                    last_txt = "".join(s["text"] for s in blines[-1]["spans"]).strip()
+                    if 75 <= x0_prev <= 84 and w_prev > 420 and 0 < w_last < 65 and len(last_txt.split()) <= 2 and last_txt[-1:] in ".)!?":
+                        found.append((n, "figcap-widow", f"{w_last:.1f}pt: {last_txt}"))
+    # Figure-drought check on weekly handouts (4+ consecutive interior exposition pages without a figure)
+    low = path.lower()
+    is_weekly = (os.path.basename(path) in ("handout.pdf", "notes.pdf")) and not any(
+        k in low for k in ("finals", "final-review", "review-", "cheat-sheet"))
+    if is_weekly and len(doc) >= 6:
+        consec = 0
+        in_tail = False
+        for i in range(1, len(doc)):
+            ptxt = doc[i].get_text("text")
+            if any(k in ptxt for k in ("Shortcuts", "Problem set", "Extra practice", "Hints", "HW1 ", "HW2 ", "HW3 ", "HW4 ", "HW5 ", "HW6 ", "HW7 ", "HW8 ", "HW9 ", "HW10 ", "HW11 ", "HW12 ", "HW13 ", "HW14 ")):
+                in_tail = True
+            if in_tail:
+                break
+            non_rect = sum(1 for d in doc[i].get_drawings()
+                           if any(it[0] in ("l", "c") for it in d["items"]) and TOP < d["rect"].y0 and d["rect"].y1 < BOTTOM)
+            if non_rect >= 8:
+                consec = 0
+            else:
+                consec += 1
+                if consec == 4:
+                    found.append((i + 1, "figure-drought", f"4+ consecutive exposition pages without a figure (ending p.{i+1})"))
     return found
 
 
