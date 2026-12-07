@@ -13,3 +13,14 @@
   - Quizzes, tests and mock contests stay on the private artifact until they are given.
   - No books, scans or long excerpts on `main`.
 - **Author line:** `\author{Aaron Xiong}` on every document.
+
+## Canonical Notation
+
+| Concept | Canonical LaTeX | Avoid |
+| --- | --- | --- |
+| Number sets | `\NN = \{1,2,3,\dots\}` (write `\ZZ_{\ge 0}` when including `0`), `\ZZ`, `\QQ`, `\RR`, `\CC` | ambiguous `\NN` including `0` |
+| Divisibility & gcd | `d \mid x`, `d \nmid x`, `\gcd(a,b)` | bare `|` for divisibility |
+| Modular arithmetic | `a \equiv b \pmod{m}` | `a = b \mod m` |
+| Absolute value, floor, ceiling | `\abs{x}`, `\lfloor x \rfloor`, `\lceil x \rceil` | raw `|x|` when `\abs{x}` is available |
+| Binomial coefficients | `\binom{n}{k}` | `C(n,k)`, `{n \choose k}` |
+| Graphs | vertex set `V(G)`, edge set `E(G)`, degree `\deg(v)` | `d(v)` when `d` is also distance or a divisor |
