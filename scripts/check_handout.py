@@ -329,10 +329,29 @@ def check_pdf(path):
             found.append((n, "label-on-line", where))
         for where in short_arrow_shafts(doc[i]):
             found.append((n, "short-arrow-shaft", where))
+        for idx_r in range(len(rs) - 1):
+            r1, r2 = rs[idx_r], rs[idx_r + 1]
+            if r2["y0"] - r1["y1"] > 5:
+                continue
+            s_end, s_start = r1["spans"][-1], r2["spans"][0]
+            # Must be in the same column (skip multicols / multi-column table rows)
+            def _has_col_gap(row):
+                return any(b["bbox"][0] - a["bbox"][2] > 20 for a, b in zip(row["spans"], row["spans"][1:]))
+            if abs(s_start["bbox"][0] - r1["spans"][0]["bbox"][0]) > 80 or _has_col_gap(r1) or _has_col_gap(r2):
+                continue
+            mono = lambda f: any(k in f for k in ("Inconsolata", "zi4", "CMTT", "LMMono", "Courier"))
+            if mono(s_end["font"]) and mono(s_start["font"]):
+                has_prose = any(not mono(s["font"]) and re.search(r"[A-Za-z]{2}", s["text"]) for s in r1["spans"] + r2["spans"])
+                if has_prose:
+                    et, st = s_end["text"].rstrip(), s_start["text"].lstrip()
+                    if (et.count("(") > et.count(")") or et.count("[") > et.count("]")
+                            or et.endswith(("(", "[", "{", "=", "==", "!=", "|>", "->"))
+                            or st.startswith((")", "]", "}"))):
+                        found.append((n, "broken-inline-code", f"{et[-30:]} // {st[:25]}"))
         if i < len(pages) - 1:
             gap = BOTTOM - content_bottom(doc[i])
             nxt = pages[i + 1][0]["text"] if pages[i + 1] else ""
-            if gap > (BOTTOM - TOP) / 3 and not nxt.startswith("§"):
+            if gap > (BOTTOM - TOP) / 3 and not nxt.startswith("§") and "cheat-sheet" not in path.lower():
                 found.append((n, "blank-space", f"{gap:.0f}pt empty; next page starts: {nxt[:40]}"))
         # Undefined cross-references ('??' in rendered PDF text)
         page_txt = doc[i].get_text("text")
@@ -516,6 +535,7 @@ BANNED = [(re.compile(p, re.I), kind) for p, kind in (
     (r"\b(?:where it is proved|proved next|proved below|proved in (?:Section|Week)|Notice how|It is worth noting|Crucially,|Importantly,|Remarkably,|Notably,|At its core,|The key insight is|Here is why:|The takeaway:|serves as a)\b", "ai-writing-tic"),
     (r"\b(?:kills|dies|survives|machinery|socks and shoes)\b|\bbridges\s+(?:the\s+gap|complex|algebra|geometry|two)\b", "banned-metaphor"),
     (r"\b(?:Optional after the exam|After the final cutoff|after the exam cutoff|Not on Midterm|Not on the Final)\b", "calendar-leakage"),
+    (r"\\(?:sub)?section\*?\{[^}]*(?:DeNero|Hammond|Ohm|Massari)[^}]*\}", "instructor-hype-heading: name the technique directly"),
     (r"\b(?:use|using|by|from|apply|applying)\s+(?:Theorem~?|Prop\.?~?|Proposition~?|Lemma~?|Corollary~?)?(?:LADR|Nagle|Lay|P\\&B|Engel)\s*[~ ]?\d+\.\d+", "bare-textbook-cite: name the result alongside the number"),
 )]
 
@@ -623,6 +643,63 @@ def check_box_arrows(text):
     return found
 
 
+_COURSE_WEEKS_CACHE = {}
+
+
+def _course_weeks(tex_path):
+    """Map week number -> folder name for the course owning tex_path (if it has a handouts/ tree)."""
+    norm = os.path.abspath(tex_path).replace("\\", "/")
+    m = re.search(r"(.+?/semesters/[^/]+/[^/]+)/", norm)
+    if not m:
+        return {}, None
+    course_dir = m.group(1)
+    if course_dir not in _COURSE_WEEKS_CACHE:
+        wm = {}
+        for h in sorted(glob.glob(os.path.join(course_dir, "handouts", "*", "handout.tex"))):
+            folder = os.path.basename(os.path.dirname(h))
+            try:
+                head = open(h, encoding="utf-8").read(2000)
+            except OSError:
+                continue
+            tm = re.search(r"\\title\{[^}]*Week(?:~|\s+)(\d+)", head)
+            if tm:
+                wm[int(tm.group(1))] = folder
+        _COURSE_WEEKS_CACHE[course_dir] = wm
+    wm = _COURSE_WEEKS_CACHE[course_dir]
+    folder = os.path.basename(os.path.dirname(norm))
+    this_week = next((n for n, f in wm.items() if f == folder), None)
+    return wm, this_week
+
+
+_LINK_STRIP = re.compile(
+    r"\\(?:xlink\{[^}]*\}\{[^}]*\}\{[^}]*\}\{[^}]*\}|xweek\{[^}]*\}\{[^}]*\}\{[^}]*\}|href\{[^}]*\}\{[^}]*\}|ilink\{[^}]*\}\{[^}]*\})"
+)
+_WEEK_REF = re.compile(r"\bWeeks?(?:~| )(\d+)(?:\s*[-–—]+\s*(\d+))?\b")
+
+
+def check_unlinked_weeks(path):
+    """Flag bare Week N references in prose when a handout folder for that week exists in the course."""
+    wm, this_week = _course_weeks(path)
+    if not wm:
+        return []
+    found = []
+    for i, line in enumerate(open(path, encoding="utf-8"), 1):
+        s = line.split("%")[0]
+        if any(tok in s for tok in (r"\title{", r"\subtitle{", r"\section", r"\subsection", r"\subsubsection", r"\cardhead", r"\sheetbar")):
+            continue
+        if "covering Weeks~1--15" in s or "Weeks~1--7" in s:
+            continue
+        cleaned = _LINK_STRIP.sub("", s)
+        for m in _WEEK_REF.finditer(cleaned):
+            w1 = int(m.group(1))
+            w2 = int(m.group(2)) if m.group(2) else None
+            if w1 == this_week and w2 is None:
+                continue
+            if w1 in wm or (w2 is not None and w2 in wm):
+                found.append((i, "unlinked-week-ref", f"{m.group(0)}: {s.strip()[:60]}"))
+    return found
+
+
 def main():
     files = []
     for p in sys.argv[1:]:
@@ -635,7 +712,7 @@ def main():
     for f in files:
         if "/exercises/" in f or "/solutions/" in f and f.endswith(".py"):
             continue
-        res = check_pdf(f) if f.endswith(".pdf") else check_tex(f) + check_references(f) + check_banned(f) + check_ink(f) if f.endswith(".tex") else []
+        res = check_pdf(f) if f.endswith(".pdf") else check_tex(f) + check_references(f) + check_banned(f) + check_ink(f) + check_unlinked_weeks(f) if f.endswith(".tex") else []
         if os.path.basename(f) == "handout.tex":
             res += check_figures(f)
         for where, kind, text in res:

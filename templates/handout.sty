@@ -114,6 +114,8 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
+\binoppenalty=3000
+\relpenalty=3000
 % A problem (or solution) that cannot split across pages:
 %   \begin{prob}\textbf{HW11 P2.}\ statement...\end{prob}
 \newenvironment{prob}{\par\bigskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
@@ -204,7 +206,17 @@
 \lstnewenvironment{sql}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutSQL,#1}}{\endminipage\endgraf\smallskip}
 \lstnewenvironment{gleam}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutGleam,#1}}{\endminipage\endgraf\smallskip}
 \lstnewenvironment{plain}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language={},basicstyle=\ttfamily\small\color{codeid},identifierstyle=\color{codeid},keywordstyle={},keywordstyle=[2]{},keywordstyle=[3]{},commentstyle={},stringstyle={},#1}}{\endminipage\endgraf\smallskip}
-\newcommand{\cd}[1]{\texttt{#1}}
+\newsavebox{\hbcdbox}
+\DeclareRobustCommand{\cd}[1]{%
+  \ifmmode\text{\texttt{#1}}\else
+    \sbox{\hbcdbox}{\texttt{#1}}%
+    \ifdim\wd\hbcdbox<0.36\linewidth
+      \mbox{\texttt{#1}}%
+    \else
+      \texttt{#1}%
+    \fi
+  \fi
+}
 \newcommand{\rcd}{\lstinline[style=hcodeinline,language=HandoutR]}
 \newcommand{\pycd}{\lstinline[style=hcodeinline,language=HandoutPy]}
 \newcommand{\sqlcd}{\lstinline[style=hcodeinline,language=HandoutSQL]}
