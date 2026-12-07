@@ -351,7 +351,7 @@ def check_pdf(path):
         if i < len(pages) - 1:
             gap = BOTTOM - content_bottom(doc[i])
             nxt = pages[i + 1][0]["text"] if pages[i + 1] else ""
-            if gap > (BOTTOM - TOP) / 3 and not nxt.startswith("§") and "cheat-sheet" not in path.lower():
+            if gap > (BOTTOM - TOP) / 3 and not nxt.startswith("§"):
                 found.append((n, "blank-space", f"{gap:.0f}pt empty; next page starts: {nxt[:40]}"))
         # Undefined cross-references ('??' in rendered PDF text)
         page_txt = doc[i].get_text("text")
@@ -529,7 +529,8 @@ def check_figures(path):
 
 # Banned phrasing, AI tics, metaphors, calendar leakage, and bare textbook citations (standard, Sections 2 & 4).
 BANNED = [(re.compile(p, re.I), kind) for p, kind in (
-    (r"question answered", "question-answered: use \\revisit"),
+    (r"question answered", "question-answered: use \\qlink in natural prose"),
+    (r"Let us revisit the question above|\\revisit(?![{])", "formulaic-revisit: use \\qlink{<topic phrase>} in natural prose instead of parroting 'Let us revisit the question above'"),
     (r"\(cited[^)]*\)|\bcited (?:here|without proof|from)\b|\bproves? this in (?:Ch|chapter)|\bproved for \$?2\s*\\times\s*2\$?\)|\bwe omit\b|\bnot covered here\b|\bthis handout\b|\bbeyond (?:the scope of|this course)\b", "meta-commentary"),
     (r"\[\s*Worked examples?\s+\d+\s*(?:--|-|–)\s*\d+", "bundled-examples: one example box per example"),
     (r"\b(?:where it is proved|proved next|proved below|proved in (?:Section|Week)|Notice how|It is worth noting|Crucially,|Importantly,|Remarkably,|Notably,|At its core,|The key insight is|Here is why:|The takeaway:|serves as a)\b", "ai-writing-tic"),
@@ -700,6 +701,53 @@ def check_unlinked_weeks(path):
     return found
 
 
+_CHOPPY_COLON = re.compile(
+    r"(?:^|[.?!]\s+|\\ii\s+|\\noindent\s+)(?:\\(?:textbf|emph)\{)?\s*"
+    r"(?:Test it|Try it|By hand(?:,\s*[^:.?!]{1,25})?|Check(?: it| directly)?|Sanity check|Quick check|Direct check|Edge inputs?|Edge cases?|Result|Reason|Why|Takeaway|Bottom line)\s*:(?:\})?",
+    re.I,
+)
+
+
+def check_colon_tics(path):
+    """Flag telegraphic colon-tag crutches ('Test it:', 'By hand:', 'Check:') and chained 2+ prose colons in one sentence."""
+    found = []
+    lines = open(path, encoding="utf-8").read().splitlines()
+    in_code = False
+    in_disp = False
+    for i, ln in enumerate(lines, 1):
+        if re.search(r"\\begin\{(py|rcode|plain|sql|gleam|lstlisting|tikzpicture|tabular|longtable|align\*?|equation\*?|gather\*?)\}", ln):
+            in_code = True
+        if re.search(r"\\end\{(py|rcode|plain|sql|gleam|lstlisting|tikzpicture|tabular|longtable|align\*?|equation\*?|gather\*?)\}", ln):
+            in_code = False
+            continue
+        if re.search(r"(?<!\\)\\\[", ln) and not re.search(r"(?<!\\)\\\]", ln):
+            in_disp = True
+            continue
+        if re.search(r"(?<!\\)\\\]", ln):
+            in_disp = False
+            continue
+        if in_code or in_disp:
+            continue
+        s = ln.split("%")[0]
+        if re.search(r"\\(section|subsection|subsubsection|title|subtitle|newcommand|def|renewcommand|DeclareMathOperator|cardhead|sheetbar|examsec|examsub|begin\{howto\})", s):
+            continue
+        sc = re.sub(r"https?://\S+", "", s)
+        sc = re.sub(r"\$[^$]*\$", " MATH ", sc)
+        sc = re.sub(r"\\(?:cd|pycd|gleamcd|sqlcd|rcd)\{[^}]*\}", " CODE ", sc)
+        sc = re.sub(r"\\(?:pycd|gleamcd|sqlcd|rcd)@[^@]*@", " CODE ", sc)
+        sc = re.sub(r"\\(?:xlink|xweek|href|ilink|target|label|ref)\{[^}]*\}(?:\{[^}]*\})*", "", sc)
+        sc = re.sub(r"\b\d{1,2}:\d{2}\b", " TIME ", sc)
+        # Check choppy colon tags BEFORE stripping \textbf{...:} so bolded "Sanity check:" is still caught
+        for m in _CHOPPY_COLON.finditer(sc):
+            found.append((i, "colon-tic", m.group(0).strip()))
+        # Strip legitimate bold bullet lead-ins before checking chained colons in a single sentence
+        sc_sent = re.sub(r"\\textbf\{[^}]*:\}", " LEAD ", sc)
+        for sent in re.split(r"(?<=[.?!])\s+", sc_sent):
+            if len(re.findall(r"(?<!\\):(?!=)", sent)) >= 2:
+                found.append((i, "chained-colons", sent.strip()[:90]))
+    return found
+
+
 def main():
     files = []
     for p in sys.argv[1:]:
@@ -712,7 +760,7 @@ def main():
     for f in files:
         if "/exercises/" in f or "/solutions/" in f and f.endswith(".py"):
             continue
-        res = check_pdf(f) if f.endswith(".pdf") else check_tex(f) + check_references(f) + check_banned(f) + check_ink(f) + check_unlinked_weeks(f) if f.endswith(".tex") else []
+        res = check_pdf(f) if f.endswith(".pdf") else check_tex(f) + check_references(f) + check_banned(f) + check_ink(f) + check_unlinked_weeks(f) + check_colon_tics(f) if f.endswith(".tex") else []
         if os.path.basename(f) == "handout.tex":
             res += check_figures(f)
         for where, kind, text in res:

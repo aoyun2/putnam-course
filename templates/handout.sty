@@ -68,12 +68,14 @@
 % Theorem-type boxes never split across pages.
 \mdfdefinestyle{mdbluebox}{roundcorner=6pt,linewidth=0.8pt,skipabove=7pt,skipbelow=2pt,innertopmargin=5pt,innerbottommargin=5pt,linecolor=blue,nobreak=true,backgroundcolor=TealBlue!5}
 \mdfdefinestyle{mdredbox}{linewidth=0.5pt,skipabove=7pt,skipbelow=2pt,innertopmargin=3pt,innerbottommargin=5pt,nobreak=true,backgroundcolor=Salmon!5,linecolor=RawSienna}
-% "The question." box at the start of a section: what problem the section solves.
+% "Motivation." box at the start of a section: why the concept or tactic exists (optional custom title: \begin{qbox}[...]).
 \mdfdefinestyle{qboxstyle}{nobreak=true,linewidth=0pt,backgroundcolor=black!5,innertopmargin=6pt,innerbottommargin=6pt,skipabove=4pt,skipbelow=8pt}
 \newcounter{qboxnum}
-\newenvironment{qbox}{\refstepcounter{qboxnum}\begin{mdframed}[style=qboxstyle]\hypertarget{qbox-\arabic{qboxnum}}{}\textbf{The question.}\ }{\end{mdframed}}
-% Return to the most recent question box: \revisit or \revisit[ (part 1)].
-\newcommand{\revisit}[1][]{\par\medskip\noindent\textbf{\hyperlink{qbox-\arabic{qboxnum}}{Let us revisit the question above}#1.}\ }
+\newenvironment{qbox}[1][Motivation]{\refstepcounter{qboxnum}\begin{mdframed}[style=qboxstyle]\hypertarget{qbox-\arabic{qboxnum}}{}\textbf{#1.}\ }{\end{mdframed}}
+% Link any natural prose phrase back to the most recent question box: \qlink{the four-integers question}.
+\newcommand{\qlink}[1]{\hyperlink{qbox-\arabic{qboxnum}}{#1}}
+% Optional custom bold lead-in linked back to the most recent question box (must be topic-specific, never generic boilerplate).
+\newcommand{\revisit}[1]{\par\medskip\noindent\textbf{\hyperlink{qbox-\arabic{qboxnum}}{#1}.}\ }
 % A list never starts on the line of a theorem, example, definition or proof heading:
 \makeatletter
 \newcommand{\hb@listbreak}{\if@inlabel\leavevmode\par\vspace{-\partopsep}\vspace{-\parskip}\fi}
