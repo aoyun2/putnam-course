@@ -835,6 +835,19 @@ EXTERNAL_TERMS = [
 ]
 
 
+_QBOX_JARGON_RX = re.compile(
+    r"\b[Ww]hat\s+(?:principled|systematic|mechanical|structured|canonical|coordinate-free|"
+    r"broader|exact|single|two|three|algebraic)\s+"
+    r"(?:strategy|workflow|correspondence|construct|pattern|patterns|check|critique|"
+    r"mechanism|pipeline|test|condition|construction|practices?|staircase\s+form|procedure)\b"
+    r"|\b(?:local\s+polynomial\s+probe|single-point\s+probe|infinite\s+coupled\s+system|"
+    r"skewed\s+generators?|coordinate\s+extractor|pre-group\s+row\s+filtering|"
+    r"matrix-driven\s+geometric\s+maps|minimal\s+generating\s+set|"
+    r"raises\s+the\s+question\s+whether|single\s+matrix\s+framework)\b",
+    re.I,
+)
+
+
 def check_notation_and_captions(path):
     """Flag noncanonical Math 110 notation, bloated captions, caption-only jargon, undefined external terms, orphan qboxes, and draft leaks."""
     raw = open(path, encoding="utf-8").read()
@@ -946,6 +959,8 @@ def check_notation_and_captions(path):
         qtxt = re.sub(r"\s+", " ", qm.group(0)).strip()
         if re.search(r"\b[Hh]ow\s+(?:can|do|does|should|might)\b", qtxt) or qtxt.count("?") >= 2:
             found.append((qln, "qbox-how-spam: state concrete snag concisely (no 'How can...' or multiple '?')", qtxt[:80]))
+        if _QBOX_JARGON_RX.search(qtxt):
+            found.append((qln, "qbox-jargon-wrapper: use plain concrete ideas instead of buzzword wrappers/jargon", qtxt[:80]))
         tail = no_comments[qm.end():]
         nxt = re.search(r"\\(?:sub)?section\*?\{", tail)
         scope = tail[:nxt.start()] if nxt else tail
