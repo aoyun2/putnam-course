@@ -90,9 +90,12 @@
 \mdfdefinestyle{thinkbox}{nobreak=true,linewidth=2pt,linecolor=OliveGreen!60,topline=false,bottomline=false,rightline=false,leftline=true,backgroundcolor=OliveGreen!5,innerleftmargin=8pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=5pt,skipabove=6pt,skipbelow=4pt}
 \newenvironment{motive}[1][Where the proof comes from]{\begin{mdframed}[style=thinkbox]\textbf{\color{OliveGreen!75!black}#1}\begin{description}[leftmargin=0.9em,labelindent=0pt,itemsep=2pt,topsep=2pt,font=\normalfont\bfseries\color{OliveGreen!70!black}]}{\end{description}\end{mdframed}}
 \newenvironment{ideabox}{\begin{mdframed}[style=thinkbox]\textbf{\color{OliveGreen!75!black}The idea}\par\vspace{2pt}}{\end{mdframed}}
-% Shortcuts and Traps boxes.
+% Shortcuts, and a caution beside a step that is easy to mix up.
 \mdfdefinestyle{fastboxstyle}{nobreak=true,linewidth=2pt,linecolor=NavyBlue!55,topline=false,bottomline=false,rightline=false,leftline=true,backgroundcolor=NavyBlue!4,innerleftmargin=8pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=5pt,skipabove=8pt,skipbelow=6pt}
 \newenvironment{shortcuts}{\begin{mdframed}[style=fastboxstyle]\textbf{\color{NavyBlue}Shortcuts}\begin{itemize}[itemsep=2pt,topsep=2pt]}{\end{itemize}\end{mdframed}}
+\mdfdefinestyle{cautionstyle}{nobreak=true,linewidth=2pt,linecolor=RawSienna,topline=false,bottomline=false,rightline=false,leftline=true,backgroundcolor=Salmon!6,innerleftmargin=8pt,innerrightmargin=6pt,innertopmargin=3pt,innerbottommargin=4pt,skipabove=6pt,skipbelow=4pt}
+\newenvironment{caution}{\begin{mdframed}[style=cautionstyle]\textbf{\color{RawSienna}Caution.}\ }{\end{mdframed}}
+% trapbox remains so older files still compile; do not use it.
 \mdfdefinestyle{trapstyle}{nobreak=true,linewidth=0.6pt,linecolor=RawSienna,backgroundcolor=Salmon!6,skipabove=8pt,skipbelow=6pt,innertopmargin=4pt,innerbottommargin=5pt}
 \newenvironment{trapbox}{\begin{mdframed}[style=trapstyle]\textbf{\color{RawSienna}Traps}\begin{itemize}[itemsep=1pt,topsep=1pt]}{\end{itemize}\end{mdframed}}
 % Numbered proof steps.

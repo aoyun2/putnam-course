@@ -546,6 +546,7 @@ BANNED = [(re.compile(p, re.I), kind) for p, kind in (
     (r"\b(?:Optional after the exam|After the final cutoff|after the exam cutoff|Not on Midterm|Not on the Final)\b", "calendar-leakage"),
     (r"\\(?:sub)?section\*?\{[^}]*(?:DeNero|Hammond|Ohm|Massari)[^}]*\}", "instructor-hype-heading: name the technique directly"),
     (r"\b(?:use|using|by|from|apply|applying)\s+(?:Theorem~?|Prop\.?~?|Proposition~?|Lemma~?|Corollary~?)?(?:LADR|Nagle|Lay|P\\&B|Engel)\s*[~ ]?\d+\.\d+", "bare-textbook-cite: name the result alongside the number"),
+    (r"---and\s+(?:why|how)\b", "coy-thesis-header: state the fact; an em-dash 'and why' or 'and how' only stages a reveal"),
 )]
 
 def check_banned(path):
@@ -853,6 +854,19 @@ _AI_AGENCY_RX = re.compile(
 )
 _QBOX_AGENCY_RX = re.compile(r"\b(?:sees|hides|forgets|knocks|pins\s+down|locks|collapses|forbids|swallows)\b", re.I)
 _QBOX_PART_RX = re.compile(r",\s*(?:giving|yielding|forcing|leaving|hiding)\b")
+_WHY_PROMPT_RX = re.compile(r"^(?:Why|How)\b", re.I)
+_QBOX_METHOD_LEAP_RX = re.compile(
+    r"\b(?:what|which)\s+"
+    r"(?:(?!(?:extensions?|trial\s+forms?|constructions?|procedures?|techniques?|methods?|ansatz|substitutions?)\b)"
+    r"(?:\\[a-zA-Z]+|\$[^$]*\$|[A-Za-z-]+)\s+){0,8}"
+    r"(?:extensions?|trial\s+forms?|constructions?|procedures?|techniques?|methods?|ansatz|substitutions?)\b"
+    r"[^?]{0,90}\b(?:produces?|fixes|resolves|yields|gives|solves)\b",
+    re.I,
+)
+_UNMOTIVATED_REMEDY_RX = re.compile(
+    r"^(?:Extending|Applying|Using)\b(?:(?!\b(?:because|since|so that)\b).){0,220}\b(?:resolves|fixes|answers)\b",
+    re.I,
+)
 _QBOX_JARGON_RX = re.compile(
     r"\b[Ww]hat\s+(?:principled|systematic|mechanical|structured|canonical|coordinate-free|"
     r"broader|exact|single|two|three|algebraic)\s+"
@@ -997,11 +1011,39 @@ def check_notation_and_captions(path):
                 if any(" ".join(wa[k : k + 5]) in " ".join(wb) for k in range(max(0, len(wa) - 4))):
                     found.append((qln, "qbox-ai-tic: echoing consecutive sentences inside qbox", qtxt[:80]))
                     break
+        if _QBOX_METHOD_LEAP_RX.search(qtxt):
+            found.append((qln, "qbox-method-leap: the question names a construction as the fix before saying why that construction is forced", qtxt[:80]))
         tail = no_comments[qm.end():]
         nxt = re.search(r"\\(?:sub)?section\*?\{", tail)
         scope = tail[:nxt.start()] if nxt else tail
         if not re.search(r"\\qlink\{", scope):
             found.append((qln, "orphan-qbox: every qbox must resolve via \\qlink in the same subsection", qtxt[:80]))
+        lead = re.sub(r"\\begin\{(?:fig|figure|tikzpicture)\}.*?\\end\{(?:fig|figure|tikzpicture)\}", " ", scope, flags=re.S)
+        lead = re.sub(r"^(?:\s|\\(?:medskip|noindent|smallskip|par)\b)+", "", lead)
+        lead = re.sub(r"\s+", " ", lead).strip()
+        sent_m = re.match(r".{0,360}?[.?!](?=\s|$)", lead)
+        if sent_m and _UNMOTIVATED_REMEDY_RX.search(sent_m.group(0)):
+            found.append((qln, "unmotivated-remedy: say why the construction is forced before treating it as the answer", sent_m.group(0)[:80]))
+    for pos, body in _extract_braced_args(no_comments, "textbf"):
+        vis = _visible_caption_text(body)
+        if _WHY_PROMPT_RX.match(vis) and "?" in vis:
+            bln = no_comments.count("\n", 0, pos) + 1
+            found.append((bln, "rhetorical-prompt: state the fact; a bold 'Why ...?' or 'How ...?' is a filler prompt", vis[:80]))
+    _CAUTION_OPEN_RX = re.compile(
+        r"^(?:Do not|Don't|Do n't|Never|Remember|Watch|Avoid)\b",
+        re.I,
+    )
+    for tm in re.finditer(r"\\begin\{trapbox\}", no_comments):
+        tln = no_comments.count("\n", 0, tm.start()) + 1
+        found.append((tln, "collected-traps: put a caution beside the step that is easy to mix up, not a Traps list", "trapbox"))
+    for cm in re.finditer(r"\\begin\{caution\}(.*?)\\end\{caution\}", no_comments, re.S):
+        body = cm.group(1)
+        cln = no_comments.count("\n", 0, cm.start()) + 1
+        if re.search(r"\\(?:ii|item)\b|\\begin\{itemize\}", body):
+            found.append((cln, "caution-list: a caution is one or two sentences, not a list", body.strip()[:80]))
+        vis = re.sub(r"\s+", " ", _visible_caption_text(body)).strip()
+        if _CAUTION_OPEN_RX.match(vis):
+            found.append((cln, "caution-prohibition: state the fact that is easy to mix up", vis[:80]))
     for epm in re.finditer(r"\\section\*?\{Proofs of (?:the facts used|key facts)[^}]*\}", no_comments):
         ep_ln = no_comments.count("\n", 0, epm.start()) + 1
         found.append((ep_ln, "end-proofs-section: inline proofs right after the statements/facts that use them", epm.group(0)[:80]))
