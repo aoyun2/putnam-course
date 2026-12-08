@@ -632,6 +632,19 @@
  \ifnum\@tempcntb<30\repeat
  \pgfpathclose
 }
+% A color option writes its name into \tikz@textcolor before the mark is drawn.
+% An uncolored mark, including figdot, leaves that name empty and stays black.
+\newcommand{\ink@usemarkcolor}{%
+  \ifdefined\tikz@textcolor
+    \ifx\tikz@textcolor\@empty
+      \pgfsetfillcolor{.}%
+    \else
+      \pgfsetfillcolor{\tikz@textcolor}%
+    \fi
+  \else
+    \pgfsetfillcolor{.}%
+  \fi
+}
 \pgfdeclareplotmark{inkdot}{%
  \pgfscope
   \pgfsetroundjoin
@@ -640,6 +653,9 @@
   \pgfmathparse{360*rnd}\let\ink@a\pgfmathresult
   \pgfmathparse{0.12*\ink@R+0.05*rnd}\let\ink@br\pgfmathresult
   \pgfpathcircle{\pgfpointpolar{\ink@a}{0.88*\ink@R pt}}{\ink@br pt}%
+  % Marks are drawn in a fresh scope before the path color is applied.
+  % \tikz@textcolor is that path's color, so \draw[inkred] plot[mark=inkdot] stays red.
+  \ink@usemarkcolor
   \pgfusepath{fill}%
  \endpgfscope
 }
@@ -699,7 +715,7 @@
 \newcommand{\InkRegion}[2][inkblue]{\path[fill=white] #2;\path[ink grain=#1] #2;}
 \newcommand{\InkClear}[2][]{\path[fill=white,#1] #2;}
 \AtBeginDocument{%
- \@ifpackageloaded{pgfplots}{\pgfplotsset{every axis/.append style={every outer x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every outer y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every tick/.append style={ink v3 stroke,line width=0.46pt}}}}{}%
+ \@ifpackageloaded{pgfplots}{\pgfplotsset{ybar interval/.append style={x tick label as interval=false},every axis/.append style={every outer x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every outer y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every tick/.append style={ink v3 stroke,line width=0.46pt}}}}{}%
  \@ifpackageloaded{tikz-cd}{\tikzcdset{arrow style=tikz,diagrams={>={Stealth[length=4.0pt,width=2.0pt,inset=1.0pt]}},every arrow/.append style={ink v3 arrow}}}{}%
 }
 
@@ -734,7 +750,7 @@
   \def\ink@mode@final{final}
 
   \ifx\InkPipelineMode\ink@mode@strokes
-    \pgfdeclareplotmark{inkdot}{\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}\pgfusepath{fill}}
+    \pgfdeclareplotmark{inkdot}{\ink@usemarkcolor\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}\pgfusepath{fill}}
     \pgfdeclareplotmark{inkring}{\pgfsetlinewidth{0.62pt}\pgfpathcircle{\pgfpointorigin}{\pgfplotmarksize}\pgfusepath{fill,stroke}}
     \tikzset{
       >={Stealth[length=4.8pt,width=2.5pt,inset=1.2pt]},

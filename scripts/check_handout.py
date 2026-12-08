@@ -864,6 +864,10 @@ def check_notation_and_captions(path):
             found.append((ln, "ai-prose-pattern: trailing participial in caption", vis[:80]))
         if cap_filler_rx.search(body):
             found.append((ln, "ai-prose-pattern: filler phrase in caption", vis[:80]))
+        if re.search(r"\\textbf\{", body):
+            found.append((ln, "caption-bold: captions are plain prose (no \\textbf panel tags)", vis[:80]))
+        if re.search(r"\b(?:Worked\s+Ex(?:ample|\.)?|Exercise|Archetype|Problem)~?\s*\d", body):
+            found.append((ln, "caption-example-ref: do not name example/exercise numbers in captions", vis[:80]))
         cap_spans.append((ln, vis))
 
     # Cramped (a)-(d) panel sub-labels inside tikzpicture (multi-line \\ or >55 visible chars) & legend swatch lines.
@@ -882,6 +886,23 @@ def check_notation_and_captions(path):
                 if r"\\" in clean_math or len(vis_n) > 55:
                     nln = no_comments.count("\n", 0, tm.start() + nm.start()) + 1
                     found.append((nln, f"cramped-panel-label ({len(vis_n)}ch)", vis_n[:80]))
+        tln = no_comments.count("\n", 0, tm.start()) + 1
+        if re.search(r"ybar interval", tbody) and not re.search(r"x tick label as interval\s*=\s*false", tbody):
+            found.append((tln, "ybar-interval-ticks: add 'x tick label as interval=false' so ticks sit on bin edges", ""))
+        for mm in re.finditer(r"\\node\s*\[[^\]]*pattern\s*=\s*inkgrain", tbody):
+            found.append((no_comments.count("\n", 0, tm.start() + mm.start()) + 1, "grain-on-node: pattern=inkgrain on a \\node is hidden by the stroke style; shade with \\path[pattern=inkgrain] on the node rectangle", mm.group(0)[:80]))
+        for mm in re.finditer(r"\\addplot\s*\[([^\]]*)\]", tbody):
+            opts = mm.group(1)
+            if re.search(r"pattern\s*=\s*inkgrain", opts) and re.search(r"\\?ink line|draw\s*=\s*none", opts):
+                found.append((no_comments.count("\n", 0, tm.start() + mm.start()) + 1, "grain-on-area: ink line/draw=none plus pattern=inkgrain fills nothing; use \\path[pattern=inkgrain] plot ... -- cycle", mm.group(0)[:80]))
+        bare_tags = list(re.finditer(r"\{\\InkLabel\{\([a-d]\)\}\}", tbody))
+        if bare_tags:
+            for tn in re.finditer(r"\\node\[[^\]]*anchor\s*=\s*south\b[^\]]*\][^;]*?\{\\InkLabel(?:\[[^\]]*\])?\{(.*?)\}\}\s*;", tbody):
+                txt = re.sub(r"\$[^$]*\$", "", tn.group(1))
+                if re.search(r"[A-Za-z]{4,}", txt):
+                    bln = no_comments.count("\n", 0, tm.start() + bare_tags[0].start()) + 1
+                    found.append((bln, "split-panel-title: one '(a) Title' line under each panel, not a title above plus a bare (a)", tn.group(1)[:80]))
+                    break
         for sm in swatch_rx.finditer(tbody):
             x1, y1, x2, y2, nx, ny = (float(g) for g in sm.groups())
             if abs(y1 - y2) < 1e-6 and 0.12 <= abs(x2 - x1) <= 0.70 and abs(ny - y1) <= 0.08 and 0 <= nx - max(x1, x2) <= 0.35:
