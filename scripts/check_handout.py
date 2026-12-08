@@ -835,6 +835,24 @@ EXTERNAL_TERMS = [
 ]
 
 
+_AI_SLOP_RX = re.compile(
+    r"\b(?:delve|delves|delved|delving|tapestry|tapestries|seamlessly|crucially|"
+    r"paramount|testament|beacon|unleash\w*|unlock(?:s|ing)|illuminat\w+|"
+    r"underscor\w+|elevate[sd]?|harness\w+|merely|silently|quietly|"
+    r"straightforward|nuanced|intricate)\b"
+    r"|\b(?:the\s+punchline\s+is|worth\s+naming|at\s+its\s+core|here'?s\s+the\s+thing|"
+    r"the\s+actual\s+question|the\s+part\s+that\s+matters)\b"
+    r"|\bnot\s+just\b|\bdoes\s+not\s+just\b|\bdoesn't\s+just\b",
+    re.I,
+)
+_AI_AGENCY_RX = re.compile(
+    r"\b(?:knocks?\s+[^.\n]{1,35}\s+off|collapses?\s+to|pins?\s+down|"
+    r"locks?\s+(?:the|each|every)|forbids?\s+mixing|swallows?\s+|"
+    r"sees\s+derivatives|misses\s+the\s+jump|misses\s+jumps)\b",
+    re.I,
+)
+_QBOX_AGENCY_RX = re.compile(r"\b(?:sees|hides|forgets|knocks|pins\s+down|locks|collapses|forbids|swallows)\b", re.I)
+_QBOX_PART_RX = re.compile(r",\s*(?:giving|yielding|forcing|leaving|hiding)\b")
 _QBOX_JARGON_RX = re.compile(
     r"\b[Ww]hat\s+(?:principled|systematic|mechanical|structured|canonical|coordinate-free|"
     r"broader|exact|single|two|three|algebraic)\s+"
@@ -949,9 +967,17 @@ def check_notation_and_captions(path):
         ln = nocode_prose.count("\n", 0, m.start()) + 1
         found.append((ln, "ai-prose-pattern: gerund-chain sentence", m.group(0).strip()[:80]))
     for i, ln in enumerate(nocode_prose.splitlines(), 1):
+        sc_ln = re.sub(r"\\(?:cd|pycd|gleamcd|sqlcd|rcd)\{[^}]*\}", " CODE ", ln)
+        sc_ln = re.sub(r"\\(?:pycd|gleamcd|sqlcd|rcd)@[^@]*@", " CODE ", sc_ln)
         fm = filler_adv_rx.search(ln)
         if fm:
             found.append((i, f"ai-prose-pattern: '{fm.group(0)}'", ln.strip()[:80]))
+        sm = _AI_SLOP_RX.search(sc_ln)
+        if sm:
+            found.append((i, f"ai-slop-word: '{sm.group(0)}'", ln.strip()[:80]))
+        am = _AI_AGENCY_RX.search(sc_ln)
+        if am:
+            found.append((i, f"ai-abstraction-agency: '{am.group(0)}'", ln.strip()[:80]))
 
     # 3. Orphan qboxes, spammy 'How can/do' or stacked-question qboxes, and banished end proof sections.
     for qm in re.finditer(r"\\begin\{qbox\}.*?\\end\{qbox\}", no_comments, re.S):
@@ -961,6 +987,16 @@ def check_notation_and_captions(path):
             found.append((qln, "qbox-how-spam: state concrete snag concisely (no 'How can...' or multiple '?')", qtxt[:80]))
         if _QBOX_JARGON_RX.search(qtxt):
             found.append((qln, "qbox-jargon-wrapper: use plain concrete ideas instead of buzzword wrappers/jargon", qtxt[:80]))
+        if qtxt.count("---") >= 2 or _QBOX_AGENCY_RX.search(qtxt) or _QBOX_PART_RX.search(qtxt):
+            found.append((qln, "qbox-ai-tic: avoid em-dash stuffing, abstraction agency, or participle tails in qbox", qtxt[:80]))
+        else:
+            qsents = [x.strip() for x in re.split(r"(?<=[.?!])\s+", qtxt) if x.strip()]
+            for sa, sb in zip(qsents, qsents[1:]):
+                wa = re.findall(r"[a-z]+", sa.lower())
+                wb = re.findall(r"[a-z]+", sb.lower())
+                if any(" ".join(wa[k : k + 5]) in " ".join(wb) for k in range(max(0, len(wa) - 4))):
+                    found.append((qln, "qbox-ai-tic: echoing consecutive sentences inside qbox", qtxt[:80]))
+                    break
         tail = no_comments[qm.end():]
         nxt = re.search(r"\\(?:sub)?section\*?\{", tail)
         scope = tail[:nxt.start()] if nxt else tail

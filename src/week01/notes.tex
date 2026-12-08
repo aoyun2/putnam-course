@@ -831,7 +831,7 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
 \end{fig}
 
 \begin{trapbox}
-  \ii \textbf{Test the step at the smallest $k$.} The horse argument is valid for $k \geq 2$ and fails at $k = 1$. Look for any sentence in your step that silently assumes $k$ is large.
+  \ii \textbf{Test the step at the smallest $k$.} The horse argument is valid for $k \geq 2$ and fails at $k = 1$. Look for any sentence in your step that assumes $k$ is large without saying so.
   \ii \textbf{The base case is not optional.} Let $P(n)$ be ``$n^2 + n$ is odd''. The step is valid: if $k^2 + k$ is odd, then $(k+1)^2 + (k+1) = (k^2 + k) + 2(k+1)$ is odd plus even, hence odd. But $P(n)$ is false for every $n$, since $n^2 + n = n(n+1)$ is a product of consecutive integers and so is even. The step alone proves nothing.
   \ii \textbf{The step may work only from some point on.} If the step needs $k \ge k_1$ (such as $k^2 > 2k + 1$ for $k \geq 3$, or $g_k > 2n^2$ from $k = 2$ in \ilink{ex-towers}{towers against factorials}), start the induction at some $n_0 \ge k_1$ and check every $n < n_0$ directly. Write down the first $k$ for which each step is valid and compare it with the base case.
   \ii \textbf{Do not use $P(k+1)$ to prove $P(k+1)$.} Starting from the inequality $P(k+1)$ and transforming it until it is true is valid only if every transformation is reversible, as in Step~3 of \ilink{ex-wallis}{the product bound}, where squaring two positive numbers is reversible. Squaring a possibly negative number, or multiplying by a quantity of unknown sign, is not reversible.
