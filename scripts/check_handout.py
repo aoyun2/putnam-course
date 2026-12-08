@@ -315,6 +315,14 @@ def check_pdf(path):
             for r in pages[i - 1][-4:])
         if statement_before and first["text"].replace(" ", "").startswith("Theidea"):
             found.append((n, "idea-at-top", first["text"]))
+        # Split property list / short proof steps leaving (a)/(1.) near bottom of previous page (skip exam question papers)
+        if i > 0 and pages[i - 1] and os.path.basename(path) != "exam.pdf" and not any("Problemset" in r["text"].replace(" ", "") or "Hints" in r["text"] for r in pages[i - 1][-12:]):
+            prev_tail = [r["text"].strip() for r in pages[i - 1][-8:]]
+            ftxt = first["text"].strip()
+            if re.match(r"^\([b-z]\)", ftxt) and any(re.match(r"^\(a\)", t) for t in prev_tail):
+                found.append((i, "split-list", f"lettered list split across p.{i}->{n}: {ftxt[:60]}"))
+            elif re.match(r"^2\.(?![0-9])", ftxt) and any(re.match(r"^(?:1\.(?![0-9])|Proof\.)", t) for t in prev_tail[-4:]):
+                found.append((i, "split-list", f"numbered steps split across p.{i}->{n}: {ftxt[:60]}"))
         for r in rs:
             hyphenated = re.search(r"[A-Za-z]-$", r["text"])
             if running_text(r) and r["text"][-1:] in OPERATORS and not hyphenated and r["x1"] > PAGE_W - 80:
@@ -932,15 +940,43 @@ def check_notation_and_captions(path):
         if fm:
             found.append((i, f"ai-prose-pattern: '{fm.group(0)}'", ln.strip()[:80]))
 
-    # 3. Orphan qboxes (every qbox must resolve via \qlink inside the same section/subsection).
+    # 3. Orphan qboxes, spammy 'How can/do' or stacked-question qboxes, and banished end proof sections.
     for qm in re.finditer(r"\\begin\{qbox\}.*?\\end\{qbox\}", no_comments, re.S):
         qln = no_comments.count("\n", 0, qm.start()) + 1
+        qtxt = re.sub(r"\s+", " ", qm.group(0)).strip()
+        if re.search(r"\b[Hh]ow\s+(?:can|do|does|should|might)\b", qtxt) or qtxt.count("?") >= 2:
+            found.append((qln, "qbox-how-spam: state concrete snag concisely (no 'How can...' or multiple '?')", qtxt[:80]))
         tail = no_comments[qm.end():]
         nxt = re.search(r"\\(?:sub)?section\*?\{", tail)
         scope = tail[:nxt.start()] if nxt else tail
         if not re.search(r"\\qlink\{", scope):
-            qhead = re.sub(r"\s+", " ", qm.group(0)).strip()[:80]
-            found.append((qln, "orphan-qbox: every qbox must resolve via \\qlink in the same subsection", qhead))
+            found.append((qln, "orphan-qbox: every qbox must resolve via \\qlink in the same subsection", qtxt[:80]))
+    for epm in re.finditer(r"\\section\*?\{Proofs of (?:the facts used|key facts)[^}]*\}", no_comments):
+        ep_ln = no_comments.count("\n", 0, epm.start()) + 1
+        found.append((ep_ln, "end-proofs-section: inline proofs right after the statements/facts that use them", epm.group(0)[:80]))
+
+    # Cold subsection openers in weekly handouts (must open with motivation/problem/snag prose, not bare theorem or transition filler).
+    is_weekly_tex = os.path.basename(path) in ("handout.tex", "notes.tex") and not any(
+        k in norm for k in ("finals", "final-review", "review-", "cheat-sheet"))
+    if is_weekly_tex:
+        skip_sub = re.compile(r"problem|hint|practice|homework|exercise|summary|decision|cheat|roadmap|independent check|timed|review|audit", re.I)
+        cold_box = re.compile(r"^\\begin\{(?:definition|theorem|proposition|lemma|corollary)\*?\}")
+        cold_trans = re.compile(r"^(?:\\noindent\s*)?(?:Having finished|In this section|Next we define|We now define|Here we introduce)\b")
+        subs = list(re.finditer(r"\\subsection\{((?:[^{}]|\{[^{}]*\})*)\}", no_comments))
+        for idx, sm in enumerate(subs):
+            if skip_sub.search(sm.group(1)):
+                continue
+            start = sm.end()
+            end_pos = subs[idx + 1].start() if idx + 1 < len(subs) else len(no_comments)
+            chunk = no_comments[start:end_pos].lstrip()
+            while True:
+                c2 = re.sub(r"^(?:\\target\{[^{}]*\}|\\label\{[^{}]*\}|\\Needspace\{[^{}]*\})\s*", "", chunk)
+                if c2 == chunk:
+                    break
+                chunk = c2
+            if cold_box.match(chunk) or cold_trans.match(chunk):
+                sln = no_comments.count("\n", 0, sm.start()) + 1
+                found.append((sln, "cold-subsection-opener: lead with concrete goal/snag before formal statement", sm.group(1)[:60]))
 
     # 4. Scratch-pad / repository-meta / answer-key leaks outside code blocks.
     nocode = re.sub(r"\\begin\{(py|rcode|sql|plain|lstlisting|gleam)\}.*?\\end\{\1\}",

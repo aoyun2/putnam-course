@@ -1233,7 +1233,7 @@ function setLayerDimensions(div, viewport, mustFlip = false, mustRotate = true) 
 }
 class OutputScale {
   constructor() {
-    const pixelRatio = window.devicePixelRatio || 1;
+    const pixelRatio = Math.max(window.devicePixelRatio || 1, 2);
     this.sx = pixelRatio;
     this.sy = pixelRatio;
   }
