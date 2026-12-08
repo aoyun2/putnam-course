@@ -955,28 +955,32 @@ def check_notation_and_captions(path):
         ep_ln = no_comments.count("\n", 0, epm.start()) + 1
         found.append((ep_ln, "end-proofs-section: inline proofs right after the statements/facts that use them", epm.group(0)[:80]))
 
-    # Cold subsection openers in weekly handouts (must open with motivation/problem/snag prose, not bare theorem or transition filler).
+    # Uniform discovery-first checks in weekly handouts: every concept subsection opens with a Motivation. qbox, and every 4+ step proof opens with an ideabox blueprint.
     is_weekly_tex = os.path.basename(path) in ("handout.tex", "notes.tex") and not any(
         k in norm for k in ("finals", "final-review", "review-", "cheat-sheet"))
     if is_weekly_tex:
-        skip_sub = re.compile(r"problem|hint|practice|homework|exercise|summary|decision|cheat|roadmap|independent check|timed|review|audit", re.I)
-        cold_box = re.compile(r"^\\begin\{(?:definition|theorem|proposition|lemma|corollary)\*?\}")
-        cold_trans = re.compile(r"^(?:\\noindent\s*)?(?:Having finished|In this section|Next we define|We now define|Here we introduce)\b")
+        skip_sub = re.compile(r"problem|hint|practice|homework|exercise|summary|decision|cheat|roadmap|independent check|timed|review|audit|synthesis", re.I)
         subs = list(re.finditer(r"\\subsection\{((?:[^{}]|\{[^{}]*\})*)\}", no_comments))
         for idx, sm in enumerate(subs):
             if skip_sub.search(sm.group(1)):
                 continue
-            start = sm.end()
             end_pos = subs[idx + 1].start() if idx + 1 < len(subs) else len(no_comments)
-            chunk = no_comments[start:end_pos].lstrip()
+            chunk = no_comments[sm.end():end_pos].lstrip()
             while True:
                 c2 = re.sub(r"^(?:\\target\{[^{}]*\}|\\label\{[^{}]*\}|\\Needspace\{[^{}]*\})\s*", "", chunk)
                 if c2 == chunk:
                     break
                 chunk = c2
-            if cold_box.match(chunk) or cold_trans.match(chunk):
+            if not chunk.startswith(r"\begin{qbox}"):
                 sln = no_comments.count("\n", 0, sm.start()) + 1
-                found.append((sln, "cold-subsection-opener: lead with concrete goal/snag before formal statement", sm.group(1)[:60]))
+                found.append((sln, "missing-motivation-qbox: every weekly concept subsection must open with a Motivation. (qbox) box", sm.group(1)[:60]))
+        for pm in re.finditer(r"\\begin\{proof\}(.*?)\\end\{proof\}", no_comments, re.S):
+            steps = len(re.findall(r"\\ii\b", pm.group(1)))
+            if steps >= 4:
+                before = no_comments[max(0, pm.start() - 400):pm.start()]
+                if r"\end{ideabox}" not in before:
+                    pln = no_comments.count("\n", 0, pm.start()) + 1
+                    found.append((pln, "missing-proof-ideabox: add a 1-3 sentence ideabox discovery blueprint before 4+ step proofs", f"{steps} steps"))
 
     # 4. Scratch-pad / repository-meta / answer-key leaks outside code blocks.
     nocode = re.sub(r"\\begin\{(py|rcode|sql|plain|lstlisting|gleam)\}.*?\\end\{\1\}",
