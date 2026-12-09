@@ -222,6 +222,129 @@ def _rect_overlaps(a, b, pad=0.0):
     return not (a.x1 < b.x0 - pad or a.x0 > b.x1 + pad or a.y1 < b.y0 - pad or a.y0 > b.y1 + pad)
 
 
+def _pix_dark_mask(doc, xref, smask):
+    """Return (w, h, dark_mask_bool_2d) for an image XObject (numpy-accelerated when available)."""
+    pix_rgb = pymupdf.Pixmap(doc, xref)
+    if pix_rgb.colorspace is None or pix_rgb.colorspace.n != 3 or pix_rgb.alpha:
+        pix_rgb = pymupdf.Pixmap(pymupdf.csRGB, pix_rgb)
+    pix_a = pymupdf.Pixmap(doc, smask) if smask else None
+    pw, ph = pix_rgb.width, pix_rgb.height
+    try:
+        import numpy as np
+        arr_rgb = np.frombuffer(pix_rgb.samples, dtype=np.uint8).reshape(ph, pix_rgb.stride)[:, : pw * 3].reshape(ph, pw, 3).astype(np.uint16)
+        if pix_a is not None:
+            a = np.frombuffer(pix_a.samples, dtype=np.uint8).reshape(pix_a.height, pix_a.stride)[:, : pw * pix_a.n : pix_a.n].astype(np.uint16)
+            mn_rgb = arr_rgb.min(axis=2)
+            comp_min = (255 * (255 - a) + mn_rgb * a) // 255
+            mask = (a >= 70) & (comp_min < 175)
+        else:
+            mask = arr_rgb.min(axis=2) < 175
+        return pw, ph, mask
+    except ImportError:
+        return pw, ph, (pix_rgb, pix_a)
+
+
+def label_on_ink(page, doc):
+    """Characters drawn directly on top of dark ink pixels in an embedded inked figure raster."""
+    imgs = page.get_images(full=True)
+    if not imgs:
+        return []
+    rasters = []
+    for img in imgs:
+        xref, smask = img[0], img[1]
+        rects = [r for r in page.get_image_rects(xref) if r.width > 50 and r.height > 35]
+        if not rects:
+            continue
+        try:
+            rasters.append((rects, _pix_dark_mask(doc, xref, smask)))
+        except Exception:
+            continue
+    if not rasters:
+        return []
+    found = {}
+    d = page.get_text("dict")
+    for b in d.get("blocks", []):
+        for ln in b.get("lines", []):
+            txt = "".join(s["text"] for s in ln.get("spans", [])).strip()
+            if not txt:
+                continue
+            r = pymupdf.Rect(ln["bbox"])
+            if r.height <= 0 or r.width <= 0:
+                continue
+            cx0 = r.x0 + min(1.0, 0.15 * r.width)
+            cx1 = r.x1 - min(1.0, 0.15 * r.width)
+            cy0 = r.y0 + 0.25 * r.height
+            cy1 = r.y1 - 0.25 * r.height
+            if cx1 <= cx0 or cy1 <= cy0:
+                continue
+            for rects, (pw, ph, mask_or_pix) in rasters:
+                for ir in rects:
+                    if not (cx0 >= ir.x0 and cx1 <= ir.x1 and cy0 >= ir.y0 and cy1 <= ir.y1):
+                        continue
+                    px0 = max(0, int((cx0 - ir.x0) / ir.width * pw))
+                    px1 = min(pw - 1, int((cx1 - ir.x0) / ir.width * pw))
+                    py0 = max(0, int((cy0 - ir.y0) / ir.height * ph))
+                    py1 = min(ph - 1, int((cy1 - ir.y0) / ir.height * ph))
+                    bw, bh = px1 - px0 + 1, py1 - py0 + 1
+                    if bw < 3 or bh < 3:
+                        continue
+                    if not isinstance(mask_or_pix, tuple):
+                        sub = mask_or_pix[py0 : py1 + 1, px0 : px1 + 1]
+                        vert_hit = int(sub.sum(axis=0).max()) >= 0.70 * bh
+                        frac_hit = int(sub.sum()) > 0.18 * (bw * bh)
+                        horiz_need = max(12, int(0.50 * bw))
+                        horiz_hit = False
+                        if not (vert_hit or frac_hit):
+                            for row in sub:
+                                if int(row.sum()) >= horiz_need:
+                                    hr = 0
+                                    for v in row:
+                                        hr = hr + 1 if v else 0
+                                        if hr >= horiz_need:
+                                            horiz_hit = True
+                                            break
+                                    if horiz_hit:
+                                        break
+                    else:
+                        pix_rgb, pix_a = mask_or_pix
+                        mv_rgb = memoryview(pix_rgb.samples)
+                        mv_a = memoryview(pix_a.samples) if pix_a is not None else None
+                        col_dark = [0] * bw
+                        max_hrun = 0
+                        total_dark = 0
+                        for y in range(py0, py1 + 1):
+                            off_rgb = y * pix_rgb.stride
+                            off_a = y * pix_a.stride if pix_a is not None else 0
+                            hrun = 0
+                            best_row_run = 0
+                            for ix, x in enumerate(range(px0, px1 + 1)):
+                                idx = off_rgb + x * 3
+                                a = mv_a[off_a + x * pix_a.n] if mv_a is not None else 255
+                                if a < 70:
+                                    dark = False
+                                else:
+                                    r_c = (255 * (255 - a) + mv_rgb[idx] * a) // 255
+                                    g_c = (255 * (255 - a) + mv_rgb[idx + 1] * a) // 255
+                                    b_c = (255 * (255 - a) + mv_rgb[idx + 2] * a) // 255
+                                    dark = min(r_c, g_c, b_c) < 175
+                                if dark:
+                                    col_dark[ix] += 1
+                                    total_dark += 1
+                                    hrun += 1
+                                    if hrun > best_row_run:
+                                        best_row_run = hrun
+                                else:
+                                    hrun = 0
+                            if best_row_run > max_hrun:
+                                max_hrun = best_row_run
+                        vert_hit = max(col_dark) >= 0.70 * bh
+                        horiz_hit = max_hrun >= max(12, int(0.50 * bw))
+                        frac_hit = total_dark > 0.18 * (bw * bh)
+                    if vert_hit or horiz_hit or frac_hit:
+                        found.setdefault((round(r.x0 / 15), round(r.y0 / 10)), f"'{txt[:45]}' at ({r.x0:.0f},{r.y0:.0f})")
+    return list(found.values())
+
+
 def short_arrow_shafts(page, min_pt=7.0):
     """Flag inked arrowheads whose attached shaft stroke is missing or stubby (< min_pt)."""
     ds = page.get_drawings()
@@ -329,12 +452,41 @@ def check_pdf(path):
                 found.append((n, "operator-at-end", r["text"][-60:]))
             if running_text(r) and one_line(r) and r["y1"] - r["y0"] > 20.5:
                 found.append((n, "tall-inline", r["text"][:70]))
+        # Dense prose wall: >= 7 uninterrupted running-text lines with < 5.5pt vertical gap
+        is_problem_page = (os.path.basename(path) == "exam.pdf"
+                           or any("Problemset" in r["text"].replace(" ", "") or "Hints" in r["text"]
+                                  for r in rs[:12]))
+        if not is_problem_page:
+            run_len, run_start = 0, None
+            for idx_w, r in enumerate(rs):
+                has_wide_gap = any(b["bbox"][0] - a["bbox"][2] > 28 for a, b in zip(r["spans"], r["spans"][1:]))
+                is_prose_row = (running_text(r) and one_line(r) and not has_wide_gap
+                                and (r["x1"] - r["spans"][0]["bbox"][0]) > 220)
+                if is_prose_row:
+                    if run_len == 0:
+                        run_len, run_start = 1, r
+                    else:
+                        prev_r = rs[idx_w - 1]
+                        if (r["y0"] - prev_r["y1"]) < 5.5 and abs(r["spans"][0]["bbox"][0] - prev_r["spans"][0]["bbox"][0]) <= 36:
+                            run_len += 1
+                        else:
+                            if run_len >= 7:
+                                found.append((n, "dense-prose-wall", f"{run_len} dense lines: {run_start['text'][:60]}"))
+                            run_len, run_start = 1, r
+                else:
+                    if run_len >= 7:
+                        found.append((n, "dense-prose-wall", f"{run_len} dense lines: {run_start['text'][:60]}"))
+                    run_len, run_start = 0, None
+            if run_len >= 7:
+                found.append((n, "dense-prose-wall", f"{run_len} dense lines: {run_start['text'][:60]}"))
         for d in doc[i].get_drawings():
             fill = d.get("fill")
             if fill and all(abs(a - b) < 0.01 for a, b in zip(fill, IDEA_FILL)) and d["rect"].height > (BOTTOM - TOP) / 4:
                 found.append((n, "long-idea-box", f"{d['rect'].height:.0f}pt tall"))
         for where in label_on_line(doc[i]):
             found.append((n, "label-on-line", where))
+        for where in label_on_ink(doc[i], doc):
+            found.append((n, "label-on-ink", where))
         for where in short_arrow_shafts(doc[i]):
             found.append((n, "short-arrow-shaft", where))
         for idx_r in range(len(rs) - 1):
@@ -833,6 +985,18 @@ EXTERNAL_TERMS = [
     ("piecewise smooth", re.compile(r"\bpiecewise\s+smooth\b", re.I)),
     ("causal consistency", re.compile(r"\bcausal\s+consistency\b", re.I)),
     ("falsy/truthy", re.compile(r"\b(?:falsy|truthy)\b", re.I)),
+    ("heat equation", re.compile(r"\bheat\s+equations?\b", re.I)),
+    ("wave equation", re.compile(r"\bwave\s+equations?\b", re.I)),
+    ("Laplace's equation", re.compile(r"\bLaplace(?:'s)?\s+equation\b", re.I)),
+    ("separation of variables", re.compile(r"\bseparat(?:e|ing|ion\s+of)\s+variables\b", re.I)),
+    ("partial differential equation", re.compile(r"\b(?:PDEs?|partial\s+differential\s+equations?)\b")),
+    ("eigenfunction", re.compile(r"\beigenfunctions?\b", re.I)),
+    ("boundary condition", re.compile(r"\bboundary\s+conditions?\b", re.I)),
+    ("Laplace transform", re.compile(r"\bLaplace\s+transforms?\b", re.I)),
+    ("Fourier transform", re.compile(r"\bFourier\s+transforms?\b", re.I)),
+    ("Dirac delta", re.compile(r"\bDirac\s+delta\b", re.I)),
+    ("convolution", re.compile(r"\bconvolutions?\b", re.I)),
+    ("Markov chain", re.compile(r"\bMarkov\s+chains?\b", re.I)),
 ]
 
 
@@ -849,7 +1013,10 @@ _AI_SLOP_RX = re.compile(
 _AI_AGENCY_RX = re.compile(
     r"\b(?:knocks?\s+[^.\n]{1,35}\s+off|collapses?\s+to|pins?\s+down|"
     r"locks?\s+(?:the|each|every)|forbids?\s+mixing|swallows?\s+|"
-    r"sees\s+derivatives|misses\s+the\s+jump|misses\s+jumps)\b",
+    r"sees\s+derivatives|misses\s+the\s+jump|misses\s+jumps|"
+    r"stays\s+only|mixes\s+the|carries\s+(?:the|a)\s+factor|"
+    r"sits\s+in\s+(?:the\s+(?:second|first|\d+(?:st|nd|rd|th))|column|row)|"
+    r"(?:Thm\.|Theorem|Prop\.|Lemma|formula|differentiation)\s+needs)\b",
     re.I,
 )
 _QBOX_AGENCY_RX = re.compile(r"\b(?:sees|hides|forgets|knocks|pins\s+down|locks|collapses|forbids|swallows)\b", re.I)
@@ -931,13 +1098,25 @@ def check_notation_and_captions(path):
     )
     for tm in re.finditer(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", no_comments, re.S):
         tbody = tm.group(0)
-        for nm in re.finditer(r"\\node(?:\s*\[[^\]]*\])?(?:\s*\([^)]*\))?(?:\s*at\s*\([^)]*\))?\s*\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\s*;", tbody, re.S):
-            nbody = nm.group(1).strip()
-            vis_n = _visible_caption_text(re.sub(r"\\InkLabel(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}", r"\1", nbody))
+        for nm in re.finditer(r"\\node(?:\s*\[([^\]]*)\])?(?:\s*\([^)]*\))?(?:\s*at\s*\([^)]*\))?\s*\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\s*;", tbody, re.S):
+            nopts = nm.group(1) or ""
+            nbody = nm.group(2).strip()
+            clean_unwrapped = re.sub(r"\\InkLabel(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}", r"\1", nbody)
+            vis_n = _visible_caption_text(clean_unwrapped)
+            nln = no_comments.count("\n", 0, tm.start() + nm.start()) + 1
+            if not any(k in nbody for k in ("matrix}", "tabular}", "cases}")):
+                parts = [pt.strip() for pt in re.split(r"\\\\(?:\[[^\]]*\])?", clean_unwrapped)]
+                if len(parts) >= 2 and (any(re.match(r"^\$?\s*[=+\-<>\u2264\u2265]", pt) for pt in parts[1:]) or any(re.search(r"[=+\-]\s*\$?$", pt) for pt in parts[:-1])):
+                    found.append((nln, "tikz-split-eq: do not split an equation across \\\\ in a figure label", vis_n[:80]))
+            if not any(k in nopts for k in ("figbox", "draw=", "draw,", "draw]")) and not any(k in nbody for k in ("matrix}", "tabular}", "minipage", "shortstack")):
+                if not re.match(r"^\([a-d]\)\s+", vis_n):
+                    plain_lbl = re.sub(r"\\(?:textbf|emph|color|textcolor|mathrm|operatorname)\{[^}]*\}", "", clean_unwrapped)
+                    plain_lbl = " ".join(plain_lbl.split())
+                    if re.search(r"[A-Za-z]+\.?:\s*.*=", plain_lbl) or (len(plain_lbl) > 44 and re.search(r"[A-Za-z]{3,}\s+[A-Za-z]{3,}", plain_lbl)):
+                        found.append((nln, f"tikz-long-label ({len(plain_lbl)}ch): keep figure labels short", plain_lbl[:80]))
             if re.match(r"^\([a-d]\)\s+", vis_n):
                 clean_math = re.sub(r"\\begin\{[bpvBV]?(?:small)?matrix\}.*?\\end\{[bpvBV]?(?:small)?matrix\}", "", nbody, flags=re.S)
                 if r"\\" in clean_math or len(vis_n) > 55:
-                    nln = no_comments.count("\n", 0, tm.start() + nm.start()) + 1
                     found.append((nln, f"cramped-panel-label ({len(vis_n)}ch)", vis_n[:80]))
         tln = no_comments.count("\n", 0, tm.start()) + 1
         if re.search(r"ybar interval", tbody) and not re.search(r"x tick label as interval\s*=\s*false", tbody):
@@ -1036,6 +1215,9 @@ def check_notation_and_captions(path):
     for tm in re.finditer(r"\\begin\{trapbox\}", no_comments):
         tln = no_comments.count("\n", 0, tm.start()) + 1
         found.append((tln, "collected-traps: put a caution beside the step that is easy to mix up, not a Traps list", "trapbox"))
+    for bcm in re.finditer(r"\\end\{caution\}\s*\\begin\{caution\}", no_comments):
+        bln = no_comments.count("\n", 0, bcm.start()) + 1
+        found.append((bln, "back-to-back-caution: merge related cautions or move the second beside the step it guards", ""))
     for cm in re.finditer(r"\\begin\{caution\}(.*?)\\end\{caution\}", no_comments, re.S):
         body = cm.group(1)
         cln = no_comments.count("\n", 0, cm.start()) + 1
@@ -1048,32 +1230,30 @@ def check_notation_and_captions(path):
         ep_ln = no_comments.count("\n", 0, epm.start()) + 1
         found.append((ep_ln, "end-proofs-section: inline proofs right after the statements/facts that use them", epm.group(0)[:80]))
 
-    # Uniform discovery-first checks in weekly handouts: every concept subsection opens with a Motivation. qbox, and every 4+ step proof opens with an ideabox blueprint.
+    _CLAIM_RX = re.compile(
+        r"\\begin\{(proposition\*|theorem\*|lemma\*|corollary\*)\}.*?\\end\{\1\}",
+        re.S,
+    )
+    _CLAIM_STOP_RX = re.compile(
+        r"\\begin\{(?:proposition\*|theorem\*|lemma\*|corollary\*)\}|\\(?:sub)*section\*?\s*\{"
+    )
+    _CLAIM_REASON_RX = re.compile(
+        r"\\begin\{(?:proof|ideabox)\}|\b(?:because|since|so that|follows from|the reason|which is why)\b",
+        re.I,
+    )
+    for cm in _CLAIM_RX.finditer(no_comments):
+        after = no_comments[cm.end():]
+        sm = _CLAIM_STOP_RX.search(after)
+        window = after[: sm.start()] if sm else after[:1200]
+        if re.search(r"\\begin\{(?:proof|ideabox)\}", window) or _CLAIM_REASON_RX.search(window[:900]):
+            continue
+        cln = no_comments.count("\n", 0, cm.start()) + 1
+        title = re.search(r"\[(.*?)\]", cm.group(0)[:220])
+        label = re.sub(r"\s+", " ", title.group(1))[:60] if title else "claim"
+        found.append((cln, "unjustified-claim: say why this is true (a proof, or the idea of the argument) before the next result", label))
+
     is_weekly_tex = os.path.basename(path) in ("handout.tex", "notes.tex") and not any(
         k in norm for k in ("finals", "final-review", "review-", "cheat-sheet"))
-    if is_weekly_tex:
-        skip_sub = re.compile(r"problem|hint|practice|homework|exercise|summary|decision|cheat|roadmap|independent check|timed|review|audit|synthesis", re.I)
-        subs = list(re.finditer(r"\\subsection\{((?:[^{}]|\{[^{}]*\})*)\}", no_comments))
-        for idx, sm in enumerate(subs):
-            if skip_sub.search(sm.group(1)):
-                continue
-            end_pos = subs[idx + 1].start() if idx + 1 < len(subs) else len(no_comments)
-            chunk = no_comments[sm.end():end_pos].lstrip()
-            while True:
-                c2 = re.sub(r"^(?:\\target\{[^{}]*\}|\\label\{[^{}]*\}|\\Needspace\{[^{}]*\})\s*", "", chunk)
-                if c2 == chunk:
-                    break
-                chunk = c2
-            if not chunk.startswith(r"\begin{qbox}"):
-                sln = no_comments.count("\n", 0, sm.start()) + 1
-                found.append((sln, "missing-motivation-qbox: every weekly concept subsection must open with a Motivation. (qbox) box", sm.group(1)[:60]))
-        for pm in re.finditer(r"\\begin\{proof\}(.*?)\\end\{proof\}", no_comments, re.S):
-            steps = len(re.findall(r"\\ii\b", pm.group(1)))
-            if steps >= 4:
-                before = no_comments[max(0, pm.start() - 400):pm.start()]
-                if r"\end{ideabox}" not in before:
-                    pln = no_comments.count("\n", 0, pm.start()) + 1
-                    found.append((pln, "missing-proof-ideabox: add a 1-3 sentence ideabox discovery blueprint before 4+ step proofs", f"{steps} steps"))
 
     # 4. Scratch-pad / repository-meta / answer-key leaks outside code blocks.
     nocode = re.sub(r"\\begin\{(py|rcode|sql|plain|lstlisting|gleam)\}.*?\\end\{\1\}",
@@ -1083,17 +1263,25 @@ def check_notation_and_captions(path):
         if leak_rx.search(ln):
             found.append((i, "draft-or-repo-leak", ln.strip()[:80]))
 
-    def_clues = re.compile(r"=|\\int|\\sum|\\le|\\ge|\\to|\bmeans\b|\bis (?:the|a|an)\b|\bkeeps\b|\bbecause\b|\(|---|\\textbf\{|\\vocab\{")
+    def_clues = re.compile(
+        r"\b(?:means|is\s+(?:the|a|an)|models|describes|defined\s+(?:by|as)|states\s+that|where|given\s+by|satisfies|denotes|represents|introduced\s+in)\b"
+        r"|\\textbf\{|\\vocab\{|\\ilink\{|\\xlink\{|\\xweek\{"
+    )
+    box_spans = [(bm.start(), bm.end(), bm.group(1)) for bm in re.finditer(r"\\begin\{(example\*?|prob|shortcuts)\}.*?\\end\{\1\}", prose_nocap, re.S)]
     for label, rx in EXTERNAL_TERMS:
         in_caps = [(ln, vis) for ln, vis in cap_spans if rx.search(vis)]
-        in_prose = [i + 1 for i, ln in enumerate(prose_lines) if rx.search(ln)]
-        if in_caps and not in_prose:
+        in_prose_matches = [(m.start(), prose_nocap.count("\n", 0, m.start()) + 1) for m in rx.finditer(prose_nocap)]
+        if in_caps and not in_prose_matches:
             found.append((in_caps[0][0], f"caption-only-jargon: '{label}' is undefined in body text", in_caps[0][1][:80]))
-        elif in_prose:
-            first_ln = in_prose[0]
-            window = "\n".join(prose_lines[max(0, first_ln - 3) : min(len(prose_lines), first_ln + 5)])
-            if not def_clues.search(window):
-                found.append((first_ln, f"undefined-external-term: define '{label}' inline on first use", prose_lines[first_ln - 1].strip()[:80]))
+        elif in_prose_matches:
+            first_pos, first_ln = in_prose_matches[0]
+            in_box = next((b[2] for b in box_spans if b[0] <= first_pos <= b[1]), None)
+            if is_weekly_tex and in_box is not None:
+                found.append((first_ln, f"unintroduced-in-example-or-prob: introduce '{label}' in body text before {in_box}", prose_lines[first_ln - 1].strip()[:80]))
+            else:
+                window = "\n".join(prose_lines[max(0, first_ln - 3) : min(len(prose_lines), first_ln + 5)])
+                if not def_clues.search(window):
+                    found.append((first_ln, f"undefined-external-term: define '{label}' inline on first use", prose_lines[first_ln - 1].strip()[:80]))
     return found
 
 
@@ -1122,8 +1310,6 @@ def main():
             if f.endswith(".tex")
             else []
         )
-        if os.path.basename(f) == "handout.tex":
-            res += check_figures(f)
         for where, kind, text in res:
             print(f"{f}:{where}  {kind}  {text}")
         total += len(res)

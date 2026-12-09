@@ -12,7 +12,7 @@
 \renewcommand{\S}{\ensuremath{\mathsection}}
 
 \title{Week 1: Contradiction and Induction}
-\subtitle{P\&B \S1.1, \S1.2 (up to strong induction); ACPS \S1.2, \S2.1--2.3; Engel Ch.~8 (problems 1--5)}
+\subtitle{P\&B \S1.1, \S1.2 (up to strong induction); ACPS \S1.2, \S2.1--2.3; Engel Ch.~8; OTIS Excerpts}
 \author{Aaron Xiong}
 \date{21 December 2026}
 \ihead{}
@@ -20,102 +20,76 @@
 \begin{document}
 \maketitle
 
-\section{Facts used from earlier courses}
+\section{Prerequisites}
 
-This is the first week, so nothing comes from an earlier week. The proofs below use only the following facts about integers and polynomials, which come from earlier courses.
+This is the first week, so nothing comes from an earlier week. The proofs below use only the following facts about integers and polynomials from earlier courses.
 
 \begin{enumerate}[label=(T\arabic*),leftmargin=2.6em,itemsep=8pt]
-  \ii \target{T1}\tool{Division with remainder.} For integers $x$ and $d \geq 1$ there are unique integers $q$ and $r$ with $x = qd + r$ and $0 \leq r < d$. We write $d \mid x$ when $r = 0$ ($d$ divides $x$); two integers are \textbf{relatively prime} (\textbf{coprime}) when their greatest common divisor $\gcd(a,b)$ equals~$1$.
+  \ii \target{T1}\tool{Division with remainder and congruences.} For integers $x$ and $d \geq 1$ there are unique integers $q$ and $r$ with $x = qd + r$ and $0 \leq r < d$. We write $d \mid x$ when $r = 0$, say $a \equiv b \pmod m$ ($a$ is congruent to $b$ modulo $m$) when $m \mid (a-b)$, and call $a, b$ \textbf{relatively prime} (\textbf{coprime}) when $\gcd(a,b) = 1$.
   \why{Take $q$ to be the largest integer with $qd \leq x$; then $r = x - qd$ satisfies $0 \leq r < d$, because $(q+1)d > x$.}
 
-  \ii \target{T2}\tool{Well-ordering principle.} Every nonempty set of positive integers has a smallest element. (This is an axiom of the integers; it is equivalent to the induction principle of \Cref{sec:induction}.)
+  \ii \target{T2}\tool{Well-ordering principle.} Every nonempty set of positive integers has a smallest element. (This is an axiom of the integers, equivalent to the induction principle of \Cref{sec:induction}.)
 
   \ii \target{T3}\tool{Binomial theorem.} For every integer $p \geq 1$ and all numbers $a, b$: $(a+b)^p = \sum_{j=0}^{p} \binom pj a^j b^{p-j}$, and each $\binom pj = \frac{p!}{j!\,(p-j)!}$ is a positive integer.
 
-  \ii \target{T4}\tool{Every integer $N \geq 2$ has a prime factor, and is a product of primes (possibly one factor, with repetition allowed).}
-  \why{By \ilink{T2}{(T2)}, the set of divisors of $N$ greater than $1$ has a smallest element $p$; any divisor $1 < e < p$ would also divide $N$, so $p$ is prime. Moreover, if some integer $M \geq 2$ were not a product of primes, \ilink{T2}{(T2)} would give a smallest such $M$; it is not prime itself, so $M = p \cdot (M/p)$ for a prime factor $p$, and $2 \leq M/p < M$ is a product of primes, a contradiction.}
+  \ii \target{T4}\tool{Prime factorization.} Every integer $N \geq 2$ has a prime factor and is a product of primes (possibly one factor, with repetition allowed).
+  \why{By \ilink{T2}{(T2)}, the set of divisors of $N$ greater than $1$ has a smallest element $p$; any divisor $1 < e < p$ would also divide $N$, so $p$ is prime. If some integer $M \geq 2$ were not a product of primes, \ilink{T2}{(T2)} would give a smallest such $M$; it is not prime itself, so $M = p \cdot (M/p)$ for a prime factor $p$, and $2 \leq M/p < M$ is a product of primes, a contradiction.}
 
-  \ii \target{T5}\tool{Factoring a difference of powers.} For $j \geq 1$: $a^j - b^j = (a-b)(a^{j-1} + a^{j-2}b + \dots + b^{j-1})$.
+  \ii \target{T5}\tool{Difference of powers.} For $j \geq 1$: $a^j - b^j = (a-b)(a^{j-1} + a^{j-2}b + \dots + b^{j-1})$.
   \why{Multiply out the right side: every term except $a^j$ and $-b^j$ appears once with each sign and cancels.}
 \end{enumerate}
 
-\Needspace{22\baselineskip}
-\section{This week}
+\Needspace{18\baselineskip}
+\section{Contradiction and induction}
 
-\subsection{How to work on a problem (ACPS \S1.2, \S2.1--2.2)}
+\subsection{How to work on a problem (ACPS \S1.2, \S2.1--2.2; OTIS Excerpts)}
 
-\begin{qbox}
-  Is the product of four consecutive positive integers ever a perfect square? Plugging in small values gives $1\cdot2\cdot3\cdot4 = 24$, $2\cdot3\cdot4\cdot5 = 120$, and $3\cdot4\cdot5\cdot6 = 360$. None of these is a square, yet no general method is in sight yet.
-\end{qbox}
+An \textbf{exercise} is a question we can answer on sight; a \textbf{problem} is a question whose path we have to discover. Every solution has two stages (ACPS \S2.2): the \textbf{investigation} (exploring what is true and why) and the \textbf{argument} (the finished proof).
 
-An \textbf{exercise} is a question you know how to answer as soon as you read it. A \textbf{problem} is a question you do not know how to start. Olympiad and Putnam questions are problems. On a problem, the first 20 minutes usually produce no visible progress, and that is normal.
-
-Every solution has two parts (ACPS \S2.2):
+Start every problem by \textbf{orienting}: read every qualifier carefully, note whether the task asks to find or to prove, and write down the exact hypothesis and conclusion. When stuck, use four standard moves (ACPS \S2.2):
 \begin{itemize}
-  \ii the \textbf{investigation}, where you find out what is true and why; and
-  \ii the \textbf{argument}, where you write a proof that convinces a reader.
-\end{itemize}
-A published solution shows only the argument; the investigation is the part you need to learn.
-
-\Needspace{8\baselineskip}
-\noindent\textbf{Orientation.} Do this at the start of every problem.
-\begin{enumerate}
-  \ii Read the problem slowly. Note details: positive or nonnegative, integer or real, finite or infinite, strict or non-strict inequality.
-  \ii Classify it: is it ``find'' or ``prove''? Have you seen a similar problem?
-  \ii Write the \textbf{hypothesis} (what is given) and the \textbf{conclusion} (what you must show or find). Introduce notation for them.
-  \ii Restate the conclusion in a different form if you can.
-\end{enumerate}
-
-\Needspace{8\baselineskip}
-\noindent\textbf{Four strategies for getting started} (ACPS \S2.2). When you are oriented but have no idea, try these.
-\begin{itemize}
-  \ii \textbf{Get your hands dirty.} Compute small cases. Make a table. Look for a pattern, then ask why the pattern happens.
-  \ii \textbf{Penultimate step.} Ask which fact would give the conclusion in one step, and try to prove that fact instead. For example, to show $A = B$ it is enough to show $A \le B$ and $B \le A$.
-  \ii \textbf{Wishful thinking.} Find what makes the problem hard. Solve the problem with that difficulty removed, then see how much of that solution still works when you put the difficulty back.
-  \ii \textbf{Make it easier.} Solve a special case: smaller numbers, fewer variables, $n = 1, 2, 3$, an extra assumption. The special case often shows the idea of the general case.
+  \ii \textbf{Get your hands dirty.} Compute small cases ($n=1,2,3$), make a table, and ask why the pattern appears.
+  \ii \textbf{Penultimate step.} Ask what simpler claim would yield the conclusion in one step (e.g., $A \le B$ and $B \le A$ for $A=B$).
+  \ii \textbf{Wishful thinking.} Drop the hardest obstacle, solve a toy version, and test what transfers back.
+  \ii \textbf{Make it easier.} Cut down the number of variables or fix parameters to small values.
 \end{itemize}
 
-\Needspace{8\baselineskip}
-\noindent\textbf{Strategy, tactic, tool.} ACPS uses three levels of method:
-\begin{itemize}
-  \ii a \textbf{strategy} is a general plan that applies to almost any problem (the four above);
-  \ii a \textbf{tactic} is a method that applies to many problems of one kind (contradiction and induction this week; pigeonhole, the extremal principle and invariants later in Unit~1);
-  \ii a \textbf{tool} is a specific technique for a narrow task (the squeeze below).
-\end{itemize}
-The \textbf{crux move} is the one step that makes the rest of the solution routine. When you read a solution, find its crux move and write it down in one sentence. That sentence is what you will remember the next time.
+A \textbf{strategy} is a general approach like these four moves; a \textbf{tactic} is a structured method such as contradiction or induction; a \textbf{tool} is a sharp local lemma like the squeeze below. The \textbf{crux move} is the observation that makes the rest routine.
 
 \begin{fact*}[Squeeze between consecutive squares]\target{fact-squeeze}
   If an integer $N$ satisfies $m^2 < N < (m+1)^2$ for some integer $m \geq 0$, then $N$ is not a perfect square.
 \end{fact*}
 \begin{proof}
-  Suppose $N = s^2$ with $s \geq 0$. Then $m^2 < s^2 < (m+1)^2$, and since all three numbers are nonnegative this gives $m < s < m+1$. No integer lies strictly between two consecutive integers, so $N$ is not a square.
+  Suppose $N = s^2$ with $s \geq 0$. Then $m^2 < s^2 < (m+1)^2$, so $m < s < m+1$; no integer lies strictly between two consecutive integers.
 \end{proof}
 
-With \ilink{fact-squeeze}{the squeeze} in hand, we can resolve \qlink{the four-integers question} using the orientation and strategies above.
-
+\Needspace{10\baselineskip}
 \begin{example*}[ACPS 1.2.1; Hungary 1926]\target{ex-hungary}
   Prove that $n(n+1)(n+2)(n+3)$ is never a perfect square for any positive integer $n$.
 \end{example*}
+\begin{soln}
+  \emph{Investigation.} Small cases reveal the pattern immediately:
+  \begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}cccc@{}}
+  \toprule
+  $n$ & $n(n+1)(n+2)(n+3)$ & Nearby square & Outer/inner products \\
+  \midrule
+  $1$ & $24$ & $5^2 - 1$ & $4 \cdot 6$ \\
+  $2$ & $120$ & $11^2 - 1$ & $10 \cdot 12$ \\
+  $3$ & $360$ & $19^2 - 1$ & $18 \cdot 20$ \\
+  $4$ & $840$ & $29^2 - 1$ & $28 \cdot 30$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Every value is $(m+1)^2-1 = m(m+2)$, which lies strictly between $m^2$ and $(m+1)^2$. To produce $m(m+2)$ in general, pair the outer factors $n(n+3)=n^2+3n$ and the inner factors $(n+1)(n+2)=n^2+3n+2$.
 
-\textbf{Orientation.} The hypothesis is ``$n$ is a positive integer''; the conclusion is ``$n(n+1)(n+2)(n+3)$ is not a square.''
-
-\textbf{Penultimate step.} The \ilink{fact-squeeze}{squeeze between consecutive squares} shows a number is not a square once we find an integer $m \geq 0$ depending on $n$ with $m^2 < n(n+1)(n+2)(n+3) < (m+1)^2$.
-
-\textbf{Get your hands dirty.} Comparing the opening products $24, 120, 360$ (and $4\cdot 5\cdot 6\cdot 7 = 840$) with nearby squares gives $5^2 - 1$, $11^2 - 1$, $19^2 - 1$, and $29^2 - 1$. Every case sits one below a square, $(m+1)^2 - 1 = m(m+2)$, which lies strictly between $m^2$ and $(m+1)^2$.
-
-\begin{ideabox}
-  To factor the product into $m(m+2)$, pair the two outer factors and the two inner factors so their $n$-terms balance: $n(n+3) = n^2 + 3n$ and $(n+1)(n+2) = n^2 + 3n + 2$ differ by $2$. That pairing is the crux move.
-\end{ideabox}
-
-\begin{proof}
-  \begin{steps}
-    \ii Let $m = n^2 + 3n$. Since $n \geq 1$, we have $m \geq 4$.
-    \ii Multiplying the outer pair and the inner pair of factors gives
-    \[ n(n+1)(n+2)(n+3) = (n^2+3n)(n^2+3n+2) = m(m+2) = (m+1)^2 - 1. \]
-    \ii Since $m > 0$, we have $m^2 < m^2 + 2m = (m+1)^2 - 1 < (m+1)^2$.
-    \ii By the \ilink{fact-squeeze}{squeeze between consecutive squares}, applied with this $m$, the product is not a square.
-  \end{steps}
-\end{proof}
+  \emph{Proof.} Set $m = n^2 + 3n$; since $n \geq 1$, we have $m \geq 4$. Multiplying the outer and inner pairs gives
+  \[
+    n(n+1)(n+2)(n+3) = (n^2+3n)(n^2+3n+2) = m(m+2) = (m+1)^2 - 1.
+  \]
+  Because $m > 0$, we have $m^2 < m^2 + 2m = (m+1)^2 - 1 < (m+1)^2$. By the \ilink{fact-squeeze}{squeeze between consecutive squares}, the product is never a square.
+\end{soln}
 
 \begin{fig}
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -147,22 +121,9 @@ With \ilink{fact-squeeze}{the squeeze} in hand, we can resolve \qlink{the four-i
 
 \subsection{Argument by contradiction (P\&B \S1.1; ACPS \S2.3)}
 
-\begin{qbox}
-  Testing $2, 3, 5, 7, 11, 13$ shows no largest prime in sight, yet finding one more prime never proves the supply never runs out. If a finite list $p_1, \dots, p_n$ supposedly held every prime, what single arithmetic combination of $p_1, \dots, p_n$ would avoid every prime factor on the list?
-\end{qbox}
+To prove a statement $S$, assume $S$ is false and deduce something impossible; then $S$ must be true. Contradiction works best when the \emph{negation} of the conclusion gives us concrete objects to manipulate: a ``does not exist'' statement hands us an object to study, an ``infinitely many'' claim hands us a finite list to multiply or maximize, and a ``some object has $P$'' claim turns into ``every object fails $P$''.
 
-To prove a statement $S$, assume $S$ is false and deduce something impossible. Then $S$ must be true.
-
-Use contradiction when the \emph{negation} of the conclusion gives you something concrete to work with. Typical signs:
-\begin{itemize}
-  \ii the conclusion says something does \emph{not} exist or \emph{cannot} happen (``there is no polynomial \ldots'', ``is irrational''); then the negation gives you an object to study;
-  \ii the conclusion says there are \emph{infinitely many} of something; then the negation gives you a finite list, and a finite list can be multiplied, added or maximized;
-  \ii the conclusion says \emph{some} object has a property; then the negation says \emph{every} object fails it, which you may apply to any object you choose.
-\end{itemize}
-ACPS (\S2.3) puts it this way: ask what happens if you negate the conclusion, and whether you get something you can work with.
-
-\subsubsection*{Negating a statement correctly}
-Most errors in contradiction proofs come from a wrong negation. The basic rules:
+Many errors in contradiction arguments come from negating quantified or conditional statements incorrectly:
 \begin{center}
 \begin{tabular}{ll}
   \toprule
@@ -176,120 +137,69 @@ Most errors in contradiction proofs come from a wrong negation. The basic rules:
   \bottomrule
 \end{tabular}
 \end{center}
+``If $A$ then $B$'' negates to ``$A$ and not $B$'' (the negation of ``if $n$ is prime then $n$ is odd'' is ``some prime $n$ is even'', namely $n=2$), and ``at most one'' negates to ``at least two'', while ``infinitely many'' negates to ``finitely many'' (which includes an empty list).
 
-\begin{trapbox}
-  \ii \textbf{``If $A$ then $B$.''} The negation is ``$A$ and not $B$'', not ``if $A$ then not $B$''. The negation of ``if $n$ is prime then $n$ is odd'' is ``some prime $n$ is even'', which is true ($n = 2$).
-  \ii \textbf{Several quantifiers.} Negate them one at a time from the left; each ``for every'' becomes ``there is'' and the reverse, and the order stays the same. The negation of ``for every $\eps > 0$ there is $\delta > 0$ with $Q(\eps,\delta)$'' is ``there is $\eps > 0$ such that for every $\delta > 0$, not $Q(\eps,\delta)$.''
-  \ii \textbf{Counting words.} ``At most one'' negates to ``at least two''. ``Exactly one'' negates to ``none, or at least two'': two cases, and a proof must handle both. ``Infinitely many'' negates to ``finitely many'', which includes none; an empty list must not break the argument.
-  \ii \textbf{Strict and non-strict inequalities.} The negation of $x < y$ is $x \geq y$, not $x > y$. The equality case is the one most often forgotten.
-\end{trapbox}
+\begin{caution}
+The negation of a strict inequality $x < y$ is $x \geq y$, not $x > y$. With several quantifiers, negate left to right while preserving order: ``for all $\eps > 0$ there is $\delta > 0$ with $Q(\eps,\delta)$'' negates to ``there is $\eps > 0$ such that for all $\delta > 0$, not $Q(\eps,\delta)$.''
+\end{caution}
 
-\subsubsection*{Euclid's theorem}
-Returning to \qlink{the infinitely-many-primes question}, negating the claim gives a finite list of all primes, which we can multiply together to force a contradiction.
+\subsubsection*{Euclid's theorem and primes mod $4$}
+Listing $2,3,5,7,11,13$ shows no largest prime, yet numerical examples never prove the list never ends. If a finite list $p_1,\dots,p_n$ allegedly held all primes, adding $1$ to their product $p_1\cdots p_n$ produces a number leaving remainder $1$ upon division by every $p_i$, forcing a new prime factor.
 
 \begin{theorem*}[Euclid]\target{thm-euclid}
   There are infinitely many prime numbers.
 \end{theorem*}
-\begin{ideabox}
-  Multiplying a supposed finite list $p_1, \dots, p_n$ of all primes produces a number divisible by every prime, so adding $1$ yields $p_1 \cdots p_n + 1$, which leaves remainder $1$ upon division by each $p_i$ and therefore forces a new prime factor.
-\end{ideabox}
 \begin{proof}
-  \begin{steps}
-    \ii Assume, for contradiction, that $p_1, \dots, p_n$ are all the primes. The list is not empty, since $2$ is prime.
-    \ii Let $N = p_1 p_2 \cdots p_n + 1$. Then $N \geq 3$, so $N$ has a prime factor $p$ by \ilink{T4}{(T4)}.
-    \ii By the assumption, $p$ is on the list, say $p = p_i$. Then $p$ divides both $N$ and $p_1 \cdots p_n$, so it divides their difference, which is $1$. No prime divides $1$, so this is a contradiction.
-  \end{steps}
+  Assume, for contradiction, that $p_1, \dots, p_n$ are all the primes; the list is nonempty because $2$ is prime. Set $N = p_1 p_2 \cdots p_n + 1$. Then $N \geq 3$, so by \ilink{T4}{(T4)} it has some prime factor $p$. By hypothesis $p = p_i$ for some index $i$, so $p$ divides both $N$ and $p_1\cdots p_n$, hence divides their difference $N - p_1\cdots p_n = 1$, which is impossible.
 \end{proof}
 
-The same idea, with one more twist, gives primes of a special form. First a definition and one fact.
+\noindent The proof guarantees only that $N$ has a prime factor outside the list—not that $N$ itself is prime (for the first six primes, $2\cdot3\cdot5\cdot7\cdot11\cdot13+1 = 30031 = 59\cdot 509$).
 
-\begin{definition*}[Congruence mod $4$]\target{def-mod4}
-  For integers $a, b$, write $a \equiv b \pmod 4$ if $4$ divides $a - b$. By \ilink{T1}{(T1)}, every integer is congruent mod $4$ to exactly one of $0, 1, 2, 3$, its remainder on division by $4$. An odd integer is congruent to $1$ or $3$.
-\end{definition*}
+A small variation handles primes $\equiv 3 \pmod 4$ (see \ilink{T1}{(T1)} for congruence notation). Every odd integer is $\equiv 1$ or $\equiv 3 \pmod 4$, and $(4s+1)(4t+1) = 4(4st+s+t)+1$ shows that any product of integers $\equiv 1 \pmod 4$ stays $\equiv 1 \pmod 4$\target{fact-onemod4}.
 
-\begin{fact*}[Numbers $\equiv 1 \pmod 4$ are closed under multiplication]\target{fact-onemod4}
-  If $a \equiv 1$ and $b \equiv 1 \pmod 4$, then $ab \equiv 1 \pmod 4$. Hence a product of any number of factors, each $\equiv 1 \pmod 4$, is $\equiv 1 \pmod 4$.
-\end{fact*}
-\begin{proof}
-  Write $a = 4s + 1$ and $b = 4t + 1$. Then $ab = 16st + 4s + 4t + 1 = 4(4st + s + t) + 1$, so $ab \equiv 1 \pmod 4$. For more factors, multiply them in one at a time; each multiplication keeps the product $\equiv 1 \pmod 4$ by the two-factor case.
-\end{proof}
-
+\Needspace{10\baselineskip}
 \begin{example*}[Infinitely many primes $\equiv 3 \pmod 4$]\target{ex-threemod4}
   Prove that there are infinitely many primes $p$ with $p \equiv 3 \pmod 4$.
 \end{example*}
+\begin{soln}
+  \emph{Investigation.} If all prime factors of an odd number were $\equiv 1 \pmod 4$, their product would stay $\equiv 1 \pmod 4$. Hence any odd number $N \equiv 3 \pmod 4$ must have at least one prime factor $\equiv 3 \pmod 4$.
 
-Copy \ilink{thm-euclid}{Euclid's proof}: assume $p_1, \dots, p_k$ are all the primes $\equiv 3 \pmod 4$ and build a number $N$ from them. Penultimate step: we want $N$ to have a prime factor $\equiv 3 \pmod 4$ that is not in the list.
+  Given primes $p_1,\dots,p_k \equiv 3 \pmod 4$, setting $N = 4p_1\cdots p_k - 1$ makes $N$ odd, $\equiv 3 \pmod 4$, and coprime to every $p_i$ (e.g., for $3,7,11$, $N = 923 = 13 \cdot 71$, where $71 \equiv 3 \pmod 4$).
 
-\begin{ideabox}
-  Which $N$? By \ilink{fact-onemod4}{the closure fact}, an odd number whose prime factors are all $\equiv 1 \pmod 4$ is itself $\equiv 1$. So an odd $N \equiv 3 \pmod 4$ is forced to have a prime factor $\equiv 3$. The number $N = 4p_1 \cdots p_k - 1$ is odd, is $\equiv 3 \pmod 4$, and leaves remainder $p_i - 1$ on division by each $p_i$, so no $p_i$ divides it.
-\end{ideabox}
+  \emph{Proof.} Assume $p_1, \dots, p_k$ are all primes $\equiv 3 \pmod 4$ (nonempty since $3 \equiv 3$), and set $N = 4p_1 p_2 \cdots p_k - 1 \geq 11$. Since $N$ is odd and $N \equiv -1 \equiv 3 \pmod 4$, not all of its odd prime factors can be $\equiv 1 \pmod 4$, so $N$ has a prime factor $q \equiv 3 \pmod 4$.
 
-Get your hands dirty: with the list $3, 7, 11$, $N = 4 \cdot 231 - 1 = 923 = 13 \cdot 71$. The factor $13$ is $\equiv 1$; the factor $71$ is a new prime $\equiv 3$. So $N$ can have prime factors of both kinds, and the argument must find the one $\equiv 3$.
+  By hypothesis $q = p_i$ for some $i$, so $q$ divides both $N$ and $4p_1\cdots p_k$, hence divides $1$, a contradiction.
+\end{soln}
 
-\begin{proof}
-  \begin{steps}
-    \ii Assume, for contradiction, that $p_1, \dots, p_k$ are all the primes $\equiv 3 \pmod 4$. The list is not empty, since $3$ is such a prime.
-    \ii Let $N = 4p_1 p_2 \cdots p_k - 1$. Then $N \geq 11$, $N$ is odd, and $N \equiv -1 \equiv 3 \pmod 4$.
-    \ii Every prime factor of $N$ is odd, because $N$ is odd, so each is $\equiv 1$ or $\equiv 3 \pmod 4$. If all of them were $\equiv 1$, then $N$, which is their product (with repetition), would be $\equiv 1$ by \ilink{fact-onemod4}{the closure fact}. Since $N \equiv 3$, some prime factor $q$ of $N$ is $\equiv 3 \pmod 4$.
-    \ii By the assumption, $q = p_i$ for some $i$. Then $q$ divides $N$ and $4p_1 \cdots p_k$, so it divides their difference $1$, a contradiction.
-  \end{steps}
-\end{proof}
-
-\begin{trapbox}
-  \ii \textbf{$N$ itself need not be prime.} With the first six primes, Euclid's number is $2\cdot3\cdot5\cdot7\cdot11\cdot13 + 1 = 30031 = 59 \cdot 509$. The proof claims only that $N$ has a prime factor that is not on the list. A write-up that says ``so $N$ is a new prime'' is wrong.
-  \ii \textbf{The mod-$4$ proof does not work for primes $\equiv 1 \pmod 4$.} A number $\equiv 1 \pmod 4$ can have all its prime factors $\equiv 3$: for example $21 = 3 \cdot 7$. So building $N \equiv 1$ forces nothing. (Infinitely many primes $\equiv 1 \pmod 4$ do exist, but the known proofs need tools from later in the course.) Before you reuse a proof, find the step that used the special feature and check that it still holds.
-\end{trapbox}
+\begin{remark*}[Why $1 \pmod 4$ needs a different idea]
+  An integer $\equiv 1 \pmod 4$ can have all of its prime factors $\equiv 3 \pmod 4$—for instance $21 = 3 \cdot 7$—so constructing $N \equiv 1 \pmod 4$ proves nothing. Proving infinitely many primes $\equiv 1 \pmod 4$ requires a different invariant (such as odd prime factors of $n^2+1$).
+\end{remark*}
 
 \subsubsection*{Integer polynomials}
-Two tools about polynomials are used all through the course.
+Two elementary properties of integer polynomials appear throughout contest algebra.
 
-\begin{fact*}[Difference divisibility for integer polynomials]\target{fact-poly}
-  Let $P$ be a polynomial with integer coefficients and let $a, b$ be integers. Then $a - b$ divides $P(a) - P(b)$.
+\begin{fact*}[Difference divisibility and finite roots]\target{fact-poly}\target{fact-roots}
+  Let $P$ be a polynomial with integer coefficients. Then $a - b \mid P(a) - P(b)$ for all integers $a, b$. Furthermore, any nonzero polynomial of degree $d \geq 0$ over $\RR$ has at most $d$ real roots; hence a nonconstant polynomial assumes each value finitely many times.
 \end{fact*}
 \begin{proof}
-  \begin{steps}
-    \ii Write $P(x) = \sum_{j=0}^{d} c_j x^j$ with integers $c_j$. The constant terms cancel in the difference, so
-    \[ P(a) - P(b) = \sum_{j=1}^{d} c_j (a^j - b^j). \]
-    \ii For each $j \geq 1$, \ilink{T5}{(T5)} writes $a^j - b^j$ as $a - b$ times the integer $a^{j-1} + a^{j-2}b + \dots + b^{j-1}$.
-    \ii So each term $c_j(a^j - b^j)$ is $a - b$ times an integer, and so is their sum $P(a) - P(b)$.
-  \end{steps}
+  Write $P(x) = \sum_{j=0}^d c_j x^j$ ($c_j \in \ZZ$). In $P(a)-P(b) = \sum_{j=1}^d c_j(a^j-b^j)$, \ilink{T5}{(T5)} shows that $a-b$ divides every term $a^j-b^j$, hence divides $P(a)-P(b)$.
+
+  For roots over $\RR$, a nonzero constant ($d=0$) has no roots. If $d \geq 1$ and $P(r)=0$, \ilink{T5}{(T5)} gives $x - r \mid x^j - r^j$, so $P(x) = (x-r)Q(x)$ with $\deg Q = d-1$ and nonzero leading coefficient.
+
+  If $P$ had $m > d$ distinct roots $r_1,\dots,r_m$, factoring out $x-r_1,\dots,x-r_d$ in turn would yield $P(x) = c\prod_{j=1}^d (x-r_j)$ ($c\neq 0$), contradicting $P(r_{d+1})=0$. Thus $P(x)=v$ has at most $\deg P$ solutions when $P$ is nonconstant.
 \end{proof}
 
-\begin{fact*}[A nonzero polynomial has finitely many roots]\target{fact-roots}
-  A polynomial of degree $d \geq 0$ that is not the zero polynomial has at most $d$ real roots. Consequently, a nonconstant polynomial takes each value only finitely many times.
-\end{fact*}
-\begin{proof}
-  \begin{steps}
-    \ii A nonzero constant polynomial $P(x) = c \neq 0$ (degree $d = 0$) has no roots at all. Suppose now $d \geq 1$ and $P(r) = 0$. Then $P(x) = P(x) - P(r) = \sum_{j=1}^{d} c_j(x^j - r^j)$, and by \ilink{T5}{(T5)}, now with $x$ a variable, each $x^j - r^j$ has the factor $x - r$. So $P(x) = (x - r)Q(x)$ for a polynomial $Q$ of degree $d - 1$ (with leading term $c_d x^{d-1}$, $c_d \neq 0$).
-    \ii Assume, for contradiction, that $P$ of degree $d \geq 0$ has $m > d$ distinct roots $r_1, \dots, r_m$, so $m \geq d + 1$. Set $Q_0 = P$; if $d \geq 1$, Step~1 gives $P(x) = (x - r_1)Q_1(x)$ with $\deg Q_1 = d - 1$, and for $i \geq 2$ we have $0 = P(r_i) = (r_i - r_1)Q_1(r_i)$ with $r_i - r_1 \neq 0$, so $r_2, \dots, r_m$ are roots of $Q_1$. Repeating Step~1 $d$ times yields
-    \[
-      P(x) = (x - r_1)\cdots(x - r_d)Q_d(x),
-    \]
-    where $Q_d(x) = c \neq 0$ has degree $0$ (this also holds when $d = 0$ with zero linear factors). Evaluating at $r_{d+1}$, which differs from $r_1, \dots, r_d$, gives $P(r_{d+1}) = (r_{d+1} - r_1)\cdots(r_{d+1} - r_d)\,c \neq 0$, contradicting $P(r_{d+1}) = 0$.
-    \ii If $P$ is nonconstant and $P(x) = v$ for infinitely many $x$, then $P(x) - v$ is a polynomial of positive degree, hence not the zero polynomial, with infinitely many roots. Step~2 rules this out.
-  \end{steps}
-\end{proof}
-
+\Needspace{10\baselineskip}
 \begin{example*}[P\&B \S1.1; Euler: no polynomial takes only prime values]\target{ex-euler}
   Prove that there is no polynomial $P$ with integer coefficients and degree at least $1$ such that $P(0), P(1), P(2), \dots$ are all prime.
 \end{example*}
+\begin{soln}
+  \emph{Investigation.} Try Euler's near-miss $P(x) = x^2 + x + 41$ (prime for $0 \le x \le 39$): it fails at $x=40$ ($41^2$) and $x=41$ ($41 \cdot 43$), both multiples of $P(0)=41$. Similarly $P(x)=2x+3$ gives $P(3)=9$, a multiple of $P(0)=3$. Difference divisibility explains why: $kp - 0 \mid P(kp) - P(0)$.
 
-The conclusion says ``there is no polynomial'', so assume there is one and study it. Penultimate step: to get a contradiction, it is enough to find one $n \geq 0$ with $P(n)$ not prime.
+  \emph{Proof.} Assume such a nonconstant $P$ exists, and set $p = P(0)$, which is prime (note that if $1$ were prime, divisibility by $1$ would force nothing).
 
-Get your hands dirty with a famous near-example, $P(x) = x^2 + x + 41$, which is prime for $x = 0, 1, \dots, 39$. It fails at $x = 40$, where $40^2 + 40 + 41 = 41^2$, and at $x = 41$, where $41^2 + 41 + 41 = 41 \cdot 43$. The failure involves $41$, which is $P(0)$. Try another: $P(x) = 2x + 3$ has $P(0) = 3$ and $P(3) = 9 = 3 \cdot 3$. Again the value $P(0)$ divides a later value.
-
-\begin{ideabox}
-  The guess is that $p = P(0)$ divides $P(p), P(2p), P(3p), \dots$. This is \ilink{fact-poly}{difference divisibility} with $a = kp$ and $b = 0$. If all values are prime, a prime divisible by $p$ must equal $p$. So $P$ takes the value $p$ infinitely often, which \ilink{fact-roots}{the finite-roots fact} forbids.
-\end{ideabox}
-
-\begin{proof}
-  \begin{steps}
-    \ii Assume, for contradiction, that such a $P$ exists. Let $p = P(0)$; by the assumption, $p$ is prime.
-    \ii Let $k \geq 1$. By \ilink{fact-poly}{difference divisibility} with $a = kp$ and $b = 0$, $kp$ divides $P(kp) - P(0) = P(kp) - p$. In particular $p$ divides $P(kp) - p$, and hence $p$ divides $P(kp)$.
-    \ii By the assumption $P(kp)$ is a prime, and it is divisible by the prime $p$, so $P(kp) = p$. This holds for every $k \geq 1$.
-    \ii So the nonconstant polynomial $P$ takes the value $p$ at the infinitely many points $p, 2p, 3p, \dots$, which contradicts \ilink{fact-roots}{the finite-roots fact}.
-  \end{steps}
-\end{proof}
+  For every integer $k \geq 1$, \ilink{fact-poly}{difference divisibility} with $a = kp$ and $b = 0$ shows $kp \mid P(kp) - p$, so $p \mid P(kp)$. Since $P(kp)$ is prime, we get $P(kp) = p$ for all $k \geq 1$, contradicting \ilink{fact-roots}{the finite-roots fact}.
+\end{soln}
 
 \begin{fig}
 \begin{tikzpicture}
@@ -310,58 +220,50 @@ Get your hands dirty with a famous near-example, $P(x) = x^2 + x + 41$, which is
   \node[anchor=south,font=\scriptsize,text=inkslate] at (axis cs:8,3.3) {\InkLabel{$y = p$}};
 \end{axis}
 \end{tikzpicture}
-\figcap{$P(x) = 2x + 3$, so $p = P(0) = 3$. Each red value $P(kp)$ is a multiple of $p$; if all of them were prime they would all lie on the dotted line $y = p$, which a nonconstant polynomial meets only finitely often.}
+\figcap{$P(x) = 2x + 3$ ($p = P(0) = 3$). Each red value $P(kp)$ is a multiple of $p$; if all were prime they would lie on $y = p$, contradicting finite roots.}
 \end{fig}
 
-\begin{trapbox}
-  \ii \textbf{The proof uses that $P(0)$ is prime.} If $P(0) = 1$ were allowed, Step~3 would fail, because a prime divisible by $1$ can be any prime. Check which hypothesis each step uses.
-\end{trapbox}
-
 \subsubsection*{Rational roots and parity}
-A common contradiction pattern: to show a number is irrational, write it as a fraction in lowest terms, clear denominators, and look at the resulting integer equation modulo $2$ (parity).
+To show a real root is irrational, write a supposed root $x = p/q$ in lowest terms (so $p$ and $q$ are not both even), clear denominators, and reduce modulo $2$ via \ilink{T1}{(T1)}.
 
+\Needspace{10\baselineskip}
 \begin{example*}[No rational root of $x^5 + x + 1$]\target{ex-parity}
-  Prove that the equation $x^5 + x + 1 = 0$ has no rational solution.
+  Prove that $x^5 + x + 1 = 0$ has no rational solution.
 \end{example*}
-\begin{ideabox}
-  Write a solution as $p/q$ in lowest terms and multiply by $q^5$: the integer equation is $p^5 + pq^4 + q^5 = 0$. An integer expression equal to $0$ must be even. ``Lowest terms'' means $p$ and $q$ are not both even, which leaves three parity cases; if every case makes the left side odd, we are done.
-\end{ideabox}
-\begin{proof}
-  \begin{steps}
-    \ii Assume, for contradiction, that $x = p/q$ is a root, with integers $p$, $q \geq 1$ and $p/q$ in lowest terms. Then $p$ and $q$ are not both even.
-    \ii Multiplying $x^5 + x + 1 = 0$ by $q^5$ gives $p^5 + pq^4 + q^5 = 0$.
-    \ii If $p$ and $q$ are both odd, the three terms are odd, odd and odd, and their sum is odd. If $p$ is even and $q$ is odd, the terms are even, even and odd, and the sum is odd. If $p$ is odd and $q$ is even, the terms are odd, even and even, and the sum is odd.
-    \ii In every case $p^5 + pq^4 + q^5$ is odd, so it is not $0$. This contradicts Step~2.
-  \end{steps}
-\end{proof}
+\begin{soln}
+  Assume $x = p/q$ is a root with $p, q \in \ZZ$, $q \geq 1$, and $\gcd(p,q)=1$; clearing denominators gives $p^5 + pq^4 + q^5 = 0$. Since $p$ and $q$ cannot both be even, every remaining parity case stays odd:
+  \begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}cccc@{}}
+  \toprule
+  $p \pmod 2$ & $q \pmod 2$ & Terms $(p^5, pq^4, q^5) \pmod 2$ & $p^5 + pq^4 + q^5 \pmod 2$ \\
+  \midrule
+  odd ($1$) & odd ($1$) & $1 + 1 + 1$ & odd ($1 \ne 0$) \\
+  even ($0$) & odd ($1$) & $0 + 0 + 1$ & odd ($1 \ne 0$) \\
+  odd ($1$) & even ($0$) & $1 + 0 + 0$ & odd ($1 \ne 0$) \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Hence $p^5 + pq^4 + q^5$ can never equal $0$.
+\end{soln}
 
-\begin{trapbox}
-  \ii \textbf{Parity is not always enough.} For $x^2 - 2$ it works ($p^2 = 2q^2$ forces $p$ even, then $q$ even, contradicting lowest terms), but for $x^2 + x - 6$ it cannot, because $x = 2$ is a root. If one parity case does not give a contradiction, look for a rational root in that case before trying harder.
-\end{trapbox}
+\noindent When parity fails on one case (as in $x^2+x-6=0$, where $p$ even, $q$ odd makes $p^2+pq-6q^2$ even), check whether a rational root actually lies in that case before switching moduli.
 
-\Needspace{12\baselineskip}
+\Needspace{10\baselineskip}
 \subsubsection*{A combinatorial example}
 
 \begin{example*}[P\&B \S1.1; Tomescu: $r+1$ sets sharing an element]\target{ex-tomescu}
-  Let $\mathcal F = \{E_1, E_2, \dots, E_s\}$ be a family of subsets of a set $X$, each with exactly $r$ elements. Suppose that any $r+1$ sets in $\mathcal F$ (not necessarily distinct) have nonempty intersection. Prove that the intersection of all the sets in $\mathcal F$ is nonempty.
+  Let $\mathcal F = \{E_1, E_2, \dots, E_s\}$ be a family of subsets of a set $X$, each with exactly $r$ elements. Suppose any $r+1$ sets in $\mathcal F$ (not necessarily distinct) have nonempty intersection. Prove that the intersection of all sets in $\mathcal F$ is nonempty.
 \end{example*}
+\begin{soln}
+  \emph{Investigation.} For $r=1$, each set is a singleton and any two intersect, so all sets coincide. For general $r$, suppose $\bigcap_j E_j = \varnothing$; to contradict the hypothesis we must exhibit $r+1$ sets with empty intersection.
 
-Make it easier: take $r = 1$. Each set is a single point, and any two of them intersect, so any two are equal. Then all sets are the same point and the total intersection is that point.
+  Start with $E_1 = \{x_1,\dots,x_r\}$: any intersection including $E_1$ lies inside $E_1$, so we only need one set $E_{j_i}$ missing each $x_i$. Including $E_1$ itself gives $1+r$ sets, matching the hypothesis count $r+1$ exactly.
 
-For general $r$, negate the conclusion: the total intersection is empty. That means \emph{every} element $x$ is missing from \emph{some} set in $\mathcal F$. This is a statement about every element, which we can apply to elements we choose.
+  \emph{Proof.} Assume $\bigcap_j E_j = \varnothing$, and list $E_1 = \{x_1,\dots,x_r\}$. Each $x_i$ fails to lie in all sets of $\mathcal F$, so choose $E_{j_i} \in \mathcal F$ with $x_i \notin E_{j_i}$.
 
-\begin{ideabox}
-  Penultimate step: to contradict the hypothesis we need $r+1$ sets with empty intersection. If one of the sets is $E_1$, the intersection already lies inside $E_1$, so we only need to exclude the $r$ elements of $E_1$. Each of those elements is missing from some set. That gives $r$ more sets, $1 + r$ in total. The count matches the $r+1$ in the hypothesis exactly, which is good evidence that this is the intended argument.
-\end{ideabox}
-
-\begin{proof}
-  \begin{steps}
-    \ii Assume, for contradiction, that $\bigcap_{j} E_j = \varnothing$. Write $E_1 = \{x_1, \dots, x_r\}$.
-    \ii For each $i$, the element $x_i$ is not in every set of $\mathcal F$, so there is a set $E_{j_i} \in \mathcal F$ with $x_i \notin E_{j_i}$.
-    \ii Consider the $r+1$ sets $E_1, E_{j_1}, \dots, E_{j_r}$; some may coincide, which the hypothesis allows. Their intersection is contained in $E_1$, and it contains none of $x_1, \dots, x_r$, since $x_i \notin E_{j_i}$. So the intersection is empty.
-    \ii This contradicts the hypothesis that any $r+1$ sets of $\mathcal F$ have nonempty intersection.
-  \end{steps}
-\end{proof}
+  Then $E_1 \cap E_{j_1} \cap \dots \cap E_{j_r}$ is a subset of $E_1$ containing none of $x_1,\dots,x_r$, so this intersection of $r+1$ sets (possibly with repeats) is empty, contradicting the hypothesis.
+\end{soln}
 
 \begin{fig}
 \begin{tikzpicture}[x=1.05cm,y=0.72cm]
@@ -381,21 +283,16 @@ For general $r$, negate the conclusion: the total intersection is empty. That me
   \InkStroke[black,line width=0.5pt]{(-0.22,0.52) -- (4.42,0.52)}
   \InkStroke[black,line width=0.45pt]{(-0.22,-0.48) -- (4.42,-0.48)}
 \end{tikzpicture}
-\figcap{The case $r = 4$: columns from $E_1$ and rows for the $r + 1$ chosen sets (dots mark other entries). Row $E_{j_i}$ misses $x_i$ (red) and row $E_1$ misses elements outside $E_1$, so the intersection is empty.}
+\figcap{The case $r = 4$: columns from $E_1$ and rows for the $r + 1$ chosen sets. Row $E_{j_i}$ misses $x_i$ (red) and $E_1$ omits everything else, so the intersection is empty.}
 \end{fig}
 
-\begin{remark*}[Numbers in a statement are information]
-  Here ``$r+1$'' told us how many sets to build. If your argument never uses a number or a hypothesis from the statement, check whether the argument is wrong or the statement is stronger than needed.
+\begin{remark*}[Contradiction versus contrapositive]
+  If a proof assumes ``not $B$'' and deduces ``not $A$'' directly without ever using $A$, write it as a \textbf{contrapositive} proof instead of dressing it up as contradiction. True contradiction combines ``not $S$'' with the rest of the hypotheses to reach an impossibility mid-argument.
 \end{remark*}
-
-\subsubsection*{Contradiction or contrapositive?}
-The \textbf{contrapositive} of ``if $A$ then $B$'' is ``if not $B$ then not $A$''. The two statements are logically equivalent. Many proofs written as contradictions are really contrapositive proofs: they assume not $B$, deduce not $A$ directly, and then say ``contradiction''. Write those as contrapositive proofs; they are shorter and clearer. A real contradiction proof uses the false assumption together with other facts and reaches an impossibility in the middle of the argument, as in the proofs above.
 
 \subsection{Mathematical induction (P\&B \S1.2; ACPS \S2.3; Engel Ch.~8)}\label{sec:induction}
 
-\begin{qbox}
-  Check that $5 \mid 1^5 - 1$, $5 \mid 2^5 - 2 = 30$, $5 \mid 3^5 - 3 = 240$. Does $p$ divide $n^p - n$ for every prime $p$ and every positive integer $n$? Checking cases one at a time never ends; we need a way to prove infinitely many statements at once.
-\end{qbox}
+Testing $5 \mid 1^5 - 1$, $5 \mid 2^5 - 2 = 30$, and $5 \mid 3^5 - 3 = 240$ suggests that a prime $p$ always divides $n^p - n$. Checking infinitely many integers $n$ one by one is impossible; induction packages infinitely many cases into one starting step and one uniform transition.
 
 \begin{theorem*}[Induction principle]\target{thm-induction}
   Let $P(n)$ be a statement depending on an integer $n$, and let $n_0$ be an integer. Suppose
@@ -406,14 +303,8 @@ The \textbf{contrapositive} of ``if $A$ then $B$'' is ``if not $B$ then not $A$'
   Then $P(n)$ is true for all integers $n \geq n_0$.
 \end{theorem*}
 \begin{proof}
-  \begin{steps}
-    \ii Assume (i) and (ii), and suppose, for contradiction, that $P(n)$ fails for some $n \geq n_0$. The set of positive integers $n - n_0 + 1$ for such $n$ is nonempty, so by \ilink{T2}{(T2)} there is a smallest failing $n$, call it $m$.
-    \ii $m \neq n_0$, because $P(n_0)$ is true by (i). So $m - 1 \geq n_0$, and $P(m-1)$ is true because $m$ is the smallest failure.
-    \ii Applying (ii) with $k = m - 1$ gives $P(m)$, a contradiction.
-  \end{steps}
+  Assume (i) and (ii), and suppose $P(n)$ fails for some $n \geq n_0$. By \ilink{T2}{(T2)} on $\{n - n_0 + 1 : n \geq n_0 \text{ and } P(n) \text{ fails}\}$, there is a smallest failing $n \geq n_0$, call it $m$. By (i), $m \neq n_0$, so $m-1 \geq n_0$ and $P(m-1)$ holds by minimality of $m$. Applying (ii) with $k = m-1$ gives $P(m)$, a contradiction.
 \end{proof}
-
-The base case proves the first statement, and the step proves every implication $P(k) \Rightarrow P(k+1)$ at once. Following the implications from $P(n_0)$ reaches every $P(n)$ with $n \geq n_0$. Both parts are required. In the step, $k$ is arbitrary: you may use only $P(k)$ and $k \geq n_0$.
 
 \begin{fig}
 \begin{tikzpicture}[node distance=0.98cm,box/.style={minimum width=1.62cm,minimum height=0.72cm}]
@@ -430,68 +321,38 @@ The base case proves the first statement, and the step proves every implication 
   \foreach \u/\v in {a/b,b/c,c/d,d/e} \draw[ink arrow,shorten >=3pt,shorten <=3pt] (\u) -- (\v);
   \node[below=3pt of a,font=\scriptsize,text=inkblue] {base case};
 \end{tikzpicture}
-\figcap{The base case proves the blue statement; one inductive step, proved for an arbitrary $k$, supplies every arrow.}
+\figcap{The base case establishes $P(n_0)$; one inductive step proved for an arbitrary $k$ supplies every forward arrow.}
 \end{fig}
 
-\Needspace{8\baselineskip}
-\noindent\textbf{How to write an induction proof.}
-\begin{enumerate}
-  \ii State $P(n)$ as one exact sentence, including the range of $n$.
-  \ii Prove the base case $P(n_0)$, by computation if possible.
-  \ii Write ``Assume $P(k)$ for some $k \ge n_0$'' and then prove $P(k+1)$. Mark the place where you use $P(k)$.
-\end{enumerate}
+\noindent Both parts are essential: ``$n^2+n$ is odd'' satisfies the inductive step $(k+1)^2+(k+1) = (k^2+k)+2(k+1)$, yet fails for every $n$ because there is no base case. Moreover, if a step requires $k \geq k_1 > n_0$ (for example $k^2 > 2k+1$ for $k \ge 3$), verify $n < k_1$ separately and start induction at $k_1$.
 
-Use induction when the statement is indexed by an integer, or when the objects in the problem can be \emph{built up} one piece at a time (add one line, one element, one vertex) and the property is preserved at each piece. Most of the skill is in the inductive step. The next five parts give five ways to find the step.
+In every induction proof, write $P(n)$ with its range of $n$, check $P(n_0)$, state ``Assume $P(k)$ for some $k \geq n_0$'', and show where $P(k)$ enters $P(k+1)$.
+
+Below are the five main techniques for finding the inductive step.
 
 \subsubsection*{Way 1: find $P(k)$ inside $P(k+1)$}
-The penultimate step for an inductive step is: write $P(k+1)$ and look for a copy of $P(k)$ in it. Whatever is left over is what you must handle. To resolve \qlink{the opening divisibility question}, we prove Fermat's little theorem after two quick facts about primes.
+To connect $P(k+1)$ to $P(k)$, rewrite $P(k+1)$ until a copy of $P(k)$ appears, leaving a smaller remainder. For \ilink{thm-fermat}{Fermat's little theorem} ($p \mid n^p - n$), expanding $(k+1)^p - (k+1) = (k^p-k) + \sum_{j=1}^{p-1}\binom{p}{j}k^j$ leaves interior binomial coefficients, handled by two short lemmas.
 
-\begin{lemma*}[Euclid's lemma: a prime dividing a product divides a factor]\target{lem-euclid}
-  Let $p$ be a prime and $a, b$ positive integers. If $p \mid ab$, then $p \mid a$ or $p \mid b$. Hence if $p$ divides a product of several positive integers, it divides one of them.
-\end{lemma*}
-\begin{ideabox}
-  We want $1$ to lie in the set $S$ of positive multipliers $x$ satisfying $p \mid xb$. Because $S$ contains both $p$ and $a$ and is closed under subtraction, its smallest element divides both $p$ and $a$, forcing it down to $1$ when $p \nmid a$.
-\end{ideabox}
-\begin{proof}
-  Assume $p \mid ab$ and $p \nmid a$; we show $p \mid b$.
-  \begin{steps}
-    \ii Let $S$ be the set of positive integers $x$ with $p \mid xb$. Then $p \in S$ and $a \in S$, so $S$ is nonempty. By \ilink{T2}{(T2)} it has a smallest element $d$.
-    \ii We show that $d$ divides every $x \in S$. By \ilink{T1}{(T1)} write $x = qd + r$ with $0 \le r < d$. Then $rb = xb - q(db)$, and both $xb$ and $db$ are divisible by $p$, so $p \mid rb$. If $r > 0$, then $r \in S$ and $r < d$, contradicting the choice of $d$. So $r = 0$.
-    \ii By Step~2, $d \mid p$ and $d \mid a$. Since $p$ is prime, $d = 1$ or $d = p$, and $d = p$ would give $p \mid a$, which we excluded. So $d = 1$, and $1 \in S$ says $p \mid b$.
-    \ii For several factors, apply the two-factor case repeatedly: $p \mid a_1(a_2\cdots a_m)$ gives $p \mid a_1$ or $p \mid a_2 \cdots a_m$, and in the second case we continue with $a_2 \cdots a_m$.
-  \end{steps}
-\end{proof}
-
-\begin{lemma*}[A prime divides its interior binomial coefficients]\target{lem-binom}
-  Let $p$ be a prime and $1 \le j \le p - 1$. Then $p$ divides $\binom pj$.
+\begin{lemma*}[Euclid's lemma and prime binomial coefficients]\target{lem-euclid}\target{lem-binom}
+  Let $p$ be a prime and $a,b$ positive integers. If $p \mid ab$, then $p \mid a$ or $p \mid b$ (and similarly for any finite product). Consequently, $p$ divides $\binom{p}{j}$ for every $1 \leq j \leq p-1$.
 \end{lemma*}
 \begin{proof}
-  \begin{steps}
-    \ii By \ilink{T3}{(T3)}, $\binom pj$ is an integer and $p! = \binom pj \cdot j! \cdot (p-j)!$. The prime $p$ divides the left side $p!$.
-    \ii Every factor of $j!\,(p-j)!$ is a positive integer less than $p$, because $j \le p-1$ and $p - j \le p - 1$, and $p$ divides no positive integer less than $p$. So by \ilink{lem-euclid}{Euclid's lemma}, $p \nmid j!\,(p-j)!$.
-    \ii Since $p$ divides the product $\binom pj \cdot j!\,(p-j)!$ but not the factor $j!\,(p-j)!$, \ilink{lem-euclid}{Euclid's lemma} gives $p \mid \binom pj$.
-  \end{steps}
+  \textbf{Euclid's lemma.} Suppose $p \mid ab$ and $p \nmid a$. Let $S = \{x \in \ZZ_{>0} : p \mid xb\}$; $S$ contains $p$ and $a$, so by \ilink{T2}{(T2)} it has a least element $d$.
+
+  For any $x \in S$, writing $x = qd + r$ ($0 \le r < d$) via \ilink{T1}{(T1)} gives $rb = xb - q(db)$, divisible by $p$; minimality of $d$ forces $r=0$, so $d \mid x$. Taking $x=p$ and $x=a$ gives $d \mid p$ and $d \mid a$. Since $p$ is prime and $p \nmid a$, we get $d=1 \in S$, so $p \mid b$; inducting covers finite products.
+
+  \textbf{Prime binomial coefficients.} For $1 \le j \le p-1$, \ilink{T3}{(T3)} gives $p! = \binom{p}{j} \cdot j!\,(p-j)!$. Since $p$ divides $p!$ and every factor in $j!\,(p-j)!$ is a positive integer less than $p$, Euclid's lemma gives $p \nmid j!\,(p-j)!$, forcing $p \mid \binom{p}{j}$.
 \end{proof}
 
 \begin{theorem*}[Fermat's little theorem]\target{thm-fermat}
   Let $p$ be a prime. Then $p \mid n^p - n$ for every positive integer $n$.
 \end{theorem*}
-
-$P(k)$ is ``$p \mid k^p - k$''. Write the expression in $P(k+1)$ and expand it with the binomial theorem \ilink{T3}{(T3)}:
-\[
-  (k+1)^p - (k+1) = \left( k^p + \sum_{j=1}^{p-1} \binom pj k^j + 1 \right) - k - 1
-  = \underbrace{(k^p - k)}_{\text{copy of } P(k)} + \sum_{j=1}^{p-1} \binom pj k^j.
-\]
-\begin{ideabox}
-  The copy of $P(k)$ is divisible by $p$ by hypothesis, so the step reduces to: $p$ divides $\binom pj$ for $1 \le j \le p-1$. Test $p = 5$: $\binom51, \dots, \binom54 = 5, 10, 10, 5$, all divisible by $5$. For a composite number it fails: $\binom 42 = 6$ is not divisible by $4$. So primality must be used, and \ilink{lem-binom}{the binomial lemma} is where it is used.
-\end{ideabox}
 \begin{proof}
-  Induct on $n$, with $P(n)$ the statement ``$p \mid n^p - n$'' for $n \geq 1$.
-  \begin{steps}
-    \ii Base case $n = 1$: $1^p - 1 = 0$ is divisible by $p$.
-    \ii Assume $p \mid k^p - k$ for some $k \geq 1$. By the binomial theorem \ilink{T3}{(T3)}, $(k+1)^p - (k+1) = (k^p - k) + \sum_{j=1}^{p-1} \binom pj k^j$.
-    \ii The first term is divisible by $p$ by the assumption, and each term of the sum is divisible by $p$ by \ilink{lem-binom}{the binomial lemma}. So $p \mid (k+1)^p - (k+1)$, which is $P(k+1)$.
-  \end{steps}
+  Induct on $n \geq 1$. For $n=1$, $p \mid 1^p - 1 = 0$. Assume $p \mid k^p - k$ for some $k \geq 1$. Expanding with the binomial theorem \ilink{T3}{(T3)} gives
+  \[
+    (k+1)^p - (k+1) = \left(k^p + \sum_{j=1}^{p-1}\binom{p}{j}k^j + 1\right) - k - 1 = (k^p - k) + \sum_{j=1}^{p-1}\binom{p}{j}k^j.
+  \]
+  The first term is divisible by $p$ by the induction hypothesis, and every term in the sum is divisible by $p$ by \ilink{lem-binom}{the binomial lemma}, so $p \mid (k+1)^p - (k+1)$.
 \end{proof}
 
 \begin{fig}
@@ -521,50 +382,41 @@ $P(k)$ is ``$p \mid k^p - k$''. Write the expression in $P(k+1)$ and expand it w
 \end{fig}
 
 \subsubsection*{Way 2: choose what to induct on}
-Some problems contain no integer at all. Then you must decide what to induct on. Get your hands dirty by building the object one piece at a time; the number of pieces is usually the right variable.
+When a problem names no integer parameter, build the geometric or combinatorial configuration one piece at a time and induct on the number of pieces.
 
+\Needspace{10\baselineskip}
 \begin{example*}[P\&B \S1.2; ACPS 2.3.7: two-coloring the regions of lines]\target{ex-lines}
   Finitely many lines divide the plane into regions. Show that the regions can be colored with two colors so that any two regions sharing a boundary segment have different colors.
 \end{example*}
+\begin{soln}
+  \emph{Investigation.} One line gives two opposite-colored half-planes; two lines give an alternating $2$-by-$2$ checkerboard. Adding a new line $\ell$ cuts old regions into same-color halves across $\ell$.
 
-Draw one line: two half-planes, one of each color. Draw a second line crossing it: four regions, colored like a checkerboard. Now add a third line. It cuts some old regions in two, and the two halves of each cut region have the same color, which is not allowed.
+  Flipping every color on one side of $\ell$ restores different colors across $\ell$, while keeping color differences between regions on the same side.
 
-\begin{ideabox}
-  Induct on the number of lines, adding one line $\ell$ at a time. Because $\ell$ cuts regions into halves on opposite sides of $\ell$, swapping every color on one side of $\ell$ makes the two halves differ while preserving all color differences among regions on the same side.
-\end{ideabox}
+  \emph{Proof.} Call a $2$-coloring \emph{good} if regions sharing a boundary segment differ in color, and induct on the number of lines $n \geq 1$. For $n=1$, color the two half-planes black and white.
 
-\begin{proof}
-  Call a coloring \emph{good} if regions sharing a boundary segment have different colors. Let $P(n)$ be the statement ``the regions formed by any $n$ lines have a good coloring'', for $n \geq 1$.
-  \begin{steps}
-    \ii Base case $n = 1$: color one half-plane black and the other white.
-    \ii Assume $P(k)$, and take any $k+1$ lines. Remove one line $\ell$. By $P(k)$, the regions formed by the other $k$ lines have a good coloring. Put $\ell$ back and reverse the colors of all regions on one side of $\ell$.
-    \ii Let $R$ and $R'$ be two new regions sharing a boundary segment $\sigma$. Suppose first that $\sigma$ is not on $\ell$. Then $R$ and $R'$ lie on the same side of $\ell$, inside two different old regions that shared a segment. Those old regions had different colors, and both were reversed or both were kept, so $R$ and $R'$ still differ.
-    \ii Suppose now that $\sigma$ is on $\ell$. Then $R$ and $R'$ are the two parts of one old region, and exactly one of them was reversed, so they differ.
-    \ii In both cases $R$ and $R'$ have different colors, so the new coloring is good. This proves $P(k+1)$.
-  \end{steps}
-\end{proof}
+  Assume any $k$ lines admit a good coloring, and take $k+1$ lines. Delete one line $\ell$, take a good coloring for the remaining $k$ lines, put $\ell$ back, and reverse every color on one side of $\ell$.
+
+  Two new regions $R,R'$ sharing a segment $\sigma$ either lie on the same side of $\ell$ (lying in distinct old regions whose colors either both stayed fixed or both flipped, so they still differ) or sit across $\sigma \subset \ell$ (the two halves of one old region, one flipped and one unchanged).
+\end{soln}
 
 \begin{fig}
 \begin{tikzpicture}[scale=0.82]
-  % Half-planes of the lines y = x/2 + 1/2 (A), y = -3x/2 + 9/2 (B), y = x/10 + 4/5 (C, the new line).
   \def\Ain{(-10,-4.5) -- (14,7.5) -- (14,25) -- (-10,25) -- cycle}
   \def\Aout{(-10,-4.5) -- (14,7.5) -- (14,-25) -- (-10,-25) -- cycle}
   \def\Bin{(-10,19.5) -- (14,-16.5) -- (14,25) -- (-10,25) -- cycle}
   \def\Bout{(-10,19.5) -- (14,-16.5) -- (14,-25) -- (-10,-25) -- cycle}
   \def\Cin{(-10,-0.2) -- (14,2.2) -- (14,-25) -- (-10,-25) -- cycle}
   \def\Cout{(-10,-0.2) -- (14,2.2) -- (14,25) -- (-10,25) -- cycle}
-  % Shade the cell cut out by three half-planes.
   \newcommand{\LinesCell}[3]{\begin{scope}\clip #1; \clip #2; \clip #3; \InkRegion[inkslate]{(0,0) rectangle (4,3)}\end{scope}}
   \foreach \panel/\shift in {1/0,2/5,3/10} {
     \begin{scope}[xshift=\shift cm]
       \begin{scope}
         \clip (0,0) rectangle (4,3);
         \ifnum\panel=3
-          % Shaded: inside an odd number of A, B, C (colors reversed below the new line).
           \LinesCell{\Ain}{\Bout}{\Cout}\LinesCell{\Aout}{\Bin}{\Cout}
           \LinesCell{\Aout}{\Bout}{\Cin}\LinesCell{\Ain}{\Bin}{\Cin}
         \else
-          % Shaded: inside exactly one of A, B.
           \LinesCell{\Ain}{\Bout}{(0,0) rectangle (4,3)}\LinesCell{\Aout}{\Bin}{(0,0) rectangle (4,3)}
         \fi
         \InkStroke[black,line width=.6pt]{(0,0.5) -- (4,2.5)}
@@ -581,42 +433,33 @@ Draw one line: two half-planes, one of each color. Draw a second line crossing i
   \node[font=\small] at (12,-0.45) {(c) swap colors below $\ell$};
   \node[font=\small] at (8.55,1.48) {\InkLabel[inkred]{$\ell$}};
 \end{tikzpicture}
-\figcap{(a) A good coloring for two lines. (b) Adding $\ell$ splits three regions into same-color halves; (c) swapping all colors below $\ell$ fixes pairs across $\ell$ while keeping same-side pairs distinct.}
+\figcap{(a) Good coloring for two lines. (b) Adding $\ell$ splits three regions into same-color halves; (c) swapping colors below $\ell$ repairs pairs across $\ell$.}
 \end{fig}
 
-\begin{remark*}[The same step works for circles]
-  Engel 8.8 asks the same question for $n$ circles. The step is identical, with ``one side of $\ell$'' replaced by ``inside the new circle''. Only one property of the new curve is used: it separates the plane into two parts. Check that property before you reuse the step.
+\begin{remark*}[Generalizing to circles]
+  The exact same argument two-colors $n$ circles (Engel 8.8), replacing ``one side of $\ell$'' by ``inside the new circle'': the only property required of the added curve is that it splits the plane into two regions.
 \end{remark*}
 
 \subsubsection*{Way 3: remove a piece, use the hypothesis, put the piece back}
-In a graph or a configuration, the natural direction is often from size $k+1$ down to size $k$: start with an arbitrary object of size $k+1$, remove a well-chosen piece, apply $P(k)$ to what is left, then count what the removed piece can add.
+In graph theory and discrete geometry, it is often cleaner to strip a well-chosen vertex or edge from a configuration of size $k+1$ down to size $k$, apply $P(k)$, and bound what the removed piece can contribute.
 
-\begin{definition*}[Graph, degree, triangle]
-  A \textbf{graph} is a set of points (\textbf{vertices}) with some pairs joined by segments (\textbf{edges}). The \textbf{degree} of a vertex is the number of edges meeting it. A \textbf{triangle} is three vertices joined pairwise.
-\end{definition*}
+A \textbf{graph} consists of \textbf{vertices} (points) with some pairs joined by \textbf{edges} (segments); the \textbf{degree} of a vertex is its number of incident edges, and a \textbf{triangle} is three pairwise-joined vertices. Our main illustration is Mantel's theorem, which gives the sharp edge threshold guaranteeing a triangle in a graph on $2n$ vertices.
 
+\Needspace{10\baselineskip}
 \begin{example*}[Engel 8.1; Mantel's theorem]\target{ex-mantel}
   $2n$ points are given in space, and $n^2 + 1$ segments are drawn between pairs of them. Show that some three of the points are joined pairwise by segments.
 \end{example*}
+\begin{soln}
+  \emph{Investigation.} For $n=1$ ($2$ points), $2$ segments cannot exist. For $n=2$ ($4$ points, $5$ edges), deleting one edge from all $6$ pairs leaves two triangles. Partitioning $2n$ vertices into two halves of size $n$ with all $n^2$ edges between them gives a triangle-free graph, showing $n^2+1$ is sharp.
 
-Make it easier: $n = 1$ gives $2$ points and $2$ segments, which is impossible because two points form only one pair, so there is nothing to show. Get your hands dirty with $n = 2$: four points and five segments. Four points have six pairs; leaving out one pair leaves two triangles. A computer check of all graphs on $4$ and $6$ vertices confirms that the largest triangle-free graphs have exactly $4 = 2^2$ and $9 = 3^2$ edges.
+  Restating the problem as its contrapositive gives the induction claim: \emph{every triangle-free graph on $2n$ vertices has at most $n^2$ edges.} Going from $2k$ to $2k+2$ vertices raises the bound by $(k+1)^2-k^2 = 2k+1$. Removing two joined vertices $A,B$ removes edge $AB$ plus at most one edge from each of the $2k$ other vertices (joining both $A$ and $B$ forms a triangle).
 
-Is $n^2$ attained? Split the $2n$ points into two groups of $n$ and join every point of one group to every point of the other. That gives $n \cdot n = n^2$ segments, and any three points have two in the same group, which are not joined. So $n^2 + 1$ cannot be lowered.
+  \emph{Proof.} Let $T(n)$ be the contrapositive claim: any triangle-free graph on $2n$ vertices has at most $n^2$ edges ($n \geq 1$). For $n=1$, $2$ vertices carry at most $1 = 1^2$ edge.
 
-\begin{ideabox}
-  Restate the conclusion as its contrapositive, which is easier to induct on: \emph{a triangle-free graph on $2n$ vertices has at most $n^2$ edges.} From $2n$ to $2n + 2$ vertices the bound grows by $(n+1)^2 - n^2 = 2n + 1$, so we must remove \emph{two} vertices that carry at most $2n+1$ edges. Wishful thinking suggests two joined vertices $A$ and $B$: the edge $AB$ counts $1$, and no other vertex is joined to both (that would be a triangle), so the other $2n$ vertices contribute at most one edge each. That is exactly $2n + 1$.
-\end{ideabox}
+  Assume $T(k)$ and let $G$ be a triangle-free graph on $2k+2$ vertices. If $G$ has no edges, $0 \le (k+1)^2$. Otherwise pick an edge $AB$, delete $A$ and $B$ and their incident edges, and call the remaining $2k$-vertex triangle-free graph $G'$.
 
-\begin{proof}
-  Let $T(n)$ be the statement ``every graph on $2n$ vertices with no triangle has at most $n^2$ edges'', for $n \geq 1$. The problem is the contrapositive of $T(n)$.
-  \begin{steps}
-    \ii Base case $n = 1$: a graph on $2$ vertices has at most $1 = 1^2$ edge.
-    \ii Assume $T(k)$ and let $G$ be a triangle-free graph on $2k + 2$ vertices. If $G$ has no edges, it has $0 \le (k+1)^2$ edges and we are done. Otherwise choose an edge $AB$.
-    \ii Delete $A$ and $B$ and all edges at them. The remaining graph $G'$ has $2k$ vertices and no triangle, so by $T(k)$ it has at most $k^2$ edges.
-    \ii Each of the $2k$ vertices $C$ of $G'$ is joined to at most one of $A$ and $B$: if it were joined to both, then $A$, $B$, $C$ would form a triangle. So at most $2k$ edges join $\{A, B\}$ to $G'$.
-    \ii Every edge of $G$ lies in $G'$, or joins $\{A,B\}$ to $G'$, or is $AB$ itself. So $G$ has at most $k^2 + 2k + 1 = (k+1)^2$ edges, which is $T(k+1)$.
-  \end{steps}
-\end{proof}
+  By $T(k)$, $G'$ has at most $k^2$ edges. Each of the $2k$ vertices $C \in G'$ joins at most one of $A, B$ (else $ABC$ is a triangle), giving at most $2k$ cross edges, plus $1$ for $AB$, so $G$ has at most $k^2 + 2k + 1 = (k+1)^2$ edges.
+\end{soln}
 
 \begin{fig}
 \begin{tikzpicture}
@@ -647,55 +490,43 @@ Is $n^2$ attained? Split the $2n$ points into two groups of $n$ and join every p
     \draw[inkred] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(A) (B)};
     \node[left=3pt] at (A) {\InkLabel{$A$}}; \node[left=3pt] at (B) {\InkLabel{$B$}};
     \node[left=2pt,font=\scriptsize] at (0,0) {\InkLabel[inkred]{$1$}};
-    \node[font=\small] at (2.15,1.38) {$G'$: $2k$ vertices};
-    \node[font=\scriptsize,align=left,anchor=west] at (3.2,0.0) {each vertex of $G'$:\\ at most one edge\\ to $\{A,B\}$};
+    \node[font=\small] at (2.15,1.38) {$G'$ ($2k$ vertices)};
+    \node[font=\scriptsize,align=left,anchor=west] at (3.15,0.0) {$\le 1$ edge from $C$\\ to $\{A,B\}$};
     \node[font=\small] at (1.85,-1.55) {(b) the inductive step};
   \end{scope}
 \end{tikzpicture}
-\figcap{(a) Two groups of $n$ points with every cross pair joined: $n^2$ edges, no triangle, so $n^2$ is sharp. (b) Remove joined vertices $A,B$: the rest has $\le k^2$ edges, plus $\le 2k$ cross edges and $AB$.}
+\figcap{(a) Two parts of $n$ points with all cross edges: $n^2$ edges, triangle-free. (b) Deleting edge $AB$ leaves $G'$ with $\le k^2$ edges plus $\le 2k$ cross edges.}
 \end{fig}
 
-\begin{trapbox}
-  \ii \textbf{The step needs an edge $AB$.} The graph with no edges has to be handled separately, as in Step~2.
-  \ii \textbf{The induction moves in steps of two vertices,} so it proves the bound only for an even number of vertices, which is all the problem asks. For an odd number $m$ of vertices the largest number of edges is the largest integer that is at most $m^2/4$, and that needs a separate argument.
-\end{trapbox}
-
 \subsubsection*{Way 4: strengthen the statement}
-Sometimes the inductive step fails, not because the statement is false, but because $P(k)$ is too weak to give $P(k+1)$. Then prove a \emph{stronger} statement. You need more to reach the new goal, but you also have more to use in the step.
+If the inductive step stalls, the induction hypothesis may be too weak. Replacing $P(n)$ by a stronger statement asks more at $n+1$ but gives us a stronger assumption at $n$.
 
+\Needspace{10\baselineskip}
 \begin{example*}[A bound for the product of the odd-over-even fractions]\target{ex-wallis}
   Prove that for every positive integer $n$,
-  \[ Q_n := \frac{1 \cdot 3 \cdot 5 \cdots (2n-1)}{2 \cdot 4 \cdot 6 \cdots (2n)} < \frac{1}{\sqrt{3n}}. \]
+  \[
+    Q_n := \frac{1 \cdot 3 \cdot 5 \cdots (2n-1)}{2 \cdot 4 \cdot 6 \cdots (2n)} < \frac{1}{\sqrt{3n}}.
+  \]
 \end{example*}
+\begin{soln}
+  \emph{Investigation.} Inducting directly on $Q_k < 1/\sqrt{3k}$ requires
+  \[
+    \frac{2k+1}{(2k+2)\sqrt{3k}} \le \frac{1}{\sqrt{3k+3}}.
+  \]
+  Squaring and clearing denominators gives $12k^3+24k^2+15k+3 \le 12k^3+24k^2+12k$, which fails for every $k \ge 1$.
 
-\textbf{The direct attempt fails.} Note $Q_{n+1} = Q_n \cdot \frac{2n+1}{2n+2}$. Assume $Q_n < 1/\sqrt{3n}$. Then $Q_{n+1} < \frac{2n+1}{(2n+2)\sqrt{3n}}$, and we want this to be at most $1/\sqrt{3n+3}$. Squaring and clearing denominators, we need
-\[ (2n+1)^2(3n+3) \le (2n+2)^2 (3n), \quad\text{that is,}\quad 12n^3 + 24n^2 + 15n + 3 \le 12n^3 + 24n^2 + 12n. \]
-This is false for every $n$, so the step fails.
+  Introduce a parameter $c \geq 0$ and test $Q_n \le 1/\sqrt{3n+c}$. Requiring $(2k+1)^2(3k+3+c) \le (2k+2)^2(3k+c)$ cancels the $k^3$ and $k^2$ terms, leaving $0 \le (4c-3)k + 3(c-1)$. For $c=1$, the right side is $k \ge 0$ and $Q_1 = \frac12 = 1/\sqrt{4}$.
 
-\begin{ideabox}
-  The bound $1/\sqrt{3n}$ is too loose to carry forward. Try a family of tighter bounds $Q_n \le 1/\sqrt{3n + c}$, with a constant $c \geq 0$ to be chosen, and see which $c$ the step needs. The same computation now requires $(2n+1)^2(3n+3+c) \le (2n+2)^2(3n+c)$. Expanding both sides, the $n^3$ and $n^2$ terms cancel, and the condition becomes
-  \[ 0 \le (4c - 3)\,n + 3(c - 1). \]
-  With $c = 1$ the right side is $n \ge 0$, so the step works; with $c = 0$ it is $-3n - 3$, which is the failure above. The base case needs $Q_1 = \tfrac12 \le 1/\sqrt{3 + c}$, that is, $c \le 1$. So $c = 1$ meets both requirements, and since $1/\sqrt{3n+1} < 1/\sqrt{3n}$, the stronger statement implies the original one.
-\end{ideabox}
-
-\begin{proof}
-  Let $P(n)$ be the statement ``$Q_n \le 1/\sqrt{3n+1}$'', for $n \geq 1$. It implies the claim, since $1/\sqrt{3n+1} < 1/\sqrt{3n}$.
-  \begin{steps}
-    \ii Base case: $Q_1 = \tfrac12 = 1/\sqrt{4}$, so $P(1)$ holds with equality.
-    \ii Assume $Q_k \le 1/\sqrt{3k+1}$. Then
-    \[
-      Q_{k+1} = Q_k \cdot \frac{2k+1}{2k+2} \le \frac{2k+1}{(2k+2)\sqrt{3k+1}}.
-    \]
-    \ii So it suffices to show
-    \[
-      \frac{2k+1}{(2k+2)\sqrt{3k+1}} \le \frac{1}{\sqrt{3k+4}}.
-    \]
-    Both sides are positive, so this is equivalent to the inequality between their squares, which after clearing denominators is $(2k+1)^2(3k+4) \le (2k+2)^2(3k+1)$.
-    \ii Expanding gives $12k^3 + 28k^2 + 19k + 4 \le 12k^3 + 28k^2 + 20k + 4$, which holds because $k \ge 0$. This proves $P(k+1)$.
-  \end{steps}
-\end{proof}
-
-The figure plots the right side of the step condition, $(4c-3)\,n + 3(c-1)$, for three choices of $c$. The step from $n$ to $n+1$ works exactly when the plotted value at $n$ is at least $0$.
+  \emph{Proof.} Induct on $n \geq 1$ with $P(n)$: $Q_n \le 1/\sqrt{3n+1}$. At $n=1$, $Q_1 = \frac12 = 1/\sqrt{4}$. Assuming $Q_k \le 1/\sqrt{3k+1}$, we have $Q_{k+1} = Q_k\frac{2k+1}{2k+2}$, so
+  \[
+    Q_{k+1} \le \frac{2k+1}{(2k+2)\sqrt{3k+1}} \le \frac{1}{\sqrt{3k+4}},
+  \]
+  where the second inequality holds because both sides are positive and squaring gives
+  \[
+    (2k+1)^2(3k+4) = 12k^3 + 28k^2 + 19k + 4 \le 12k^3 + 28k^2 + 20k + 4 = (2k+2)^2(3k+1).
+  \]
+  Hence $Q_n \le 1/\sqrt{3n+1} < 1/\sqrt{3n}$ for every $n \geq 1$.
+\end{soln}
 
 \begin{fig}
 \begin{tikzpicture}
@@ -718,65 +549,81 @@ The figure plots the right side of the step condition, $(4c-3)\,n + 3(c-1)$, for
   \node[right,font=\small] at (axis cs:6.35,-18) {\InkLabel[inkred]{$c = 0$: value $-3n-3$}};
 \end{axis}
 \end{tikzpicture}
-\figcap{The step works on or above the dotted line ($0$): $c = 0$ and $c = \tfrac34$ (open circles) fail at every $n$, while $c = 1$ (filled dots) always works. Values $c > 1$ pass the step too, but fail the base case.}
+\figcap{The step works on or above the dotted line ($0$): $c = 0$ and $c = \tfrac34$ (open circles) fail at every $n$, while $c = 1$ (filled dots) always works. Values $c > 1$ fail the base case.}
 \end{fig}
 
-\begin{shortcuts}
-  \ii \textbf{Finding the strengthening.} Put a parameter in the statement (here $c$), run the inductive step with the parameter, and read off which values make the step and the base case both work. In \ilink{ex-wallis}{the product bound} this took one expansion and one line of algebra.
-\end{shortcuts}
+\begin{caution}
+Transforming the target inequality $P(k+1)$ until it becomes a true statement proves $P(k+1)$ only when every transformation is reversible—such as squaring two positive numbers in the bound above. Squaring possibly negative expressions or multiplying by a factor of unknown sign breaks reversibility.
+\end{caution}
 
-The next example needs a strengthened statement too, and it shows two more features: an induction that starts at its second case, and an induction whose hypothesis must hold for every $n$, because the step uses it at a different $n$.
-
+\Needspace{10\baselineskip}
 \begin{example*}[P\&B 1.2; 5th Putnam (1942): towers against iterated factorials]\target{ex-towers}
   For an integer $n \geq 3$ let $f_1(n) = n$ and $f_{m+1}(n) = n^{f_m(n)}$, so $f_m(n)$ is a tower of $m$ copies of $n$. Let $g_0(n) = n$ and $g_{m+1}(n) = (g_m(n))!$, so $g_m(n) = n!!\cdots!$ with $m$ factorials. Prove that for every $m \geq 1$,
-  \[ f_m(n) < g_m(n) < f_{m+1}(n). \]
+  \[
+    f_m(n) < g_m(n) < f_{m+1}(n).
+  \]
 \end{example*}
+\begin{soln}
+  \emph{Investigation.} For $n = 3$, comparing towers $f_m(3)$ against iterated factorials $g_m(3)$ shows the interleaving:
+  \begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}cccc@{}}
+  \toprule
+  $m$ & $f_m(3)$ & $g_m(3)$ & $f_{m+1}(3)$ \\
+  \midrule
+  $1$ & $3$ & $3! = 6$ & $3^3 = 27$ \\
+  $2$ & $27$ & $6! = 720$ & $3^{27} \approx 7.6 \cdot 10^{12}$ \\
+  $3$ & $3^{27}$ & $720!$ & $3^{3^{27}}$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  For $f_m < g_m$, each step replaces $x$ by $n^x$ vs.\ $x!$, so $t! > n^t$ for large $t = g_m$ suffices once $m \ge 2$ (where $g_m \ge (n!)! > 2n^2$).
 
-Get your hands dirty with $n = 3$: $f_1 = 3$, $g_1 = 6$, $f_2 = 27$, $g_2 = 720$, $f_3 = 3^{27} \approx 7.6 \cdot 10^{12}$. So $3 < 6 < 27 < 720 < 3^{27}$, as claimed for $m = 1$ and $m = 2$.
+  For $g_m < f_{m+1}$, however, $g_m < f_{m+1}$ does not bound $g_{m+1} = g_m! \le g_m^{g_m}$ tightly enough without tracking $G_m(n) = g_0(n)g_1(n)\cdots g_m(n)$. Because shifting $m$ replaces $n$ by $n!$ via $g_{i+1}(n) = g_i(n!)$, we strengthen to $G_m(n) < n^{G_{m-1}(n)}$ for \emph{all} $n \ge 3$.
 
-\begin{ideabox}
-  Both sides grow by one operation per step: $f_{m+1} = n^{f_m}$ and $g_{m+1} = g_m!$. So the left inequality follows from $f_m < g_m$ once we know $t! > n^t$ for the relevant $t = g_m$, and that holds as soon as $t$ is large: the factors of $t!$ above $n^2$ outnumber everything else. For the right inequality we would like $g_{m+1} = g_m!$ to be at most a power $n^{E}$ with $E \leq f_{m+1}$, and knowing only $g_m < f_{m+1}$ does not give such an $E$: the step needs more information than the statement carries. Wishful thinking suggests the product $G_m = g_0 g_1 \cdots g_m$, because $t! \leq t^t$ turns a factorial into a power with the product in the exponent.
-\end{ideabox}
+  \emph{Proof.} First verify two bounds for $n \ge 3$: (a) $n\cdot n! < n^n$ (since $1\cdot 2 < n$ and $3,\dots,n \le n$ give $n! < n^{n-1}$); and (b) $t! > n^t$ for $t > 2n^2$ (using the $t-n^2$ factors $n^2+1,\dots,t$, giving $t! > (n^2)^{t-n^2} = n^t \cdot n^{t-2n^2} > n^t$).
 
-\begin{proof}
-  Fix $n \geq 3$ in Steps 1--3; Step 4 needs all $n$ at once.
-  \begin{steps}
-    \ii \textbf{Two facts.} (a) $n \cdot n! < n^n$: the factors $1 \cdot 2 < n$ and $3, 4, \dots, n$ are each at most $n$, so $n! < n^{n-1}$. (b) If $t > 2n^2$, then $t! > n^t$: the $t - n^2$ factors $n^2 + 1, \dots, t$ of $t!$ each exceed $n^2$, so $t! > (n^2)^{t - n^2} = n^t \cdot n^{t - 2n^2} > n^t$.
-    \ii \textbf{Left inequality.} For $m = 1$, $n < n!$. For $m = 2$, since $n! \geq 2n$,
-    \[
-      g_2 = (n!)! \geq (2n)! > (n+1)(n+2)\cdots(2n) > n^n = f_2.
-    \]
-    For $m \geq 2$, $g_m \geq g_2 \geq (2n)! > 2n^2$. Assume $f_k < g_k$ for some $k \geq 2$. By fact (b) with $t = g_k$, $g_{k+1} = g_k! > n^{g_k} > n^{f_k} = f_{k+1}$. This is ordinary induction on $m$ starting at $m = 2$; the case $m = 1$ was checked separately.
-    \ii \textbf{Right inequality, reduced to a stronger statement.} Let $G_m(n) = g_0(n) g_1(n) \cdots g_m(n)$. Since every factor is at least $3$, $g_m < G_m$, so it suffices to prove $G_m < f_{m+1}$. For $m = 1$: $G_1 = n \cdot n! < n^n = f_2$ by fact (a). The step will use the lemma of Step~4: $G_{k+1} < n^{G_k}$. Given the lemma and $G_k < f_{k+1}$, we get $G_{k+1} < n^{G_k} < n^{f_{k+1}} = f_{k+2}$.
-    \ii \textbf{The lemma: $G_m(n) < n^{G_{m-1}(n)}$ for all $m \geq 1$ and all $n \geq 3$.} Induct on $m$; the statement for each $m$ is about every $n \geq 3$. For $m = 1$ it says $n \cdot n! < n^n$, fact (a). Assume it for $m = k$ and every $n \geq 3$. Since $g_{i+1}(n) = g_i(n!)$,
-    \[ G_{k+1}(n) = n \cdot g_0(n!) g_1(n!) \cdots g_k(n!) = n \cdot G_k(n!) < n \cdot (n!)^{G_{k-1}(n!)}, \]
-    by the hypothesis applied at $n!$ in place of $n$ (allowed, because $n! \geq 3$ and the hypothesis covers every value). Now $G_{k-1}(n!) = g_1(n) \cdots g_k(n) =: E \geq 1$, so $n \cdot (n!)^E \leq (n \cdot n!)^E < (n^n)^E = n^{nE} = n^{G_k(n)}$, using fact (a). This is the lemma for $m = k + 1$.
-  \end{steps}
-\end{proof}
+  \textbf{Left inequality.} At $m=1$, $n < n!$; at $m=2$, $n! \ge 2n$ gives $g_2 = (n!)! \ge (2n)! > (n+1)\cdots(2n) > n^n = f_2$. For $m \ge 2$, $g_k \ge (2n)! > 2n^2$, so assuming $f_k < g_k$ and applying (b) with $t = g_k$ yields $g_{k+1} = g_k! > n^{g_k} > n^{f_k} = f_{k+1}$.
+
+  \textbf{Right inequality.} Set $G_m(n) = g_0(n)g_1(n)\cdots g_m(n)$. We prove $G_m(n) < n^{G_{m-1}(n)}$ for \emph{all} $n \ge 3$ by induction on $m \ge 1$. At $m=1$, this is (a): $n\cdot n! < n^n$. Assuming it at $m=k$ for all integers $\ge 3$, apply the hypothesis at $n! \ge 3$ using $g_{i+1}(n) = g_i(n!)$ and $E = G_{k-1}(n!) = g_1(n)\cdots g_k(n) \ge 1$:
+  \[
+    G_{k+1}(n) = n \cdot G_k(n!) < n \cdot (n!)^E \le (n\cdot n!)^E < (n^n)^E = n^{nE} = n^{G_k(n)}.
+  \]
+  Finally, inducting on $m \ge 1$ gives $G_m(n) < f_{m+1}(n)$ ($G_1 < f_2$ by (a), and $G_k < f_{k+1}$ gives $G_{k+1} < n^{G_k} < f_{k+2}$), whence $g_m < G_m < f_{m+1}$.
+\end{soln}
 
 \subsubsection*{Way 5: generalize, then induct}
-A special statement can be harder to prove than a general one, because the special numbers hide the pattern that the step needs. Replace a fixed number by a variable and induct on the variable.
+Sometimes fixing a constant (like $2$ and $3$ below) hides the recursive relation that drives the induction step. Replacing fixed constants by a running variable reveals the inductive step.
 
+\Needspace{10\baselineskip}
 \begin{example*}[Engel 8.5; Tournament of Towns 1987: a nested radical]\target{ex-radical}
   Prove that for every integer $N \geq 2$,
-  \[ \sqrt{2\sqrt{3\sqrt{4 \cdots \sqrt{(N-1)\sqrt N}}}} < 3. \]
+  \[
+    \sqrt{2\sqrt{3\sqrt{4 \cdots \sqrt{(N-1)\sqrt N}}}} < 3.
+  \]
 \end{example*}
+\begin{soln}
+  \emph{Investigation.} Small values approach $2.761 < 3$ without ever reaching $3$:
+  \begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}cccccc@{}}
+  \toprule
+  $N$ & $2$ & $3$ & $5$ & $10$ & $15$ \\
+  \midrule
+  Value & $1.414$ & $1.861$ & $2.448$ & $2.748$ & $2.761$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Inducting on $N$ fails because $N \mapsto N+1$ changes the innermost radical. Writing the outer layer as $\sqrt{2X}$ with $X = \sqrt{3\sqrt{4\cdots}}$ shows that $\sqrt{2X} < 3$ follows from $X < 4$, suggesting the general suffix bound $R_m < m+1$ proved downward from $m=N$ to $m=2$.
 
-Get your hands dirty: for $N = 2, 3, 5, 10, 15$ the left side is about $1.414$, $1.861$, $2.448$, $2.748$, $2.761$. It increases with $N$ but stays well below $3$. Induction on $N$ does not work directly: going from $N$ to $N+1$ changes the \emph{innermost} radical, and the effect on the outside is hard to track.
+  \emph{Proof.} Fix $N \geq 2$, and for $2 \le m \le N$ set $R_m = \sqrt{m\sqrt{(m+1)\cdots\sqrt{N}}}$, so $R_N = \sqrt{N}$ and $R_m = \sqrt{m R_{m+1}}$. We prove $R_m < m+1$ for $m = N, N-1, \dots, 2$ by induction on $j = N-m$ ($0 \le j \le N-2$).
 
-\begin{ideabox}
-  The outermost layer is $\sqrt{2 \cdot X}$, where $X = \sqrt{3\sqrt{4\cdots}}$ has the same shape, starting from $3$. Penultimate step: $\sqrt{2X} < 3$ follows from $X < 4.5$, and the pattern ``starting value plus one'' suggests $X < 4$, since then $\sqrt{2X} < \sqrt 8 < 3$. So generalize: the nested radical that starts at $m$ is less than $m + 1$. For that statement, the outer layer is $\sqrt{m \cdot Y}$ with $Y$ starting at $m+1$; if $Y < m + 2$, then $\sqrt{mY} < \sqrt{m(m+2)} = \sqrt{(m+1)^2 - 1} < m+1$. The step goes from $m+1$ down to $m$, and the base case is the innermost layer $m = N$.
-\end{ideabox}
-
-\begin{proof}
-  Fix $N \geq 2$. For $2 \le m \le N$ let $R_m = \sqrt{m\sqrt{(m+1)\sqrt{\cdots\sqrt N}}}$, so that $R_N = \sqrt N$ and $R_m = \sqrt{m R_{m+1}}$ for $m < N$. Let $P(m)$ be the statement ``$R_m < m + 1$''. We prove $P(m)$ for $m = N, N-1, \dots, 2$; this is ordinary induction on $j = N - m$, from $j = 0$ to $j = N - 2$.
-  \begin{steps}
-    \ii Base case $m = N$: $R_N = \sqrt N < N + 1$, because $N < (N+1)^2$.
-    \ii Assume $P(m+1)$ for some $m$ with $2 \le m < N$, that is, $R_{m+1} < m + 2$.
-    \ii Then $R_m = \sqrt{m R_{m+1}} < \sqrt{m(m+2)} = \sqrt{(m+1)^2 - 1} < m + 1$, which is $P(m)$.
-    \ii So $P(2)$ holds, and $P(2)$ says that the left side of the problem, which is $R_2$, is less than $3$.
-  \end{steps}
-\end{proof}
+  At $m=N$, $R_N = \sqrt{N} < N+1$ since $N < (N+1)^2$. Assuming $R_{m+1} < m+2$, we obtain
+  \[
+    R_m = \sqrt{m R_{m+1}} < \sqrt{m(m+2)} = \sqrt{(m+1)^2 - 1} < m+1.
+  \]
+  Setting $m=2$ gives $R_2 < 3$.
+\end{soln}
 
 \begin{fig}
 \begin{tikzpicture}
@@ -789,23 +636,19 @@ Get your hands dirty: for $N = 2, 3, 5, 10, 15$ the left side is about $1.414$, 
   clip=false]
   \addplot[ink guide,draw=inkred,domain=1.5:15.5] {3};
   \addplot[only marks,mark=inkdot,inkblue] coordinates {(2,1.4142) (3,1.8612) (4,2.2134) (5,2.4476) (6,2.5885) (7,2.6685) (8,2.7122) (9,2.7355) (10,2.7479) (11,2.7543) (12,2.7577) (13,2.7594) (14,2.7603) (15,2.7607)};
-  \node[anchor=south,font=\scriptsize] at (axis cs:9,3.02) {\InkLabel[inkred]{the bound $3$}};
+  \node[anchor=south,font=\scriptsize] at (axis cs:9,3.02) {\InkLabel[inkred]{$y = 3$}};
 \end{axis}
 \end{tikzpicture}
-\figcap{Value of the nested radical for $N = 2, \dots, 15$: it increases and levels off near $2.761$, below the proved bound~$3$.}
+\figcap{Value of the nested radical for $N = 2, \dots, 15$: it increases toward $2.761$ below the bound~$3$.}
 \end{fig}
 
-\begin{remark*}[Polya's inventor's paradox]
-  The more general statement is easier to prove, because its inductive hypothesis is stronger. The number $3$ in the problem was the value of $m + 1$ at $m = 2$; seeing that is the crux move.
-\end{remark*}
-
 \Needspace{10\baselineskip}
-\subsubsection*{Edge cases and traps}
-
 \begin{example*}[A false proof that all horses have one color]\target{ex-horses}
-  ``Claim: in any set of $n \ge 1$ horses, all horses have the same color. Base case $n = 1$: true. Step: given $k+1$ horses $h_1, \dots, h_{k+1}$, the horses $h_1, \dots, h_k$ have one color and the horses $h_2, \dots, h_{k+1}$ have one color, by the hypothesis. These groups share $h_2$, so all $k+1$ horses have the same color.''
+  ``Claim: in any set of $n \ge 1$ horses, all horses have the same color. Base case $n = 1$: true. Step: given $k+1$ horses $h_1, \dots, h_{k+1}$, the horses $h_1, \dots, h_k$ have one color and the horses $h_2, \dots, h_{k+1}$ have one color, by the hypothesis. These groups share $h_2$, so all $k+1$ horses have the same color.'' Locate the flaw.
 \end{example*}
-The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ and $\{h_2\}$, and they share no horse. The step must work for \emph{every} $k \geq n_0$, including the smallest one.
+\begin{soln}
+  The transition from $k = 1$ to $k = 2$ breaks down: the two subsets are $\{h_1\}$ and $\{h_2\}$, which have no horse in common. An inductive step must hold for \emph{every} $k \geq n_0$, including the base index $k = 1$.
+\end{soln}
 
 \begin{fig}
 \begin{tikzpicture}[x=0.95cm,y=0.95cm]
@@ -815,7 +658,7 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
   \node[font=\scriptsize] at (2,0.68) {\InkLabel[inkblue]{$h_1,h_2,h_3$}};
   \InkStroke[inkred,line width=.75pt]{(1.8,-0.58) -- (1.8,-0.76) -- (4.2,-0.76) -- (4.2,-0.58)}
   \node[font=\scriptsize] at (3,-1.00) {\InkLabel[inkred]{$h_2,h_3,h_4$}};
-  \node[font=\small] at (2.5,-1.52) {$k = 3$: the groups share $h_2, h_3$};
+  \node[font=\small] at (2.5,-1.52) {(a) $k = 3$: overlap $h_2, h_3$};
   \begin{scope}[xshift=6.3cm]
     \draw[black] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(1,0) (2.3,0)};
     \node[font=\small] at (1,-0.34) {$h_1$};
@@ -824,33 +667,19 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
     \node[font=\scriptsize] at (1,0.68) {\InkLabel[inkblue]{$h_1$}};
     \InkStroke[inkred,line width=.75pt]{(2.05,-0.58) -- (2.05,-0.76) -- (2.55,-0.76) -- (2.55,-0.58)}
     \node[font=\scriptsize] at (2.3,-1.00) {\InkLabel[inkred]{$h_2$}};
-    \node[font=\small] at (1.65,-1.52) {$k = 1$: no shared horse};
+    \node[font=\small] at (1.65,-1.52) {(b) $k = 1$: no shared horse};
   \end{scope}
 \end{tikzpicture}
-\figcap{The argument needs a horse in both groups (blue bracket and red bracket). That holds for $k \ge 2$ and fails for $k = 1$, so the chain of implications breaks at its first link.}
+\figcap{The overlapping step needs a shared horse in both subsets: valid for $k \ge 2$, but empty at $k = 1$.}
 \end{fig}
 
-\begin{trapbox}
-  \ii \textbf{Test the step at the smallest $k$.} The horse argument is valid for $k \geq 2$ and fails at $k = 1$. Look for any sentence in your step that assumes $k$ is large without saying so.
-  \ii \textbf{The base case is not optional.} Let $P(n)$ be ``$n^2 + n$ is odd''. The step is valid: if $k^2 + k$ is odd, then $(k+1)^2 + (k+1) = (k^2 + k) + 2(k+1)$ is odd plus even, hence odd. But $P(n)$ is false for every $n$, since $n^2 + n = n(n+1)$ is a product of consecutive integers and so is even. The step alone proves nothing.
-  \ii \textbf{The step may work only from some point on.} If the step needs $k \ge k_1$ (such as $k^2 > 2k + 1$ for $k \geq 3$, or $g_k > 2n^2$ from $k = 2$ in \ilink{ex-towers}{towers against factorials}), start the induction at some $n_0 \ge k_1$ and check every $n < n_0$ directly. Write down the first $k$ for which each step is valid and compare it with the base case.
-  \ii \textbf{Do not use $P(k+1)$ to prove $P(k+1)$.} Starting from the inequality $P(k+1)$ and transforming it until it is true is valid only if every transformation is reversible, as in Step~3 of \ilink{ex-wallis}{the product bound}, where squaring two positive numbers is reversible. Squaring a possibly negative number, or multiplying by a quantity of unknown sign, is not reversible.
-  \ii \textbf{Two variables.} When a statement involves two variables and the step evaluates the hypothesis at a shifted parameter (as Step~4 of \ilink{ex-towers}{towers against factorials} does at $n!$), state $P(k)$ with ``for all'' of that second variable inside the statement you induct on.
-\end{trapbox}
-
-\begin{shortcuts}
-  \ii \textbf{Not a square:} squeeze the number between consecutive squares (\ilink{fact-squeeze}{the squeeze}), usually after pairing factors.
-  \ii \textbf{``Infinitely many'':} assume a finite list and build a number from it, as in \ilink{thm-euclid}{Euclid's theorem}; for a congruence class, make the number fall in that class, as in \ilink{ex-threemod4}{the primes $\equiv 3 \pmod 4$}.
-  \ii \textbf{Integer polynomials:} $a - b \mid P(a) - P(b)$ (\ilink{fact-poly}{difference divisibility}); a nonconstant polynomial takes each value finitely often (\ilink{fact-roots}{the finite-roots fact}).
-  \ii \textbf{Irrationality and rational roots:} lowest terms, clear denominators, check parity (\ilink{ex-parity}{the $x^5 + x + 1$ example}).
-  \ii \textbf{The number of objects in a hypothesis} tells you how many objects to build (\ilink{ex-tomescu}{Tomescu's problem}).
-  \ii \textbf{Inductive step:} find $P(k)$ inside $P(k+1)$ (\ilink{thm-fermat}{Fermat}); remove a piece and count what it adds (\ilink{ex-mantel}{Mantel}); prove the contrapositive when it is easier to induct on.
-  \ii \textbf{If the step fails,} add a parameter and solve for it (\ilink{ex-wallis}{the product bound}), prove a bound for a larger quantity such as a product (\ilink{ex-towers}{towers against factorials}), or turn a fixed number into a variable (\ilink{ex-radical}{the nested radical}).
-\end{shortcuts}
+\begin{caution}
+In any two-variable statement whose inductive step evaluates the hypothesis at a shifted parameter (such as $n!$ in \ilink{ex-towers}{towers against factorials}), quantify $P(k)$ over \emph{all} values of the second parameter before applying induction.
+\end{caution}
 
 \section{Problem set}
 
-\textbf{Graded set} (due Sunday 27 December, 11:59 pm, on Classroom; the same problems as the problem set PDF). Required problems are worth 10 points each; challenge problems add half their score.
+\textbf{Graded set.} These are the problems of the problem set.
 
 \begin{prob}\target{prob-1}\textbf{Problem 1 (P\&B 1).}\ Prove that $\sqrt2 + \sqrt3 + \sqrt5$ is an irrational number.\end{prob}
 \begin{prob}\target{prob-2}\textbf{Problem 2 (P\&B 14).}\ Prove that $3^n \geq n^3$ for all positive integers $n$.\end{prob}
@@ -872,7 +701,7 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
 \begin{prob}\target{prob-15}\textbf{Challenge 15 (Engel 8.12; Tournament of Towns 1989).}\ We are given $N$ lines ($N > 1$) in a plane, no two of which are parallel and no three of which have a point in common. Prove that it is possible to assign a nonzero integer of absolute value not exceeding $N$ to each region of the plane determined by these lines, such that the sum of the integers on either side of any of the given lines is equal to $0$.\end{prob}
 
 \medskip
-\textbf{Extra practice} (not graded; hints below, full solutions in the solutions PDF).
+\textbf{Extra practice.} Hints are below; full solutions are in the solutions.
 
 \begin{prob}\target{prob-X1}\textbf{X1 (P\&B 4; German Mathematical Olympiad 1985).}\ Every point of three-dimensional space is colored red, green, or blue. Prove that one of the colors attains all distances, meaning that any positive real number represents the distance between two points of this color.\end{prob}
 \begin{prob}\target{prob-X2}\textbf{X2 (P\&B 8; Canadian Mathematical Olympiad 2002).}\ Determine all functions $f \colon \NN \to \NN$ satisfying $x f(y) + y f(x) = (x + y) f(x^2 + y^2)$ for all positive integers $x$ and $y$.\end{prob}
@@ -914,7 +743,6 @@ The error is in the step from $k = 1$ to $k = 2$. The two groups are $\{h_1\}$ a
 \begin{prob}\target{prob-X26}\textbf{X26 (Engel 8.38).}\ All numbers of the form $12008, 120308, 1203308, \dots$ (the digits $120$, then any number of $3$s, then $08$) are divisible by $19$.\end{prob}
 
 \section*{Hints for the extra practice}
-Try each problem before reading its hint. The graded problems have no printed hints; ask for one if you need it (it lowers that problem's maximum to 7).
 
 \par\medskip\noindent\textbf{\hyperlink{prob-X1}{X1}} Assume each color misses some distance, and order the missed distances. Put a sphere around a point of the color whose missed distance is largest.
 
@@ -936,7 +764,7 @@ Try each problem before reading its hint. The graded problems have no printed hi
 
 \par\medskip\noindent\textbf{\hyperlink{prob-X10}{X10}} Look for $g$ symmetric about $(0, 0)$ and $h = f - g$ symmetric about $(1, 0)$. Translate both conditions into one equation for $g$ relating $g(x)$ and $g(x - 2)$.
 
-\par\medskip\noindent\textbf{\hyperlink{prob-X11}{X11}} $5^2 = 3^2 + 4^2$. What does multiplying a sum of squares by $25$ allow you to do?
+\par\medskip\noindent\textbf{\hyperlink{prob-X11}{X11}} $5^2 = 3^2 + 4^2$. What does multiplying a sum of squares by $25$ allow us to do?
 
 \par\medskip\noindent\textbf{\hyperlink{prob-X12}{X12}} Add one city to a configuration that already has such a city $H$. Split the old cities by whether they have a road into $H$.
 

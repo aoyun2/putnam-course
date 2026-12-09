@@ -9,7 +9,7 @@ Read [the course profile](course-profile.md) and [the course standard](standards
 - `src/weekNN/notes.tex` (the week's handout), `solutions.tex`, `pset.tex` (the graded set posted on Classroom), `audit.md`.
 - `weekNN/notes.pdf`, `solutions.pdf`, `pset.pdf`, and `quiz.pdf` once the quiz has been given: the built PDFs that the website links to.
 - `templates/`: `evan.sty`, `handout.sty` (link macros point at this site), `figure-ink.sty`, and the handout and solutions templates.
-- `samples/ink-figures/` and `standards/reference/`: reference figures and packet from the Berkeley repository.
+- `samples/ink-figures/`: reference ink figures.
 - `src/syllabus.tex`, `index.html`, `README.md`: the syllabus, the schedule page and the repository description.
 - `tex/`: the older style files, kept so the syllabus, quiz and submission template still build.
 - `pdfjs/`: the PDF viewer the website opens PDFs in (links: `pdfjs/web/viewer.html?file=../../weekNN/notes.pdf`, new tab).

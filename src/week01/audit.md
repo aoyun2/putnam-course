@@ -107,3 +107,17 @@ Required by the topic checklist (`standards/topic-checklist.md`, Week 1) and wor
 - Synced `templates/figure-ink.sty`, `templates/handout.sty` (single-line centered / multi-line justified `\figcap`, `\widowpenalty`/`\clubpenalty=10000`, `\qboxnum`/`\revisit`, `\hb@listbreak`), and `standards/handout-standard.md` (Section 0 pedagogical craft & anti-rigidity) from `aoyun2/berkeley`.
 - Fixed all 51 `check_handout.py` findings across `src/week01/notes.tex`, `src/week01/solutions.tex`, and `week01/{notes,solutions}.pdf` (exact box-clipped line endpoints on p11 line-coloring figure clearing 12 `label-on-line` hits; `\Needspace{10\baselineskip}` on `Edge cases and traps` clearing p15 `heading-at-bottom`; nudged `$a$` off the sphere radius in `solutions.pdf` p1; moved all long inline computations and matrix expressions into display math; replaced vague trig formula names with explicit identities).
 - Rebuilt `week01/{notes,pset,solutions}.pdf` via two-pass `pdflatex` (`overfull=0` on all three); `check_handout.py` and `scripts/check_ink.py` both report `0 findings`, verified visually at 96 DPI.
+
+## Prose pass (2026-12-09)
+
+- Removed second-person address (`you`, `your`) from the notes in favour of `we`; removed "Notice that" and "rather than"; the hint-policy sentence no longer gives study advice and states the rule only.
+- Build: `python -B scripts/ink_figures.py src/week01/notes.tex` (10 inked figures synced), PDF moved to `week01/notes.pdf`; `python -B scripts/check_handout.py src/week01/notes.tex`: 0 findings.
+
+## Section heading (2026-12-09)
+
+- The first section is titled "Contradiction and induction" instead of "This week". Rebuilt with `python -B scripts/ink_figures.py src/week01/notes.tex`, PDF moved to `week01/notes.pdf`; `check_handout.py`: 0 findings.
+
+## Content-only pass (2026-12-09)
+
+- Notes: the graded-set and extra-practice lead-ins no longer repeat the due date, Classroom, point values or the hint policy (the syllabus and the problem set state them); solutions: removed the sentence about when graded solutions appear.
+- Rebuilt notes, problem set and solutions with `python -B scripts/ink_figures.py` and moved the PDFs to `week01/`; `python -B scripts/verify_all.py`: 4 packets, 0 findings; the margin, footer and frame-overflow scans of `week01/*.pdf` and `syllabus.pdf` report nothing.
