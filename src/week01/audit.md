@@ -121,3 +121,8 @@ Required by the topic checklist (`standards/topic-checklist.md`, Week 1) and wor
 
 - Notes: the graded-set and extra-practice lead-ins no longer repeat the due date, Classroom, point values or the hint policy (the syllabus and the problem set state them); solutions: removed the sentence about when graded solutions appear.
 - Rebuilt notes, problem set and solutions with `python -B scripts/ink_figures.py` and moved the PDFs to `week01/`; `python -B scripts/verify_all.py`: 4 packets, 0 findings; the margin, footer and frame-overflow scans of `week01/*.pdf` and `syllabus.pdf` report nothing.
+
+## Definitions pass (2026-12-09)
+
+- Notes: the statement of the principle of induction now names the base case, the inductive step and the induction hypothesis where they are introduced, so the later uses ("by the induction hypothesis", "the induction hypothesis may be too weak") refer to a defined term.
+- Rebuilt the notes with `python -B scripts/ink_figures.py src/week01/notes.tex` and moved the PDF to `week01/notes.pdf`; `check_handout.py`: 0 findings; `verify_all.py`: 4 packets, 0 findings.
