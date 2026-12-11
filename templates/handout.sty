@@ -6,7 +6,8 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{handout}
 \hypersetup{colorlinks=true,linkcolor=RoyalBlue,urlcolor=RoyalBlue,citecolor=RoyalBlue,pdfborder={0 0 0}}
-\RequirePackage[letterpaper,margin=0.75in,headsep=0.25in]{geometry}
+\RequirePackage[letterpaper,hmargin=0.88in,vmargin=0.8in,headsep=0.25in]{geometry}
+\linespread{1.08}
 \RequirePackage{needspace}
 \RequirePackage{etoolbox}
 \RequirePackage{booktabs}
@@ -17,11 +18,11 @@
 \RequirePackage{tikz-3dplot}
 \RequirePackage{tikz-cd}
 \usetikzlibrary{arrows.meta,positioning,calc,backgrounds,decorations.pathreplacing,decorations.markings,angles,quotes,fit,matrix,shapes.geometric,patterns}
-\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist{itemsep=3.5pt,topsep=5pt,parsep=0pt}
 \setlist[itemize,2]{beginpenalty=10000}
 \setlist[enumerate,2]{beginpenalty=10000}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{3em}
 % ---- Visual design system for figures (Spivak Calculus on Manifolds monograph aesthetic) ----
 \definecolor{figblue}{HTML}{1E4D7B}
@@ -66,8 +67,8 @@
 % \xlink{week01}{fact-squeeze}{Week~1, Fact~1.1} opens the Week 1 notes at that result in the site's PDF viewer.
 % \xweek{week01}{Week~1} opens the Week 1 notes at the first page.
 % Theorem-type boxes never split across pages.
-\mdfdefinestyle{mdbluebox}{roundcorner=6pt,linewidth=0.8pt,skipabove=7pt,skipbelow=2pt,innertopmargin=5pt,innerbottommargin=5pt,linecolor=blue,nobreak=true,backgroundcolor=TealBlue!5}
-\mdfdefinestyle{mdredbox}{linewidth=0.5pt,skipabove=7pt,skipbelow=2pt,innertopmargin=3pt,innerbottommargin=5pt,nobreak=true,backgroundcolor=Salmon!5,linecolor=RawSienna}
+\mdfdefinestyle{mdbluebox}{roundcorner=6pt,linewidth=0.8pt,skipabove=9pt,skipbelow=5pt,innertopmargin=5pt,innerbottommargin=6pt,linecolor=blue,nobreak=true,backgroundcolor=TealBlue!5}
+\mdfdefinestyle{mdredbox}{linewidth=0.5pt,skipabove=9pt,skipbelow=5pt,innertopmargin=5pt,innerbottommargin=6pt,nobreak=true,backgroundcolor=Salmon!5,linecolor=RawSienna}
 % "Motivation." box at the start of a section: why the concept or tactic exists (optional custom title: \begin{qbox}[...]).
 \mdfdefinestyle{qboxstyle}{nobreak=true,linewidth=0pt,backgroundcolor=black!5,innertopmargin=6pt,innerbottommargin=6pt,skipabove=4pt,skipbelow=8pt}
 \newcounter{qboxnum}
@@ -93,11 +94,12 @@
 % Shortcuts, and a caution beside a step that is easy to mix up.
 \mdfdefinestyle{fastboxstyle}{nobreak=true,linewidth=2pt,linecolor=NavyBlue!55,topline=false,bottomline=false,rightline=false,leftline=true,backgroundcolor=NavyBlue!4,innerleftmargin=8pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=5pt,skipabove=8pt,skipbelow=6pt}
 \newenvironment{shortcuts}{\begin{mdframed}[style=fastboxstyle]\textbf{\color{NavyBlue}Shortcuts}\begin{itemize}[itemsep=2pt,topsep=2pt]}{\end{itemize}\end{mdframed}}
-\mdfdefinestyle{cautionstyle}{nobreak=true,linewidth=2pt,linecolor=RawSienna,topline=false,bottomline=false,rightline=false,leftline=true,backgroundcolor=Salmon!6,innerleftmargin=8pt,innerrightmargin=6pt,innertopmargin=3pt,innerbottommargin=4pt,skipabove=6pt,skipbelow=4pt}
-\newenvironment{caution}{\begin{mdframed}[style=cautionstyle]\textbf{\color{RawSienna}Caution.}\ }{\end{mdframed}}
+\definecolor{cautionred}{HTML}{B91C1C}
+\mdfdefinestyle{cautionstyle}{nobreak=true,linewidth=2pt,linecolor=cautionred,topline=false,bottomline=false,rightline=false,leftline=true,backgroundcolor=cautionred!5,innerleftmargin=8pt,innerrightmargin=6pt,innertopmargin=5pt,innerbottommargin=6pt,skipabove=9pt,skipbelow=5pt}
+\newenvironment{caution}{\begin{mdframed}[style=cautionstyle]\textbf{\color{cautionred}Caution.}\ }{\end{mdframed}}
 % trapbox remains so older files still compile; do not use it.
-\mdfdefinestyle{trapstyle}{nobreak=true,linewidth=0.6pt,linecolor=RawSienna,backgroundcolor=Salmon!6,skipabove=8pt,skipbelow=6pt,innertopmargin=4pt,innerbottommargin=5pt}
-\newenvironment{trapbox}{\begin{mdframed}[style=trapstyle]\textbf{\color{RawSienna}Traps}\begin{itemize}[itemsep=1pt,topsep=1pt]}{\end{itemize}\end{mdframed}}
+\mdfdefinestyle{trapstyle}{nobreak=true,linewidth=0.6pt,linecolor=cautionred,backgroundcolor=cautionred!5,skipabove=8pt,skipbelow=6pt,innertopmargin=4pt,innerbottommargin=5pt}
+\newenvironment{trapbox}{\begin{mdframed}[style=trapstyle]\textbf{\color{cautionred}Traps}\begin{itemize}[itemsep=1pt,topsep=1pt]}{\end{itemize}\end{mdframed}}
 % Numbered proof steps.
 \newenvironment{steps}{\begin{enumerate}[label=\arabic*.,leftmargin=1.5em,itemsep=2pt,topsep=2pt]}{\end{enumerate}}
 % Short reason after a fact; for more than one sentence put a steps list inside.
@@ -119,8 +121,8 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
-\binoppenalty=3000
-\relpenalty=3000
+\binoppenalty=10000
+\relpenalty=10000
 % A problem (or solution) that cannot split across pages:
 %   \begin{prob}\textbf{HW11 P2.}\ statement...\end{prob}
 \newenvironment{prob}{\par\bigskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
