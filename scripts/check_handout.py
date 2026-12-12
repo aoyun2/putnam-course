@@ -699,15 +699,20 @@ BANNED = [(re.compile(p, re.I), kind) for p, kind in (
     (r"\\(?:sub)?section\*?\{[^}]*(?:DeNero|Hammond|Ohm|Massari)[^}]*\}", "instructor-hype-heading: name the technique directly"),
     (r"\b(?:use|using|by|from|apply|applying)\s+(?:Theorem~?|Prop\.?~?|Proposition~?|Lemma~?|Corollary~?)?(?:LADR|Nagle|Lay|P\\&B|Engel)\s*[~ ]?\d+\.\d+", "bare-textbook-cite: name the result alongside the number"),
     (r"---and\s+(?:why|how)\b", "coy-thesis-header: state the fact; an em-dash 'and why' or 'and how' only stages a reveal"),
+    (r"\b[Yy]ou(?:'re|r|rs)?\b", "meta-commentary: state the subject; do not address the reader"),
 )]
 
 def check_banned(path):
     raw = open(path, encoding="utf-8").read()
+    norm = path.replace("\\", "/")
     text = re.sub(r"(?<!\\)%.*", lambda m: " " * len(m.group()), raw)
     text = re.sub(r"\\begin\{(py|rcode|sql|plain|lstlisting|gleam|tikzpicture|tikzcd)\}.*?\\end\{\1\}",
                   lambda m: re.sub(r"[^\n]", " ", m.group()), text, flags=re.S)
     found = []
+    addressed = norm.endswith("/syllabus.tex") or norm.endswith("/submission-template.tex")
     for rx, kind in BANNED:
+        if addressed and "do not address the reader" in kind:
+            continue
         for m in rx.finditer(text):
             found.append((text.count("\n", 0, m.start()) + 1, kind, m.group(0)))
     return found

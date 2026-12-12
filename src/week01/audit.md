@@ -117,6 +117,12 @@ Required by the topic checklist (`standards/topic-checklist.md`, Week 1) and wor
 
 - The first section is titled "Contradiction and induction" instead of "This week". Rebuilt with `python -B scripts/ink_figures.py src/week01/notes.tex`, PDF moved to `week01/notes.pdf`; `check_handout.py`: 0 findings.
 
+## Reader address and line breaks (2026-12-10)
+
+- The four moves in the notes are small cases, penultimate step, wishful thinking, and fewer variables. The notes do not address the reader. The syllabus names the same four moves. `templates/handout.sty` now keeps inline math on one line (`\binoppenalty` and `\relpenalty` are 10000), matching the current Berkeley handout rule. The syllabus and the submission template still address the student.
+- `python -B scripts/check_handout.py src/week01/notes.tex src/week01/solutions.tex src/week01/pset.tex`: 0 findings.
+- Rebuilt `notes.pdf`, `solutions.pdf`, and `pset.pdf` with `python -B scripts/ink_figures.py` and copied them to `week01/`. Rebuilt `syllabus.pdf` with two `pdflatex` passes. `python -B scripts/verify_all.py`: 4 packets, 0 findings.
+
 ## Content-only pass (2026-12-09)
 
 - Notes: the graded-set and extra-practice lead-ins no longer repeat the due date, Classroom, point values or the hint policy (the syllabus and the problem set state them); solutions: removed the sentence about when graded solutions appear.
@@ -126,3 +132,59 @@ Required by the topic checklist (`standards/topic-checklist.md`, Week 1) and wor
 
 - Notes: the statement of the principle of induction now names the base case, the inductive step and the induction hypothesis where they are introduced, so the later uses ("by the induction hypothesis", "the induction hypothesis may be too weak") refer to a defined term.
 - Rebuilt the notes with `python -B scripts/ink_figures.py src/week01/notes.tex` and moved the PDF to `week01/notes.pdf`; `check_handout.py`: 0 findings; `verify_all.py`: 4 packets, 0 findings.
+
+## Refinement pass (2026-12-11)
+
+**Sources re-read.** P&B §1.1–1.2 (PDF pp. 15–26) and ACPS §2.2–2.3 (text layer of `ACPS.pdf`), to check the worked examples against the handout.
+
+**Notes: what changed.**
+- Meta removed: the "first week" sentence in Prerequisites, source tags in subsection titles, the "Graded set / Extra practice" lead-in sentences (now unnumbered subsection headings), and the recap paragraph that listed induction errors. T2 no longer refers forward to the induction section.
+- Motivation boxes: one for contradiction (no finite list holds every prime, resolved at Euclid by `\qlink`) and one for induction (checking p | n^p − n one n at a time, resolved after Fermat by `\qlink`). The "How to work on a problem" subsection is a guide and has no qbox.
+- Every proof is now in numbered `steps` (squeeze, Hungary, Euclid, primes ≡ 3 mod 4, polynomial facts in four named parts, Euler, parity, Tomescu, induction principle with an idea box, Euclid's lemma, binomial lemma, Fermat, lines in four named parts, Mantel, Q_n, towers in seven named steps, nested radical). Euclid's lemma and the binomial lemma are now two named lemmas with their own targets (`lem-euclid`, `lem-binom` unchanged).
+- Orientation paragraph expanded (qualifiers, find/prove, restating) and the four moves are tied to ACPS's names (get our hands dirty, make it easier).
+- The towers investigation now says concretely why g_k < f_{k+1} cannot carry itself forward (the uncontrolled factor log_n g_k) and why the product G_m works (the recursion G_m(n) = n·G_{m−1}(n!)); the example box warns that n!! means (n!)! here.
+- The Q_n investigation now derives c = 1 from both constraints (step needs c ≥ 1, base needs c ≤ 1).
+- Added: definitions of perfect square, degree, root, convex polygon, contrapositive (with the n² even example), intermediate value theorem; P&B's indirect method vs reductio ad absurdum; cautions for b = 0 in ACPS 2.3.1, the √4 trap, composite rows of Pascal's triangle (C(4,2) = 6, C(6,3) = 20), and convexity in the polygon proof; a reversibility counterexample (−2 < 1 but 4 > 1); two Shortcuts boxes (contradiction; induction); a second proof of Fermat via inverses.
+
+**New worked examples (ACPS, previously missing).**
+
+| ACPS | Anchor | Notes |
+|---|---|---|
+| 2.2.2 (AIME 1985) | `ex-aime` | Full solution (answer 401); the book gives a partial solution. |
+| 2.2.3 (lockers) | `ex-lockers` | Full solution with divisor-pairing figure. |
+| 2.3.1 | `ex-bsquare` | Squeeze proof plus the book's factoring proof. |
+| 2.3.2 | `ex-sqrt2` | With the √4 trap. |
+| 2.3.3 (Greece 1995) | `ex-greece` | IVT defined at first use. The book says the quadratic "has real roots greater than 1"; the handout assumes one such root, which is all the proof uses. |
+| 2.3.4 | `ex-inverse` | Placed after Euclid's lemma, which it uses. |
+| 2.3.5 | `ex-polygon` | Convex case proved; figure shows the nonconvex failure; general case points to Week 2 (interior diagonal by strong induction, P&B 29). |
+| 2.3.6 | `ex-factorial` | Step valid from n = 4. |
+| 2.3.7 | `ex-lines` | Already present. |
+| 2.3.10 | `ex-wallis` | Already present; source now labelled. |
+
+ACPS 2.2.1 (Russia 1995) and 2.3.8–2.3.9 finish by strong induction: Week 2.
+
+**Solutions: what changed.** X1 Step 2 now justifies "every distance in (0, 2ρ]" by the intermediate value theorem; X2 and X5 link the well-ordering principle (T2) and binomial theorem (T3); X13 gives the reason for Pascal's rule; X18 writes the dot product as |S||R|cos φ. No problem, step or target removed.
+
+**Problem set.** `pset.tex` unchanged: it is the set posted on Classroom, and its statements were already checked against the book (see Statement checks).
+
+**Computations (`checks/w1new.py`, `checks/w1new2.py` in the scratchpad; all passed).** AIME: max gcd(100 + n², 100 + (n+1)²) over n < 5000 is 401 at n = 200; 40100 = 100·401, 40501 = 101·401; 4(100 + n²) − (2n+1)(2n−1) = 401; max gcd = 4u + 1 for u = 1, 2, 3, 7; the gcd table for u = 1, 2, 3, n = 1..7. Lockers: simulation of 1000 lockers leaves exactly the 31 squares closed; the 10-locker table. b² + b + 1 = a² has only (b, a) = (0, 1) for b < 10⁵. Greece identity Q(x) = P(x²) + (x − 1)(bx² + d) (sympy, difference 0). Inverses mod 7: 1, 4, 5, 2, 3, 6; remainders of 3k: 3, 6, 2, 5, 1, 4. n! > 2^n false for n ≤ 3, true for 4..7. 6·5·11 − 1 = 329 = 7·47. Towers: f_1 < g_1 < f_2 and n·n! < n^n for n = 3..5; (2n)! > 2n² and n! ≥ 2n for n = 3..29. Figures: divisors of 12 and 36; convex pentagon (0, 0.2), (1.3, −0.35), (2.5, 0.35), (2.3, 1.65), (0.7, 1.85) has all turns positive; the dart (0,0), (1,0.8), (2,0), (1,2) is counterclockwise with the only reflex turn at v₂, so v₁v₃ lies outside.
+
+**Not done (open).** ACPS §2.1 worked examples (2.1.1–2.1.9: psychological strategies, mostly puzzles) and ACPS 2.2.4–2.2.8 (LMO 1988, Putnam 1983, Putnam 1991, Leningrad 1988, Putnam 1990) are not in the handout; the book gives only partial solutions, and several finish with later topics (monovariants, Week 5; linear algebra; polynomials, Week 14). ACPS §2.3 exercises (2.3.11–2.3.33) are not yet mapped to the graded set, extra practice or later weeks. Acceptance: each listed item gets an anchor or a named later week in this audit.
+
+**Build and checks (2026-12-11).** `python3 -B scripts/ink_figures.py src/week01/notes.tex` (12 inked figures, 25 pages) and `.../solutions.tex` (2 figures, 10 pages); PDFs copied to `week01/`, `src/week01/*.pdf` deleted. A plain draft compile found one 0.6 pt overfull line in the Q_n investigation (fixed by displaying the step inequality). Page review at 80 DPI of every notes page and solutions pp. 1–2 found and fixed: the ring around 6 in the divisor figure was rendered filled and hid the digit (now an inked circle); a lone end-of-proof mark at the top of a page after the polygon proof; the Hungary proof list split across pages 2–3 (`check_handout.py` split-list). Divisor and polygon figures inspected at 240 DPI: labels clear, ring hollow, dotted v₁v₃ visible under the shaded triangle. Final results: `check_handout.py src/week01/{notes,solutions,pset}.tex week01`: 0 findings; `check_ink.py src/week01`: 0 findings; `verify_all.py src/week01`: 3 packets, 0 findings.
+
+**Cold-read against the review rubric.** (1) Discovery arc: PASS for the contradiction and induction subsections (qbox, then the idea, then the theorem, then the proof); the orientation subsection is a guide without a qbox. (2) Figures: PASS; new figures for divisor pairing and the polygon failure; no five-page stretch without a figure. (3) qboxes: PASS (one question mark at most, no jargon, each resolved by `\qlink`). (4) Inline proofs and self-containment: PASS; IVT, convexity, degree, root, perfect square and contrapositive are defined where first used; the one forward pointer is the Week 2 interior-diagonal fact, stated as a limit of the proof. (5) Layout: PASS after the fixes above. (6) Automated gate: PASS (0 findings).
+
+## Motivation boxes and prose rules (2026-12-11)
+
+- Carried over from aoyun2/berkeley: no locked formats, Motivation boxes that give the reason an idea exists (with its history where that is clearest), no metaphors or metonyms, the prose-tells rules (`standards/prose-tells.md`, `standards/prose/`), hints only for hard problems. Recorded in `standards/handout-standard.md`.
+- Rewrote both Motivation boxes: contradiction (Euclid's proof that the primes never run out, about 300 BC) and induction (Maurolico 1575, Pascal 1654). Replaced "repeated by hand" with a literal statement and moved the induction `\qlink` to the sentence that answers the box.
+- `python -B scripts/ink_figures.py src/week01/notes.tex`, then `python -B scripts/verify_all.py`: 4 packets, 0 findings.
+
+## Solutions rewrite (2026-12-11)
+
+- 2026-12-11: solutions rewritten to the no-fixed-template rule. All 26 solutions (X1–X26) rewritten from the uniform `\idea` + `steps` shape into prose, displays, case lists and short paragraphs as each problem needs; the reason for a method is stated where it is not obvious (X1 choice of the sphere, X2 weighted average, X3 double root at −1, X6 cancelling the largest terms, X10 interval-by-interval construction, X19 removing a triangle, X20 choice of the deleted row). No bold-label steps, no `\idea` lines. Targets, `\xlink`s and both figures kept; no answer changed.
+- Added: X8 direct proof (H_{2n} − H_n), X17 direct proof (odd and even factors of (2n)!), X18 example showing an even number of points fails, X13 check f(2) = 4, X23 the matrices A_1 and A_2, X25 100117 = 53·1889, X22 check against |R_3|, |R_4|. X15 now names the Jordan curve theorem and builds the closed path as a sequence of edges.
+- Layout: X6 and X19 split into two unbreakable blocks (`probcont`, defined in the solutions preamble) to remove half-empty pages 3 and 8.
+- Verified (sympy/fractions, scratchpad `w1sol.py`): X3 factorization and 10^{2^n} | a_n + 1 for n ≤ 4; X1 radius 0.787a at b = 7a/8; X5 bounds for n < 60 and failure for n ≤ 5; X8, X13, X16, X17, X24 identities for n < 30–40; X25/X26 divisibility and differences for k < 8; X22 |R_n| = |O_n| = 7n² + 4n + 1 for 3 ≤ n ≤ 10 and the missing squares of O_1, O_2.
+- Commands: `python -B scripts/ink_figures.py src/week01/solutions.tex` (11 pages), PDF copied to `week01/`, `src/week01/*.pdf` deleted; `python -B scripts/verify_all.py`: 4 packets, 0 findings. Pages reviewed at 70 DPI: no overflow or half-empty pages. `scripts/check_prose.py` does not exist in this repository, so the declauding linter was not run.

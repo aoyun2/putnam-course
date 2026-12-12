@@ -121,14 +121,15 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
-\binoppenalty=3000
-\relpenalty=3000
+\binoppenalty=10000
+\relpenalty=10000
 % A problem (or solution) that cannot split across pages:
 %   \begin{prob}\textbf{HW11 P2.}\ statement...\end{prob}
 \newenvironment{prob}{\par\bigskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
 \providecommand{\hint}[1]{\par\smallskip\noindent\emph{Hint:}\ #1\par}
 % Solutions: first line of each solution.
-\newcommand{\idea}[1]{{\color{OliveGreen!75!black}\textbf{Idea.}}\ #1\par}
+% \idea{...}: the reason for the choice of method, as a plain paragraph (no "Idea." label; Aaron, 2026-12-11).
+\newcommand{\idea}[1]{#1\par}
 % Keep headings and theorems with what follows them.
 \let\oldsubsection\subsection
 \renewcommand{\subsection}{\Needspace{14\baselineskip}\oldsubsection}

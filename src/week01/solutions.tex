@@ -8,6 +8,8 @@
   figguide/.style={ink guide,draw=inkslate}
 }
 \renewcommand{\S}{\ensuremath{\mathsection}}
+% The rest of a long solution, kept unbroken but allowed to start on a new page.
+\newenvironment{probcont}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
 
 \title{Week 1: Contradiction and Induction}
 \subtitle{Solutions to the extra practice}
@@ -21,18 +23,19 @@
 \section{Extra practice}
 
 \begin{prob}\target{sol-X1}\textbf{\xlink{week01}{prob-X1}{X1} (P\&B 4; German MO 1985).}\ Every point of space is colored red, green or blue. Then one color attains all distances.\par
-\idea{Assume each color misses a distance and name the colors so that red misses the largest one. A sphere of that radius around a red point has no red point, so it is green and blue only, and a sphere or circle of radius $\rho$ contains two points at every distance up to $2\rho$.}
-\begin{steps}
-  \ii Assume, for contradiction, that every color misses some distance. Name the colors so that red misses $a$, green misses $b$ and blue misses $c$, with $a \geq b \geq c > 0$.
-  \ii On a sphere or a circle of radius $\rho$, the distance between two points takes every value in $(0, 2\rho]$: move one point continuously from the other point to the antipodal point. We use this fact three times.
-  \ii Let $S$ be the sphere of radius $a$ around a red point; if there is no red point, let $S$ be any sphere of radius $a$. No point of $S$ is red, because red misses $a$.
-  \ii $S$ has a green point. Otherwise $S$ is all blue, and since $c \leq a < 2a$, Step~2 gives two blue points of $S$ at distance $c$, which blue misses.
-  \ii Let $P$ be a green point of $S$, and let $C$ be the set of points of $S$ at distance $b$ from $P$. Since $0 < b < 2a$, $C$ is a circle. If the angle at the center of $S$ between $P$ and a point of $C$ is $\theta$, then $b = 2a\sin\frac\theta2$ and $C$ has radius
-  \[ \rho = a \sin\theta = b\sqrt{1 - \frac{b^2}{4a^2}} \geq b\sqrt{1 - \frac14} = \frac{\sqrt3}{2}\, b, \]
-  using $b \leq a$.
-  \ii No point of $C$ is green, because it is at distance $b$ from the green point $P$, and none is red, because $C \subset S$. So $C$ is all blue.
-  \ii $2\rho \geq \sqrt3\, b > c$, so by Step~2 the circle $C$ contains two points at distance $c$. Both are blue, and blue misses $c$. This contradiction proves the claim.
-\end{steps}
+Suppose not, so each color misses some distance. Name the colors so that red misses $a$, green misses $b$ and blue misses $c$, with $a \geq b \geq c > 0$. The proof uses one fact about spheres and circles three times:
+\begin{quote}
+  on a sphere or a circle of radius $\rho$, the distance between two points takes every value in $(0, 2\rho]$.
+\end{quote}
+To see it, move one point continuously from the other point to the antipodal point. The distance changes continuously from $0$ to $2\rho$, so by the \xlink{week01}{ex-greece}{intermediate value theorem} it takes every value in between.
+
+The ordering $a \geq b \geq c$ decides where to look. A sphere of radius $a$ about a red point contains no red point, and since $a$ is the largest of the three missed distances, such a sphere is large enough to contain pairs at distance $b$ and at distance $c$. So let $S$ be the sphere of radius $a$ about a red point (any sphere of radius $a$ if no point is red). Every point of $S$ is green or blue. If $S$ had no green point, it would be all blue, and since $c \leq a < 2a$ the fact above gives two points of $S$ at distance $c$, both blue, which is impossible. So $S$ contains a green point $P$.
+
+Let $C$ be the set of points of $S$ at distance $b$ from $P$. Since $0 < b \leq a < 2a$, $C$ is a circle. If $\theta$ is the angle at the center of $S$ between $P$ and a point of $C$, then $b = 2a\sin\frac\theta2$, and the radius of $C$ is
+\[
+  \rho = a\sin\theta = 2a\sin\tfrac\theta2\cos\tfrac\theta2 = b\sqrt{1 - \frac{b^2}{4a^2}} \geq b\sqrt{1 - \frac14} = \frac{\sqrt3}{2}\, b,
+\]
+where the inequality uses $b \leq a$. No point of $C$ is green, since each is at distance $b$ from the green point $P$, and none is red, since $C \subset S$. So $C$ is all blue. But $2\rho \geq \sqrt3\, b > c$, so $C$ contains two points at distance $c$, and both are blue. This contradiction proves the claim.
 \end{prob}
 
 \begin{fig}
@@ -59,287 +62,319 @@
 \end{fig}
 
 \begin{prob}\target{sol-X2}\textbf{\xlink{week01}{prob-X2}{X2} (P\&B 8; Canadian MO 2002).}\ The functions $f \colon \NN \to \NN$ (where $\NN = \{1, 2, 3, \dots\}$) with $x f(y) + y f(x) = (x+y) f(x^2+y^2)$ for all $x, y \in \NN$ are exactly the constant functions.\par
-\idea{The equation says $f(x^2+y^2)$ is a weighted average of $f(x)$ and $f(y)$ with positive weights, so it lies strictly between them when they differ. That shrinks a positive integer gap, which is impossible forever.}
-\begin{steps}
-  \ii A constant function $f = K$ works: both sides equal $(x+y)K$.
-  \ii Let $f$ satisfy the equation and suppose $f$ is not constant. Then some $a, b$ have $f(a) < f(b)$. The differences $f(b) - f(a)$ over all such pairs are positive integers, so by well-ordering we can choose a pair with $f(b) - f(a)$ smallest.
-  \ii Let $c = a^2 + b^2$. The equation with $x = a$, $y = b$ gives $f(c) = \frac{a f(b) + b f(a)}{a+b}$, hence
-  \[ f(c) - f(a) = \frac{a\,(f(b) - f(a))}{a+b} > 0, \qquad f(b) - f(c) = \frac{b\,(f(b) - f(a))}{a+b} > 0. \]
-  \ii So $f(a) < f(c)$ and $0 < f(c) - f(a) < f(b) - f(a)$, which contradicts the choice of the pair. Hence $f$ is constant.
-\end{steps}
+A constant function $f = K$ works, because both sides equal $(x+y)K$.
+
+For the converse, solve the equation for $f(x^2 + y^2)$:
+\[
+  f(x^2+y^2) = \frac{x}{x+y}\, f(y) + \frac{y}{x+y}\, f(x).
+\]
+This is a weighted average of $f(x)$ and $f(y)$ with positive weights, so it lies strictly between them when they differ. Applied to a pair of values, it produces a new value strictly inside the gap, and a positive integer gap cannot decrease forever. So we start from the smallest gap.
+
+Suppose $f$ satisfies the equation and is not constant. The differences $f(b) - f(a)$ over pairs with $f(a) < f(b)$ are positive integers, so by the \xlink{week01}{T2}{well-ordering principle (T2)} we may choose a pair with $f(b) - f(a)$ smallest. Put $c = a^2 + b^2$. The equation with $x = a$, $y = b$ gives
+\[
+  f(c) - f(a) = \frac{a\,(f(b) - f(a))}{a+b}, \qquad f(b) - f(c) = \frac{b\,(f(b) - f(a))}{a+b},
+\]
+and both are positive. So $f(a) < f(c)$ and $0 < f(c) - f(a) < f(b) - f(a)$, which contradicts the choice of $a, b$. Therefore $f$ is constant.
 \end{prob}
 
 \begin{prob}\target{sol-X3}\textbf{\xlink{week01}{prob-X3}{X3} (Engel 8.13; Tournament of Towns).}\ With $a_0 = 9$ and $a_{n+1} = 3a_n^4 + 4a_n^3$, the number $a_{10}$ has more than $1000$ nines.\par
-\idea{A number ends in $t$ nines exactly when $10^t$ divides the number plus $1$. The polynomial $3a^4 + 4a^3 + 1$ has the factor $(a+1)^2$, so the count of final nines at least doubles at each step: $1, 2, 4, \dots, 2^{10} = 1024$.}
-\begin{steps}
-  \ii Every $a_n$ is a positive integer, by induction, since $a_0 = 9$ and $3a^4 + 4a^3 > 0$ for $a > 0$.
-  \ii Expanding shows $3a^4 + 4a^3 + 1 = (a+1)^2 (3a^2 - 2a + 1)$. So $a_{n+1} + 1 = (a_n + 1)^2 (3a_n^2 - 2a_n + 1)$, and the second factor is an integer.
-  \ii Let $P(n)$ be ``$10^{2^n}$ divides $a_n + 1$''. $P(0)$ holds: $a_0 + 1 = 10$. If $10^{2^n} \mid a_n + 1$, then $10^{2^{n+1}} \mid (a_n + 1)^2$, which divides $a_{n+1} + 1$ by Step~2. So $P(n)$ holds for all $n \geq 0$.
-  \ii By $P(10)$, $a_{10} + 1 = k \cdot 10^{1024}$ for an integer $k \geq 1$ (positive by Step~1). Then $a_{10} = (k-1) \cdot 10^{1024} + (10^{1024} - 1)$, so the last $1024$ digits of $a_{10}$ are all $9$, and $1024 > 1000$.
-\end{steps}
+We show that the last $2^{10} = 1024$ digits of $a_{10}$ are nines.
+
+A positive integer $N$ ends in at least $t$ nines exactly when $10^t \mid N + 1$: if $N + 1 = k \cdot 10^t$ with $k \geq 1$, then $N = (k-1)\cdot 10^t + (10^t - 1)$, and $10^t - 1$ is $t$ nines. So the quantity to follow is $a_n + 1$, and the recurrence factors in terms of it:
+\[
+  a_{n+1} + 1 = 3a_n^4 + 4a_n^3 + 1 = (a_n+1)^2\,(3a_n^2 - 2a_n + 1).
+\]
+(Expanding the right side gives $3a^4 + 4a^3 + 1$; one finds the factor $a + 1$ by noticing that $a = -1$ is a root, and it is a double root because the derivative $12a^3 + 12a^2$ also vanishes there.) The second factor is an integer, so $(a_n + 1)^2 \mid a_{n+1} + 1$, and the number of final nines at least doubles at each step.
+
+Formally, we prove $10^{2^n} \mid a_n + 1$ by induction. For $n = 0$, $a_0 + 1 = 10$. If $10^{2^n} \mid a_n + 1$, then $10^{2^{n+1}} \mid (a_n+1)^2$, which divides $a_{n+1} + 1$. Every $a_n$ is a positive integer, since $a_0 = 9$ and $3a^4 + 4a^3 > 0$ for $a > 0$. So $a_{10}$ is a positive integer with $10^{1024} \mid a_{10} + 1$, and it ends in at least $1024 > 1000$ nines.
 \end{prob}
 
 \begin{prob}\target{sol-X4}\textbf{\xlink{week01}{prob-X4}{X4} (P\&B 12).}\ $\abs{\sin nx} \leq n \abs{\sin x}$ for every real $x$ and every integer $n \geq 1$.\par
-\idea{Expanding $\sin(k+1)x = \sin kx\cos x + \cos kx\sin x$ writes $\sin(k+1)x$ in terms of $\sin kx$ and $\sin x$, and both cosines have absolute value at most $1$.}
-\begin{steps}
-  \ii Fix $x$ and induct on $n$. For $n = 1$ both sides equal $\abs{\sin x}$.
-  \ii Assume $\abs{\sin kx} \leq k\abs{\sin x}$. Expanding $\sin(k+1)x$ gives $\sin(k+1)x = \sin kx \cos x + \cos kx \sin x$.
-  \ii By the triangle inequality ($\abs{u+v} \leq \abs{u} + \abs{v}$) and $\abs{\cos x}, \abs{\cos kx} \leq 1$,
-  \[ \abs{\sin(k+1)x} \leq \abs{\sin kx} + \abs{\sin x} \leq k\abs{\sin x} + \abs{\sin x} = (k+1)\abs{\sin x}. \]
-\end{steps}
+Fix $x$ and induct on $n$. For $n = 1$ both sides are $\abs{\sin x}$. If $\abs{\sin kx} \leq k\abs{\sin x}$, expand $\sin(k+1)x = \sin kx\cos x + \cos kx\sin x$ and use the triangle inequality $\abs{u + v} \leq \abs u + \abs v$ together with $\abs{\cos x}, \abs{\cos kx} \leq 1$:
+\[
+  \abs{\sin(k+1)x} \leq \abs{\sin kx} + \abs{\sin x} \leq k\abs{\sin x} + \abs{\sin x} = (k+1)\abs{\sin x}.
+\]
 \end{prob}
 
 \begin{prob}\target{sol-X5}\textbf{\xlink{week01}{prob-X5}{X5} (P\&B 15).}\ For every integer $n \geq 6$,
 \[
   \left(\frac n3\right)^n < n! < \left(\frac n2\right)^n.
 \]
-\idea{The ratio of consecutive terms of $(n/c)^n$ is $((n+1)/c)\,(1 + 1/n)^n$, and the ratio of consecutive factorials is $n + 1$. So each step reduces to comparing $(1 + 1/n)^n$ with $c$, using $2 \leq (1 + 1/n)^n < 3$.}
-\begin{steps}
-  \ii \textbf{The bounds $2 \leq (1 + 1/n)^n < 3$ for $n \geq 1$.} By the binomial theorem,
-  \[
-    \left(1 + \frac1n\right)^n = \sum_{j=0}^{n} \binom nj n^{-j}.
-  \]
-  The terms $j = 0, 1$ give $1 + 1 = 2$ and the rest are nonnegative, so the sum is at least $2$. For every $j \geq 1$,
-  \[
-    \binom nj n^{-j} = \frac{1}{j!}\cdot\frac{n(n-1)\cdots(n-j+1)}{n^j} \leq \frac{1}{j!} \leq \frac{1}{2^{j-1}},
-  \]
-  so the sum is at most $1 + \sum_{j \ge 1} 2^{1-j} = 3$, with strict inequality because the terms with $j > n$ are missing from the finite sum.
-  \ii \textbf{Lower bound, for all $n \geq 1$.} For $n = 1$: $\frac13 < 1$. If $(k/3)^k < k!$, then
-  \[ \left(\tfrac{k+1}{3}\right)^{k+1} = \tfrac{k+1}{3}\left(\tfrac k3\right)^k \left(1 + \tfrac1k\right)^k < \tfrac{k+1}{3} \cdot k! \cdot 3 = (k+1)!. \]
-  \ii \textbf{Upper bound, for $n \geq 6$.} For $n = 6$: $6! = 720 < 729 = 3^6$. If $k \geq 6$ and $k! < (k/2)^k$, then
-  \[ \left(\tfrac{k+1}{2}\right)^{k+1} = \tfrac{k+1}{2}\left(\tfrac k2\right)^k \left(1 + \tfrac1k\right)^k > \tfrac{k+1}{2} \cdot k! \cdot 2 = (k+1)!. \]
-  \ii The base case $6$ is needed: $5! = 120 > 2.5^5 \approx 97.7$, so the upper bound is false for $n = 5$.
-\end{steps}
+When $n$ increases by one, $n!$ is multiplied by $n + 1$, and $(n/c)^n$ is multiplied by
+\[
+  \frac{\bigl(\frac{n+1}{c}\bigr)^{n+1}}{\bigl(\frac nc\bigr)^n} = \frac{n+1}{c}\left(1 + \frac1n\right)^n.
+\]
+So each induction step compares $(1 + 1/n)^n$ with $c = 3$ or $c = 2$, and we first prove
+\[
+  2 \leq \left(1 + \frac1n\right)^n < 3 \qquad (n \geq 1).
+\]
+By the \xlink{week01}{T3}{binomial theorem (T3)}, $(1 + 1/n)^n = \sum_{j=0}^{n} \binom nj n^{-j}$. The terms $j = 0, 1$ are $1$ and $1$, and the rest are nonnegative, so the sum is at least $2$. For $j \geq 1$,
+\[
+  \binom nj n^{-j} = \frac{1}{j!}\cdot\frac{n(n-1)\cdots(n-j+1)}{n^j} \leq \frac{1}{j!} \leq \frac{1}{2^{j-1}},
+\]
+where the last step uses $j! = 1 \cdot 2 \cdot 3 \cdots j \geq 2^{j-1}$. So the sum is at most $1 + \sum_{j=1}^{n} 2^{1-j} = 3 - 2^{1-n} < 3$.
+
+The lower bound holds for all $n \geq 1$. For $n = 1$, $\frac13 < 1$. If $(k/3)^k < k!$, then
+\[
+  \left(\tfrac{k+1}{3}\right)^{k+1} = \tfrac{k+1}{3}\left(\tfrac k3\right)^k \left(1 + \tfrac1k\right)^k < \tfrac{k+1}{3} \cdot k! \cdot 3 = (k+1)!.
+\]
+
+The upper bound starts at $n = 6$, where $6! = 720 < 729 = 3^6$. If $k \geq 6$ and $k! < (k/2)^k$, then
+\[
+  \left(\tfrac{k+1}{2}\right)^{k+1} = \tfrac{k+1}{2}\left(\tfrac k2\right)^k \left(1 + \tfrac1k\right)^k > \tfrac{k+1}{2} \cdot k! \cdot 2 = (k+1)!.
+\]
+The base case cannot be lowered: $5! = 120 > 2.5^5 \approx 97.7$, and the upper bound fails for every $n \leq 5$.
 \end{prob}
 
 \begin{prob}\target{sol-X6}\textbf{\xlink{week01}{prob-X6}{X6} (P\&B 20).}\ If $x_1 + \dots + x_n = y_1 + \dots + y_m < mn$ with positive integers and $n, m > 1$, then there are nonempty sets $I \subseteq \{1, \dots, n\}$ and $J \subseteq \{1, \dots, m\}$, not both the full index set, with $\sum_{i \in I} x_i = \sum_{j \in J} y_j$.\par
-\idea{Subtract the largest $y$ from the largest term overall. The equation keeps its form with one term fewer, and because the removed $y$ is at least the average of the $y$'s, the new sum is still below the new product. When $n = 1$ or $m = 1$ the hypothesis cannot hold, which lets the induction start there.}
-\begin{steps}
-  \ii Prove the statement for all $n, m \geq 1$, by induction on $n + m$. If $m = 1$, the hypothesis says $x_1 + \dots + x_n < n$, which is false because each $x_i \geq 1$; so there is nothing to prove. The case $n = 1$ is the same. This covers $n + m = 2$.
-  \ii Let $n, m \geq 2$ and assume the statement for all smaller $n + m$. Let $S$ be the common sum. The hypothesis and the conclusion do not change if the two sides are exchanged, so we may assume the largest of all the terms is an $x$; renumber so that it is $x_1$ and so that $y_1$ is the largest $y$. Then $x_1 \geq y_1$.
-  \ii If $x_1 = y_1$, take $I = \{1\}$ and $J = \{1\}$. They are not full, because $n \geq 2$.
-  \ii If $x_1 > y_1$, consider $(x_1 - y_1) + x_2 + \dots + x_n = y_2 + \dots + y_m$: $n$ positive integers on the left and $m - 1$ on the right, with sum $S - y_1$. Since $y_1$ is the largest of $m$ numbers with sum $S$, $y_1 \geq S/m$, so
-  \[ S - y_1 \leq S\cdot\frac{m-1}{m} < mn \cdot \frac{m-1}{m} = n(m-1). \]
-  \ii By the induction hypothesis there are nonempty $I \subseteq \{1, \dots, n\}$ and $J \subseteq \{2, \dots, m\}$, not both full, with equal sums in the new equation. If $1 \notin I$, the same $I$ and $J$ work for the original equation, and $I$ is not full. If $1 \in I$, then $\sum_{i \in I} x_i = \sum_{j \in J} y_j + y_1$, so $I$ and $J \cup \{1\}$ work; they are not both full, because otherwise $I$ and $J$ would both be full in the new equation.
-  \ii The bound $mn$ cannot be raised: with $n = 2$, $m = 3$, the equation $3 + 3 = 2 + 2 + 2$ has sum $mn = 6$, and no nonempty proper choice balances, since every partial sum on the left is $3$ or $6$ and every one on the right is even.
-\end{steps}
+The natural move is to cancel a term: subtract the largest $y$ from the largest $x$, which leaves an equation of the same form with one fewer term. The new equation still satisfies the hypothesis because the largest $y$ is at least the average of the $y$'s, so the sum drops by at least the factor $\frac{m-1}{m}$.
+
+We prove the statement for all $n, m \geq 1$ by induction on $n + m$. If $m = 1$, the hypothesis says $x_1 + \dots + x_n < n$, which is false because each $x_i \geq 1$, so there is nothing to prove; the case $n = 1$ is the same. This covers $n + m = 2$ and every pair with $n = 1$ or $m = 1$.
 \end{prob}
+\begin{probcont}
+Let $n, m \geq 2$, and let $S$ be the common sum. Exchanging the two sides changes neither the hypothesis nor the conclusion, so we may assume the largest of all the terms is an $x$. Renumber so that it is $x_1$ and so that $y_1$ is the largest $y$; then $x_1 \geq y_1$.
+
+If $x_1 = y_1$, take $I = J = \{1\}$; $I$ is not full, because $n \geq 2$.
+
+If $x_1 > y_1$, consider
+\[
+  (x_1 - y_1) + x_2 + \dots + x_n = y_2 + \dots + y_m,
+\]
+with $n$ positive integers on the left, $m - 1$ on the right, and sum $S - y_1$. Since $y_1$ is the largest of $m$ numbers with sum $S$, $y_1 \geq S/m$, so
+\[
+  S - y_1 \leq S\cdot\frac{m-1}{m} < mn \cdot \frac{m-1}{m} = n(m-1).
+\]
+The induction hypothesis gives nonempty $I \subseteq \{1, \dots, n\}$ and $J \subseteq \{2, \dots, m\}$, not both full, with equal sums in the new equation. If $1 \notin I$, the same $I$ and $J$ work in the original equation, and $I$ is not full. If $1 \in I$, then $\sum_{i \in I} x_i = \sum_{j \in J} y_j + y_1$, so $I$ and $J \cup \{1\}$ work; they are not both full, since otherwise $I$ and $J$ would both be full in the new equation.
+
+The bound $mn$ cannot be raised. With $n = 2$ and $m = 3$, the equation $3 + 3 = 2 + 2 + 2$ has sum $6 = mn$. Every partial sum on the left is $3$ or $6$ and every partial sum on the right is even, so the only balanced choice is the two full sets.
+\end{probcont}
 
 \begin{prob}\target{sol-X7}\textbf{\xlink{week01}{prob-X7}{X7} (P\&B 5).}\ Nine surfaces of area $1$ whose union has area $5$: some two overlap in area at least $\frac19$.\par
-\idea{Adding the individual areas of $A_1, \dots, A_9$ counts every point belonging to $k \geq 1$ sets $k$ times instead of once, and subtracting all pairwise overlaps overcorrects by $\binom{k}{2} \geq k - 1$:
+Write the surfaces as $A_1, \dots, A_9$. Adding their areas counts a point that lies in $k$ of them $k$ times, and subtracting all pairwise overlaps removes $\binom k2$. Since $\binom k2 \geq k - 1$, what is left counts each point of the union at most once:
 \[
-  \operatorname{area}\Bigl(\bigcup A_i\Bigr) \geq \sum \operatorname{area}(A_i) - \sum_{i<j} \operatorname{area}(A_i \cap A_j).
+  \operatorname{area}\Bigl(\bigcup A_i\Bigr) \geq \sum_i \operatorname{area}(A_i) - \sum_{i<j} \operatorname{area}(A_i \cap A_j).
 \]
-Here that forces the $36$ pairwise overlaps to add up to at least $4$, and $4/36 = 1/9$.}
-\begin{steps}
-  \ii For a point $P$ of the plane let $k(P)$ be the number of the surfaces $A_1, \dots, A_9$ that contain $P$. If $k \geq 1$, then $k - \binom k2 \leq 1$, because $\binom k2 \geq k - 1$ (both sides equal $0$ at $k = 1$, and for $k \geq 2$, $\binom k2 = \frac{k(k-1)}{2} \geq k - 1$). If $k = 0$, then $k - \binom k2 = 0$.
-  \ii So at every point, $k(P) - \binom{k(P)}{2} \leq [P \in A_1 \cup \dots \cup A_9]$, where $[\,\cdot\,]$ is $1$ if the statement holds and $0$ otherwise. Integrating over the plane: $k(P)$ integrates to $\sum \operatorname{area}(A_i) = 9$, $\binom{k(P)}{2}$ counts the pairs $i < j$ with $P \in A_i \cap A_j$ and integrates to $\sum_{i<j} \operatorname{area}(A_i \cap A_j)$, and the right side integrates to $5$.
-  \ii Hence $9 - \sum_{i<j} \operatorname{area}(A_i \cap A_j) \leq 5$, so the $\binom92 = 36$ overlaps have total area at least $4$. If each were less than $\frac19$, the total would be less than $\frac{36}{9} = 4$, a contradiction.
-\end{steps}
+In detail, for a point $P$ let $k(P)$ be the number of the $A_i$ that contain $P$. If $k \geq 1$, then $k - \binom k2 \leq 1$: at $k = 1$ both $\binom k2$ and $k - 1$ are $0$, and for $k \geq 2$, $\binom k2 = \frac{k(k-1)}{2} \geq k - 1$. If $k = 0$, then $k - \binom k2 = 0$. So at every point
+\[
+  k(P) - \binom{k(P)}{2} \leq [P \in A_1 \cup \dots \cup A_9],
+\]
+where $[\,\cdot\,]$ is $1$ if the statement holds and $0$ otherwise. Integrate over the plane. The function $k(P)$ integrates to $\sum \operatorname{area}(A_i) = 9$; $\binom{k(P)}{2}$ is the number of pairs $i < j$ with $P \in A_i \cap A_j$, so it integrates to $\sum_{i<j} \operatorname{area}(A_i \cap A_j)$; and the right side integrates to $5$. Therefore
+\[
+  \sum_{i<j} \operatorname{area}(A_i \cap A_j) \geq 9 - 5 = 4.
+\]
+There are $\binom92 = 36$ pairs. If every overlap were less than $\frac19$, their total would be less than $\frac{36}{9} = 4$.
 \end{prob}
 
 \begin{prob}\target{sol-X8}\textbf{\xlink{week01}{prob-X8}{X8} (P\&B 11; Engel 8.17).}\ For all $n \geq 1$,
 \[
   \frac{1}{n+1} + \dots + \frac{1}{2n} = 1 - \frac12 + \dots - \frac{1}{2n}.
 \]
-\idea{Call the left side $g(n)$ and the right side $f(n)$. Both are equal at $n = 1$, so it is enough to show that they change by the same amount from $n$ to $n + 1$.}
-\begin{steps}
-  \ii $n = 1$: $g(1) = \frac12$ and $f(1) = 1 - \frac12 = \frac12$.
-  \ii Two new terms appear in $f$:
-  \[
-    f(n+1) - f(n) = \frac{1}{2n+1} - \frac{1}{2n+2}.
-  \]
-  \ii In $g$, the term $\frac{1}{n+1}$ leaves while two terms enter:
-  \[
-    g(n+1) - g(n) = \frac{1}{2n+1} + \frac{1}{2n+2} - \frac{1}{n+1} = \frac{1}{2n+1} - \frac{1}{2n+2}.
-  \]
-  \ii So if $g(n) = f(n)$ then $g(n+1) = f(n+1)$, and the identity holds for all $n \geq 1$ by induction.
-\end{steps}
+Call the left side $g(n)$ and the right side $f(n)$. At $n = 1$ both are $\frac12$, so it is enough to show that they increase by the same amount from $n$ to $n + 1$. The right side gains two terms, and the left side gains two terms and loses $\frac{1}{n+1}$:
+\begin{align*}
+  f(n+1) - f(n) &= \frac{1}{2n+1} - \frac{1}{2n+2}, \\
+  g(n+1) - g(n) &= \frac{1}{2n+1} + \frac{1}{2n+2} - \frac{1}{n+1} = \frac{1}{2n+1} - \frac{1}{2n+2}.
+\end{align*}
+So $g(n) = f(n)$ implies $g(n+1) = f(n+1)$, and the identity holds for all $n \geq 1$ by induction.
+
+There is also a direct proof. With $H_N = 1 + \frac12 + \dots + \frac1N$, the alternating sum is $H_{2n}$ minus twice its even terms:
+\[
+  f(n) = H_{2n} - 2\left(\frac12 + \frac14 + \dots + \frac{1}{2n}\right) = H_{2n} - H_n = g(n).
+\]
 \end{prob}
 
 \begin{prob}\target{sol-X9}\textbf{\xlink{week01}{prob-X9}{X9} (P\&B 13).}\ $\abs{\sin x_1} + \dots + \abs{\sin x_n} + \abs{\cos(x_1 + \dots + x_n)} \geq 1$.\par
-\idea{The left side can only decrease when the last variable is dropped: $\abs{\sin x_n} + \abs{\cos(S + x_n)} \geq \abs{\cos S}$, by expanding $\cos\bigl((S + x_n) - x_n\bigr)$. Dropping variables one by one ends at $\abs{\cos 0} = 1$.}
-\begin{steps}
-  \ii \textbf{Key inequality.} For all real $S, x$, using $\abs{\cos x}, \abs{\sin(S+x)} \leq 1$,
-  \[
-    \abs{\cos S} = \abs{\cos(S + x)\cos x + \sin(S + x)\sin x} \leq \abs{\cos(S + x)} + \abs{\sin x}.
-  \]
-  \ii Let $L_n$ be the left side for $x_1, \dots, x_n$, and let $L_0 = \abs{\cos 0} = 1$. With $S = x_1 + \dots + x_{n-1}$ and $x = x_n$, Step~1 gives $L_n \geq L_{n-1}$ for $n \geq 1$.
-  \ii By induction on $n$, $L_n \geq L_0 = 1$.
-\end{steps}
+Dropping the last variable cannot increase the left side. For all real $S$ and $x$, expanding $\cos S = \cos\bigl((S + x) - x\bigr)$ and using $\abs{\cos x}, \abs{\sin(S+x)} \leq 1$ gives
+\[
+  \abs{\cos S} = \abs{\cos(S + x)\cos x + \sin(S + x)\sin x} \leq \abs{\cos(S + x)} + \abs{\sin x}.
+\]
+Let $L_n$ be the left side for $x_1, \dots, x_n$, and $L_0 = \abs{\cos 0} = 1$. Taking $S = x_1 + \dots + x_{n-1}$ and $x = x_n$ in the inequality and adding $\abs{\sin x_1} + \dots + \abs{\sin x_{n-1}}$ to both sides gives $L_{n-1} \leq L_n$. So $L_n \geq L_{n-1} \geq \dots \geq L_0 = 1$.
 \end{prob}
 
 \begin{prob}\target{sol-X10}\textbf{\xlink{week01}{prob-X10}{X10} (P\&B 21).}\ Every $f \colon \RR \to \RR$ is a sum of two functions whose graphs have centers of symmetry.\par
-\idea{A graph is symmetric about the point $(a, b)$ when $u(2a - x) = 2b - u(x)$ for all $x$. Look for $g$ symmetric about $(0, 0)$, so $g(-x) = -g(x)$, and $h = f - g$ symmetric about $(1, 0)$, so $h(2 - x) = -h(x)$. Together these say $g(x) - g(x - 2) = f(x) + f(2 - x)$. This equation determines $g$ on $(2k - 1, 2k + 1]$ from its values on the interval before, so $g$ can be built interval by interval by induction.}
-\begin{steps}
-  \ii Let $\varphi(x) = f(x) + f(2 - x)$. Note $\varphi(2 - x) = \varphi(x)$.
-  \ii Define $g$ on $[-1, 1]$ by $g(x) = 0$ for $-1 < x < 1$, $g(1) = f(1)$, $g(-1) = -f(1)$. For $x > 1$ define $g(x) = g(x - 2) + \varphi(x)$; this defines $g$ on $(1, 3]$ from $(-1, 1]$, then on $(3, 5]$, and so on, so by induction $g$ is defined on all of $(1, \infty)$. For $x < -1$ define $g(x) = -g(-x)$.
-  \ii $g$ is odd: on $(-1, 1)$ it is $0$, at $\pm1$ it is $\pm f(1)$, and for $\abs{x} > 1$ oddness is the definition.
-  \ii $g(x) - g(x - 2) = \varphi(x)$ for every $x$. For $x > 1$ this is the definition. For $x = 1$, $g(1) - g(-1) = 2f(1) = \varphi(1)$. For $x < 1$, $2 - x > 1$, so by oddness and the definition at $2 - x$,
-  \[
-    g(x) - g(x - 2) = -g(-x) + g(2 - x) = \varphi(2 - x) = \varphi(x).
-  \]
-  \ii Let $h = f - g$. Using $g(2 - x) = -g(x - 2)$,
-  \[
-    h(2 - x) + h(x) = \varphi(x) - g(2 - x) - g(x) = \varphi(x) - \big(g(x) - g(x - 2)\big) = 0.
-  \]
-  So $h$ is symmetric about $(1, 0)$, $g$ about $(0, 0)$, and $f = g + h$.
-\end{steps}
+The graph of $u$ is symmetric about the point $(p, q)$ when $u(2p - x) = 2q - u(x)$ for all $x$. We look for $g$ symmetric about $(0, 0)$, that is, odd, and $h = f - g$ symmetric about $(1, 0)$, that is, $h(2 - x) = -h(x)$. Write $\varphi(x) = f(x) + f(2 - x)$; then $\varphi(2 - x) = \varphi(x)$. For odd $g$, $g(2 - x) = -g(x - 2)$, so
+\[
+  h(2 - x) + h(x) = \varphi(x) - g(2 - x) - g(x) = \varphi(x) - \bigl(g(x) - g(x - 2)\bigr).
+\]
+So we need an odd $g$ with
+\[
+  g(x) - g(x - 2) = \varphi(x) \quad\text{for all } x. \tag{$*$}
+\]
+Equation $(*)$ gives $g$ on $(2k - 1, 2k + 1]$ from its values on $(2k - 3, 2k - 1]$, which suggests building $g$ one interval of length $2$ at a time, starting from an arbitrary choice on $(-1, 1]$.
+
+Define $g(x) = 0$ for $-1 < x < 1$, $g(1) = f(1)$ and $g(-1) = -f(1)$. For $x > 1$ define $g(x) = g(x - 2) + \varphi(x)$: this defines $g$ on $(1, 3]$ from its values on $(-1, 1]$, then on $(3, 5]$, and so on, so by induction $g$ is defined on $(1, \infty)$. For $x < -1$ define $g(x) = -g(-x)$.
+
+The function $g$ is odd: on $(-1, 1)$ it is $0$, at $\pm 1$ it is $\pm f(1)$, and for $\abs x > 1$ oddness is the definition. It satisfies $(*)$ in three ranges of $x$. For $x > 1$, $(*)$ is the definition. For $x = 1$, $g(1) - g(-1) = 2f(1) = \varphi(1)$. For $x < 1$, we have $2 - x > 1$, so by oddness and the definition at $2 - x$,
+\[
+  g(x) - g(x - 2) = -g(-x) + g(2 - x) = \varphi(2 - x) = \varphi(x).
+\]
+With $h = f - g$, the display above gives $h(2 - x) + h(x) = 0$. So $h$ is symmetric about $(1, 0)$, $g$ is symmetric about $(0, 0)$, and $f = g + h$.
 \end{prob}
 
 \begin{prob}\target{sol-X11}\textbf{\xlink{week01}{prob-X11}{X11} (P\&B 22).}\ For each $n \geq 2$ some $m$ is a sum of $k$ nonzero squares for every $k = 2, 3, \dots, n$.\par
-\idea{Multiplying by $25$ keeps every representation, and $5^2 = 3^2 + 4^2$ lets us split one square into two. So $25m$ inherits all the old counts and gains one more.}
-\begin{steps}
-  \ii $n = 2$: $m = 2 = 1^2 + 1^2$.
-  \ii Suppose $m$ is a sum of $k$ nonzero squares for each $k = 2, \dots, n$. If $m = a_1^2 + \dots + a_k^2$, then $25m = (5a_1)^2 + \dots + (5a_k)^2$, a sum of $k$ nonzero squares.
-  \ii Also $(5a_1)^2 = (3a_1)^2 + (4a_1)^2$, so $25m = (3a_1)^2 + (4a_1)^2 + (5a_2)^2 + \dots + (5a_k)^2$, a sum of $k + 1$ nonzero squares.
-  \ii So $25m$ is a sum of $k$ nonzero squares for every $k = 2, \dots, n + 1$. By induction, $m = 2 \cdot 25^{n-2}$ works for $n$.
-\end{steps}
+The number $m = 2 \cdot 25^{n-2}$ works. Multiplying by $25 = 5^2$ keeps every representation as a sum of squares, and $5^2 = 3^2 + 4^2$ splits one of the squares into two, which adds one more count.
+
+For $n = 2$, $m = 2 = 1^2 + 1^2$. Suppose $m$ is a sum of $k$ nonzero squares for each $k = 2, \dots, n$. If $m = a_1^2 + \dots + a_k^2$, then
+\begin{align*}
+  25m &= (5a_1)^2 + (5a_2)^2 + \dots + (5a_k)^2 \\
+      &= (3a_1)^2 + (4a_1)^2 + (5a_2)^2 + \dots + (5a_k)^2,
+\end{align*}
+sums of $k$ and of $k + 1$ nonzero squares. Taking $k = 2, \dots, n$, $25m$ is a sum of $k$ nonzero squares for every $k = 2, \dots, n + 1$. For example, $50 = 5^2 + 5^2 = 3^2 + 4^2 + 5^2$.
 \end{prob}
 
 \begin{prob}\target{sol-X12}\textbf{\xlink{week01}{prob-X12}{X12} (Engel 8.3).}\ In a one-way road network with exactly one road between any two cities, some city can be reached from every other city directly or through one intermediate city.\par
-\idea{Call such a city a hub. Add cities one at a time. When a new city $P$ arrives, either $P$ can reach the old hub $H$ in at most two steps (so $H$ stays a hub), or every road from $H$ and from $H$'s direct predecessors points into $P$, and then $P$ is a hub.}
-\begin{steps}
-  \ii Induct on the number of cities. One city is a hub.
-  \ii Let there be $n + 1$ cities, pick one city $P$, and apply the hypothesis to the other $n$: they have a hub $H$. Let $D$ be the set of old cities with a road into $H$, and $N$ the remaining old cities other than $H$. Every city of $N$ has a road to some city of $D$, because it reaches $H$ through one intermediate city.
-  \ii If $P$ has a road to $H$ or to some city of $D$, then $P$ reaches $H$ in at most two steps, and $H$ is a hub of all $n + 1$ cities.
-  \ii Otherwise the roads between $P$ and $H$ and between $P$ and each city of $D$ all point into $P$. Then $H$ and every $D$-city reach $P$ directly, and every $N$-city reaches $P$ through a $D$-city. So $P$ is a hub.
-\end{steps}
+Call a city good if every other city reaches it directly or through one intermediate city. We induct on the number of cities; with one city, that city is good.
+
+Take $n + 1$ cities, set one city $P$ aside, and apply the induction hypothesis to the other $n$: they have a good city $H$. Let $D$ be the set of these $n$ cities with a road into $H$, and $N$ the rest of them other than $H$. Each city of $N$ reaches $H$ through one intermediate city, which must lie in $D$, so each city of $N$ has a road to some city of $D$. Now look at the roads at $P$.
+
+If $P$ has a road to $H$ or to some city of $D$, then $P$ reaches $H$ in at most two roads, and $H$ is good among all $n + 1$ cities.
+
+Otherwise the road between $P$ and $H$, and the road between $P$ and each city of $D$, all point into $P$. Then $H$ and every city of $D$ reach $P$ directly, and every city of $N$ reaches $P$ through a city of $D$. So $P$ is good.
 \end{prob}
 
 \begin{prob}\target{sol-X13}\textbf{\xlink{week01}{prob-X13}{X13} (Engel 8.4).}\ $f(n) = \sum_{k=0}^{n} \binom{n+k}{k} 2^{-k} = 2^n$.\par
-\idea{Pascal's rule splits $f(n+1)$ into a piece that is almost $f(n)$ and a piece that is almost $\frac12 f(n+1)$. The two ``almost'' corrections cancel, leaving $f(n+1) = f(n) + \frac12 f(n+1)$.}
-\begin{steps}
-  \ii $f(0) = 1$.
-  \ii By Pascal's rule $\binom{n+1+k}{k} = \binom{n+k}{k} + \binom{n+k}{k-1}$ (with $\binom{n}{-1} = 0$),
-  \[ f(n+1) = \sum_{k=0}^{n+1} \binom{n+k}{k} 2^{-k} + \sum_{k=1}^{n+1} \binom{n+k}{k-1} 2^{-k} = A + B. \]
-  \ii $A = f(n) + \binom{2n+1}{n+1} 2^{-(n+1)}$. In $B$, setting $j = k - 1$ gives
-  \[
-    B = \frac12 \sum_{j=0}^{n} \binom{n+1+j}{j} 2^{-j} = \frac12 \Bigl(f(n+1) - \binom{2n+2}{n+1} 2^{-(n+1)}\Bigr).
-  \]
-  \ii Since $\binom{2n+2}{n+1} = 2\binom{2n+1}{n+1}$, the two correction terms are $\binom{2n+1}{n+1}2^{-(n+1)}$ and $-\frac12 \cdot 2\binom{2n+1}{n+1} 2^{-(n+1)}$, and they cancel. So $f(n+1) = f(n) + \frac12 f(n+1)$, that is, $f(n+1) = 2f(n)$, and $f(n) = 2^n$ by induction.
-\end{steps}
+Since $f(0) = 1$, it is enough to prove $f(n+1) = 2f(n)$. Split each coefficient of $f(n+1)$ by Pascal's rule $\binom{n+1+k}{k} = \binom{n+k}{k} + \binom{n+k}{k-1}$ (with $\binom{n+k}{-1} = 0$; a $k$-element subset of $n + 1 + k$ objects either avoids one fixed object or contains it):
+\[
+  f(n+1) = \underbrace{\sum_{k=0}^{n+1} \binom{n+k}{k} 2^{-k}}_{A} + \underbrace{\sum_{k=1}^{n+1} \binom{n+k}{k-1} 2^{-k}}_{B}.
+\]
+The sum $A$ is $f(n)$ with one extra term, and after the shift $j = k - 1$ the sum $B$ is half of $f(n+1)$ with its last term missing:
+\begin{align*}
+  A &= f(n) + \binom{2n+1}{n+1} 2^{-(n+1)}, \\
+  B &= \frac12 \sum_{j=0}^{n} \binom{n+1+j}{j} 2^{-j} = \frac12 f(n+1) - \frac12\binom{2n+2}{n+1} 2^{-(n+1)}.
+\end{align*}
+Since $\binom{2n+2}{n+1} = \frac{2n+2}{n+1}\binom{2n+1}{n} = 2\binom{2n+1}{n+1}$, the two extra terms cancel, and $f(n+1) = f(n) + \frac12 f(n+1)$. So $f(n+1) = 2f(n)$, and $f(n) = 2^n$ by induction. For example, $f(2) = 1 + \frac32 + \frac64 = 4$.
 \end{prob}
 
 \begin{prob}\target{sol-X14}\textbf{\xlink{week01}{prob-X14}{X14} (Engel 8.7).}\ $a_0 = 1$, $a_{n+1} = \sqrt2^{\,a_n}$ is increasing and bounded by $2$.\par
-\idea{The map $T(t) = \sqrt2^{\,t}$ is increasing, so it preserves inequalities: $a_n < a_{n+1}$ gives $a_{n+1} < a_{n+2}$, and $a_n < 2$ gives $a_{n+1} < T(2) = 2$.}
-\begin{steps}
-  \ii $T(t) = \sqrt2^{\,t}$ is increasing, because the base $\sqrt2$ exceeds $1$.
-  \ii Increasing: $a_0 = 1 < \sqrt2 = a_1$. If $a_n < a_{n+1}$, then $a_{n+1} = T(a_n) < T(a_{n+1}) = a_{n+2}$.
-  \ii Bounded: $a_0 = 1 < 2$. If $a_n < 2$, then $a_{n+1} = T(a_n) < T(2) = \sqrt2^{\,2} = 2$.
-\end{steps}
+The function $T(t) = \sqrt2^{\,t}$ is increasing, because its base $\sqrt2$ exceeds $1$, so it preserves strict inequalities, and $T(2) = 2$. Both claims follow by induction. For monotonicity, $a_0 = 1 < \sqrt2 = a_1$, and $a_n < a_{n+1}$ gives $a_{n+1} = T(a_n) < T(a_{n+1}) = a_{n+2}$. For the bound, $a_0 = 1 < 2$, and $a_n < 2$ gives $a_{n+1} = T(a_n) < T(2) = 2$.
 \end{prob}
 
 \begin{prob}\target{sol-X15}\textbf{\xlink{week01}{prob-X15}{X15} (Engel 8.9).}\ A map (finitely many vertices in the plane joined by non-crossing edges) can be colored with two colors so that regions sharing an edge differ if and only if every vertex has even degree.\par
-\idea{Around a vertex of degree $d$, the colors of the $d$ corners must alternate, which needs $d$ even. Conversely, a map whose vertices all have even degree contains a closed path; remove it, color the rest by induction, and swap colors inside the closed path, as in \xlink{week01}{ex-lines}{the coloring of regions of lines}.}
-\begin{steps}
-  \ii \textbf{Necessity.} Let $v$ have degree $d$. A small disk around $v$ is cut by the $d$ edges into $d$ sectors, and consecutive sectors lie on the two sides of one edge, so they must get different colors. Going once around $v$ the color alternates $d$ times and returns to the start, so $d$ is even.
-  \ii \textbf{Sufficiency, by induction on the number of edges.} With no edges there is one region; color it. Let a map $M$ have at least one edge and all degrees even.
-  \ii Start at a vertex with an edge and walk along edges, never reusing an edge, until the walk reaches a vertex it has visited before. When the walk enters a vertex for the first time, it has used exactly one edge there, and the degree is even, hence at least $2$, so an unused edge leaves that vertex. Since there are finitely many vertices, the walk does reach a visited vertex $B$. The part of the walk from the earlier visit of $B$ back to $B$ is a closed path $C$ without repeated vertices.
-  \ii Remove the edges of $C$. Each vertex of $C$ loses exactly $2$ edges, so all degrees stay even, and by the hypothesis the smaller map has a good coloring.
-  \ii Put $C$ back and swap the colors of all regions inside $C$. Two regions sharing an edge not on $C$ are on the same side of $C$ and were colored differently, and either both were swapped or neither. Two regions sharing an edge of $C$ were parts of one region before $C$ was added, and exactly one of them was swapped. So the coloring of $M$ is good.
-\end{steps}
+If such a coloring exists, every degree is even. Let $v$ have degree $d \geq 1$. A small disk around $v$ is cut by the $d$ edges at $v$ into $d$ sectors, and consecutive sectors lie on the two sides of one edge, so they get different colors. Going once around $v$, the color changes $d$ times and ends where it started, so $d$ is even.
+
+Conversely, suppose every degree is even. We induct on the number of edges, following \xlink{week01}{ex-lines}{the coloring of regions of lines}: there, adding a line and swapping the colors on one side of it kept the coloring good, and here we add a closed path instead of a line. With no edges there is one region; color it.
+
+Let a map $M$ have at least one edge and all degrees even. Build a sequence of edges $e_1, e_2, \dots$, starting at a vertex with an edge, where each $e_{i+1}$ is an unused edge at the endpoint of $e_i$. Stop when the endpoint is a vertex already visited. The sequence can always continue before that: on reaching a vertex for the first time it has used exactly one edge there, and the degree is even, hence at least $2$. Since there are finitely many vertices, the sequence stops at some vertex $B$, and the part of it from the earlier visit of $B$ back to $B$ is a closed path $C$ with no repeated vertex.
+
+Remove the edges of $C$. Each vertex of $C$ loses exactly $2$ edges, so all degrees stay even, and by the induction hypothesis the smaller map has a good coloring. Put $C$ back. Since $C$ is a closed curve that does not cross itself, it separates the plane into an inside and an outside (the Jordan curve theorem). Swap the colors of all regions inside $C$. Two regions sharing an edge not on $C$ lie on the same side of $C$ and were colored differently, and both or neither were swapped. Two regions sharing an edge of $C$ were parts of one region before $C$ was put back, so they had the same color, and exactly one of them was swapped. So the coloring of $M$ is good.
 \end{prob}
 
 \begin{prob}\target{sol-X16}\textbf{\xlink{week01}{prob-X16}{X16} (Engel 8.16).}\ For every positive integer $n$,
 \[
   1 < \frac{1}{n+1} + \dots + \frac{1}{3n+1} < 2.
 \]
-\idea{The upper bound is a count: $2n + 1$ terms, none larger than $\frac{1}{n+1}$. For the lower bound, the sum increases with $n$: going to $n + 1$ removes $\frac{1}{n+1}$ and adds three terms whose sum is larger.}
-\begin{steps}
-  \ii Let $S(n)$ be the sum. It has $2n + 1$ terms, the largest being $\frac{1}{n+1}$ and the others smaller, so $S(n) < \frac{2n+1}{n+1} < 2$.
-  \ii $S(1) = \frac12 + \frac13 + \frac14 = \frac{13}{12} > 1$.
-  \ii Taking the difference gives
-  \[
-    S(n+1) - S(n) = \frac{1}{3n+2} + \frac{1}{3n+3} + \frac{1}{3n+4} - \frac{1}{n+1}.
-  \]
-  Since $(3n+2)(3n+4) = (3n+3)^2 - 1 < (3n+3)^2$,
-  \[
-    \frac{1}{3n+2} + \frac{1}{3n+4} = \frac{6n+6}{(3n+2)(3n+4)} > \frac{6n+6}{(3n+3)^2} = \frac{2}{3n+3},
-    \qquad\text{so}\qquad
-    S(n+1) - S(n) > \frac{3}{3n+3} - \frac{1}{n+1} = 0.
-  \]
-  \ii By induction $S(n) \geq S(1) > 1$ for all $n \geq 1$.
-\end{steps}
+Let $S(n)$ be the sum. The upper bound is a count of terms: there are $2n + 1$ of them, the largest is $\frac{1}{n+1}$ and the others are smaller, so
+\[
+  S(n) < \frac{2n+1}{n+1} < 2.
+\]
+For the lower bound we show that $S$ increases with $n$; since $S(1) = \frac12 + \frac13 + \frac14 = \frac{13}{12} > 1$, that gives $S(n) \geq S(1) > 1$ for all $n \geq 1$. Going from $n$ to $n + 1$ removes $\frac{1}{n+1}$ and adds three terms:
+\[
+  S(n+1) - S(n) = \frac{1}{3n+2} + \frac{1}{3n+3} + \frac{1}{3n+4} - \frac{1}{n+1}.
+\]
+The middle term is $\frac13 \cdot \frac{1}{n+1}$, so it is enough that the two outer terms add to more than $\frac{2}{3n+3}$. They do, because $(3n+2)(3n+4) = (3n+3)^2 - 1$:
+\[
+  \frac{1}{3n+2} + \frac{1}{3n+4} = \frac{6n+6}{(3n+3)^2 - 1} > \frac{6n+6}{(3n+3)^2} = \frac{2}{3n+3}.
+\]
+Adding the middle term,
+\[
+  S(n+1) - S(n) > \frac{3}{3n+3} - \frac{1}{n+1} = 0.
+\]
 \end{prob}
 
 \begin{prob}\target{sol-X17}\textbf{\xlink{week01}{prob-X17}{X17} (Engel 8.18).}\ $(n+1)(n+2)\cdots 2n = 2^n \cdot 1 \cdot 3 \cdots (2n-1)$.\par
-\idea{Both sides are multiplied by the same factor, $2(2n+1)$, when $n$ becomes $n + 1$.}
-\begin{steps}
-  \ii $n = 1$: both sides are $2$.
-  \ii Left side:
-  \[
-    (n+2)\cdots(2n+2) = \frac{(2n+1)(2n+2)}{n+1} \cdot (n+1)\cdots 2n = 2(2n+1) \cdot (n+1)\cdots 2n.
-  \]
-  \ii Right side: $2^{n+1} \cdot 1 \cdot 3 \cdots (2n+1) = 2(2n+1) \cdot 2^n \cdot 1 \cdot 3 \cdots (2n-1)$.
-  \ii So equality for $n$ gives equality for $n + 1$.
-\end{steps}
+By induction: for $n = 1$ both sides are $2$. Going from $n$ to $n + 1$, the left side gains the factors $2n + 1$ and $2n + 2$ and loses $n + 1$, and the right side gains $2$ and $2n + 1$:
+\begin{align*}
+  (n+2)\cdots(2n+2) &= \frac{(2n+1)(2n+2)}{n+1}\,(n+1)\cdots 2n = 2(2n+1)\cdot(n+1)\cdots 2n, \\
+  2^{n+1} \cdot 1 \cdot 3 \cdots (2n+1) &= 2(2n+1) \cdot 2^n \cdot 1 \cdot 3 \cdots (2n-1).
+\end{align*}
+Both sides are multiplied by $2(2n+1)$, so equality for $n$ gives equality for $n + 1$.
+
+Directly: the left side is $\frac{(2n)!}{n!}$. Splitting $(2n)!$ into its odd and even factors,
+\[
+  (2n)! = \bigl(1 \cdot 3 \cdots (2n-1)\bigr)\bigl(2 \cdot 4 \cdots 2n\bigr) = \bigl(1 \cdot 3 \cdots (2n-1)\bigr)\, 2^n\, n!,
+\]
+and dividing by $n!$ gives the right side.
 \end{prob}
 
 \begin{prob}\target{sol-X18}\textbf{\xlink{week01}{prob-X18}{X18} (Engel 8.21).}\ Given $2n + 1$ points $P_1, \dots, P_{2n+1}$ on the unit circle centered at $O$, all lying in an open half-plane bounded by a diameter (strictly on one side of that diameter), the sum $\overrightarrow{OP_1} + \dots + \overrightarrow{OP_{2n+1}}$ has length at least $1$.\par
-\idea{Add the points two at a time, always the two outermost. Their sum points along the bisector of the angle they span, and every other vector lies inside that angle, which is less than $180^\circ$. So the new pair makes an acute angle with the old sum and cannot shorten it.}
-\begin{steps}
-  \ii For $n = 0$ the sum is one unit vector.
-  \ii Let $2n + 3$ points be given, all in an open half-plane bounded by a diameter. Order them by angle and let $P_1$, $P_{2n+3}$ be the two extreme ones; the angle $\theta = \angle P_1 O P_{2n+3}$ is less than $180^\circ$, and every $\overrightarrow{OP_i}$ lies in this angle.
-  \ii By the hypothesis, $\vec R = \overrightarrow{OP_2} + \dots + \overrightarrow{OP_{2n+2}}$ has length at least $1$, and as a sum of vectors in the angle it also lies in the angle.
-  \ii $\vec S = \overrightarrow{OP_1} + \overrightarrow{OP_{2n+3}}$ lies along the bisector of the angle, so the angle between $\vec S$ and $\vec R$ is at most $\theta/2 < 90^\circ$, and $\vec S \cdot \vec R \geq 0$.
-  \ii Hence $\abs{\vec S + \vec R}^2 = \abs{\vec S}^2 + 2\,\vec S \cdot \vec R + \abs{\vec R}^2 \geq \abs{\vec R}^2 \geq 1$.
-\end{steps}
+Induct on $n$, adding the two outermost points at each step. For $n = 0$ the sum is one unit vector.
+
+Let $2n + 3$ points be given in an open half-plane bounded by a diameter. Order them by angle and let $P_1$ and $P_{2n+3}$ be the two extreme ones. The angle $\theta = \angle P_1 O P_{2n+3}$ is less than $180^\circ$, and every $\overrightarrow{OP_i}$ lies in this angle. By the induction hypothesis $\vec R = \overrightarrow{OP_2} + \dots + \overrightarrow{OP_{2n+2}}$ has length at least $1$, and as a sum of vectors in an angle less than $180^\circ$ it lies in the same angle. The vector $\vec S = \overrightarrow{OP_1} + \overrightarrow{OP_{2n+3}}$ points along the bisector of the angle, so the angle $\varphi$ between $\vec S$ and $\vec R$ is at most $\theta/2 < 90^\circ$ and $\vec S \cdot \vec R = \abs{\vec S}\,\abs{\vec R}\cos\varphi \geq 0$. Therefore
+\[
+  \abs{\vec S + \vec R}^2 = \abs{\vec S}^2 + 2\,\vec S \cdot \vec R + \abs{\vec R}^2 \geq \abs{\vec R}^2 \geq 1.
+\]
+
+The odd number of points is needed. The two points at angles $\pm(90^\circ - \varepsilon)$ lie in the half-plane $x > 0$, and their sum is $(2\sin\varepsilon, 0)$, which has length less than $1$ once $\sin\varepsilon < \frac12$.
 \end{prob}
 
 \begin{prob}\target{sol-X19}\textbf{\xlink{week01}{prob-X19}{X19} (Engel 8.23).}\ A graph on $n$ vertices with no four vertices joined pairwise has at most $n^2/3$ edges.\par
-\idea{As in \xlink{week01}{ex-mantel}{Mantel's theorem}, remove a small piece that carries few edges. If the graph has a triangle, remove it: every other vertex is joined to at most two of its vertices, since three would complete a tetrahedron. This removes at most $2n + 3$ edges when going from $n + 3$ vertices to $n$, and $n^2/3 + 2n + 3 = (n+3)^2/3$. If there is no triangle, Mantel's argument works.}
-\begin{steps}
-  \ii \textbf{Triangle-free graphs on $N$ vertices have at most $N^2/3$ edges.} Induct separately over even and odd $N$, from $N$ to $N + 2$. $N = 1$: $0$ edges. $N = 2$: $1 \leq \frac43$. Given $N + 2$ vertices, remove the two ends $A, B$ of an edge (with no edges, there is nothing to prove). Each other vertex is joined to at most one of $A, B$, so there are at most $N^2/3 + N + 1$ edges, and
-  \[
-    \frac{(N+2)^2}{3} - \frac{N^2}{3} - N - 1 = \frac{N + 1}{3} > 0.
-  \]
-  \ii \textbf{The statement.} Induct separately over the three residues of $n$ mod $3$, from $n$ to $n + 3$. Bases: $n = 1, 2, 3$ allow at most $0, 1, 3$ edges, and $0 \leq \frac13$, $1 \leq \frac43$, $3 \leq 3$.
-  \ii Let $G$ have $n + 3$ vertices and no tetrahedron. If $G$ has no triangle, Step~1 gives at most $(n+3)^2/3$ edges.
-  \ii Otherwise remove the three vertices of a triangle $XYZ$. The rest has at most $n^2/3$ edges by the hypothesis. Each of the other $n$ vertices is joined to at most two of $X, Y, Z$, and $XYZ$ has $3$ edges, so $G$ has at most
-  \[
-    \frac{n^2}{3} + 2n + 3 = \frac{(n+3)^2}{3}
-  \]
-  edges.
-  \ii The bound is exact when $3 \mid n$: split the vertices into three groups of $n/3$ and join every pair from different groups. That gives $3 \cdot (n^2/9) = n^2/3$ edges, and any four vertices include two in the same group.
-\end{steps}
+Call four pairwise joined vertices a tetrahedron. The approach is the one in \xlink{week01}{ex-mantel}{Mantel's theorem}: remove a few vertices that carry few edges and apply induction to the rest. If the graph has a triangle, remove its three vertices. Every other vertex is joined to at most two of them, since three would complete a tetrahedron, so going from $n + 3$ vertices to $n$ removes at most $2n + 3$ edges, and
+\[
+  \frac{n^2}{3} + 2n + 3 = \frac{(n+3)^2}{3}.
+\]
+If the graph has no triangle, Mantel's argument applies, with the weaker bound $N^2/3$ in place of $N^2/4$.
+
+We first show that a triangle-free graph on $N$ vertices has at most $N^2/3$ edges, by induction from $N$ to $N + 2$, separately for even and odd $N$. For $N = 1$ there are $0$ edges, and for $N = 2$ at most $1 \leq \frac43$. Given $N + 2$ vertices and at least one edge $AB$ (with no edges there is nothing to prove), remove $A$ and $B$. Each other vertex is joined to at most one of $A, B$, so there are at most $N^2/3 + N + 1$ edges, and
+\[
+  \frac{(N+2)^2}{3} - \Bigl(\frac{N^2}{3} + N + 1\Bigr) = \frac{N + 1}{3} > 0.
+\]
 \end{prob}
+\begin{probcont}
+Now the statement, by induction from $n$ to $n + 3$, separately for each residue of $n$ mod $3$. For $n = 1, 2, 3$ there are at most $0, 1, 3$ edges, and $0 \leq \frac13$, $1 \leq \frac43$, $3 \leq 3$. Let $G$ have $n + 3$ vertices and no tetrahedron. If $G$ has no triangle, the bound for triangle-free graphs gives at most $(n+3)^2/3$ edges. Otherwise remove the vertices of a triangle $XYZ$. The rest has at most $n^2/3$ edges by the induction hypothesis, each of the other $n$ vertices is joined to at most two of $X, Y, Z$, and $XYZ$ has $3$ edges, so the number of edges of $G$ is at most
+\[
+  \frac{n^2}{3} + 2n + 3 = \frac{(n+3)^2}{3}.
+\]
+
+The bound is attained when $3 \mid n$: split the vertices into three groups of $n/3$ and join every pair from different groups. That gives $3 \cdot (n/3)^2 = n^2/3$ edges, and any four vertices include two in the same group, which are not joined.
+\end{probcont}
 
 \begin{prob}\target{sol-X20}\textbf{\xlink{week01}{prob-X20}{X20} (Engel 8.26).}\ In an $m \times n$ matrix with distinct entries, if in every column at least $p$ of the largest entries ($0 \le p \le m$) are marked and in every row at least $q$ of the largest ($0 \le q \le n$), then at least $pq$ entries are marked twice.\par
-\idea{Take the largest entry $M$ that is marked only once, say marked in its column but not in its row. Every entry of its row marked for the row is larger than $M$, so it is marked twice. Delete that row: the smaller matrix still satisfies the hypothesis with $p - 1$ in place of $p$, so it has $(p - 1)q$ doubly marked entries, and the deleted row contributes $q$ more.}
-\begin{steps}
-  \ii Induct on $m + n$ (with $m, n \geq 1$), for all $0 \leq p \leq m$ and $0 \leq q \leq n$ at once. If $p = 0$ or $q = 0$, there is nothing to prove. If $m = 1$, then $p = 1$ (since $p \neq 0$) and every column's sole entry is marked for its column, so every row-marked entry (at least $q = pq$) is marked twice; the case $n = 1$ is symmetric.
-  \ii Assume now $m, n \geq 2$ and $p, q \geq 1$. If every marked entry is marked twice, then the $n$ columns contain at least $np \geq pq$ doubly marked entries.
-  \ii Otherwise let $M$ be the largest entry that is marked exactly once. Suppose $M$ is marked as one of the largest in its column but not in its row (the other case is the same with rows and columns exchanged). The row of $M$ has at least $q$ marked entries, they are the largest entries of that row, and $M$ is not among them, so each is larger than $M$; being larger than $M$, none is marked exactly once, so each is marked twice.
-  \ii Delete the row of $M$. Since $m \geq 2$, this leaves an $(m - 1) \times n$ matrix with $m - 1 \geq 1$. In each column, the marked entries that remain are still the largest of what remains, and at least $p - 1 \geq 0$ remain. Each row is unchanged. By the hypothesis applied to the $(m - 1) \times n$ matrix with $p - 1$ and $q$, at least $(p-1)q$ entries in it are marked twice.
-  \ii Adding the $q$ doubly marked entries of the deleted row gives at least $(p - 1)q + q = pq$.
-\end{steps}
+We delete one row (or column) and use induction. To decide which one, look at the largest entry $M$ that is marked only once, say for its column. Every entry marked for $M$'s row is larger than $M$, so it is marked twice; that row contributes $q$ doubly marked entries, and deleting it costs each column at most one mark.
+
+We induct on $m + n$ (with $m, n \geq 1$), for all $0 \leq p \leq m$ and $0 \leq q \leq n$ at once. If $p = 0$ or $q = 0$ there is nothing to prove. If $m = 1$, then $p = 1$, every column's only entry is marked for its column, and so every entry marked for the row is marked twice: at least $q = pq$ of them. The case $n = 1$ is the same with rows and columns exchanged.
+
+Now let $m, n \geq 2$ and $p, q \geq 1$. If every marked entry is marked twice, the $n$ columns already contain at least $np \geq pq$ doubly marked entries. Otherwise let $M$ be the largest entry marked exactly once, and suppose it is marked as one of the largest in its column but not in its row (the other case is the same with rows and columns exchanged). The row of $M$ has at least $q$ marked entries. They are the largest entries of that row and $M$ is not among them, so each is larger than $M$. No entry larger than $M$ is marked exactly once, so each of them is marked twice.
+
+Delete the row of $M$, leaving an $(m-1) \times n$ matrix with $m - 1 \geq 1$. In each column the marked entries that remain are still the largest of what remains, and at least $p - 1 \geq 0$ of them remain, because at most one was deleted. The other rows are unchanged. The induction hypothesis, applied with $p - 1$ and $q$, gives at least $(p-1)q$ doubly marked entries in the smaller matrix. With the $q$ in the deleted row, there are at least $(p-1)q + q = pq$.
 \end{prob}
 
 \begin{prob}\target{sol-X21}\textbf{\xlink{week01}{prob-X21}{X21} (Engel 8.28).}\ From any $2n - 1$ integers, $n = 2^k$, one can choose $n$ whose sum is divisible by $n$.\par
-\idea{Use the statement for $2^k$ three times to get three disjoint groups of $2^k$ numbers, each with sum divisible by $2^k$. Among three quotients, two have the same parity, so their two groups together give $2^{k+1}$ numbers with sum divisible by $2^{k+1}$.}
-\begin{steps}
-  \ii $k = 0$: from one integer choose it; every sum is divisible by $1$.
-  \ii Assume the statement for $2^k$ and take $2^{k+2} - 1$ integers. Since $2^{k+2} - 1 \geq 2^{k+1} - 1$, choose $2^k$ of them with sum $2^k t_1$. The $3 \cdot 2^k - 1 \geq 2^{k+1} - 1$ left give a second disjoint group with sum $2^k t_2$, and the $2^{k+1} - 1$ left after that give a third, with sum $2^k t_3$.
-  \ii Two of $t_1, t_2, t_3$ have the same parity, say $t_1, t_2$. Then the $2^{k+1}$ numbers of the first two groups have sum $2^k(t_1 + t_2)$, and $t_1 + t_2$ is even, so the sum is divisible by $2^{k+1}$.
-\end{steps}
+Induct on $k$. For $k = 0$, choose the one integer; every integer is divisible by $1$.
+
+Assume the statement for $2^k$, and take $2^{k+2} - 1$ integers (that is, $2n - 1$ for $n = 2^{k+1}$). We apply the hypothesis three times to get disjoint groups of $2^k$ numbers, each with sum divisible by $2^k$:
+\begin{itemize}
+  \ii from the $2^{k+2} - 1 \geq 2^{k+1} - 1$ integers, a group with sum $2^k t_1$;
+  \ii from the $3 \cdot 2^k - 1 \geq 2^{k+1} - 1$ integers left, a second group with sum $2^k t_2$;
+  \ii from the $2^{k+1} - 1$ integers left, a third group with sum $2^k t_3$.
+\end{itemize}
+Two of $t_1, t_2, t_3$ have the same parity, say $t_1$ and $t_2$. The $2^{k+1}$ numbers of those two groups have sum $2^k(t_1 + t_2)$, and $t_1 + t_2$ is even, so the sum is divisible by $2^{k+1}$.
 \end{prob}
 
 \begin{prob}\target{sol-X22}\textbf{\xlink{week01}{prob-X22}{X22} (Engel 8.30).}\ After exactly $n$ moves a knight starting at the origin can be on $1, 8, 33$ squares for $n = 0, 1, 2$, and on $7n^2 + 4n + 1$ squares for $n \geq 3$.\par
-\idea{A move changes $x$ by at most $2$, $y$ by at most $2$, $\abs x + \abs y$ by at most $3$, and changes the color. So after $n$ moves the knight is in the octagon $\abs x, \abs y \leq 2n$, $\abs x + \abs y \leq 3n$, on squares of one color. From $n = 3$ on, every such square is reachable: each square of the octagon for $n + 1$ is one move from a square of the octagon for $n$. Then count.}
-\begin{steps}
-  \ii Let $R_n$ be the set of squares reachable in exactly $n$ moves and $O_n$ the set of $(x, y)$ with $\abs x \leq 2n$, $\abs y \leq 2n$, $\abs x + \abs y \leq 3n$ and $x + y \equiv n \pmod 2$. Since a move changes $x$ by at most $2$, $y$ by at most $2$, $\abs x + \abs y$ by at most $3$, and $x + y$ by an odd number, induction on $n$ gives $R_n \subseteq O_n$.
-  \ii $R_0, R_1, R_2$ have $1$, $8$ and $33$ squares (the $8$ moves, and for $n = 2$ the set $O_2$ minus the four squares $(\pm2, \pm2)$, which a knight cannot reach in two moves). For $n = 3$, a direct check of the $76$ squares of $O_3$ (shown in the figure) gives $R_3 = O_3$.
-  \ii \textbf{$O_{n+1} \subseteq R_{n+1}$ when $O_n = R_n$, for $n \geq 3$.} $O_{n+1}$ and the set of moves are symmetric under the eight symmetries of the square, so take $(x, y) \in O_{n+1}$ with $x \geq y \geq 0$. Then $x \leq 2n + 2$ and $y \leq (x + y)/2 \leq (3n + 3)/2$.
-  \begin{itemize}
-    \ii If $x \geq 2$ and $y \geq 1$, use $(x - 2, y - 1)$: $0 \leq x - 2 \leq 2n$, $0 \leq y - 1 \leq (3n+1)/2 \leq 2n$, and $(x - 2) + (y - 1) \leq 3n$.
-    \ii If $y = 0$, use $(x - 2, -1)$: $\abs{x - 2} \leq 2n$ and $\abs{x - 2} + 1 \leq \max(2n + 1, 3) \leq 3n$.
-    \ii Otherwise $x < 2$ and $y \geq 1$, so $(x, y) = (1, 1)$; use $(-1, 0)$.
-  \end{itemize}
-  In each case the parity also changes by one, so the chosen square is in $O_n = R_n$ and $(x, y)$ is one move from it.
-  \ii So $R_n = O_n$ for all $n \geq 3$ by induction.
-  \ii \textbf{Counting $O_n$.} The square $\abs x, \abs y \leq 2n$ has $(4n+1)^2$ points; those with $x + y \equiv n$ number $8n^2 + 4n + 1$ for even $n$ and $8n^2 + 4n$ for odd $n$. In the corner $x, y > 0$, the points with $x + y = s > 3n$ and $x, y \leq 2n$ number $4n - s + 1$, and the parity allows $s = 3n + 2, 3n + 4, \dots \leq 4n$. These give $(n - 1) + (n - 3) + \dots$, which is $\frac{n^2}{4}$ for even $n$ and $\frac{n^2 - 1}{4}$ for odd $n$. Removing the four corners leaves $7n^2 + 4n + 1$ in both cases.
-\end{steps}
+Let $R_n$ be the set of squares reachable in exactly $n$ moves. A move changes $x$ by at most $2$, $y$ by at most $2$, $\abs x + \abs y$ by at most $3$, and $x + y$ by an odd number. So by induction on $n$, $R_n$ is contained in
+\[
+  O_n = \bigl\{(x, y) : \abs x \leq 2n,\ \abs y \leq 2n,\ \abs x + \abs y \leq 3n,\ x + y \equiv n \pmod 2\bigr\},
+\]
+the squares of one color in an octagon. We show that $R_n = O_n$ from $n = 3$ on, and then count $O_n$.
+
+For small $n$ the two sets differ. $R_0$ is the origin and $R_1$ is the $8$ squares one move away, while $O_1$ also contains $(\pm1, 0)$ and $(0, \pm1)$. $R_2$ has $33$ squares: it is $O_2$ (with $37$ squares) minus the four squares $(\pm2, \pm2)$, which a knight cannot reach in two moves. For $n = 3$, checking the $76$ squares of $O_3$ one at a time gives $R_3 = O_3$ (see the figure).
+
+Now let $n \geq 3$ and $R_n = O_n$; we show $O_{n+1} \subseteq R_{n+1}$, which with $R_{n+1} \subseteq O_{n+1}$ gives $R_{n+1} = O_{n+1}$. Both $O_{n+1}$ and the set of moves are unchanged by the eight symmetries of the square, so it is enough to take $(x, y) \in O_{n+1}$ with $x \geq y \geq 0$. Then $x \leq 2n + 2$ and $y \leq (x + y)/2 \leq (3n + 3)/2$. We find a square of $O_n$ one move from $(x, y)$:
+\begin{itemize}
+  \ii if $x \geq 2$ and $y \geq 1$, the square $(x - 2, y - 1)$, since $0 \leq x - 2 \leq 2n$, $0 \leq y - 1 \leq (3n+1)/2 \leq 2n$ and $(x - 2) + (y - 1) \leq 3n$;
+  \ii if $y = 0$, the square $(x - 2, -1)$, since $\abs{x - 2} \leq 2n$ and $\abs{x - 2} + 1 \leq \max(2n + 1, 3) \leq 3n$;
+  \ii otherwise $x < 2$ and $y \geq 1$, so $(x, y) = (1, 1)$, and the square $(-1, 0)$.
+\end{itemize}
+In each case $x + y$ changes by an odd number, so the parity condition holds as well, and the square is in $O_n = R_n$.
+
+It remains to count $O_n$. The square $\abs x, \abs y \leq 2n$ has $(4n+1)^2 = 16n^2 + 8n + 1$ points. Those with $x + y \equiv n \pmod 2$ number $8n^2 + 4n + 1$ for even $n$ (the even sums, which include the center) and $8n^2 + 4n$ for odd $n$. From this we remove the four corners where $\abs x + \abs y > 3n$. In the corner $x, y > 0$, the points with $x + y = s > 3n$ and $x, y \leq 2n$ number $4n - s + 1$, and the parity allows $s = 3n + 2, 3n + 4, \dots$ up to $4n$. So one corner has
+\[
+  (n - 1) + (n - 3) + \dots = \begin{cases} n^2/4 & n \text{ even} \\ (n^2 - 1)/4 & n \text{ odd} \end{cases}
+\]
+points, and
+\[
+  \abs{O_n} = \begin{cases} 8n^2 + 4n + 1 - n^2 & n \text{ even} \\ 8n^2 + 4n - (n^2 - 1) & n \text{ odd} \end{cases} \;=\; 7n^2 + 4n + 1.
+\]
+As a check, $n = 3$ gives $76$ and $n = 4$ gives $129$, the sizes of $R_3$ and $R_4$ found by listing the squares.
 \end{prob}
 
 \begin{fig}
@@ -353,49 +388,42 @@ Here that forces the $36$ pairwise overlaps to add up to at least $4$, and $4/36
 \end{fig}
 
 \begin{prob}\target{sol-X23}\textbf{\xlink{week01}{prob-X23}{X23} (Engel 8.32; Tournament of Towns 1988).}\ Yes: the quadrant can be filled so that every row and every column contains every positive integer exactly once.\par
-\idea{Double the filled corner at each step. If the $2^k \times 2^k$ corner $A_k$ uses $1, \dots, 2^k$ once in each row and column, put $A_k$ and $B_k = A_k + 2^k$ in a $2 \times 2$ block pattern; each new row and column then uses $1, \dots, 2^{k+1}$ once. Each corner extends the previous one, so together they fill the quadrant.}
-\begin{steps}
-  \ii Let $A_0 = (1)$ and define recursively
-  \[
-    A_{k+1} = \begin{pmatrix} B_k & A_k \\ A_k & B_k \end{pmatrix},
-  \]
-  where $B_k$ is $A_k$ with $2^k$ added to every entry. Index the quadrant so that the block $A_k$ in the lower left of $A_{k+1}$ sits at the corner square; then each $A_{k+1}$ contains $A_k$ at the corner, and the union of all $A_k$ fills the quadrant.
-  \ii By induction each row and column of $A_k$ contains $1, \dots, 2^k$ once each: a row of $A_{k+1}$ is a row of $A_k$ followed by a row of $B_k$, which together contain $1, \dots, 2^k$ and $2^k + 1, \dots, 2^{k+1}$ once each, and columns are the same.
-  \ii A row of the quadrant is the union of the corresponding rows of $A_k$ for $k$ large, so it contains each positive integer exactly once; the same holds for columns.
-\end{steps}
+We fill larger and larger square corners, doubling the side each time. Let $A_0 = (1)$ and
+\[
+  A_{k+1} = \begin{pmatrix} B_k & A_k \\ A_k & B_k \end{pmatrix},
+\]
+where $B_k$ is $A_k$ with $2^k$ added to every entry. For example,
+\[
+  A_1 = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad
+  A_2 = \begin{pmatrix} 4 & 3 & 2 & 1 \\ 3 & 4 & 1 & 2 \\ 2 & 1 & 4 & 3 \\ 1 & 2 & 3 & 4 \end{pmatrix}.
+\]
+Number the rows of the quadrant from the bottom and the columns from the left, and place each $A_k$ with its lower-left entry at the corner square. The lower-left block of $A_{k+1}$ is $A_k$, so the placements agree, and together the $A_k$ fill the quadrant.
+
+By induction, each row and each column of $A_k$ contains $1, \dots, 2^k$ once each. A row of $A_{k+1}$ consists of a row of $A_k$ and a row of $B_k$, which contain $1, \dots, 2^k$ and $2^k + 1, \dots, 2^{k+1}$ once each; columns are the same. A row of the quadrant is the union of the corresponding rows of $A_k$ for large $k$, so it contains each positive integer exactly once, and the same holds for columns.
 \end{prob}
 
 \begin{prob}\target{sol-X24}\textbf{\xlink{week01}{prob-X24}{X24} (Engel 8.33).}\ The sum of $\frac{1}{xy}$ over $\gcd(x, y) = 1$, $x, y \leq n$, $x + y > n$ equals $1$.\par
-\idea{The sum for $n = 1, 2, 3$ is $1$. From $n$ to $n + 1$, the pairs with $x + y = n + 1$ leave and the pairs with a coordinate $n + 1$ enter, and the partial-fraction split matches them exactly.}
-\begin{steps}
-  \ii $n = 1$: only $(1, 1)$, sum $1$.
-  \ii Pairs counted for $n$ but not for $n + 1$: those with $x + y = n + 1$ and $\gcd(x, y) = 1$, that is, $(x, n + 1 - x)$ with $\gcd(x, n+1) = 1$.
-  \ii Pairs counted for $n + 1$ but not for $n$: those with $x = n + 1$ or $y = n + 1$ (then $x + y > n + 1$ automatically), that is, $(n + 1, y)$ and $(x, n + 1)$ with $1 \leq x, y \leq n$ coprime to $n + 1$. The pair $(n+1, n+1)$ is excluded because $\gcd(n+1, n+1) > 1$.
-  \ii For each $x$ with $1 \leq x \leq n$ and $\gcd(x, n+1) = 1$, also $\gcd(n + 1 - x, n + 1) = 1$, and the leaving term splits into the two entering terms:
-  \[
-    \frac{1}{x(n+1-x)} = \frac{1}{x(n+1)} + \frac{1}{(n+1-x)(n+1)}.
-  \]
-  As $x$ runs over these values, each entering term occurs once. So the sum does not change, and it equals $1$ for all $n$ by induction.
-\end{steps}
+For $n = 1$ the only pair is $(1, 1)$, and the sum is $1$. We show that the sum does not change from $n$ to $n + 1$ by comparing the pairs counted for $n$ but not for $n + 1$ with the pairs counted for $n + 1$ but not for $n$.
+
+Counted for $n$ but not for $n + 1$ are the coprime pairs with $x + y = n + 1$, that is, $(x, n + 1 - x)$ with $1 \leq x \leq n$ and $\gcd(x, n+1) = 1$. Counted for $n + 1$ but not for $n$ are the coprime pairs with a coordinate equal to $n + 1$, that is, $(n + 1, y)$ and $(x, n + 1)$ with $1 \leq x, y \leq n$ coprime to $n + 1$; their coordinate sum exceeds $n + 1$ automatically, and $(n+1, n+1)$ is excluded because $\gcd(n+1, n+1) > 1$.
+
+For each $x$ with $1 \leq x \leq n$ and $\gcd(x, n+1) = 1$, also $\gcd(n + 1 - x, n + 1) = 1$, and the partial fraction split
+\[
+  \frac{1}{x(n+1-x)} = \frac{1}{x(n+1)} + \frac{1}{(n+1-x)(n+1)}
+\]
+matches the term of the pair $(x, n + 1 - x)$ with the terms of $(x, n + 1)$ and $(n + 1, n + 1 - x)$. As $x$ runs over these values, each pair with a coordinate $n + 1$ occurs exactly once. So the sum is the same for $n$ and $n + 1$, and it is $1$ for all $n$. For $n = 2$ the pairs are $(1, 2)$ and $(2, 1)$, with terms $\frac12$ and $\frac12$.
 \end{prob}
 
 \begin{prob}\target{sol-X25}\textbf{\xlink{week01}{prob-X25}{X25} (Engel 8.37).}\ $1007, 10017, 100117, \dots$ are divisible by $53$.\par
-\idea{Consecutive numbers of the list differ by $9010 \cdot 10^k$, and $9010 = 53 \cdot 170$.}
-\begin{steps}
-  \ii Let $a_k$ be $100$, then $k$ ones, then $7$. $a_0 = 1007 = 53 \cdot 19$.
-  \ii $a_{k+1} - a_k = 9010 \cdot 10^k$ (for example $10017 - 1007 = 9010$, $100117 - 10017 = 90100$): inserting a $1$ shifts the leading $100\cdots$ one place left. And $9010 = 53 \cdot 170$.
-  \ii So if $53 \mid a_k$ then $53 \mid a_{k+1}$.
-  \ii The book prints the third number as $10117$, which is $53 \cdot 190 + 47$; the pattern of its solution (differences $9010 \cdot 10^k$) gives $100117$.
-\end{steps}
+Let $a_k$ be the number written as $100$, then $k$ ones, then $7$. Inserting one more $1$ moves the leading $100$ one place to the left, and consecutive numbers differ by
+\[
+  a_{k+1} - a_k = 9010 \cdot 10^k \qquad (10017 - 1007 = 9010,\ 100117 - 10017 = 90100).
+\]
+Since $a_0 = 1007 = 53 \cdot 19$ and $9010 = 53 \cdot 170$, induction gives $53 \mid a_k$ for all $k$. Engel prints the third number as $10117$; that is a misprint, since $10117 = 53 \cdot 190 + 47$, and the differences above give $100117 = 53 \cdot 1889$.
 \end{prob}
 
 \begin{prob}\target{sol-X26}\textbf{\xlink{week01}{prob-X26}{X26} (Engel 8.38).}\ $12008, 120308, 1203308, \dots$ are divisible by $19$.\par
-\idea{Consecutive numbers differ by $108300 \cdot 10^k$, and $108300 = 19 \cdot 5700$.}
-\begin{steps}
-  \ii Let $b_k$ be $120$, then $k$ threes, then $08$. $b_0 = 12008 = 19 \cdot 632$.
-  \ii $b_{k+1} - b_k = 108300 \cdot 10^k$ (for example $120308 - 12008 = 108300$), and $108300 = 19 \cdot 5700$.
-  \ii So if $19 \mid b_k$ then $19 \mid b_{k+1}$.
-\end{steps}
+Let $b_k$ be the number written as $120$, then $k$ threes, then $08$. The first number is $b_0 = 12008 = 19 \cdot 632$, and consecutive numbers differ by $b_{k+1} - b_k = 108300 \cdot 10^k$ (for example $120308 - 12008 = 108300$ and $1203308 - 120308 = 1083000$). Since $108300 = 19 \cdot 5700$, induction gives $19 \mid b_k$ for all $k$.
 \end{prob}
 
 \end{document}
