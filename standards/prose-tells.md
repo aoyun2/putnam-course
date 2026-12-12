@@ -11,7 +11,7 @@ Read the two skills when a passage is in doubt. This file is the short version, 
 
 ## Voice rates
 
-Each course's prose stays inside the rates of its reference (dossier 7.7): for CS 61A, "we" 8–25 and "you" 0–4 per 1000 words, at most one question per section, mean sentence 16–20 words, no "I", almost no contractions; Stat 20 adds "you" 3–12 and 2.5–5 questions per 1000; Math 54/110, "you" 10–25 and 3–8 questions per 1000. `scripts/check_prose.py` prints the rates.
+The rates the dossier measured from the references (section 7.7) describe how those pages read; they are not targets (Aaron, 2026-12-11: "we dont need targets"). Do not add or remove "you", "we" or questions to move a count. `scripts/check_prose.py` prints the rates for information only.
 
 **No locked formats, in any course (Aaron, 2026-12-11: "i dont want ANYTHING to be constrained to a specific, or even a finite number of locked formats"). Write each Motivation box, section opening, example and solution in the form its own content needs. The rules here and in the reference dossier describe what good writing does and what to avoid; they are not templates or a menu of shapes to rotate through.**
 
