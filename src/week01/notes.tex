@@ -210,6 +210,12 @@ The next two examples show the other moves. In each, the investigation turns the
 
 \subsection{Argument by contradiction}
 
+Write the negation with its quantifiers. To disprove $\forall x\,\exists y\, P(x,y)$, find one fixed $x$ for which every $y$ fails. Choosing a different $x$ for each $y$ proves a weaker statement.
+
+\paragraph{How to use a least counterexample.}
+Choose a positive integer that measures the size of a counterexample. By well-ordering, a counterexample of least size exists if any exist. Construct another object. Verify all its hypotheses, prove that it still violates the conclusion, and only then compare sizes. If the construction can produce size zero, treat that case separately.
+
+
 \begin{qbox}
   Some statements say that something can never happen, or that a list never ends, and no amount of checking examples can prove them. Around 300 BC Euclid showed that the primes never run out by supposing that a finite list held all of them and then finding a prime the list missed.
 \end{qbox}
@@ -217,6 +223,9 @@ The next two examples show the other moves. In each, the investigation turns the
 A finite list is a concrete object we can compute with, so suppose such a list exists and see what goes wrong. This is \textbf{argument by contradiction}: to prove a statement $S$, assume $S$ is false and deduce something impossible; then $S$ must be true. The impossibility may contradict a hypothesis of the problem (the \emph{indirect method}) or a fact known to be true (\emph{reductio ad absurdum}). Contradiction works best when the \emph{negation} of the conclusion gives us concrete objects to manipulate: a ``does not exist'' statement hands us an object to study, an ``infinitely many'' claim hands us a finite list to multiply or maximize, and a ``some object has $P$'' claim turns into ``every object fails $P$''.
 
 \subsubsection*{Euclid's theorem and primes mod $4$}
+
+Suppose the list of allowed primes is finite. To exclude every prime on the list as a divisor of one number, take a multiple of their product and add or subtract $1$. Check that the result exceeds $1$. To force a prime divisor in a specific residue class, list the possible residues of all prime factors and multiply the residues that would remain if the desired class were absent. The constructed number itself can be composite.
+
 If a finite list $p_1,\dots,p_n$ held all primes, the number $p_1\cdots p_n + 1$ leaves remainder $1$ on division by every $p_i$, yet it has a prime factor by \ilink{T4}{(T4)}. That prime cannot be on the list.
 
 \begin{theorem*}[Euclid]\target{thm-euclid}
@@ -232,6 +241,7 @@ If a finite list $p_1,\dots,p_n$ held all primes, the number $p_1\cdots p_n + 1$
 
 \noindent This settles \qlink{whether a finite list can contain every prime}: a list that claims to be complete produces a prime outside itself. The proof guarantees only that $N$ has a prime factor outside the list, not that $N$ itself is prime: for the first six primes, $2\cdot3\cdot5\cdot7\cdot11\cdot13+1 = 30031 = 59\cdot 509$.
 
+\Needspace{7\baselineskip}
 Many errors in contradiction arguments come from negating quantified or conditional statements incorrectly:
 \begin{center}
 \begin{tabular}{ll}
@@ -318,6 +328,9 @@ The same steps for $\sqrt 4 = a/b$ give $a^2 = 4b^2$, $a = 2t$, and then $b^2 = 
 \end{caution}
 
 \subsubsection*{Integer polynomials}
+
+To compare $f(a)$ and $f(b)$ at distinct integers, reduce the input modulo $\abs{a-b}$. The inputs are congruent, so the outputs are congruent. Equivalently, $a-b$ divides $f(a)-f(b)$ because it divides each $a^j-b^j$ for $j\ge1$. If the difference of the outputs is nonzero, its absolute value bounds $\abs{a-b}$ from above.
+
 Two properties of integer polynomials appear throughout contest algebra. The \textbf{degree} of a nonzero polynomial is the largest power of $x$ with a nonzero coefficient; a \textbf{root} of $P$ is a number $r$ with $P(r) = 0$.
 
 \begin{fact*}[Difference divisibility and finite roots]\target{fact-poly}\target{fact-roots}
@@ -397,6 +410,9 @@ Contradiction can also prove that something \emph{does} exist: the negation ``no
 \end{soln}
 
 \subsubsection*{Rational roots and parity}
+
+Write a proposed rational root as $p/q$ with $q>0$ and $\gcd(p,q)=1$. Clear denominators using the degree of the polynomial. Reducing the equation modulo $q$ shows that $q$ divides the leading coefficient. For $p\ne0$, reduction modulo $\abs{p}$ shows that $p$ divides the constant term. Test $p=0$ directly. In a parity argument, coprimality excludes the case in which both $p$ and $q$ are even. Test the other three cases.
+
 To show a real root is irrational, write a supposed root $x = p/q$ in lowest terms (so $p$ and $q$ are not both even), clear denominators, and reduce modulo $2$ via \ilink{T1}{(T1)}. This is the method of \ilink{ex-sqrt2}{the irrationality of $\sqrt2$} applied to any polynomial equation.
 
 \Needspace{10\baselineskip}
@@ -406,7 +422,7 @@ To show a real root is irrational, write a supposed root $x = p/q$ in lowest ter
 \begin{soln}
   \begin{steps}
     \ii Assume, for contradiction, that $x = p/q$ is a root with $p, q \in \ZZ$, $q \geq 1$, and $\gcd(p,q)=1$. Multiplying $p^5/q^5 + p/q + 1 = 0$ by $q^5$ gives $p^5 + pq^4 + q^5 = 0$.
-    \ii Since $\gcd(p,q) = 1$, $p$ and $q$ are not both even. In each remaining parity case the left side is odd:
+    \ii Coprimality excludes two even entries. The table gives the other cases.
     \begin{center}
     \renewcommand{\arraystretch}{1.15}
     \begin{tabular}{@{}cccc@{}}
@@ -702,6 +718,9 @@ When a problem names no integer parameter, build the geometric or combinatorial 
 \end{remark*}
 
 \subsubsection*{Way 3: remove a piece, use the hypothesis, put the piece back}
+
+Name the smaller object and verify that it still satisfies every assumption. Record what was removed. After applying the induction hypothesis, count the contribution of the removed part and any relations between the two parts. In a graph, deleting a vertex removes exactly its incident edges. Counting the vertex alone can miss the entire change in the edge count.
+
 Strip a well-chosen piece (a triangle, a vertex, an edge) from a configuration of size $k+1$ to reach size $k$, apply $P(k)$, and account for what the removed piece contributes. The choice of piece is the whole difficulty: it must leave a configuration of the same kind.
 
 A polygon is \textbf{convex} if the segment joining any two of its points lies inside it. The interior angle sum of a triangle is $180^\circ$.
@@ -815,6 +834,9 @@ A \textbf{graph} consists of \textbf{vertices} (points) with some pairs joined b
 \end{fig}
 
 \subsubsection*{Way 4: strengthen the statement}
+
+Write the desired inequality at $k+1$ and substitute the bound at $k$. If a term is missing, introduce an explicit margin $r_k$. Derive the condition on $r_k$ and $r_{k+1}$ that makes the step work. Choose a margin of the correct sign, check the stronger base case, and state how the stronger bound implies the original one.
+
 If the inductive step stalls, the induction hypothesis may be too weak. Replacing $P(n)$ by a stronger statement asks more at $n+1$ but gives us a stronger assumption at $n$.
 
 \Needspace{10\baselineskip}
@@ -995,6 +1017,9 @@ Sometimes a fixed constant (like the outer $2$ and $3$ below) hides the recursiv
 
 \subsubsection*{Errors in induction proofs}
 
+Test the first transition with actual small objects. For a step using several earlier cases, list all the indices used and prove each required starting value. If the step advances by two, check both parity classes. In a proof with an auxiliary parameter, verify that the induction hypothesis applies at its new value.
+
+
 \Needspace{10\baselineskip}
 \begin{example*}[A false proof that all horses have one color]\target{ex-horses}
   ``Claim: in any set of $n \ge 1$ horses, all horses have the same color. Base case $n = 1$: true. Step: given $k+1$ horses $h_1, \dots, h_{k+1}$, the horses $h_1, \dots, h_k$ have one color and the horses $h_2, \dots, h_{k+1}$ have one color, by the hypothesis. These groups share $h_2$, so all $k+1$ horses have the same color.'' Locate the flaw.
@@ -1038,6 +1063,14 @@ In any two-variable statement whose inductive step evaluates the hypothesis at a
   \ii For a nested expression, induct from the innermost layer outward, after naming every layer (\ilink{ex-radical}{the nested radical}).
   \ii Test the step at the smallest $k$ it is claimed for; that is where the \ilink{ex-horses}{horses} argument breaks.
 \end{shortcuts}
+
+\subsection*{Two checks before the problem set}
+\textbf{1.} Could a polynomial with integer coefficients satisfy $f(3)=4$ and $f(9)=13$? What if the second value were $16$?
+
+\textbf{2.} A sequence satisfies $a_1=1$, $a_2=3$, and $a_{n+2}=a_n+4$. Prove that $a_n=2n-1$ for every positive integer $n$. Which part would fail without $a_2=3$?
+
+\smallskip
+\textbf{Checks.} For 1, $6$ must divide the change in output. It does not divide $9$. A change of $12$ works because $f(x)=4+2(x-3)$ has both required values. For 2, the two initial values start the odd and even indices separately. If $a_n=2n-1$, then $a_{n+2}=2n+3=2(n+2)-1$. Without the second initial value, $a_2$ is arbitrary, so the recurrence cannot determine the even terms.
 
 \section{Problem set}
 
