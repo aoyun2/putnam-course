@@ -1,13 +1,26 @@
-% Shared style for every handout and solutions file (adapted from aoyun2/berkeley templates/handout.sty).
-% Load after evan.sty:
+% Shared style for every handout and solutions file. Load after evan.sty:
 %   \documentclass[10pt]{scrartcl}
 %   \usepackage[mdthm,colorsec,noauthor,noasy]{evan}
 %   \usepackage{handout}
+%
+% evan.sty sets the paragraphs, the theorem boxes, the header and the link
+% colors, and this file leaves them alone. It sets the text width (below) and
+% adds what evan.sty does not have: cross-week links, page-break rules, the
+% handout boxes, figure styles and code listings. The handout boxes use the
+% mdframed styles that evan.sty itself defines, so every box on a page comes
+% from one palette:
+%   blue frame (mdbluebox)      theorem, proposition, lemma, corollary
+%   red frame (mdredbox)        example
+%   green bar (mdgreenbox)      how-to and method boxes (evan.sty: algorithm, claim)
+%   gray bar (mdblackbox)       Motivation, The idea, Shortcuts, Check (evan.sty: remark)
+%   red bar                     caution (evan.sty's example colors on the bar shape)
+% These boxes never split across pages (nobreak=true); longexample may.
+% A packet does not define box styles of its own; add an environment here.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{handout}
-\hypersetup{colorlinks=true,linkcolor=RoyalBlue,urlcolor=RoyalBlue,citecolor=RoyalBlue,pdfborder={0 0 0}}
-\RequirePackage[letterpaper,hmargin=0.88in,vmargin=0.8in,headsep=0.25in]{geometry}
-\linespread{1.08}
+\newif\ifhb@pink\hb@pinktrue
+\DeclareOption{nopink}{\hb@pinkfalse}
+\ProcessOptions\relax
 \RequirePackage{needspace}
 \RequirePackage{etoolbox}
 \RequirePackage{booktabs}
@@ -18,13 +31,182 @@
 \RequirePackage{tikz-3dplot}
 \RequirePackage{tikz-cd}
 \usetikzlibrary{arrows.meta,positioning,calc,backgrounds,decorations.pathreplacing,decorations.markings,angles,quotes,fit,matrix,shapes.geometric,patterns}
-\setlist{itemsep=3.5pt,topsep=5pt,parsep=0pt}
+% Text block 6.75in wide, the width the figures, tables and code are drawn for
+% (evan.sty leaves the width to KOMA's default, 5.2in at 10pt). Only the page size
+% changes; the header and footer are evan.sty's.
+\RequirePackage[letterpaper,hmargin=0.88in,vmargin=0.8in,headsep=0.25in]{geometry}
+\setlength{\emergencystretch}{3em}
+
+% ---- Page breaks ----
+% No widows, no orphans, no line break inside inline math (a formula too long
+% for the line goes in a display), and a nested list never starts at the bottom
+% of a page.
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\binoppenalty=10000
+\relpenalty=10000
 \setlist[itemize,2]{beginpenalty=10000}
 \setlist[enumerate,2]{beginpenalty=10000}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\emergencystretch}{3em}
-% ---- Visual design system for figures (Spivak Calculus on Manifolds monograph aesthetic) ----
+% A list never starts on the line of a theorem, example, definition or proof
+% heading: if a list begins while a heading label is still pending, end that
+% line first.
+\newcommand{\hb@listbreak}{\if@inlabel\leavevmode\global\@noparitemfalse\par\vspace{-\partopsep}\vspace{-\parskip}\fi\if@noparitem\global\@noparitemfalse\fi}
+\AtBeginEnvironment{steps}{\hb@listbreak}
+\AtBeginEnvironment{enumerate}{\hb@listbreak}
+\AtBeginEnvironment{itemize}{\hb@listbreak}
+\AtBeginEnvironment{description}{\hb@listbreak}
+% Keep headings and results with what follows them.
+\let\oldsubsection\subsection
+\renewcommand{\subsection}{\Needspace{14\baselineskip}\oldsubsection}
+\let\oldsection\section
+\renewcommand{\section}{\Needspace{20\baselineskip}\oldsection}
+\BeforeBeginEnvironment{theorem}{\Needspace{14\baselineskip}}
+\BeforeBeginEnvironment{theorem*}{\Needspace{14\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{14\baselineskip}}
+\BeforeBeginEnvironment{proposition*}{\Needspace{14\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\Needspace{14\baselineskip}}
+\BeforeBeginEnvironment{lemma*}{\Needspace{14\baselineskip}}
+\BeforeBeginEnvironment{corollary}{\Needspace{14\baselineskip}}
+\BeforeBeginEnvironment{corollary*}{\Needspace{14\baselineskip}}
+
+% ---- Space between blocks ----
+% Every block (a proof, a box, a table) ends with a visible gap before the
+% next paragraph or heading, so one result never runs into the next.
+\AfterEndEnvironment{proof}{\par\addvspace{0.8\baselineskip}}
+\setlength{\belowbottomsep}{6pt}
+\setlist[itemize,1]{after=\vspace{3pt}}
+\setlist[enumerate,1]{after=\vspace{3pt}}
+\AtBeginDocument{%
+  \@ifundefined{mdf@definestyle@mdbluebox}{}{\mdfapptodefinestyle{mdbluebox}{skipbelow=8pt}}%
+  \@ifundefined{mdf@definestyle@mdredbox}{}{\mdfapptodefinestyle{mdredbox}{skipbelow=8pt}}%
+  \@ifundefined{mdf@definestyle@mdgreenbox}{}{\mdfapptodefinestyle{mdgreenbox}{skipbelow=8pt}}%
+  \@ifundefined{mdf@definestyle@mdblackbox}{}{\mdfapptodefinestyle{mdblackbox}{skipbelow=8pt}}}
+
+% ---- Room to read ----
+% A little more space between lines and paragraphs than evan.sty's default,
+% so a page is not a wall of text (Aaron, 2026-12-11).
+\linespread{1.08}
+\setlength{\parskip}{3pt plus 1pt}
+\setlist{itemsep=3pt}
+\AtBeginDocument{%
+  \@ifundefined{mdf@definestyle@mdbluebox}{}{\mdfapptodefinestyle{mdbluebox}{skipabove=14pt}}%
+  \@ifundefined{mdf@definestyle@mdredbox}{}{\mdfapptodefinestyle{mdredbox}{skipabove=14pt}}%
+  \@ifundefined{mdf@definestyle@mdgreenbox}{}{\mdfapptodefinestyle{mdgreenbox}{skipabove=12pt}}%
+  \@ifundefined{mdf@definestyle@mdblackbox}{}{\mdfapptodefinestyle{mdblackbox}{skipabove=12pt}}}
+
+% ---- Exam answer choices ----
+% \begin{choices}{n} \choice A & \choice B & ... \\ ... \end{choices}: options on a
+% grid of n columns, read across; checkchoices is the same with square boxes
+% (select all that apply). Each option starts in its own cell, with room above it.
+\newcommand{\hb@choicegrid}[1]{\par\smallskip\noindent\renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{@{\hspace{1.2em}}*{#1}{>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-1.2em)/#1\relax}}@{}}}
+\newenvironment{choices}[1]{\let\choice\hb@circle\hb@choicegrid{#1}}{\end{tabular}\par\medskip}
+\newenvironment{checkchoices}[1]{\let\choice\hb@square\hb@choicegrid{#1}}{\end{tabular}\par\medskip}
+\newcommand{\hb@circle}{\mbox{$\bigcirc$}\hspace{0.6em}}
+\newcommand{\hb@square}{\mbox{$\square$}\hspace{0.6em}}
+
+% ---- Links ----
+% \target{name} at the start of a statement: a named destination a line above
+% it, so a link lands with the heading in view, and a \label for \ref.
+% In vertical mode (right after a heading) the anchor must not start an empty paragraph,
+% which would add a blank line of space under the heading.
+\newcommand{\target}[1]{\ifvmode\hypertarget{#1}{}\label{#1}\else\raisebox{2.0\baselineskip}[0pt][0pt]{\hypertarget{#1}{}}\label{#1}\fi}
+\newcommand{\ilink}[2]{\hyperlink{#1}{#2}}
+% \xlink{week01}{fact-squeeze}{Week~1, Fact~1.1} opens the Week 1 notes at that result in the site's PDF viewer.
+% \xweek{week01}{Week~1} opens the Week 1 notes at the first page.
+\newcommand{\xlink}[3]{\href{https://aoyun2.github.io/putnam-course/pdfjs/web/viewer.html?file=/putnam-course/#1/notes.pdf\#nameddest=#2}{#3}}
+\newcommand{\xweek}[2]{\href{https://aoyun2.github.io/putnam-course/pdfjs/web/viewer.html?file=/putnam-course/#1/notes.pdf}{#2}}
+
+% ---- Boxes ----
+% Text written on the line after \end{...} continues the paragraph, as after
+% evan.sty's theorem boxes; a blank line starts a new one.
+\newcommand{\hb@continue}{\@endpetrue}
+% "Motivation." box at the start of a section: the problem the section solves.
+%   \begin{qbox} ... \end{qbox}, or \begin{qbox}[Other title] ... \end{qbox}
+% \qlink{text} links back to the most recent one.
+\newcounter{qboxnum}
+\newenvironment{qbox}[1][Motivation]
+  {\refstepcounter{qboxnum}\begin{mdframed}[style=mdblackbox,nobreak=true]\hypertarget{qbox-\arabic{qboxnum}}{}\textbf{#1.}\ }
+  {\end{mdframed}}
+\newcommand{\qlink}[1]{\hyperlink{qbox-\arabic{qboxnum}}{#1}}
+% "The idea" when no result box precedes it (otherwise use thmidea inside the box).
+\newenvironment{ideabox}
+  {\begin{mdframed}[style=mdblackbox,nobreak=true]\textbf{The idea.}\ }
+  {\end{mdframed}}
+% "The idea" inside a theorem, proposition or lemma box, after the statement: how to
+% find the argument that follows. In evan.sty's heading font and color for that box.
+%   \begin{proposition*}[...] statement \begin{thmidea} ... \end{thmidea} \end{proposition*}
+\newenvironment{thmidea}
+  {\par\medskip\noindent{\sffamily\bfseries\color{MidnightBlue}The idea.}\ }
+  {\par}
+% Shortcuts at the end of a section.
+% \begin{shortcuts}[false] lets a long list split across pages.
+\newenvironment{shortcuts}[1][true]
+  {\begin{mdframed}[style=mdblackbox,nobreak=#1]\textbf{Shortcuts}\begin{itemize}[itemsep=2pt,topsep=3pt]}
+  {\end{itemize}\end{mdframed}}
+% A check the reader runs on a result: \begin{selfcheck} ... \end{selfcheck}.
+\newenvironment{selfcheck}
+  {\begin{mdframed}[style=mdblackbox,nobreak=true]\textbf{Check.}\ }
+  {\end{mdframed}}
+% A procedure: \begin{howto}{How to ...} \begin{steps} ... \end{steps} \end{howto}.
+% methodbox is the same box for a computing technique.
+\newcommand{\hb@greenhead}[1]{{\sffamily\bfseries\color{ForestGreen!70!black}#1}}
+\newenvironment{howto}[1]
+  {\begin{mdframed}[style=mdgreenbox,nobreak=true]\hb@greenhead{#1}\par}
+  {\end{mdframed}}
+\newenvironment{methodbox}[1]
+  {\begin{mdframed}[style=mdgreenbox,nobreak=true]\hb@greenhead{#1}\par}
+  {\end{mdframed}}
+% A caution beside the step that is easy to get wrong (one or two sentences).
+\mdfdefinestyle{hbcaution}{skipabove=8pt,skipbelow=6pt,linewidth=2pt,
+  rightline=false,leftline=true,topline=false,bottomline=false,
+  linecolor=RawSienna,backgroundcolor=Salmon!5}
+\newenvironment{caution}
+  {\begin{mdframed}[style=hbcaution,nobreak=true]\textbf{\color{RawSienna}Caution.}\ }
+  {\end{mdframed}}
+% An example too long for one page: example* (evan.sty's red frame) that may split.
+%   \begin{longexample}[title] ... \end{longexample}
+\declaretheoremstyle[headfont=\bfseries\color{RawSienna},mdframed={style=mdredbox,nobreak=false},
+  headpunct={\\[3pt]},postheadspace={0pt}]{hbredboxbreak}
+\declaretheorem[style=hbredboxbreak,name=Example,numbered=no]{longexample}
+% A theorem or proposition too long for the space left on a page (a multi-part
+% statement with its idea): theorem* / proposition* in evan.sty's blue frame that may split.
+\declaretheoremstyle[headfont=\sffamily\bfseries\color{MidnightBlue},mdframed={style=mdbluebox,nobreak=false},
+  headpunct={\\[3pt]},postheadspace={0pt}]{hbblueboxbreak}
+\declaretheorem[style=hbblueboxbreak,name=Theorem,numbered=no]{longtheorem}
+\declaretheorem[style=hbblueboxbreak,name=Proposition,numbered=no]{longproposition}
+% Numbered proof steps.
+\newenvironment{steps}{\begin{enumerate}[label=\arabic*.,leftmargin=1.5em,itemsep=2pt,topsep=4pt]}{\end{enumerate}}
+% Run-in labels.
+\newcommand{\tool}[1]{\textbf{#1}}
+\newcommand{\why}[1]{\par\vspace{2pt}\textbf{\color{ForestGreen!70!black}Why.}\ #1\par}
+\newcommand{\method}[1]{\par\Needspace{7\baselineskip}\medskip\noindent\textbf{\color{blue!40!black}#1}\ }
+% Solutions: first line of each solution.
+% \idea{...}: the reason for the choice of method, set as the first plain paragraph of a solution.
+% No "Idea." label (Aaron, 2026-12-11: solutions are not held to a fixed format).
+\newcommand{\idea}[1]{#1\par}
+% A problem (or solution) that cannot split across pages:
+%   \begin{prob}\textbf{HW11 P2.}\ statement...\end{prob}
+\newenvironment{prob}{\par\bigskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
+\newenvironment{probcont}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
+\providecommand{\hint}[1]{\par\smallskip\noindent\emph{Hint:}\ #1\par}
+\ifhb@pink\RequirePackage{berkeleypink}\fi
+
+% ---- Figures ----
+% \begin{fig} tikz \figcap{caption} \end{fig}; the figure never splits.
+\newenvironment{fig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\medskip\hb@continue}
+\newcommand{\figcap}[1]{%
+  \par\vspace{4pt}%
+  \sbox0{\small #1}%
+  \ifdim\wd0>0.90\linewidth
+    \begin{minipage}{0.90\linewidth}\small\tolerance=1000\emergencystretch=1.5em\setlength{\parfillskip}{0pt plus 1fil}#1\end{minipage}%
+  \else
+    \begin{minipage}{0.90\linewidth}\small\centering #1\end{minipage}%
+  \fi
+}
+% Figure colors and TikZ styles (Spivak, Calculus on Manifolds).
 \definecolor{figblue}{HTML}{1E4D7B}
 \definecolor{figred}{HTML}{A92B27}
 \definecolor{figgreen}{HTML}{2A6246}
@@ -59,91 +241,8 @@
     smooth
   }
 }
-% ---- Native named-destination and cross-week link macros ----
-\newcommand{\target}[1]{\raisebox{2.0\baselineskip}[0pt][0pt]{\hypertarget{#1}{}}\label{#1}}
-\newcommand{\ilink}[2]{\hyperlink{#1}{#2}}
-\newcommand{\xlink}[3]{\href{https://aoyun2.github.io/putnam-course/pdfjs/web/viewer.html?file=/putnam-course/#1/notes.pdf\#nameddest=#2}{#3}}
-\newcommand{\xweek}[2]{\href{https://aoyun2.github.io/putnam-course/pdfjs/web/viewer.html?file=/putnam-course/#1/notes.pdf}{#2}}
-% \xlink{week01}{fact-squeeze}{Week~1, Fact~1.1} opens the Week 1 notes at that result in the site's PDF viewer.
-% \xweek{week01}{Week~1} opens the Week 1 notes at the first page.
-% Theorem-type boxes never split across pages.
-\mdfdefinestyle{mdbluebox}{roundcorner=6pt,linewidth=0.8pt,skipabove=9pt,skipbelow=5pt,innertopmargin=5pt,innerbottommargin=6pt,linecolor=blue,nobreak=true,backgroundcolor=TealBlue!5}
-\mdfdefinestyle{mdredbox}{linewidth=0.5pt,skipabove=9pt,skipbelow=5pt,innertopmargin=5pt,innerbottommargin=6pt,nobreak=true,backgroundcolor=Salmon!5,linecolor=RawSienna}
-% "Motivation." box at the start of a section: why the concept or tactic exists (optional custom title: \begin{qbox}[...]).
-\mdfdefinestyle{qboxstyle}{nobreak=true,linewidth=0pt,backgroundcolor=black!5,innertopmargin=6pt,innerbottommargin=6pt,skipabove=4pt,skipbelow=8pt}
-\newcounter{qboxnum}
-\newenvironment{qbox}[1][Motivation]{\refstepcounter{qboxnum}\begin{mdframed}[style=qboxstyle]\hypertarget{qbox-\arabic{qboxnum}}{}\textbf{#1.}\ }{\end{mdframed}}
-% Link any natural prose phrase back to the most recent question box: \qlink{the four-integers question}.
-\newcommand{\qlink}[1]{\hyperlink{qbox-\arabic{qboxnum}}{#1}}
-% Optional custom bold lead-in linked back to the most recent question box (must be topic-specific, never generic boilerplate).
-\newcommand{\revisit}[1]{\par\medskip\noindent\textbf{\hyperlink{qbox-\arabic{qboxnum}}{#1}.}\ }
-% A list never starts on the line of a theorem, example, definition or proof heading:
-\makeatletter
-\newcommand{\hb@listbreak}{\if@inlabel\leavevmode\par\vspace{-\partopsep}\vspace{-\parskip}\fi}
-\AtBeginEnvironment{steps}{\hb@listbreak}
-\AtBeginEnvironment{enumerate}{\hb@listbreak}
-\AtBeginEnvironment{itemize}{\hb@listbreak}
-\AtBeginEnvironment{description}{\hb@listbreak}
-\makeatother
-% "The idea" box: free text explaining how to find the argument (standard, Section 3).
-%   \begin{ideabox} sentences, a small worked case, or a picture \end{ideabox}
-% (motive is the old labelled version, kept only so older files still compile; do not use it.)
-\mdfdefinestyle{thinkbox}{nobreak=true,linewidth=2pt,linecolor=OliveGreen!60,topline=false,bottomline=false,rightline=false,leftline=true,backgroundcolor=OliveGreen!5,innerleftmargin=8pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=5pt,skipabove=6pt,skipbelow=4pt}
-\newenvironment{motive}[1][Where the proof comes from]{\begin{mdframed}[style=thinkbox]\textbf{\color{OliveGreen!75!black}#1}\begin{description}[leftmargin=0.9em,labelindent=0pt,itemsep=2pt,topsep=2pt,font=\normalfont\bfseries\color{OliveGreen!70!black}]}{\end{description}\end{mdframed}}
-\newenvironment{ideabox}{\begin{mdframed}[style=thinkbox]\textbf{\color{OliveGreen!75!black}The idea}\par\vspace{2pt}}{\end{mdframed}}
-% Shortcuts, and a caution beside a step that is easy to mix up.
-\mdfdefinestyle{fastboxstyle}{nobreak=true,linewidth=2pt,linecolor=NavyBlue!55,topline=false,bottomline=false,rightline=false,leftline=true,backgroundcolor=NavyBlue!4,innerleftmargin=8pt,innerrightmargin=6pt,innertopmargin=4pt,innerbottommargin=5pt,skipabove=8pt,skipbelow=6pt}
-\newenvironment{shortcuts}{\begin{mdframed}[style=fastboxstyle]\textbf{\color{NavyBlue}Shortcuts}\begin{itemize}[itemsep=2pt,topsep=2pt]}{\end{itemize}\end{mdframed}}
-\definecolor{cautionred}{HTML}{B91C1C}
-\mdfdefinestyle{cautionstyle}{nobreak=true,linewidth=2pt,linecolor=cautionred,topline=false,bottomline=false,rightline=false,leftline=true,backgroundcolor=cautionred!5,innerleftmargin=8pt,innerrightmargin=6pt,innertopmargin=5pt,innerbottommargin=6pt,skipabove=9pt,skipbelow=5pt}
-\newenvironment{caution}{\begin{mdframed}[style=cautionstyle]\textbf{\color{cautionred}Caution.}\ }{\end{mdframed}}
-% trapbox remains so older files still compile; do not use it.
-\mdfdefinestyle{trapstyle}{nobreak=true,linewidth=0.6pt,linecolor=cautionred,backgroundcolor=cautionred!5,skipabove=8pt,skipbelow=6pt,innertopmargin=4pt,innerbottommargin=5pt}
-\newenvironment{trapbox}{\begin{mdframed}[style=trapstyle]\textbf{\color{cautionred}Traps}\begin{itemize}[itemsep=1pt,topsep=1pt]}{\end{itemize}\end{mdframed}}
-% Numbered proof steps.
-\newenvironment{steps}{\begin{enumerate}[label=\arabic*.,leftmargin=1.5em,itemsep=2pt,topsep=2pt]}{\end{enumerate}}
-% Short reason after a fact; for more than one sentence put a steps list inside.
-\newcommand{\tool}[1]{\textbf{#1}}
-\newcommand{\why}[1]{\par\vspace{2pt}{\color{OliveGreen!70!black}\textbf{Why.}}\ #1\par}
-% Headed method paragraph (computing techniques).
-\newcommand{\method}[1]{\par\Needspace{7\baselineskip}\medskip\noindent{\color{NavyBlue}\textbf{#1}}\ }
-% Figures: \begin{fig} tikz \figcap{caption} \end{fig}
-\newenvironment{fig}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\medskip}
-\newcommand{\figcap}[1]{%
-  \par\vspace{4pt}%
-  \sbox0{\small #1}%
-  \ifdim\wd0>0.90\linewidth
-    \begin{minipage}{0.90\linewidth}\small\tolerance=1000\emergencystretch=1.5em\setlength{\parfillskip}{0pt plus 1fil}#1\end{minipage}%
-  \else
-    \begin{minipage}{0.90\linewidth}\small\centering #1\end{minipage}%
-  \fi
-}
-\widowpenalty=10000
-\clubpenalty=10000
-\displaywidowpenalty=10000
-\binoppenalty=10000
-\relpenalty=10000
-% A problem (or solution) that cannot split across pages:
-%   \begin{prob}\textbf{HW11 P2.}\ statement...\end{prob}
-\newenvironment{prob}{\par\bigskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
-\providecommand{\hint}[1]{\par\smallskip\noindent\emph{Hint:}\ #1\par}
-% Solutions: first line of each solution.
-% \idea{...}: the reason for the choice of method, as a plain paragraph (no "Idea." label; Aaron, 2026-12-11).
-\newcommand{\idea}[1]{#1\par}
-% Keep headings and theorems with what follows them.
-\let\oldsubsection\subsection
-\renewcommand{\subsection}{\Needspace{14\baselineskip}\oldsubsection}
-\let\oldsection\section
-\renewcommand{\section}{\Needspace{16\baselineskip}\oldsection}
-\BeforeBeginEnvironment{theorem}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{theorem*}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{proposition}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{proposition*}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{lemma}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{lemma*}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{corollary}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{corollary*}{\Needspace{14\baselineskip}}
-% ---- code (programming courses) ----
+
+% ---- Code (programming courses) ----
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern}
 \RequirePackage[varqu,varl,scaled=0.92]{inconsolata}
@@ -203,22 +302,24 @@
 \lstdefinestyle{hcode}{basicstyle=\ttfamily\small\color{codeid},columns=fullflexible,keepspaces=true,showstringspaces=false,
   identifierstyle=\color{codeid},keywordstyle=\color{codekw}\bfseries,keywordstyle=[2]\color{codefn}\bfseries,
   keywordstyle=[3]\color{codelit}\bfseries,commentstyle=\color{codecm}\itshape,stringstyle=\color{codestr},
-  backgroundcolor=\color{figbg},frame=single,rulecolor=\color{black!18},framesep=5pt,xleftmargin=5pt,xrightmargin=5pt,
+  backgroundcolor=\color{figbg},frame=single,rulecolor=\color{black!18},framesep=0pt,framexleftmargin=6pt,framexrightmargin=6pt,framextopmargin=4.5pt,framexbottommargin=4.5pt,xleftmargin=6.4pt,xrightmargin=6.4pt,
   numbers=none,aboveskip=6pt,belowskip=6pt,breaklines=true,upquote=true}
 \lstdefinestyle{hcodeinline}{basicstyle=\ttfamily\footnotesize\color{codeid},columns=fullflexible,keepspaces=true,showstringspaces=false,
   identifierstyle=\color{codeid},keywordstyle=\color{codekw}\bfseries,keywordstyle=[2]\color{codefn}\bfseries,
   keywordstyle=[3]\color{codelit}\bfseries,commentstyle=\color{codecm}\itshape,stringstyle=\color{codestr},
   breaklines=false,upquote=true}
-\lstnewenvironment{py}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutPy,#1}}{\endminipage\endgraf\smallskip}
-\lstnewenvironment{rcode}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutR,#1}}{\endminipage\endgraf\smallskip}
-\lstnewenvironment{sql}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutSQL,#1}}{\endminipage\endgraf\smallskip}
-\lstnewenvironment{gleam}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language=HandoutGleam,#1}}{\endminipage\endgraf\smallskip}
-\lstnewenvironment{plain}[1][]{\endgraf\smallskip\noindent\minipage{\linewidth}\lstset{style=hcode,language={},basicstyle=\ttfamily\small\color{codeid},identifierstyle=\color{codeid},keywordstyle={},keywordstyle=[2]{},keywordstyle=[3]{},commentstyle={},stringstyle={},#1}}{\endminipage\endgraf\smallskip}
+\newcommand{\hb@precode}{\hb@listbreak\par\smallskip\noindent\minipage{\linewidth}}
+\newcommand{\hb@postcode}{\endminipage\par\smallskip\hb@continue}
+\lstnewenvironment{py}[1][]{\hb@precode\lstset{style=hcode,language=HandoutPy,#1}}{\hb@postcode}
+\lstnewenvironment{rcode}[1][]{\hb@precode\lstset{style=hcode,language=HandoutR,#1}}{\hb@postcode}
+\lstnewenvironment{sql}[1][]{\hb@precode\lstset{style=hcode,language=HandoutSQL,#1}}{\hb@postcode}
+\lstnewenvironment{gleam}[1][]{\hb@precode\lstset{style=hcode,language=HandoutGleam,#1}}{\hb@postcode}
+\lstnewenvironment{plain}[1][]{\hb@precode\lstset{style=hcode,language={},basicstyle=\ttfamily\small\color{codeid},identifierstyle=\color{codeid},keywordstyle={},keywordstyle=[2]{},keywordstyle=[3]{},commentstyle={},stringstyle={},#1}}{\hb@postcode}
 \newsavebox{\hbcdbox}
 \DeclareRobustCommand{\cd}[1]{%
   \ifmmode\text{\texttt{#1}}\else
     \sbox{\hbcdbox}{\texttt{#1}}%
-    \ifdim\wd\hbcdbox<0.36\linewidth
+    \ifdim\wd\hbcdbox<\linewidth
       \mbox{\texttt{#1}}%
     \else
       \texttt{#1}%
@@ -230,4 +331,10 @@
 \newcommand{\sqlcd}{\lstinline[style=hcodeinline,language=HandoutSQL]}
 \newcommand{\gleamcd}{\lstinline[style=hcodeinline,language=HandoutGleam]}
 \newcommand{\coderowsep}{\arrayrulecolor{black!15}\midrule\arrayrulecolor{black}}
+% Thin under-brace: the Latin Modern \underbrace is too heavy (Aaron, 2026-12-09).
+% Same syntax as \underbrace{...}_{label}; the brace is a 0.45pt TikZ stroke, skipped by the ink pipeline.
+\newcommand{\hb@thinubrace}[2]{\begingroup\csname ink@skip@pictrue\endcsname
+  \tikz[baseline=(hb@ub.base)]{\node[inner sep=0pt,outer sep=0pt](hb@ub){$\m@th#1#2$};
+    \draw[line width=0.45pt,line cap=round,decorate,decoration={brace,mirror,amplitude=3pt,raise=2pt}](hb@ub.south west)--(hb@ub.south east);}\endgroup}
+\renewcommand{\underbrace}[1]{\mathop{\mathpalette\hb@thinubrace{#1}}\limits}
 \endinput

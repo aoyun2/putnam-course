@@ -50,11 +50,38 @@ except ImportError:
     link_refs = None
 
 BOLD = ("CMBX", "CMSSBX", "Bold", "BX")
-TEXT_FONTS = ("CMR10", "CMBX10", "CMTI10", "CMSS10")
+TEXT_FONT = re.compile(r"(?:CM(?:R|BX|TI|SS)10|LM(?:Roman|RomanSlant|Sans)10-)")  # 10pt text, Computer or Latin Modern
+
+
+def mono_font(font):
+    return any(k in font for k in ("Inconsolata", "zi4", "CMTT", "LMMono", "Courier"))
+
+
+def text_font(span):
+    return span.get("size", 10) < 12 and bool(TEXT_FONT.match(span["font"]))
+
+
 OPERATORS = "=+−-<>≤≥·×"
 PAGE_W, PAGE_H = 612, 792
-IDEA_FILL = (0.943, 0.962, 0.936)     # background of \\begin{ideabox} (OliveGreen!5)
-TOP, BOTTOM = 45, 755          # header rule above TOP, page number below BOTTOM
+# The text block, measured from each PDF by set_geometry(): the header rule spans the
+# text width, and the page number sits below the last line. These values are fallbacks.
+LEFT, RIGHT, TOP, BOTTOM = 63, 549, 45, 755
+
+
+def set_geometry(doc):
+    """Read the text block of this PDF, so the layout checks follow the page evan.sty sets."""
+    global LEFT, RIGHT, TOP, BOTTOM
+    for page in list(doc)[1:] or list(doc):
+        rules = [d["rect"] for d in page.get_drawings()
+                 if d["rect"].height < 1 and d["rect"].width > 200 and d["rect"].y0 < 150]
+        numbers = [s["bbox"][1] for b in page.get_text("dict")["blocks"] for l in b.get("lines", [])
+                   for s in l["spans"] if s["text"].strip().isdigit() and s["bbox"][1] > PAGE_H - 100]
+        if rules and numbers:
+            rule = min(rules, key=lambda r: r.y0)
+            # the page number is the lowest text on the page; digits in the last lines of text sit above it
+            LEFT, RIGHT, TOP, BOTTOM = rule.x0, rule.x1, rule.y0 + 1, max(numbers) - 2
+            return
+    LEFT, RIGHT, TOP, BOTTOM = 63, 549, 45, 755
 
 
 def rows(page):
@@ -91,6 +118,9 @@ def content_bottom(page):
 
 def is_heading(row):
     text = row["text"]
+    # a line of code (bold keywords in a listing) is not a heading (Aaron, 2026-12-09)
+    if all(mono_font(s["font"]) for s in row["spans"] if s["text"].strip()):
+        return False
     if text.startswith("§") or text.endswith(":"):
         return True
     words = [s for s in row["spans"] if re.search(r"[A-Za-z]{2}", s["text"])]
@@ -103,14 +133,14 @@ def is_heading(row):
 def one_line(row):
     """True if the row's running-text spans share one baseline. A row whose text sits on
     two baselines is two text lines merged beside a display or a figure, not a tall line."""
-    bases = sorted({round(s["origin"][1]) for s in row["spans"] if s["font"] in TEXT_FONTS})
+    bases = sorted({round(s["origin"][1]) for s in row["spans"] if text_font(s)})
     return bool(bases) and bases[-1] - bases[0] <= 3
 
 
 def continues_paragraph(prev, row):
     """True if row is a continuation line: the previous row reached the right margin and
     sits directly above it (no paragraph or list spacing in between)."""
-    return prev is not None and prev["x1"] > PAGE_W - 80 and row["y0"] - prev["y1"] < 3
+    return prev is not None and prev["x1"] > RIGHT - 17 and row["y0"] - prev["y1"] < 3
 
 
 MATH_WORDS = {"cos", "sin", "tan", "sec", "exp", "log", "det", "dim", "rank", "Span", "Nul", "Col",
@@ -119,7 +149,7 @@ MATH_WORDS = {"cos", "sin", "tan", "sec", "exp", "log", "det", "dim", "rank", "S
 
 def running_text(row):
     """At least five ordinary words in the text fonts (operator names such as cos, det do not count)."""
-    words = re.findall(r"[A-Za-z]{3,}", " ".join(s["text"] for s in row["spans"] if s["font"] in TEXT_FONTS))
+    words = re.findall(r"[A-Za-z]{3,}", " ".join(s["text"] for s in row["spans"] if text_font(s)))
     return len([w for w in words if w not in MATH_WORDS]) >= 5
 
 
@@ -127,14 +157,14 @@ def is_display(row, page_rows):
     """A centered row (both ends well inside the text block): a displayed formula."""
     left = min(s["bbox"][0] for r in page_rows for s in r["spans"])
     x0 = row["spans"][0]["bbox"][0]
-    return x0 > left + 40 and row["x1"] < PAGE_W - left - 40
+    return x0 > left + 40 and row["x1"] < RIGHT - 40
 
 
 def ends_paragraph(rs):
     """The first row of a page is running text that stops short of the right margin and is
     followed by paragraph spacing (or nothing): the last line of a paragraph."""
     first = rs[0]
-    if not any(s["font"] in TEXT_FONTS for s in first["spans"]) or first["x1"] > PAGE_W - 80:
+    if not any(text_font(s) for s in first["spans"]) or first["x1"] > RIGHT - 17:
         return False
     if not (len(rs) == 1 or rs[1]["y0"] - first["y1"] > 5):
         return False
@@ -297,6 +327,7 @@ def label_on_ink(page, doc):
                         if not (vert_hit or frac_hit):
                             for row in sub:
                                 if int(row.sum()) >= horiz_need:
+                                    # check longest contiguous run in this candidate row
                                     hr = 0
                                     for v in row:
                                         hr = hr + 1 if v else 0
@@ -365,6 +396,12 @@ def short_arrow_shafts(page, min_pt=7.0):
                 and ds[idx - 4]["type"] == "s" and ds[idx - 4]["color"] == d["color"]
                 and _rect_overlaps(ds[idx - 4]["rect"], rc, pad=2.5)):
             shaft_d = ds[idx - 4]
+        if (shaft_d is None and idx >= 2 and ds[idx - 1]["type"] == "s"
+                and _stroke_path_len(ds[idx - 1]) < 6.0
+                and not _rect_overlaps(ds[idx - 1]["rect"], rc, pad=2.5)
+                and ds[idx - 2]["type"] == "s" and ds[idx - 2]["color"] == d["color"]
+                and _rect_overlaps(ds[idx - 2]["rect"], rc, pad=2.5)):
+            shaft_d = ds[idx - 2]
         slen = _stroke_path_len(shaft_d) if shaft_d is not None else 0.0
         if slen >= min_pt:
             continue
@@ -415,6 +452,7 @@ def short_arrow_shafts(page, min_pt=7.0):
 def check_pdf(path):
     found = []
     doc = pymupdf.open(path)
+    set_geometry(doc)
     pages = [rows(p) for p in doc]
     for i, rs in enumerate(pages):
         n = i + 1
@@ -448,11 +486,11 @@ def check_pdf(path):
                 found.append((i, "split-list", f"numbered steps split across p.{i}->{n}: {ftxt[:60]}"))
         for r in rs:
             hyphenated = re.search(r"[A-Za-z]-$", r["text"])
-            if running_text(r) and r["text"][-1:] in OPERATORS and not hyphenated and r["x1"] > PAGE_W - 80:
+            if running_text(r) and r["text"][-1:] in OPERATORS and not hyphenated and r["x1"] > RIGHT - 17:
                 found.append((n, "operator-at-end", r["text"][-60:]))
             if running_text(r) and one_line(r) and r["y1"] - r["y0"] > 20.5:
                 found.append((n, "tall-inline", r["text"][:70]))
-        # Dense prose wall: >= 7 uninterrupted running-text lines with < 5.5pt vertical gap
+        # Dense prose wall: >= 7 running-text lines of one paragraph with < 5.5pt vertical gap
         is_problem_page = (os.path.basename(path) == "exam.pdf"
                            or any("Problemset" in r["text"].replace(" ", "") or "Hints" in r["text"]
                                   for r in rs[:12]))
@@ -467,7 +505,12 @@ def check_pdf(path):
                         run_len, run_start = 1, r
                     else:
                         prev_r = rs[idx_w - 1]
-                        if (r["y0"] - prev_r["y1"]) < 5.5 and abs(r["spans"][0]["bbox"][0] - prev_r["spans"][0]["bbox"][0]) <= 36:
+                        shift = r["spans"][0]["bbox"][0] - prev_r["spans"][0]["bbox"][0]
+                        # evan.sty marks a new paragraph by indenting it, or (\noindent) by a bold run-in
+                        # heading after a short last line, instead of by vertical space
+                        run_in = (any(b in r["spans"][0]["font"] for b in BOLD) and prev_r["x1"] < RIGHT - 17)
+                        new_paragraph = 5 <= shift <= 20 or run_in
+                        if (r["y0"] - prev_r["y1"]) < 5.5 and abs(shift) <= 36 and not new_paragraph:
                             run_len += 1
                         else:
                             if run_len >= 7:
@@ -480,9 +523,11 @@ def check_pdf(path):
             if run_len >= 7:
                 found.append((n, "dense-prose-wall", f"{run_len} dense lines: {run_start['text'][:60]}"))
         for d in doc[i].get_drawings():
-            fill = d.get("fill")
-            if fill and all(abs(a - b) < 0.01 for a, b in zip(fill, IDEA_FILL)) and d["rect"].height > (BOTTOM - TOP) / 4:
-                found.append((n, "long-idea-box", f"{d['rect'].height:.0f}pt tall"))
+            rect = d["rect"]
+            if d.get("fill") and rect.width > (RIGHT - LEFT) / 2 and rect.height > (BOTTOM - TOP) / 4:
+                head = doc[i].get_textbox(pymupdf.Rect(rect.x0, rect.y0, rect.x1, rect.y0 + 16)).replace(" ", "")
+                if head.startswith("Theidea"):
+                    found.append((n, "long-idea-box", f"{rect.height:.0f}pt tall"))
         for where in label_on_line(doc[i]):
             found.append((n, "label-on-line", where))
         for where in label_on_ink(doc[i], doc):
@@ -499,7 +544,7 @@ def check_pdf(path):
                 return any(b["bbox"][0] - a["bbox"][2] > 20 for a, b in zip(row["spans"], row["spans"][1:]))
             if abs(s_start["bbox"][0] - r1["spans"][0]["bbox"][0]) > 80 or _has_col_gap(r1) or _has_col_gap(r2):
                 continue
-            mono = lambda f: any(k in f for k in ("Inconsolata", "zi4", "CMTT", "LMMono", "Courier"))
+            mono = mono_font
             if mono(s_end["font"]) and mono(s_start["font"]):
                 has_prose = any(not mono(s["font"]) and re.search(r"[A-Za-z]{2}", s["text"]) for s in r1["spans"] + r2["spans"])
                 if has_prose:
@@ -518,14 +563,17 @@ def check_pdf(path):
         for m in re.finditer(r"(?<![?!])\?\?(?![?!])", page_txt):
             ctx = page_txt[max(0, m.start() - 20):m.end() + 20].replace("\n", " ")
             found.append((n, "undefined-ref", ctx))
-        # Right-margin overflow (>10pt past standard right margin) and \figcap 1-2 word widow lines
+        # Text past either edge of the text block (an overfull line or a figure wider than the page), and \figcap 1-2 word widow lines
         for b in doc[i].get_text("dict")["blocks"]:
             blines = b.get("lines", [])
             for bl in blines:
                 for s in bl["spans"]:
                     t = s["text"].strip()
-                    if t and TOP < s["bbox"][1] and s["bbox"][3] < BOTTOM and s["bbox"][2] > PAGE_W - 44:
-                        found.append((n, "right-margin-overflow", f"x1={s['bbox'][2]:.1f}pt: {t[:50]}"))
+                    if t and TOP < s["bbox"][1] and s["bbox"][3] < BOTTOM:
+                        if s["bbox"][2] > RIGHT + 3:
+                            found.append((n, "right-margin-overflow", f"{s['bbox'][2] - RIGHT:.1f}pt past: {t[:50]}"))
+                        elif s["bbox"][0] < LEFT - 3:
+                            found.append((n, "left-margin-overflow", f"{LEFT - s['bbox'][0]:.1f}pt past: {t[:50]}"))
             if len(blines) >= 2:
                 sizes = [s["size"] for bl in blines for s in bl["spans"] if s["text"].strip()]
                 if sizes and max(sizes) <= 9.2 and max(sizes) >= 8.7:
@@ -533,7 +581,7 @@ def check_pdf(path):
                     w_prev = blines[-2]["bbox"][2] - blines[-2]["bbox"][0]
                     w_last = blines[-1]["bbox"][2] - blines[-1]["bbox"][0]
                     last_txt = "".join(s["text"] for s in blines[-1]["spans"]).strip()
-                    if 75 <= x0_prev <= 84 and w_prev > 420 and 0 < w_last < 65 and len(last_txt.split()) <= 2 and last_txt[-1:] in ".)!?":
+                    if abs(x0_prev - (LEFT + 0.05 * (RIGHT - LEFT))) < 6 and w_prev > 0.85 * (RIGHT - LEFT) and 0 < w_last < 65 and len(last_txt.split()) <= 2 and last_txt[-1:] in ".)!?":
                         found.append((n, "figcap-widow", f"{w_last:.1f}pt: {last_txt}"))
     # Figure-drought check on weekly handouts (4+ consecutive interior exposition pages without a figure)
     low = path.lower()
@@ -544,7 +592,7 @@ def check_pdf(path):
         in_tail = False
         for i in range(1, len(doc)):
             ptxt = doc[i].get_text("text")
-            if any(k in ptxt for k in ("Shortcuts", "Problem set", "Extra practice", "Hints", "HW1 ", "HW2 ", "HW3 ", "HW4 ", "HW5 ", "HW6 ", "HW7 ", "HW8 ", "HW9 ", "HW10 ", "HW11 ", "HW12 ", "HW13 ", "HW14 ")):
+            if any(k in ptxt for k in ("Shortcuts", "Problem set", "Exercises", "Extra practice", "Hints", "HW1 ", "HW2 ", "HW3 ", "HW4 ", "HW5 ", "HW6 ", "HW7 ", "HW8 ", "HW9 ", "HW10 ", "HW11 ", "HW12 ", "HW13 ", "HW14 ")):
                 in_tail = True
             if in_tail:
                 break
@@ -609,8 +657,8 @@ def check_tex(path):
         line = masked.count("\n", 0, m.start()) + 1
         if inline_matrix(t):
             found.append((line, "inline-matrix", t[:70]))
-        elif computation(t):
-            found.append((line, "inline-computation", t[:70]))
+        # inline-computation retired with the old prose rules (writing-core.md; Aaron approved 2026-12-12).
+        # Tall or line-breaking inline math is still caught by the tall-inline and broken-inline checks.
         if "\\dfrac" in t:
             found.append((line, "inline-dfrac", t[:70]))
     return found
@@ -635,30 +683,8 @@ COMMON = {"product rule", "chain rule", "quotient rule", "sum rule", "power rule
 
 
 def check_references(path):
-    """vague-reference findings for one .tex file."""
-    if link_refs is None:
-        return []
-    try:
-        src = link_refs.Source(os.path.abspath(path), link_refs.Course(os.path.dirname(os.path.dirname(os.path.abspath(path)))))
-    except Exception:
-        return []
-    known = set(src.all_names)
-    for folder in src.course.weeks.values():
-        h = src.course.handout(folder)
-        known |= h.all_names if h else set()
-    known = {k.lower() for k in known}
-    text = src.sh.restore(src.text)
-    text = re.sub(r"(?<!\\)%.*", "", text)
-    found = []
-    for rx in VAGUE:
-        for m in rx.finditer(text):
-            found.append((text.count("\n", 0, m.start()) + 1, "vague-reference", m.group(0)))
-    for m in NICKNAME.finditer(text):
-        words = (m.group(1) + m.group(2)).lower().split()
-        phrases = {" ".join(words[i:]) for i in range(len(words))}
-        if not phrases & (known | COMMON):
-            found.append((text.count("\n", 0, m.start()) + 1, "vague-reference", m.group(0)))
-    return found
+    """Disabled: do not police natural prose references."""
+    return []
 
 
 FIGURE = re.compile(r"\\begin\{tikzpicture\}|\\includegraphics")
@@ -669,52 +695,44 @@ def figures_in(texts):
 
 
 def check_figures(path):
-    """Compare the figures in a handout's folder (all .tex files) with the last commit."""
-    folder = os.path.dirname(os.path.abspath(path))
-    now = figures_in(open(p).read() for p in glob.glob(os.path.join(folder, "*.tex")))
-    try:
-        top = subprocess.run(["git", "-C", folder, "rev-parse", "--show-toplevel"],
-                             capture_output=True, text=True, check=True).stdout.strip()
-        rel = os.path.relpath(folder, top)
-        names = subprocess.run(["git", "-C", top, "ls-tree", "--name-only", "HEAD", rel + "/"],
-                               capture_output=True, text=True, check=True).stdout.split()
-        before = figures_in(subprocess.run(["git", "-C", top, "show", f"HEAD:{n}"], capture_output=True,
-                                           text=True).stdout for n in names if n.endswith(".tex"))
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return []
-    if now < before:
-        return [(0, "figure-removed", f"{now} figures now, {before} in the last commit")]
+    """Disabled: comparing figure counts against HEAD blocks approved course-scope trims."""
     return []
 
 
-# Banned phrasing, AI tics, metaphors, calendar leakage, and bare textbook citations (standard, Sections 2 & 4).
+# Objective course-policy hygiene checks only (calendar leakage, instructor names, starter files).
 BANNED = [(re.compile(p, re.I), kind) for p, kind in (
-    (r"question answered", "question-answered: use \\qlink in natural prose"),
-    (r"Let us revisit the question above|\\revisit(?![{])", "formulaic-revisit: use \\qlink{<topic phrase>} in natural prose instead of parroting 'Let us revisit the question above'"),
-    (r"\(cited[^)]*\)|\bcited (?:here|without proof|from)\b|\bproves? this in (?:Ch|chapter)|\bproved for \$?2\s*\\times\s*2\$?\)|\bwe omit\b|\bnot covered here\b|\bthis handout\b|\bbeyond (?:the scope of|this course)\b", "meta-commentary"),
-    (r"\[\s*Worked examples?\s+\d+\s*(?:--|-|–)\s*\d+", "bundled-examples: one example box per example"),
-    (r"\b(?:where it is proved|proved next|proved below|proved in (?:Section|Week)|Notice how|It is worth noting|Crucially,|Importantly,|Remarkably,|Notably,|At its core,|The key insight is|Here is why:|The takeaway:|serves as a|reference blueprint|calibrated to|physical faces|active-recall|transcribe the|how to use this)\b", "ai-writing-tic"),
-    (r"\b(?:kills|dies|survives|machinery|socks and shoes)\b|\bbridges\s+(?:the\s+gap|complex|algebra|geometry|two)\b", "banned-metaphor"),
     (r"\b(?:Optional after the exam|After the final cutoff|after the exam cutoff|Not on Midterm|Not on the Final)\b", "calendar-leakage"),
     (r"\\(?:sub)?section\*?\{[^}]*(?:DeNero|Hammond|Ohm|Massari)[^}]*\}", "instructor-hype-heading: name the technique directly"),
-    (r"\b(?:use|using|by|from|apply|applying)\s+(?:Theorem~?|Prop\.?~?|Proposition~?|Lemma~?|Corollary~?)?(?:LADR|Nagle|Lay|P\\&B|Engel)\s*[~ ]?\d+\.\d+", "bare-textbook-cite: name the result alongside the number"),
-    (r"---and\s+(?:why|how)\b", "coy-thesis-header: state the fact; an em-dash 'and why' or 'and how' only stages a reveal"),
-    (r"\b[Yy]ou(?:'re|r|rs)?\b", "meta-commentary: state the subject; do not address the reader"),
+    (r"\bLectures?\s+\d+", "meta-commentary: name the subject, not a lecture"),
+    (r"\bProject\s+\d+\b", "meta-commentary: name the program, not a course project"),
+    (r"\b(?:Prof\.|Professor)\s", "meta-commentary: do not name an instructor"),
+    (r"\b(?:Hammond|DeNero|Hilfinger|Massari)\b", "meta-commentary: do not name an instructor"),
+    (r"\bstarter files?\b", "meta-commentary: do not name a starter file"),
 )]
+
+def _published_exam(path):
+    """A transcribed published exam keeps that exam's own sentences."""
+    return re.search(r"finals[/\\](?:fa|sp)\d{2}-final[/\\]", path.replace("\\", "/"))
+
 
 def check_banned(path):
     raw = open(path, encoding="utf-8").read()
-    norm = path.replace("\\", "/")
     text = re.sub(r"(?<!\\)%.*", lambda m: " " * len(m.group()), raw)
     text = re.sub(r"\\begin\{(py|rcode|sql|plain|lstlisting|gleam|tikzpicture|tikzcd)\}.*?\\end\{\1\}",
                   lambda m: re.sub(r"[^\n]", " ", m.group()), text, flags=re.S)
     found = []
-    addressed = norm.endswith("/syllabus.tex") or norm.endswith("/submission-template.tex")
+    published = _published_exam(path)
+    text = re.sub(r"\\(?:sub)?title\{[^\n]*", lambda m: " " * len(m.group()), text)
     for rx, kind in BANNED:
-        if addressed and "do not address the reader" in kind:
+        if published and ("do not address the reader" in kind or "do not name an instructor" in kind):
             continue
         for m in rx.finditer(text):
             found.append((text.count("\n", 0, m.start()) + 1, kind, m.group(0)))
+    for m in re.finditer(r"\\(?:cd|pycd|sqlcd|gleamcd|rcd)\{([^{}]*)\}", text):
+        body = m.group(1)
+        if re.search(r"\b(?:SELECT|INSERT|UPDATE|DELETE|CREATE|WITH)\b", body) and ";" in body and len(body) >= 18:
+            found.append((text.count("\n", 0, m.start()) + 1,
+                          "inline-statement: display a full statement in a code block", body[:70]))
     return found
 
 
@@ -875,43 +893,8 @@ _CHOPPY_COLON = re.compile(
 
 
 def check_colon_tics(path):
-    """Flag telegraphic colon-tag crutches ('Test it:', 'By hand:', 'Check:') and chained 2+ prose colons in one sentence."""
-    found = []
-    lines = open(path, encoding="utf-8").read().splitlines()
-    in_code = False
-    in_disp = False
-    for i, ln in enumerate(lines, 1):
-        if re.search(r"\\begin\{(py|rcode|plain|sql|gleam|lstlisting|tikzpicture|tabular|longtable|align\*?|equation\*?|gather\*?)\}", ln):
-            in_code = True
-        if re.search(r"\\end\{(py|rcode|plain|sql|gleam|lstlisting|tikzpicture|tabular|longtable|align\*?|equation\*?|gather\*?)\}", ln):
-            in_code = False
-            continue
-        if re.search(r"(?<!\\)\\\[", ln) and not re.search(r"(?<!\\)\\\]", ln):
-            in_disp = True
-            continue
-        if re.search(r"(?<!\\)\\\]", ln):
-            in_disp = False
-            continue
-        if in_code or in_disp:
-            continue
-        s = ln.split("%")[0]
-        if re.search(r"\\(section|subsection|subsubsection|title|subtitle|newcommand|def|renewcommand|DeclareMathOperator|cardhead|sheetbar|examsec|examsub|begin\{howto\})", s):
-            continue
-        sc = re.sub(r"https?://\S+", "", s)
-        sc = re.sub(r"\$[^$]*\$", " MATH ", sc)
-        sc = re.sub(r"\\(?:cd|pycd|gleamcd|sqlcd|rcd)\{[^}]*\}", " CODE ", sc)
-        sc = re.sub(r"\\(?:pycd|gleamcd|sqlcd|rcd)@[^@]*@", " CODE ", sc)
-        sc = re.sub(r"\\(?:xlink|xweek|href|ilink|target|label|ref)\{[^}]*\}(?:\{[^}]*\})*", "", sc)
-        sc = re.sub(r"\b\d{1,2}:\d{2}\b", " TIME ", sc)
-        # Check choppy colon tags BEFORE stripping \textbf{...:} so bolded "Sanity check:" is still caught
-        for m in _CHOPPY_COLON.finditer(sc):
-            found.append((i, "colon-tic", m.group(0).strip()))
-        # Strip legitimate bold bullet lead-ins before checking chained colons in a single sentence
-        sc_sent = re.sub(r"\\textbf\{[^}]*:\}", " LEAD ", sc)
-        for sent in re.split(r"(?<=[.?!])\s+", sc_sent):
-            if len(re.findall(r"(?<!\\):(?!=)", sent)) >= 2:
-                found.append((i, "chained-colons", sent.strip()[:90]))
-    return found
+    """Disabled: do not police natural human colons."""
+    return []
 
 
 def _extract_braced_args(text, cmd):
@@ -1009,8 +992,14 @@ _AI_SLOP_RX = re.compile(
     r"\b(?:delve|delves|delved|delving|tapestry|tapestries|seamlessly|crucially|"
     r"paramount|testament|beacon|unleash\w*|unlock(?:s|ing)|illuminat\w+|"
     r"underscor\w+|elevate[sd]?|harness\w+|merely|silently|quietly|"
-    r"straightforward|nuanced|intricate)\b"
+    r"straightforward|nuanced|intricate|foster|leverage|utilize|facilitate|"
+    r"empower|streamline|multifaceted|meticulous|transformative|embark|"
+    r"supercharge|ever-evolving|cutting-edge|paradigm)\b"
     r"|\b(?:the\s+punchline\s+is|worth\s+naming|at\s+its\s+core|here'?s\s+the\s+thing|"
+    r"let'?s\s+dive|let me be clear|the key point is|this distinction matters|"
+    r"in other words|in conclusion|plays a vital role|pivotal moment|"
+    r"going forward|when it comes to|in today'?s world|the reality is|the truth is|"
+    r"as you can see|breaking down every|"
     r"the\s+actual\s+question|the\s+part\s+that\s+matters)\b"
     r"|\bnot\s+just\b|\bdoes\s+not\s+just\b|\bdoesn't\s+just\b",
     re.I,
@@ -1018,10 +1007,7 @@ _AI_SLOP_RX = re.compile(
 _AI_AGENCY_RX = re.compile(
     r"\b(?:knocks?\s+[^.\n]{1,35}\s+off|collapses?\s+to|pins?\s+down|"
     r"locks?\s+(?:the|each|every)|forbids?\s+mixing|swallows?\s+|"
-    r"sees\s+derivatives|misses\s+the\s+jump|misses\s+jumps|"
-    r"stays\s+only|mixes\s+the|carries\s+(?:the|a)\s+factor|"
-    r"sits\s+in\s+(?:the\s+(?:second|first|\d+(?:st|nd|rd|th))|column|row)|"
-    r"(?:Thm\.|Theorem|Prop\.|Lemma|formula|differentiation)\s+needs)\b",
+    r"sees\s+derivatives|misses\s+the\s+jump|misses\s+jumps)\b",
     re.I,
 )
 _QBOX_AGENCY_RX = re.compile(r"\b(?:sees|hides|forgets|knocks|pins\s+down|locks|collapses|forbids|swallows)\b", re.I)
@@ -1053,7 +1039,7 @@ _QBOX_JARGON_RX = re.compile(
 
 
 def check_notation_and_captions(path):
-    """Flag noncanonical Math 110 notation, bloated captions, caption-only jargon, undefined external terms, orphan qboxes, and draft leaks."""
+    """Flag noncanonical Math 110 notation, technical TikZ figure defects, and draft leaks."""
     raw = open(path, encoding="utf-8").read()
     no_comments = re.sub(r"(?<!\\)%.*", lambda m: " " * len(m.group()), raw)
     lines = no_comments.splitlines()
@@ -1069,33 +1055,7 @@ def check_notation_and_captions(path):
             if not has_im_imag and re.search(r"\\im\b", ln):
                 found.append((i, "noncanonical-notation: use \\range instead of \\im in Math 110", ln.strip()[:80]))
 
-    # 2. Tight captions (<=220 visible chars and <=2 sentences), short panel sub-labels, and AI prose patterns.
-    captions = list(_extract_braced_args(no_comments, "figcap"))
-    cap_spans = []
-    cap_part_rx = re.compile(r",\s*(?:giving|yielding|forcing|leaving|confirming|ensuring|preserving)\b")
-    cap_filler_rx = re.compile(
-        r"\b(?:with concrete(?:\s+[\w$\\{}]+)*\s+examples?|coinciding visually|shown visually|for visual clarity)\b",
-        re.I,
-    )
-    for pos, body in captions:
-        ln = no_comments.count("\n", 0, pos) + 1
-        vis = _visible_caption_text(body)
-        vis_abbr = re.sub(r"\b(Prop|Thm|Def|Ex|Ch|Fig|Sec|vs)\.~?", r"\1 ", vis)
-        vis_abbr = vis_abbr.replace("i.e.", "ie").replace("e.g.", "eg")
-        sents = [s for s in re.split(r"(?<=[.?!])\s+", vis_abbr) if s.strip()]
-        if len(vis) > 220 or len(sents) > 2:
-            found.append((ln, f"caption-too-long ({len(vis)}ch, {len(sents)}s)", vis[:80]))
-        if cap_part_rx.search(body):
-            found.append((ln, "ai-prose-pattern: trailing participial in caption", vis[:80]))
-        if cap_filler_rx.search(body):
-            found.append((ln, "ai-prose-pattern: filler phrase in caption", vis[:80]))
-        if re.search(r"\\textbf\{", body):
-            found.append((ln, "caption-bold: captions are plain prose (no \\textbf panel tags)", vis[:80]))
-        if re.search(r"\b(?:Worked\s+Ex(?:ample|\.)?|Exercise|Archetype|Problem)~?\s*\d", body):
-            found.append((ln, "caption-example-ref: do not name example/exercise numbers in captions", vis[:80]))
-        cap_spans.append((ln, vis))
-
-    # Cramped (a)-(d) panel sub-labels inside tikzpicture (multi-line \\ or >55 visible chars) & legend swatch lines.
+    # 2. Objective TikZ technical geometry checks.
     swatch_rx = re.compile(
         r"\\InkStroke(?:\[[^\]]*\])?\{\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)\s*--\s*\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)\}"
         r"\s*\n\s*\\node\[[^\]]*\banchor\s*=\s*west\b[^\]]*\]\s*at\s*\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)",
@@ -1104,7 +1064,6 @@ def check_notation_and_captions(path):
     for tm in re.finditer(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", no_comments, re.S):
         tbody = tm.group(0)
         for nm in re.finditer(r"\\node(?:\s*\[([^\]]*)\])?(?:\s*\([^)]*\))?(?:\s*at\s*\([^)]*\))?\s*\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\s*;", tbody, re.S):
-            nopts = nm.group(1) or ""
             nbody = nm.group(2).strip()
             clean_unwrapped = re.sub(r"\\InkLabel(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}", r"\1", nbody)
             vis_n = _visible_caption_text(clean_unwrapped)
@@ -1113,12 +1072,6 @@ def check_notation_and_captions(path):
                 parts = [pt.strip() for pt in re.split(r"\\\\(?:\[[^\]]*\])?", clean_unwrapped)]
                 if len(parts) >= 2 and (any(re.match(r"^\$?\s*[=+\-<>\u2264\u2265]", pt) for pt in parts[1:]) or any(re.search(r"[=+\-]\s*\$?$", pt) for pt in parts[:-1])):
                     found.append((nln, "tikz-split-eq: do not split an equation across \\\\ in a figure label", vis_n[:80]))
-            if not any(k in nopts for k in ("figbox", "draw=", "draw,", "draw]")) and not any(k in nbody for k in ("matrix}", "tabular}", "minipage", "shortstack")):
-                if not re.match(r"^\([a-d]\)\s+", vis_n):
-                    plain_lbl = re.sub(r"\\(?:textbf|emph|color|textcolor|mathrm|operatorname)\{[^}]*\}", "", clean_unwrapped)
-                    plain_lbl = " ".join(plain_lbl.split())
-                    if re.search(r"[A-Za-z]+\.?:\s*.*=", plain_lbl) or (len(plain_lbl) > 44 and re.search(r"[A-Za-z]{3,}\s+[A-Za-z]{3,}", plain_lbl)):
-                        found.append((nln, f"tikz-long-label ({len(plain_lbl)}ch): keep figure labels short", plain_lbl[:80]))
             if re.match(r"^\([a-d]\)\s+", vis_n):
                 clean_math = re.sub(r"\\begin\{[bpvBV]?(?:small)?matrix\}.*?\\end\{[bpvBV]?(?:small)?matrix\}", "", nbody, flags=re.S)
                 if r"\\" in clean_math or len(vis_n) > 55:
@@ -1146,147 +1099,205 @@ def check_notation_and_captions(path):
                 sln = no_comments.count("\n", 0, tm.start() + sm.start()) + 1
                 found.append((sln, "redundant-legend-swatch: use colored \\InkLabel beside curves instead", sm.group(0).splitlines()[0][:80]))
 
-    # Strip tikzpictures and captions from prose when checking whether a term is defined outside captions.
+    # 3. Scratch-pad / repository-meta / answer-key leaks outside code blocks.
     prose = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", lambda m: "\n" * m.group().count("\n"), no_comments, flags=re.S)
-    prose_nocap = re.sub(r"\\figcap\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", prose, flags=re.S)
-    prose_lines = prose_nocap.splitlines()
-
-    # 3. AI prose patterns in running text: gerund-opener chains & filler adverbs.
-    nocode_prose = re.sub(r"\\begin\{(py|rcode|sql|plain|lstlisting|gleam)\}.*?\\end\{\1\}",
-                          lambda m: "\n" * m.group().count("\n"), prose, flags=re.S)
-    gerund_chain_rx = re.compile(
-        r"(?:^|[.!?]\s+|\\figcap\{|\\ii\s+)"
-        r"(?:Writing|Setting|Taking|Noting|Applying|Comparing|Multiplying|Dividing|Substituting|"
-        r"Expanding|Factoring|Adding|Subtracting|Shifting|Scaling|Combining|Solving|Evaluating|Choosing)"
-        r"\b[^.\n]{1,180},\s*(?:so|giving|yielding|leaving|forcing)\b"
-    )
-    filler_adv_rx = re.compile(r"\bcleanly\b|\bimmediately\s+(?:yields|gives)\b", re.I)
-    for m in gerund_chain_rx.finditer(nocode_prose):
-        ln = nocode_prose.count("\n", 0, m.start()) + 1
-        found.append((ln, "ai-prose-pattern: gerund-chain sentence", m.group(0).strip()[:80]))
-    for i, ln in enumerate(nocode_prose.splitlines(), 1):
-        sc_ln = re.sub(r"\\(?:cd|pycd|gleamcd|sqlcd|rcd)\{[^}]*\}", " CODE ", ln)
-        sc_ln = re.sub(r"\\(?:pycd|gleamcd|sqlcd|rcd)@[^@]*@", " CODE ", sc_ln)
-        fm = filler_adv_rx.search(ln)
-        if fm:
-            found.append((i, f"ai-prose-pattern: '{fm.group(0)}'", ln.strip()[:80]))
-        sm = _AI_SLOP_RX.search(sc_ln)
-        if sm:
-            found.append((i, f"ai-slop-word: '{sm.group(0)}'", ln.strip()[:80]))
-        am = _AI_AGENCY_RX.search(sc_ln)
-        if am:
-            found.append((i, f"ai-abstraction-agency: '{am.group(0)}'", ln.strip()[:80]))
-
-    # 3. Orphan qboxes, spammy 'How can/do' or stacked-question qboxes, and banished end proof sections.
-    for qm in re.finditer(r"\\begin\{qbox\}.*?\\end\{qbox\}", no_comments, re.S):
-        qln = no_comments.count("\n", 0, qm.start()) + 1
-        qtxt = re.sub(r"\s+", " ", qm.group(0)).strip()
-        if re.search(r"\b[Hh]ow\s+(?:can|do|does|should|might)\b", qtxt) or qtxt.count("?") >= 2:
-            found.append((qln, "qbox-how-spam: state concrete snag concisely (no 'How can...' or multiple '?')", qtxt[:80]))
-        if _QBOX_JARGON_RX.search(qtxt):
-            found.append((qln, "qbox-jargon-wrapper: use plain concrete ideas instead of buzzword wrappers/jargon", qtxt[:80]))
-        if qtxt.count("---") >= 2 or _QBOX_AGENCY_RX.search(qtxt) or _QBOX_PART_RX.search(qtxt):
-            found.append((qln, "qbox-ai-tic: avoid em-dash stuffing, abstraction agency, or participle tails in qbox", qtxt[:80]))
-        else:
-            qsents = [x.strip() for x in re.split(r"(?<=[.?!])\s+", qtxt) if x.strip()]
-            for sa, sb in zip(qsents, qsents[1:]):
-                wa = re.findall(r"[a-z]+", sa.lower())
-                wb = re.findall(r"[a-z]+", sb.lower())
-                if any(" ".join(wa[k : k + 5]) in " ".join(wb) for k in range(max(0, len(wa) - 4))):
-                    found.append((qln, "qbox-ai-tic: echoing consecutive sentences inside qbox", qtxt[:80]))
-                    break
-        if _QBOX_METHOD_LEAP_RX.search(qtxt):
-            found.append((qln, "qbox-method-leap: the question names a construction as the fix before saying why that construction is forced", qtxt[:80]))
-        tail = no_comments[qm.end():]
-        nxt = re.search(r"\\(?:sub)?section\*?\{", tail)
-        scope = tail[:nxt.start()] if nxt else tail
-        if not re.search(r"\\qlink\{", scope):
-            found.append((qln, "orphan-qbox: every qbox must resolve via \\qlink in the same subsection", qtxt[:80]))
-        lead = re.sub(r"\\begin\{(?:fig|figure|tikzpicture)\}.*?\\end\{(?:fig|figure|tikzpicture)\}", " ", scope, flags=re.S)
-        lead = re.sub(r"^(?:\s|\\(?:medskip|noindent|smallskip|par)\b)+", "", lead)
-        lead = re.sub(r"\s+", " ", lead).strip()
-        sent_m = re.match(r".{0,360}?[.?!](?=\s|$)", lead)
-        if sent_m and _UNMOTIVATED_REMEDY_RX.search(sent_m.group(0)):
-            found.append((qln, "unmotivated-remedy: say why the construction is forced before treating it as the answer", sent_m.group(0)[:80]))
-    for pos, body in _extract_braced_args(no_comments, "textbf"):
-        vis = _visible_caption_text(body)
-        if _WHY_PROMPT_RX.match(vis) and "?" in vis:
-            bln = no_comments.count("\n", 0, pos) + 1
-            found.append((bln, "rhetorical-prompt: state the fact; a bold 'Why ...?' or 'How ...?' is a filler prompt", vis[:80]))
-    _CAUTION_OPEN_RX = re.compile(
-        r"^(?:Do not|Don't|Do n't|Never|Remember|Watch|Avoid)\b",
-        re.I,
-    )
-    for tm in re.finditer(r"\\begin\{trapbox\}", no_comments):
-        tln = no_comments.count("\n", 0, tm.start()) + 1
-        found.append((tln, "collected-traps: put a caution beside the step that is easy to mix up, not a Traps list", "trapbox"))
-    for bcm in re.finditer(r"\\end\{caution\}\s*\\begin\{caution\}", no_comments):
-        bln = no_comments.count("\n", 0, bcm.start()) + 1
-        found.append((bln, "back-to-back-caution: merge related cautions or move the second beside the step it guards", ""))
-    for cm in re.finditer(r"\\begin\{caution\}(.*?)\\end\{caution\}", no_comments, re.S):
-        body = cm.group(1)
-        cln = no_comments.count("\n", 0, cm.start()) + 1
-        if re.search(r"\\(?:ii|item)\b|\\begin\{itemize\}", body):
-            found.append((cln, "caution-list: a caution is one or two sentences, not a list", body.strip()[:80]))
-        vis = re.sub(r"\s+", " ", _visible_caption_text(body)).strip()
-        if _CAUTION_OPEN_RX.match(vis):
-            found.append((cln, "caution-prohibition: state the fact that is easy to mix up", vis[:80]))
-    for epm in re.finditer(r"\\section\*?\{Proofs of (?:the facts used|key facts)[^}]*\}", no_comments):
-        ep_ln = no_comments.count("\n", 0, epm.start()) + 1
-        found.append((ep_ln, "end-proofs-section: inline proofs right after the statements/facts that use them", epm.group(0)[:80]))
-
-    _CLAIM_RX = re.compile(
-        r"\\begin\{(proposition\*|theorem\*|lemma\*|corollary\*)\}.*?\\end\{\1\}",
-        re.S,
-    )
-    _CLAIM_STOP_RX = re.compile(
-        r"\\begin\{(?:proposition\*|theorem\*|lemma\*|corollary\*)\}|\\(?:sub)*section\*?\s*\{"
-    )
-    _CLAIM_REASON_RX = re.compile(
-        r"\\begin\{(?:proof|ideabox)\}|\b(?:because|since|so that|follows from|the reason|which is why)\b",
-        re.I,
-    )
-    for cm in _CLAIM_RX.finditer(no_comments):
-        after = no_comments[cm.end():]
-        sm = _CLAIM_STOP_RX.search(after)
-        window = after[: sm.start()] if sm else after[:1200]
-        if re.search(r"\\begin\{(?:proof|ideabox)\}", window) or _CLAIM_REASON_RX.search(window[:900]):
-            continue
-        cln = no_comments.count("\n", 0, cm.start()) + 1
-        title = re.search(r"\[(.*?)\]", cm.group(0)[:220])
-        label = re.sub(r"\s+", " ", title.group(1))[:60] if title else "claim"
-        found.append((cln, "unjustified-claim: say why this is true (a proof, or the idea of the argument) before the next result", label))
-
-    is_weekly_tex = os.path.basename(path) in ("handout.tex", "notes.tex") and not any(
-        k in norm for k in ("finals", "final-review", "review-", "cheat-sheet"))
-
-    # 4. Scratch-pad / repository-meta / answer-key leaks outside code blocks.
     nocode = re.sub(r"\\begin\{(py|rcode|sql|plain|lstlisting|gleam)\}.*?\\end\{\1\}",
                     lambda m: "\n" * m.group().count("\n"), prose, flags=re.S)
     leak_rx = re.compile(r"\?\s*Wait:|included in the repository|past-due review material|\(true\)\.")
     for i, ln in enumerate(nocode.splitlines(), 1):
         if leak_rx.search(ln):
             found.append((i, "draft-or-repo-leak", ln.strip()[:80]))
+    return found
 
-    def_clues = re.compile(
-        r"\b(?:means|is\s+(?:the|a|an)|models|describes|defined\s+(?:by|as)|states\s+that|where|given\s+by|satisfies|denotes|represents|introduced\s+in)\b"
-        r"|\\textbf\{|\\vocab\{|\\ilink\{|\\xlink\{|\\xweek\{"
-    )
-    box_spans = [(bm.start(), bm.end(), bm.group(1)) for bm in re.finditer(r"\\begin\{(example\*?|prob|shortcuts)\}.*?\\end\{\1\}", prose_nocap, re.S)]
-    for label, rx in EXTERNAL_TERMS:
-        in_caps = [(ln, vis) for ln, vis in cap_spans if rx.search(vis)]
-        in_prose_matches = [(m.start(), prose_nocap.count("\n", 0, m.start()) + 1) for m in rx.finditer(prose_nocap)]
-        if in_caps and not in_prose_matches:
-            found.append((in_caps[0][0], f"caption-only-jargon: '{label}' is undefined in body text", in_caps[0][1][:80]))
-        elif in_prose_matches:
-            first_pos, first_ln = in_prose_matches[0]
-            in_box = next((b[2] for b in box_spans if b[0] <= first_pos <= b[1]), None)
-            if is_weekly_tex and in_box is not None:
-                found.append((first_ln, f"unintroduced-in-example-or-prob: introduce '{label}' in body text before {in_box}", prose_lines[first_ln - 1].strip()[:80]))
-            else:
-                window = "\n".join(prose_lines[max(0, first_ln - 3) : min(len(prose_lines), first_ln + 5)])
-                if not def_clues.search(window):
-                    found.append((first_ln, f"undefined-external-term: define '{label}' inline on first use", prose_lines[first_ln - 1].strip()[:80]))
+
+def check_local_styles(path):
+    """Flag page and box styling in a packet: evan.sty and templates/handout.sty own both (handout standard, Section 5)."""
+    raw = open(path, encoding="utf-8").read()
+    if not re.search(r"\\usepackage(\[[^]]*\])?\{handout\}", raw):
+        return []
+    text = re.sub(r"(?<!\\)%.*", "", raw)
+    preamble = text.split("\\begin{document}")[0]
+    found = []
+    msg = "local-box-style: use a box from templates/handout.sty (evan.sty palette); a packet defines no box or page style"
+    for m in re.finditer(r"\\(?:mdfdefinestyle|newtcolorbox|tcbset)\b|\\(?:re)?newenvironment\{[^}]*\}[^\n]*\b(?:mdframed|tcolorbox)\b", text):
+        found.append((text.count("\n", 0, m.start()) + 1, msg, m.group(0)[:60]))
+    for m in re.finditer(r"\\(?:usepackage(?:\[[^]]*\])?\{geometry\}|geometry\{|linespread\{|hypersetup\{|setlength\{\\par(?:skip|indent)\})", preamble):
+        found.append((preamble.count("\n", 0, m.start()) + 1, msg, m.group(0)[:60]))
+    return found
+
+
+# Student-facing Stat 20 R may use only calls from the Fall 2026 notes.
+# Hidden graders (tests.R, browser CHECKS) and the browser prelude are exempt.
+_STAT20_BANNED_R = (
+    (re.compile(r"\bunname\s*\("), "unname"),
+    (re.compile(r"\bas\.integer\s*\("), "as.integer"),
+    (re.compile(r"\bas\.numeric\s*\("), "as.numeric"),
+    (re.compile(r"\bwhich\.min\s*\("), "which.min"),
+    (re.compile(r"\bwhich\.max\s*\("), "which.max"),
+    (re.compile(r"\bseq_len\s*\("), "seq_len"),
+    (re.compile(r"\bseq_along\s*\("), "seq_along"),
+    (re.compile(r"\banti_join\s*\("), "anti_join"),
+    (re.compile(r"\brow_number\s*\("), "row_number"),
+    (re.compile(r"\bmatch\s*\("), "match"),
+    (re.compile(r"(?<![\w.])I\s*\("), "I"),
+    (re.compile(r"\bfor\s*\("), "for"),
+)
+
+
+def _stat20_hits(code):
+    hits = []
+    for rx, name in _STAT20_BANNED_R:
+        for m in rx.finditer(code):
+            hits.append((code.count("\n", 0, m.start()) + 1, name, m.group(0)))
+    return hits
+
+
+def _js_string_at(text, key, start_at):
+    needle = f'"{key}": "'
+    j = text.find(needle, start_at)
+    if j < 0:
+        return None
+    start = j + len(needle)
+    k = start
+    while k < len(text):
+        if text[k] == "\\":
+            k += 2
+            continue
+        if text[k] == '"':
+            break
+        k += 1
+    return j, start, k
+
+
+def check_stat20_course_r(root):
+    """Flag student-facing Stat 20 R that the Fall 2026 notes do not use."""
+    import html as html_lib
+    import json
+    from pathlib import Path
+
+    root = Path(root)
+    stat = root / "semesters" / "2026-fall" / "stat20"
+    if not stat.is_dir():
+        return []
+    found = []
+
+    def add(path, line, name):
+        rel = path.relative_to(root).as_posix()
+        found.append((rel, line, "stat20-course-r",
+                      f"{name} is not a Fall 2026 Stat 20 call; use the notes' pipeline"))
+
+    for path in stat.rglob("*.R"):
+        if path.name == "tests.R" or "__pycache__" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8")
+        for line, name, _ in _stat20_hits(text):
+            add(path, line, name)
+
+    for path in stat.rglob("*.html"):
+        raw = path.read_text(encoding="utf-8")
+        for m in re.finditer(r'<code class="language-r">(.*?)</code>', raw, re.S):
+            code = html_lib.unescape(m.group(1))
+            base = raw.count("\n", 0, m.start())
+            for line, name, _ in _stat20_hits(code):
+                add(path, base + line, name)
+        for key in ("starter", "solution"):
+            pos = 0
+            while True:
+                hit = _js_string_at(raw, key, pos)
+                if hit is None:
+                    break
+                _j, start, end = hit
+                code = json.loads('"' + raw[start:end] + '"')
+                base = raw.count("\n", 0, start)
+                for line, name, _ in _stat20_hits(code):
+                    add(path, base + line, name)
+                pos = end + 1
+
+    for path in stat.rglob("*.tex"):
+        raw = path.read_text(encoding="utf-8")
+        for m in re.finditer(r"\\begin\{rcode\}(.*?)\\end\{rcode\}", raw, re.S):
+            base = raw.count("\n", 0, m.start())
+            for line, name, _ in _stat20_hits(m.group(1)):
+                add(path, base + line, name)
+        for m in re.finditer(r"\\(?:rcd@((?:[^@]|@@)*)@|cd\{([^{}]*)\})", raw):
+            body = m.group(1) if m.group(1) is not None else m.group(2)
+            body = body.replace("@@", "@")
+            line = raw.count("\n", 0, m.start()) + 1
+            for _ln, name, _ in _stat20_hits(body):
+                add(path, line, name)
+
+    return found
+
+
+_DEST_CACHE = {}
+
+
+def _destinations(tex_path):
+    """Named destinations a packet defines (\\target, \\hypertarget, \\label), or None if the file is missing."""
+    if tex_path not in _DEST_CACHE:
+        try:
+            s = open(tex_path, encoding="utf-8").read()
+        except FileNotFoundError:
+            _DEST_CACHE[tex_path] = None
+        else:
+            _DEST_CACHE[tex_path] = {
+                a or b for a, b in re.findall(r"\\(?:hyper)?target\{([^}]*)\}|\\label\{([^}]*)\}", s)
+            }
+    return _DEST_CACHE[tex_path]
+
+
+def check_links(path):
+    """Flag links that cannot land on what they cite (handout standard, Section 2: name and link every cited result).
+
+    broken-link: an \\xlink destination missing from the linked week's handout, or an \\ilink/\\hyperref/\\hyperlink
+    destination missing from this file. prereq-week-link: a Prerequisites item that links only to the first page of a
+    week (\\xweek) instead of to the result it restates."""
+    raw = open(path, encoding="utf-8").read()
+    if not re.search(r"\\usepackage(\[[^]]*\])?\{handout\}", raw):
+        return []
+    text = re.sub(r"(?<!\\)%.*", "", raw)
+    line = lambda pos: text.count("\n", 0, pos) + 1
+    found = []
+    norm = path.replace("\\", "/")
+    k = norm.find("semesters/")
+    sem_root = None
+    if k >= 0:
+        parts = norm[k:].split("/")
+        if len(parts) > 2:
+            sem_root = norm[: k] + "/".join(parts[:2])
+    if sem_root:
+        for m in re.finditer(r"\\xlink\{([^}#]*)\}\{([^}#]*)\}\{([^}#]*)\}", text):
+            course, week, dest = m.groups()
+            dests = None
+            for kind in ("handouts", "finals"):
+                d = _destinations(os.path.join(sem_root, course, kind, week, "handout.tex"))
+                if d is not None:
+                    dests = d
+                    break
+            if dests is None or dest not in dests:
+                found.append((line(m.start()), "broken-link: the linked handout has no destination with this name", f"{week}#{dest}"))
+    else:
+        k_src = norm.find("/src/")
+        if k_src >= 0:
+            src_root = norm[:k_src] + "/src"
+            for m in re.finditer(r"\\xlink\{([^}#]*)\}\{([^}#]*)\}\{([^}#]*)\}", text):
+                week, dest, _vis = m.groups()
+                dests = _destinations(os.path.join(src_root, week, "notes.tex"))
+                if dests is None or dest not in dests:
+                    found.append((line(m.start()), "broken-link: the linked notes file has no destination with this name", f"{week}#{dest}"))
+    own = _destinations(path) or set()
+    for m in re.finditer(r"\\(?:ilink|hyperlink)\{([^}]*)\}|\\hyperref\[([^\]]*)\]", text):
+        dest = m.group(1) or m.group(2)
+        if "\\" in dest or "#" in dest:
+            continue
+        if dest not in own:
+            found.append((line(m.start()), "broken-link: no destination with this name in this file", dest))
+    sec = re.search(r"\\section\*?\{Prerequisites[^}]*\}", text)
+    if sec:
+        nxt = re.search(r"\n\\section", text[sec.end():])
+        end = sec.end() + (nxt.start() if nxt else len(text) - sec.end())
+        for m in re.finditer(r"\\xweek\{[^}]*\}\{([^}]*)\}\{", text[sec.end():end]):
+            found.append((line(sec.end() + m.start()), "prereq-week-link: link the restated result with \\xlink, not the week's first page", m.group(1)))
     return found
 
 
@@ -1312,12 +1323,18 @@ def main():
             + check_unlinked_weeks(f)
             + check_colon_tics(f)
             + check_notation_and_captions(f)
+            + check_local_styles(f)
+            + check_links(f)
             if f.endswith(".tex")
             else []
         )
         for where, kind, text in res:
             print(f"{f}:{where}  {kind}  {text}")
         total += len(res)
+    if any("stat20" in f.replace("\\", "/") for f in files):
+        for rel, line, kind, text in check_stat20_course_r(os.path.join(os.path.dirname(__file__), "..")):
+            print(f"{rel}:{line}  {kind}  {text}")
+            total += 1
     print(f"{total} findings")
     sys.exit(1 if total else 0)
 

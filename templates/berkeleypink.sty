@@ -1,0 +1,48 @@
+% Adapted from Pink's LaTeX boilerplate by Lily Zhang.
+% https://github.com/TPColor/pinks-latex-boilerplate
+% MIT license in LICENSE-pink.txt
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{berkeleypink}[2026/12/12 Pink frames for evan and handout]
+\usetikzlibrary{shadows}
+\definecolor{wisteria}{HTML}{C9A0DC}
+\definecolor{PinkTeal}{HTML}{008080}
+\definecolor{PinkBerry}{HTML}{A31B59}
+\definecolor{PinkPeach}{HTML}{FFFAF5}
+\colorlet{PinkPlum}{wisteria!65!black}
+\mdfdefinestyle{pinkshadow}{shadow=true,shadowsize=4pt,shadowcolor=black!23}
+\mdfdefinestyle{pinktheorem}{style=pinkshadow,roundcorner=10pt,linewidth=1.5pt,linecolor=magenta!80!black,backgroundcolor=magenta!7}
+\mdfdefinestyle{pinkproposition}{style=pinkshadow,roundcorner=10pt,linewidth=1pt,linecolor=PinkTeal,backgroundcolor=PinkTeal!5}
+\mdfdefinestyle{pinklemma}{style=pinkshadow,roundcorner=10pt,linewidth=1pt,linecolor=wisteria,backgroundcolor=wisteria!15}
+\mdfdefinestyle{pinkdefinition}{style=pinkshadow,roundcorner=0pt,linewidth=1pt,linecolor=black,backgroundcolor=black!5}
+\mdfdefinestyle{pinkexample}{style=pinkshadow,linewidth=1pt,linecolor=RawSienna,backgroundcolor=Salmon!5}
+\mdfdefinestyle{pinkproblem}{roundcorner=9pt,linewidth=1pt,linecolor=PinkBerry,backgroundcolor=PinkPeach,frametitlebackgroundcolor=PinkBerry,frametitlefont=\sffamily\bfseries\color{white},frametitleaboveskip=6pt,frametitlebelowskip=6pt,innertopmargin=7pt,innerbottommargin=8pt,skipabove=10pt,skipbelow=8pt,style=pinkshadow}
+\mdfapptodefinestyle{mdbluebox}{style=pinkproposition}
+\mdfapptodefinestyle{mdredbox}{style=pinkexample}
+\mdfapptodefinestyle{mdgreenbox}{linecolor=PinkBerry,backgroundcolor=PinkPeach}
+\mdfapptodefinestyle{mdblackbox}{linecolor=wisteria,backgroundcolor=wisteria!15}
+\renewcommand{\hb@greenhead}[1]{{\sffamily\bfseries\color{PinkBerry}#1}}
+\newcommand{\pinkframefor}[2]{\AtBeginEnvironment{#1}{\mdfapptodefinestyle{mdbluebox}{style=#2}}}
+\pinkframefor{theorem}{pinktheorem}
+\pinkframefor{theorem*}{pinktheorem}
+\pinkframefor{longtheorem}{pinktheorem}
+\pinkframefor{lemma}{pinklemma}
+\pinkframefor{lemma*}{pinklemma}
+\AtBeginEnvironment{definition}{\mdfapptodefinestyle{mdredbox}{style=pinkdefinition}}
+\AtBeginEnvironment{definition*}{\mdfapptodefinestyle{mdredbox}{style=pinkdefinition}}
+\ExplSyntaxOn
+\bool_new:N \g_berkeleypink_box_prob_bool
+\str_case_e:nnF { \c_sys_jobname_str }
+  {
+    { solutions } { \bool_gset_false:N \g_berkeleypink_box_prob_bool }
+    { drills-solutions } { \bool_gset_false:N \g_berkeleypink_box_prob_bool }
+    { exam-solutions } { \bool_gset_false:N \g_berkeleypink_box_prob_bool }
+  }
+  { \bool_gset_true:N \g_berkeleypink_box_prob_bool }
+\bool_if:NT \g_berkeleypink_box_prob_bool
+  {
+    \renewenvironment{prob}[1][nobreak=true]
+      {\begin{mdframed}[style=pinkproblem,#1]\setlength{\parskip}{4pt}}
+      {\end{mdframed}}
+  }
+\ExplSyntaxOff
+\endinput

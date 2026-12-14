@@ -22,8 +22,6 @@
 
 \section{Prerequisites}
 
-The proofs below use only the following facts about integers and polynomials.
-
 \begin{enumerate}[label=(T\arabic*),leftmargin=2.6em,itemsep=8pt]
   \ii \target{T1}\tool{Division with remainder and congruences.} For integers $x$ and $d \geq 1$ there are unique integers $q$ and $r$ with $x = qd + r$ and $0 \leq r < d$. We write $d \mid x$ when $r = 0$, say $a \equiv b \pmod m$ ($a$ is congruent to $b$ modulo $m$) when $m \mid (a-b)$, and call $a, b$ \textbf{relatively prime} (\textbf{coprime}) when $\gcd(a,b) = 1$.
   \why{Take $q$ to be the largest integer with $qd \leq x$; then $r = x - qd$ satisfies $0 \leq r < d$, because $(q+1)d > x$.}
@@ -32,7 +30,7 @@ The proofs below use only the following facts about integers and polynomials.
 
   \ii \target{T3}\tool{Binomial theorem.} For every integer $p \geq 1$ and all numbers $a, b$: $(a+b)^p = \sum_{j=0}^{p} \binom pj a^j b^{p-j}$, and each $\binom pj = \frac{p!}{j!\,(p-j)!}$ is a positive integer.
 
-  \ii \target{T4}\tool{Prime factorization.} Every integer $N \geq 2$ has a prime factor and is a product of primes (possibly one factor, with repetition allowed).
+  \ii \target{T4}\tool{Prime factorization.} An integer $p \geq 2$ is \textbf{prime} if its only positive divisors are $1$ and $p$. Every integer $N \geq 2$ has a prime factor and is a product of primes (possibly one factor, with repetition allowed).
   \why{By \ilink{T2}{(T2)}, the set of divisors of $N$ greater than $1$ has a smallest element $p$; any divisor $1 < e < p$ would also divide $N$, so $p$ is prime. If some integer $M \geq 2$ were not a product of primes, \ilink{T2}{(T2)} would give a smallest such $M$; it is not prime itself, so $M = p \cdot (M/p)$ for a prime factor $p$, and $2 \leq M/p < M$ is a product of primes, a contradiction.}
 
   \ii \target{T5}\tool{Difference of powers.} For $j \geq 1$: $a^j - b^j = (a-b)(a^{j-1} + a^{j-2}b + \dots + b^{j-1})$.
@@ -121,10 +119,8 @@ A \textbf{strategy} is a general approach like these four moves; a \textbf{tacti
     \node[above=1pt,font=\scriptsize] at (5.275,0.44) {\InkLabel{$1$}};
   \end{scope}
 \end{tikzpicture}
-\figcap{Top: the outer pair and the inner pair of factors have products $m$ and $m + 2$. Bottom: $m(m+2)$ is $2m$ past $m^2$ and $1$ short of $(m+1)^2$, so it lies strictly between two consecutive squares.}
+\figcap{Top: outer and inner pairs have products $m$ and $m + 2$. Bottom: $m(m+2)$ is $2m$ past $m^2$ and $1$ short of $(m+1)^2$, placing it strictly between two consecutive squares.}
 \end{fig}
-
-The next two examples show the other moves. In each, the investigation turns the problem into a different, easier statement before any proof is written.
 
 \Needspace{12\baselineskip}
 \begin{example*}[ACPS 2.2.3: the lockers]\target{ex-lockers}
@@ -172,7 +168,7 @@ The next two examples show the other moves. In each, the investigation turns the
     \node[font=\small] at (4,-1.0) {(b) $n = 36$};
   \end{scope}
 \end{tikzpicture}
-\figcap{Each divisor $e$ is joined to $n/e$. Only $e = \sqrt n$ (ringed) has no partner, so $\tau(n)$ is odd exactly when $n$ is a perfect square.}
+\figcap{Divisors pair as $\{e, n/e\}$, leaving only $e = \sqrt n$ (ringed) unpaired when $n$ is a perfect square.}
 \end{fig}
 
 \Needspace{12\baselineskip}
@@ -210,23 +206,12 @@ The next two examples show the other moves. In each, the investigation turns the
 
 \subsection{Argument by contradiction}
 
-Write the negation with its quantifiers. To disprove $\forall x\,\exists y\, P(x,y)$, find one fixed $x$ for which every $y$ fails. Choosing a different $x$ for each $y$ proves a weaker statement.
+How do we prove that an equation has no integer solution, or that the primes never end, when testing cases one by one never finishes? Instead of hunting blindly, suppose the claim fails: a supposed solution or a supposed finite list of all primes gives a concrete object to compute with until it forces an impossibility.
 
-\paragraph{How to use a least counterexample.}
-Choose a positive integer that measures the size of a counterexample. By well-ordering, a counterexample of least size exists if any exist. Construct another object. Verify all its hypotheses, prove that it still violates the conclusion, and only then compare sizes. If the construction can produce size zero, treat that case separately.
-
-
-\begin{qbox}
-  Some statements say that something can never happen, or that a list never ends, and no amount of checking examples can prove them. Around 300 BC Euclid showed that the primes never run out by supposing that a finite list held all of them and then finding a prime the list missed.
-\end{qbox}
-
-A finite list is a concrete object we can compute with, so suppose such a list exists and see what goes wrong. This is \textbf{argument by contradiction}: to prove a statement $S$, assume $S$ is false and deduce something impossible; then $S$ must be true. The impossibility may contradict a hypothesis of the problem (the \emph{indirect method}) or a fact known to be true (\emph{reductio ad absurdum}). Contradiction works best when the \emph{negation} of the conclusion gives us concrete objects to manipulate: a ``does not exist'' statement hands us an object to study, an ``infinitely many'' claim hands us a finite list to multiply or maximize, and a ``some object has $P$'' claim turns into ``every object fails $P$''.
+This is \textbf{argument by contradiction}: to prove a statement $S$, assume $S$ is false and deduce something impossible; then $S$ must be true. The impossibility may contradict a hypothesis of the problem (the \emph{indirect method}) or a fact known to be true (\emph{reductio ad absurdum}). Contradiction is strongest when negating the conclusion gives a concrete handle: a ``does not exist'' statement gives a supposed solution, an ``infinitely many'' claim gives a finite list to multiply or maximize, and a ``some object has $P$'' claim turns into ``every object fails $P$''.
 
 \subsubsection*{Euclid's theorem and primes mod $4$}
-
-Suppose the list of allowed primes is finite. To exclude every prime on the list as a divisor of one number, take a multiple of their product and add or subtract $1$. Check that the result exceeds $1$. To force a prime divisor in a specific residue class, list the possible residues of all prime factors and multiply the residues that would remain if the desired class were absent. The constructed number itself can be composite.
-
-If a finite list $p_1,\dots,p_n$ held all primes, the number $p_1\cdots p_n + 1$ leaves remainder $1$ on division by every $p_i$, yet it has a prime factor by \ilink{T4}{(T4)}. That prime cannot be on the list.
+Suppose a finite list $p_1, \dots, p_n$ contained every prime. The number $p_1 \cdots p_n + 1$ leaves remainder $1$ on division by every $p_i$, yet \ilink{T4}{(T4)} guarantees that $p_1 \cdots p_n + 1$ has a prime factor $p$. That prime cannot appear on the list.
 
 \begin{theorem*}[Euclid]\target{thm-euclid}
   There are infinitely many prime numbers.
@@ -239,9 +224,8 @@ If a finite list $p_1,\dots,p_n$ held all primes, the number $p_1\cdots p_n + 1$
   \end{steps}
 \end{proof}
 
-\noindent This settles \qlink{whether a finite list can contain every prime}: a list that claims to be complete produces a prime outside itself. The proof guarantees only that $N$ has a prime factor outside the list, not that $N$ itself is prime: for the first six primes, $2\cdot3\cdot5\cdot7\cdot11\cdot13+1 = 30031 = 59\cdot 509$.
+\noindent Euclid's construction guarantees only that $N = p_1 \cdots p_n + 1$ has a prime factor outside the list, not that $N$ itself is prime: for the first six primes, $2\cdot3\cdot5\cdot7\cdot11\cdot13+1 = 30031 = 59\cdot 509$.
 
-\Needspace{7\baselineskip}
 Many errors in contradiction arguments come from negating quantified or conditional statements incorrectly:
 \begin{center}
 \begin{tabular}{ll}
@@ -324,13 +308,10 @@ Both proofs use $b \geq 1$. At $b = 0$ the equation has the solution $a = 1$, be
 \end{soln}
 
 \begin{caution}
-The same steps for $\sqrt 4 = a/b$ give $a^2 = 4b^2$, $a = 2t$, and then $b^2 = t^2$, which says nothing about the parity of $b$, so there is no contradiction (correctly, since $\sqrt4 = 2$). Step~4 used that exactly one factor $2$ was left over in $b^2 = 2t^2$.
+The same steps for $\sqrt 4 = a/b$ give $a^2 = 4b^2$, $a = 2t$, and then $b^2 = t^2$, which does not force $b$ to be even, so there is no contradiction (correctly, since $\sqrt4 = 2$). Step~4 used that exactly one factor $2$ was left over in $b^2 = 2t^2$.
 \end{caution}
 
 \subsubsection*{Integer polynomials}
-
-To compare $f(a)$ and $f(b)$ at distinct integers, reduce the input modulo $\abs{a-b}$. The inputs are congruent, so the outputs are congruent. Equivalently, $a-b$ divides $f(a)-f(b)$ because it divides each $a^j-b^j$ for $j\ge1$. If the difference of the outputs is nonzero, its absolute value bounds $\abs{a-b}$ from above.
-
 Two properties of integer polynomials appear throughout contest algebra. The \textbf{degree} of a nonzero polynomial is the largest power of $x$ with a nonzero coefficient; a \textbf{root} of $P$ is a number $r$ with $P(r) = 0$.
 
 \begin{fact*}[Difference divisibility and finite roots]\target{fact-poly}\target{fact-roots}
@@ -384,14 +365,14 @@ Two properties of integer polynomials appear throughout contest algebra. The \te
 \figcap{$P(x) = 2x + 3$ ($p = P(0) = 3$). Each red value $P(kp)$ is a multiple of $p$; if all were prime they would lie on $y = p$, contradicting finite roots.}
 \end{fig}
 
-Contradiction can also prove that something \emph{does} exist: the negation ``no such object exists'' may give a usable inequality. The next example needs one fact from calculus. The \textbf{intermediate value theorem} says that a continuous function on an interval $[s, t]$ (every polynomial is continuous) that is negative at one endpoint and positive at the other is $0$ somewhere between them.
+Contradiction can also prove that something \emph{does} exist: the negation ``no such object exists'' may give a usable inequality. The next example needs one fact from calculus. By the \textbf{intermediate value theorem}, a continuous function on an interval $[s, t]$ (every polynomial is continuous) that is negative at one endpoint and positive at the other is $0$ somewhere between them.
 
 \Needspace{12\baselineskip}
 \begin{example*}[ACPS 2.3.3; Greece 1995]\target{ex-greece}
   Let $a, b, c, d, e$ be real numbers such that the equation $ax^2 + (c+b)x + (e+d) = 0$ has a real root greater than $1$. Show that $ax^4 + bx^3 + cx^2 + dx + e = 0$ has at least one real root.
 \end{example*}
 \begin{soln}
-  \emph{Investigation.} Write $P(x) = ax^2 + (c+b)x + (e+d)$ and $Q(x) = ax^4 + bx^3 + cx^2 + dx + e$. Showing directly that $Q$ has a root is hard, but the negation ``$Q$ has no real root'' says that $Q$ never changes sign, an inequality valid at every $x$ that we may test at chosen points. To use the hypothesis about $P$, relate the two polynomials:
+  \emph{Investigation.} Write $P(x) = ax^2 + (c+b)x + (e+d)$ and $Q(x) = ax^4 + bx^3 + cx^2 + dx + e$. Showing directly that $Q$ has a root is hard, but the negation ``$Q$ has no real root'' implies that $Q$ never changes sign, an inequality valid at every $x$ that we may test at chosen points. To use the hypothesis about $P$, relate the two polynomials:
   \[
     Q(x) - P(x^2) = bx^3 - bx^2 + dx - d = (x - 1)(bx^2 + d).
   \]
@@ -410,9 +391,6 @@ Contradiction can also prove that something \emph{does} exist: the negation ``no
 \end{soln}
 
 \subsubsection*{Rational roots and parity}
-
-Write a proposed rational root as $p/q$ with $q>0$ and $\gcd(p,q)=1$. Clear denominators using the degree of the polynomial. Reducing the equation modulo $q$ shows that $q$ divides the leading coefficient. For $p\ne0$, reduction modulo $\abs{p}$ shows that $p$ divides the constant term. Test $p=0$ directly. In a parity argument, coprimality excludes the case in which both $p$ and $q$ are even. Test the other three cases.
-
 To show a real root is irrational, write a supposed root $x = p/q$ in lowest terms (so $p$ and $q$ are not both even), clear denominators, and reduce modulo $2$ via \ilink{T1}{(T1)}. This is the method of \ilink{ex-sqrt2}{the irrationality of $\sqrt2$} applied to any polynomial equation.
 
 \Needspace{10\baselineskip}
@@ -422,7 +400,7 @@ To show a real root is irrational, write a supposed root $x = p/q$ in lowest ter
 \begin{soln}
   \begin{steps}
     \ii Assume, for contradiction, that $x = p/q$ is a root with $p, q \in \ZZ$, $q \geq 1$, and $\gcd(p,q)=1$. Multiplying $p^5/q^5 + p/q + 1 = 0$ by $q^5$ gives $p^5 + pq^4 + q^5 = 0$.
-    \ii Coprimality excludes two even entries. The table gives the other cases.
+    \ii Since $\gcd(p,q) = 1$, $p$ and $q$ are not both even. In each remaining parity case the left side is odd:
     \begin{center}
     \renewcommand{\arraystretch}{1.15}
     \begin{tabular}{@{}cccc@{}}
@@ -494,11 +472,7 @@ To show a real root is irrational, write a supposed root $x = p/q$ in lowest ter
 
 \subsection{Mathematical induction}\label{sec:induction}
 
-\begin{qbox}
-  Many statements claim something for every positive integer, and checking the integers one at a time never ends. Francesco Maurolico in 1575 and Blaise Pascal in 1654 proved such statements all at once: prove the first case, then prove that whenever one case holds, the next case holds too.
-\end{qbox}
-
-Each check can reuse the previous one: if we already know $p \mid k^p - k$, it is enough to show that $(k+1)^p - (k+1)$ differs from $k^p - k$ by a multiple of $p$. One starting case and one uniform transition then cover every $n$. This is the induction principle.
+How do we prove a statement $P(n)$ for every integer $n \geq n_0$ when checking cases one at a time never ends? Instead of proving infinitely many statements separately, we reuse each case to prove the next: verify the starting statement $P(n_0)$, and prove one uniform transition showing that $P(k)$ implies $P(k+1)$. Francesco Maurolico (1575) and Blaise Pascal (1654) developed this chain argument to establish statements for all positive integers at once.
 
 \begin{theorem*}[Induction principle]\target{thm-induction}
   Let $P(n)$ be a statement depending on an integer $n$, and let $n_0$ be an integer. Suppose
@@ -508,9 +482,7 @@ Each check can reuse the previous one: if we already know $p \mid k^p - k$, it i
   \end{enumerate}
   Then $P(n)$ is true for all integers $n \geq n_0$.
 \end{theorem*}
-\begin{ideabox}
-If some $P(n)$ failed, there would be a first failure. It cannot be $n_0$, by (i), and the case just before it is true, so (ii) makes the first failure true after all. The well-ordering principle \ilink{T2}{(T2)} supplies the first failure.
-\end{ideabox}
+To see why this follows from \ilink{T2}{(T2)}, suppose some $P(n)$ failed: then there would be a smallest failing integer $m \geq n_0$. It cannot be $n_0$ by (i), so $P(m-1)$ holds, and (ii) forces $P(m)$ to hold after all.
 \begin{proof}
   \begin{steps}
     \ii Assume (i) and (ii), and suppose, for contradiction, that $P(n)$ fails for some $n \geq n_0$.
@@ -565,14 +537,12 @@ Rewrite $P(k+1)$ until a copy of $P(k)$ appears, leaving a smaller remainder to 
 \begin{lemma*}[Euclid's lemma]\target{lem-euclid}
   Let $p$ be a prime and $a,b$ positive integers. If $p \mid ab$, then $p \mid a$ or $p \mid b$. More generally, if $p$ divides a product $a_1 a_2 \cdots a_k$ of positive integers, then $p$ divides some $a_i$.
 \end{lemma*}
-\begin{ideabox}
-Look at all positive $x$ with $p \mid xb$. Both $p$ and $a$ are such numbers, and the smallest one divides every other one, by division with remainder. A common divisor of $p$ and $a$ must be $1$ when $p \nmid a$, so $x = 1$ works, which says $p \mid b$.
-\end{ideabox}
+Consider all positive integers $x$ with $p \mid xb$. Both $p$ and $a$ belong to this set, and by division with remainder, the smallest element $d$ divides every other element of the set. A common divisor of $p$ and $a$ must equal $1$ when $p \nmid a$, so $d = 1$ lies in the set, giving $p \mid b$.
 \begin{proof}
   \begin{steps}
     \ii Suppose $p \mid ab$ and $p \nmid a$. Let $S = \{x \in \NN : p \mid xb\}$. Then $p \in S$ and $a \in S$, so by \ilink{T2}{(T2)} $S$ has a smallest element $d$.
     \ii \textbf{$d$ divides every element of $S$.} For $x \in S$, write $x = qd + r$ with $0 \le r < d$ by \ilink{T1}{(T1)}. Then $rb = xb - q(db)$ is divisible by $p$. If $r > 0$, then $r \in S$ and $r < d$, contradicting minimality; so $r=0$ and $d \mid x$.
-    \ii Taking $x=p$ and $x=a$ gives $d \mid p$ and $d \mid a$. Since $p$ is prime, $d = 1$ or $d = p$; and $d = p$ would give $p \mid a$. So $d=1$, and $1 \in S$ says $p \mid b$.
+    \ii Taking $x=p$ and $x=a$ gives $d \mid p$ and $d \mid a$. Since $p$ is prime, $d = 1$ or $d = p$; and $d = p$ would give $p \mid a$. So $d=1$, and $1 \in S$ gives $p \mid b$.
     \ii \textbf{Products of $k$ factors}, by induction on $k$. For $k = 1$ there is nothing to prove. If $p \mid a_1 \cdot (a_2 \cdots a_{k+1})$, then by Steps 1--3 $p \mid a_1$ or $p \mid a_2\cdots a_{k+1}$, and in the second case the induction hypothesis gives $p \mid a_i$ for some $i \geq 2$.
   \end{steps}
 \end{proof}
@@ -605,8 +575,6 @@ For a composite $n$ the interior entries need not be divisible by $n$: $\binom 4
     \ii The first term is divisible by $p$ by the induction hypothesis, and every term in the sum is divisible by $p$ by \ilink{lem-binom}{the binomial lemma}. So $p \mid (k+1)^p - (k+1)$.
   \end{steps}
 \end{proof}
-
-\noindent This proves $p \mid n^p - n$ \qlink{for every $n$ at once} with one computation: the expansion of Step~2 is the step from $k$ to $k+1$, which the checks for $n = 1, 2, 3$ each did separately.
 
 \begin{fig}
 \begin{tikzpicture}[x=0.68cm,y=0.58cm]
@@ -718,9 +686,6 @@ When a problem names no integer parameter, build the geometric or combinatorial 
 \end{remark*}
 
 \subsubsection*{Way 3: remove a piece, use the hypothesis, put the piece back}
-
-Name the smaller object and verify that it still satisfies every assumption. Record what was removed. After applying the induction hypothesis, count the contribution of the removed part and any relations between the two parts. In a graph, deleting a vertex removes exactly its incident edges. Counting the vertex alone can miss the entire change in the edge count.
-
 Strip a well-chosen piece (a triangle, a vertex, an edge) from a configuration of size $k+1$ to reach size $k$, apply $P(k)$, and account for what the removed piece contributes. The choice of piece is the whole difficulty: it must leave a configuration of the same kind.
 
 A polygon is \textbf{convex} if the segment joining any two of its points lies inside it. The interior angle sum of a triangle is $180^\circ$.
@@ -834,9 +799,6 @@ A \textbf{graph} consists of \textbf{vertices} (points) with some pairs joined b
 \end{fig}
 
 \subsubsection*{Way 4: strengthen the statement}
-
-Write the desired inequality at $k+1$ and substitute the bound at $k$. If a term is missing, introduce an explicit margin $r_k$. Derive the condition on $r_k$ and $r_{k+1}$ that makes the step work. Choose a margin of the correct sign, check the stronger base case, and state how the stronger bound implies the original one.
-
 If the inductive step stalls, the induction hypothesis may be too weak. Replacing $P(n)$ by a stronger statement asks more at $n+1$ but gives us a stronger assumption at $n$.
 
 \Needspace{10\baselineskip}
@@ -851,7 +813,7 @@ If the inductive step stalls, the induction hypothesis may be too weak. Replacin
   \[
     \frac{2k+1}{(2k+2)\sqrt{3k}} \le \frac{1}{\sqrt{3k+3}}.
   \]
-  Squaring and clearing denominators gives $12k^3+24k^2+15k+3 \le 12k^3+24k^2+12k$, which fails for every $k \ge 1$. The bound $1/\sqrt{3n}$ is true but too weak to carry itself forward (at $n=1$ it says $\frac12 < 0.578$, with room to spare that the step does not use).
+  Squaring and clearing denominators gives $12k^3+24k^2+15k+3 \le 12k^3+24k^2+12k$, which fails for every $k \ge 1$. The bound $1/\sqrt{3n}$ is true but too weak to carry itself forward (at $n=1$ the bound gives $\frac12 < 0.578$, with room to spare that the step does not use).
 
   Introduce a parameter $c \geq 0$ and test $Q_n \le 1/\sqrt{3n+c}$. The step now requires
   \[
@@ -1017,9 +979,6 @@ Sometimes a fixed constant (like the outer $2$ and $3$ below) hides the recursiv
 
 \subsubsection*{Errors in induction proofs}
 
-Test the first transition with actual small objects. For a step using several earlier cases, list all the indices used and prove each required starting value. If the step advances by two, check both parity classes. In a proof with an auxiliary parameter, verify that the induction hypothesis applies at its new value.
-
-
 \Needspace{10\baselineskip}
 \begin{example*}[A false proof that all horses have one color]\target{ex-horses}
   ``Claim: in any set of $n \ge 1$ horses, all horses have the same color. Base case $n = 1$: true. Step: given $k+1$ horses $h_1, \dots, h_{k+1}$, the horses $h_1, \dots, h_k$ have one color and the horses $h_2, \dots, h_{k+1}$ have one color, by the hypothesis. These groups share $h_2$, so all $k+1$ horses have the same color.'' Locate the flaw.
@@ -1064,14 +1023,6 @@ In any two-variable statement whose inductive step evaluates the hypothesis at a
   \ii Test the step at the smallest $k$ it is claimed for; that is where the \ilink{ex-horses}{horses} argument breaks.
 \end{shortcuts}
 
-\subsection*{Two checks before the problem set}
-\textbf{1.} Could a polynomial with integer coefficients satisfy $f(3)=4$ and $f(9)=13$? What if the second value were $16$?
-
-\textbf{2.} A sequence satisfies $a_1=1$, $a_2=3$, and $a_{n+2}=a_n+4$. Prove that $a_n=2n-1$ for every positive integer $n$. Which part would fail without $a_2=3$?
-
-\smallskip
-\textbf{Checks.} For 1, $6$ must divide the change in output. It does not divide $9$. A change of $12$ works because $f(x)=4+2(x-3)$ has both required values. For 2, the two initial values start the odd and even indices separately. If $a_n=2n-1$, then $a_{n+2}=2n+3=2(n+2)-1$. Without the second initial value, $a_2$ is arbitrary, so the recurrence cannot determine the even terms.
-
 \section{Problem set}
 
 \subsection*{Graded set}
@@ -1105,7 +1056,11 @@ In any two-variable statement whose inductive step evaluates the hypothesis at a
 \[
   \left(\frac n3\right)^n < n! < \left(\frac n2\right)^n.
 \]\end{prob}
-\begin{prob}\target{prob-X6}\textbf{X6 (P\&B 20).}\ Let $x_1, \dots, x_n, y_1, \dots, y_m$ be positive integers, $n, m > 1$. Assume that $x_1 + \dots + x_n = y_1 + \dots + y_m < mn$. Prove that in the equality $x_1 + \dots + x_n = y_1 + \dots + y_m$ one can suppress some (but not all) terms in such a way that the equality is still satisfied.\end{prob}
+\begin{prob}\target{prob-X6}\textbf{X6 (P\&B 20).}\ Let $x_1, \dots, x_n, y_1, \dots, y_m$ be positive integers, $n, m > 1$. Assume that
+\[
+  x_1 + \dots + x_n = y_1 + \dots + y_m < mn.
+\]
+Prove that in $x_1 + \dots + x_n = y_1 + \dots + y_m$ one can suppress some (but not all) terms in such a way that the equality is still satisfied.\end{prob}
 \begin{prob}\target{prob-X7}\textbf{X7 (P\&B 5).}\ The union of nine planar surfaces, each of area equal to $1$, has a total area equal to $5$. Prove that the overlap of some two of these surfaces has an area greater than or equal to $\frac19$.\end{prob}
 \begin{prob}\target{prob-X8}\textbf{X8 (P\&B 11; Engel 8.17).}\ Prove for all positive integers $n$ the identity
 \[
@@ -1119,7 +1074,11 @@ In any two-variable statement whose inductive step evaluates the hypothesis at a
 \[
   f(n) = \sum_{k=0}^{n} \binom{n+k}{k} \frac{1}{2^k} = 2^n.
 \]\end{prob}
-\begin{prob}\target{prob-X14}\textbf{X14 (Engel 8.7).}\ We build an exponential tower $\sqrt2^{\sqrt2^{\cdot^{\cdot^{\cdot}}}}$ by defining $a_0 = 1$ and $a_{n+1} = \sqrt2^{\,a_n}$ for $n \geq 0$. Show that the sequence $a_n$ is monotonically increasing ($a_0 < a_1 < a_2 < \dots$) and bounded above by $2$.\end{prob}
+\begin{prob}\target{prob-X14}\textbf{X14 (Engel 8.7).}\ We build the exponential tower
+\[
+  \sqrt2^{\sqrt2^{\cdot^{\cdot^{\cdot}}}}
+\]
+by defining $a_0 = 1$ and $a_{n+1} = \sqrt2^{\,a_n}$ for $n \geq 0$. Show that the sequence $a_n$ is monotonically increasing ($a_0 < a_1 < a_2 < \dots$) and bounded above by $2$.\end{prob}
 \begin{prob}\target{prob-X15}\textbf{X15 (Engel 8.9).}\ A map (finitely many vertices in the plane joined by non-crossing edges) can be properly colored with two colors (no two regions sharing an edge receive the same color) if and only if all of its vertices have even degree.\end{prob}
 \begin{prob}\target{prob-X16}\textbf{X16 (Engel 8.16).}\ Prove that for every integer $n \geq 1$,
 \[

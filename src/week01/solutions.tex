@@ -8,8 +8,6 @@
   figguide/.style={ink guide,draw=inkslate}
 }
 \renewcommand{\S}{\ensuremath{\mathsection}}
-% The rest of a long solution, kept unbroken but allowed to start on a new page.
-\newenvironment{probcont}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
 
 \title{Week 1: Contradiction and Induction}
 \subtitle{Solutions to the extra practice}
@@ -29,7 +27,7 @@ Suppose not, so each color misses some distance. Name the colors so that red mis
 \end{quote}
 To see it, move one point continuously from the other point to the antipodal point. The distance changes continuously from $0$ to $2\rho$, so by the \xlink{week01}{ex-greece}{intermediate value theorem} it takes every value in between.
 
-The ordering $a \geq b \geq c$ decides where to look. A sphere of radius $a$ about a red point contains no red point, and since $a$ is the largest of the three missed distances, such a sphere is large enough to contain pairs at distance $b$ and at distance $c$. So let $S$ be the sphere of radius $a$ about a red point (any sphere of radius $a$ if no point is red). Every point of $S$ is green or blue. If $S$ had no green point, it would be all blue, and since $c \leq a < 2a$ the fact above gives two points of $S$ at distance $c$, both blue, which is impossible. So $S$ contains a green point $P$.
+Start with the largest missed distance $a$. A sphere of radius $a$ about a red point contains no red point, and since $a$ is the largest of the three missed distances, such a sphere is large enough to contain pairs at distance $b$ and at distance $c$. So let $S$ be the sphere of radius $a$ about a red point (any sphere of radius $a$ if no point is red). Every point of $S$ is green or blue. If $S$ had no green point, it would be all blue, and since $c \leq a < 2a$ the fact above gives two points of $S$ at distance $c$, both blue, which is impossible. So $S$ contains a green point $P$.
 
 Let $C$ be the set of points of $S$ at distance $b$ from $P$. Since $0 < b \leq a < 2a$, $C$ is a circle. If $\theta$ is the angle at the center of $S$ between $P$ and a point of $C$, then $b = 2a\sin\frac\theta2$, and the radius of $C$ is
 \[
@@ -126,10 +124,14 @@ The upper bound starts at $n = 6$, where $6! = 720 < 729 = 3^6$. If $k \geq 6$ a
 The base case cannot be lowered: $5! = 120 > 2.5^5 \approx 97.7$, and the upper bound fails for every $n \leq 5$.
 \end{prob}
 
-\begin{prob}\target{sol-X6}\textbf{\xlink{week01}{prob-X6}{X6} (P\&B 20).}\ If $x_1 + \dots + x_n = y_1 + \dots + y_m < mn$ with positive integers and $n, m > 1$, then there are nonempty sets $I \subseteq \{1, \dots, n\}$ and $J \subseteq \{1, \dots, m\}$, not both the full index set, with $\sum_{i \in I} x_i = \sum_{j \in J} y_j$.\par
+\begin{prob}\target{sol-X6}\textbf{\xlink{week01}{prob-X6}{X6} (P\&B 20).}\ If
+\[
+  x_1 + \dots + x_n = y_1 + \dots + y_m < mn
+\]
+with positive integers and $n, m > 1$, then there are nonempty sets $I \subseteq \{1, \dots, n\}$ and $J \subseteq \{1, \dots, m\}$, not both the full index set, with $\sum_{i \in I} x_i = \sum_{j \in J} y_j$.\par
 The natural move is to cancel a term: subtract the largest $y$ from the largest $x$, which leaves an equation of the same form with one fewer term. The new equation still satisfies the hypothesis because the largest $y$ is at least the average of the $y$'s, so the sum drops by at least the factor $\frac{m-1}{m}$.
 
-We prove the statement for all $n, m \geq 1$ by induction on $n + m$. If $m = 1$, the hypothesis says $x_1 + \dots + x_n < n$, which is false because each $x_i \geq 1$, so there is nothing to prove; the case $n = 1$ is the same. This covers $n + m = 2$ and every pair with $n = 1$ or $m = 1$.
+We prove the statement for all $n, m \geq 1$ by induction on $n + m$. If $m = 1$, the hypothesis gives $x_1 + \dots + x_n < n$, which is false because each $x_i \geq 1$, so there is nothing to prove; the case $n = 1$ is the same. This covers $n + m = 2$ and every pair with $n = 1$ or $m = 1$.
 \end{prob}
 \begin{probcont}
 Let $n, m \geq 2$, and let $S$ be the common sum. Exchanging the two sides changes neither the hypothesis nor the conclusion, so we may assume the largest of all the terms is an $x$. Renumber so that it is $x_1$ and so that $y_1$ is the largest $y$; then $x_1 \geq y_1$.
@@ -144,7 +146,9 @@ with $n$ positive integers on the left, $m - 1$ on the right, and sum $S - y_1$.
 \[
   S - y_1 \leq S\cdot\frac{m-1}{m} < mn \cdot \frac{m-1}{m} = n(m-1).
 \]
-The induction hypothesis gives nonempty $I \subseteq \{1, \dots, n\}$ and $J \subseteq \{2, \dots, m\}$, not both full, with equal sums in the new equation. If $1 \notin I$, the same $I$ and $J$ work in the original equation, and $I$ is not full. If $1 \in I$, then $\sum_{i \in I} x_i = \sum_{j \in J} y_j + y_1$, so $I$ and $J \cup \{1\}$ work; they are not both full, since otherwise $I$ and $J$ would both be full in the new equation.
+The induction hypothesis gives nonempty $I \subseteq \{1, \dots, n\}$ and $J \subseteq \{2, \dots, m\}$, not both full, with equal sums in the new equation.
+
+If $1 \notin I$, the same $I$ and $J$ work in the original equation, and $I$ is not full. If $1 \in I$, then $\sum_{i \in I} x_i = \sum_{j \in J} y_j + y_1$, so $I$ and $J \cup \{1\}$ work; they are not both full, since otherwise $I$ and $J$ would both be full in the new equation.
 
 The bound $mn$ cannot be raised. With $n = 2$ and $m = 3$, the equation $3 + 3 = 2 + 2 + 2$ has sum $6 = mn$. Every partial sum on the left is $3$ or $6$ and every partial sum on the right is even, so the only balanced choice is the two full sets.
 \end{probcont}
