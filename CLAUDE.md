@@ -2,7 +2,7 @@
 
 This repository is the public website and the sources of the Olympiad and Putnam Problem Solving course. The course conventions follow Aaron's Berkeley handouts repository (`aoyun2/berkeley`): its standards, templates and ink figures were copied here and adapted.
 
-Read [the course profile](course-profile.md) and [the course standard](standards/course-standard.md) before creating or revising course material. For handouts, problem sets, quizzes, tests, solutions and figures, also follow [the writing core](standards/writing-core.md), [the handout standard](standards/handout-standard.md), and [the LaTeX skill](.claude/skills/course-latex/SKILL.md). These documents are the authoritative requirements. When the corresponding files in `aoyun2/berkeley` have changed, carry the changes over before building, unless they concern only a Berkeley course.
+Read [the course profile](course-profile.md) and [the course standard](standards/course-standard.md) before creating or revising course material. For handouts, problem sets, quizzes, tests, solutions and figures, also follow [the writing core](standards/writing-core.md), [voice anchors](standards/voice-anchors.md) (including the mandatory 3-stage chalkboard anti-AI-voice pipeline), [the handout standard](standards/handout-standard.md), and [the LaTeX skill](.claude/skills/course-latex/SKILL.md). These documents are the authoritative requirements. When the corresponding files in `aoyun2/berkeley` have changed, carry the changes over before building, unless they concern only a Berkeley course.
 
 ## Layout
 

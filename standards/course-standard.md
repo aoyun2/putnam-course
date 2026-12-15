@@ -44,3 +44,11 @@ Course pages use the shared `assets/site.css` (`Palatino` serif typography, `60r
 - Format posted weekly materials (notes, problem set due dates, extra practice solutions, quiz times) as a structured vertical `.mat-list` with non-breaking `.nw` date/time spans, never comma-separated prose breaking mid-phrase.
 - Stack `.schedule` rows cleanly on narrow viewports (`<= 720px`) so mobile and split-screen views have zero horizontal overflow (`scrollWidth <= innerWidth`).
 - Verify HTML/CSS changes visually in a real browser across desktop (`1280px`), split-screen (`768px`), and mobile (`390px`) in both light and dark color schemes, with zero 404 assets.
+
+## Review, Quiz & Formula-Sheet Blueprint (Worst-Case Standard)
+
+Carry over `aoyun2/berkeley`'s three-layer exam-prep standard whenever building Putnam review packets, technique summaries, or mock quizzes:
+
+1. **Compact Technique / Formula Summaries (`\usepackage[nopink]{handout}`):** Audit 1-to-1 against `standards/topic-checklist.md` so no named theorem, canonical construction, fastest computational shortcut, or degenerate edge case is omitted, and never cite results without stating/proving or explicitly motivating them first.
+2. **Mixed Review & Problem Compendia (Pink theme):** Keep hints strictly separated from problem statements and require unaided method selection across mixed topics rather than giving away the week's method in section titles.
+3. **Timed Mock Quizzes / Tests (Pink theme):** Realistic time allocations with complete solutions following [the writing core](writing-core.md) and [voice anchors](voice-anchors.md).
