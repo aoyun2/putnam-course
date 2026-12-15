@@ -44,7 +44,7 @@
 
 A finished competition proof hides how it was found. Before writing a proof, run an \textbf{investigation} (ACPS \S2.2) to turn an opaque statement into concrete data and a simpler target; only once the mechanism is clear do we write the formal \textbf{argument}.
 
-Start with \textbf{orientation}: record every qualifier (positive or nonnegative, finite or infinite, integer or real), separate hypothesis from conclusion in our own notation, and restate the goal. When the path is still hidden, four moves generate traction:
+Start with \textbf{orientation}: record every qualifier (positive or nonnegative, finite or infinite, integer or real), separate hypothesis from conclusion in our own notation, and restate the goal. When we do not see how to start, four moves get us going:
 \begin{itemize}
   \ii \textbf{Small cases} (ACPS: get our hands dirty). Compute $n=1,2,3$, make a table, and record why the pattern appears.
   \ii \textbf{Penultimate step.} Name a simpler claim that yields the conclusion in one step (for instance $A \le B$ and $B \le A$ when the goal is $A=B$; $A$ even and $B$ odd when the goal is $A \neq B$).
@@ -206,7 +206,7 @@ A \textbf{strategy} is a general approach like these four moves; a \textbf{tacti
 
 \subsection{Argument by contradiction}
 
-Contradiction turns an absence---``no integer solution exists'' or ``there is no largest prime''---into a concrete object we can grab, factor, bound, or minimize until it forces an impossibility. Instead of checking infinitely many cases one by one, suppose a finite list holds all primes and compute directly with it.
+Contradiction turns an absence---``no integer solution exists'' or ``there is no largest prime''---into a concrete object we can grab, factor, bound, or minimize until it reaches a contradiction. Instead of checking infinitely many cases one by one, suppose a finite list holds all primes and compute directly with it.
 
 This is \textbf{argument by contradiction}: to prove a statement $S$, assume $S$ is false and deduce something impossible; then $S$ must be true. The impossibility may contradict a hypothesis of the problem (the \emph{indirect method}) or a fact known to be true (\emph{reductio ad absurdum}). Contradiction is strongest when negating the conclusion gives a concrete handle: a ``does not exist'' statement gives a supposed solution, an ``infinitely many'' claim gives a finite list to multiply or maximize, and a ``some object has $P$'' claim turns into ``every object fails $P$''.
 

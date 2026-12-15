@@ -16,3 +16,6 @@ Aaron, 2026-12-14. Every rule below is a rule for **how to think about writing a
 
 5. **Words are precious; time is precious.**
    Every sentence must earn its place by causing a helpful realization or advancing the argument. Do not waste the reader's time on mundane facts, throat-clearing, meta-commentary, or obvious remarks that teach nothing new. Treat awareness of *Wikipedia: Signs of AI writing* (inflated significance, forced contrasts, performative interjections, mechanical symmetry, and summary wrap-ups) purely as an internal thinking discipline—never as a rigid checklist over prose.
+
+6. **Keep rigor in the math, not fog in the prose.**
+   Take Evan Chen's *"won't get too technical"* habit from *OTIS Excerpts* seriously: keep every definition, hypothesis, and proof completely rigorous, while explaining the intuition in plain, everyday English you would actually say aloud at a chalkboard. Never compress a simple concrete idea into dense textbook-speak (for example, do not write *"makes the unknown coefficients completely linear"* when the real point is *"the unknown shift $\varphi$ is stuck inside $\sin$, so expanding it pulls both unknowns out front as plain numbers we can solve for"*).
