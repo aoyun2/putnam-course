@@ -42,9 +42,9 @@
 
 \subsection{How to work on a problem}
 
-An \textbf{exercise} is a question we can answer on sight; a \textbf{problem} is a question whose path we have to discover. Every solution has two stages (ACPS \S2.2): the \textbf{investigation} (exploring what is true and why) and the \textbf{argument} (the finished proof).
+A finished competition proof hides how it was found. Before writing a proof, run an \textbf{investigation} (ACPS \S2.2) to turn an opaque statement into concrete data and a simpler target; only once the mechanism is clear do we write the formal \textbf{argument}.
 
-The investigation starts with \textbf{orientation}: read the problem twice, record every qualifier (positive or nonnegative, finite or infinite, integer or real), decide whether the task asks to find or to prove, and write the hypothesis and the conclusion separately, in our own notation. Restating the problem in different words often shows what it is about. When the path is not yet visible, four moves get the investigation started (ACPS \S2.2):
+Start with \textbf{orientation}: record every qualifier (positive or nonnegative, finite or infinite, integer or real), separate hypothesis from conclusion in our own notation, and restate the goal. When the path is still hidden, four moves generate traction:
 \begin{itemize}
   \ii \textbf{Small cases} (ACPS: get our hands dirty). Compute $n=1,2,3$, make a table, and record why the pattern appears.
   \ii \textbf{Penultimate step.} Name a simpler claim that yields the conclusion in one step (for instance $A \le B$ and $B \le A$ when the goal is $A=B$; $A$ even and $B$ odd when the goal is $A \neq B$).
@@ -206,7 +206,7 @@ A \textbf{strategy} is a general approach like these four moves; a \textbf{tacti
 
 \subsection{Argument by contradiction}
 
-How do we prove that an equation has no integer solution, or that the primes never end, when testing cases one by one never finishes? Instead of hunting blindly, suppose the claim fails: a supposed solution or a supposed finite list of all primes gives a concrete object to compute with until it forces an impossibility.
+Contradiction turns an absence---``no integer solution exists'' or ``there is no largest prime''---into a concrete object we can grab, factor, bound, or minimize until it forces an impossibility. Instead of checking infinitely many cases one by one, suppose a finite list holds all primes and compute directly with it.
 
 This is \textbf{argument by contradiction}: to prove a statement $S$, assume $S$ is false and deduce something impossible; then $S$ must be true. The impossibility may contradict a hypothesis of the problem (the \emph{indirect method}) or a fact known to be true (\emph{reductio ad absurdum}). Contradiction is strongest when negating the conclusion gives a concrete handle: a ``does not exist'' statement gives a supposed solution, an ``infinitely many'' claim gives a finite list to multiply or maximize, and a ``some object has $P$'' claim turns into ``every object fails $P$''.
 
@@ -472,7 +472,7 @@ To show a real root is irrational, write a supposed root $x = p/q$ in lowest ter
 
 \subsection{Mathematical induction}\label{sec:induction}
 
-How do we prove a statement $P(n)$ for every integer $n \geq n_0$ when checking cases one at a time never ends? Instead of proving infinitely many statements separately, we reuse each case to prove the next: verify the starting statement $P(n_0)$, and prove one uniform transition showing that $P(k)$ implies $P(k+1)$. Francesco Maurolico (1575) and Blaise Pascal (1654) developed this chain argument to establish statements for all positive integers at once.
+Induction collapses an arbitrary-size problem $P(n)$ into a single local step: instead of building a solution from scratch for general $n$, assume size $k$ is already solved and bridge only the gap from $k$ to $k+1$. Paired with a starting case $P(n_0)$, that single transition covers every $n \geq n_0$ at once (a chain argument developed by Francesco Maurolico in 1575 and Blaise Pascal in 1654).
 
 \begin{theorem*}[Induction principle]\target{thm-induction}
   Let $P(n)$ be a statement depending on an integer $n$, and let $n_0$ be an integer. Suppose

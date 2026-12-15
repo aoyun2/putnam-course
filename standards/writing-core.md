@@ -2,8 +2,8 @@
 
 Aaron, 2026-12-14. Every rule below is a rule for **how to think about writing a packet**—grounded in how Evan Chen thinks in *OTIS Excerpts* and Paul Zeitz investigates in *The Art and Craft of Problem Solving*—never a mechanical rule, template, or post-hoc checker gate for finished prose.
 
-1. **Start from the primal question.**
-   Before designing a section, ask what single question makes the entire topic inevitable. Build everything around answering that question cleanly, rather than letting secondary technicalities or unrelated warm-ups pull focus away from it.
+1. **Start from the goal and leverage, never from a definitional triviality.**
+   Before designing a section, ask: *what is our GOAL with this concept or method—what does it ACCOMPLISH, and what hard thing does it MAKE EASIER?* Never waste an opening on dry facts, obvious properties, or flaws of a previous definition (for example, opening bases with *"a spanning set can contain redundant vectors"* misses the point). Lead with the capability that changes how the reader solves problems—decomposing vectors uniquely into a coordinate system tailored to the problem, splitting an operator into directions where it acts as scalar multiplication, turning an absence into a concrete object to compute with, or collapsing a size-$n$ problem into a single local step. Build every definition and theorem around achieving that goal.
 
 2. **Think top-down from what the reader already knows.**
    Stay inside the mind of a reader who has only read up to the current sentence. Never refer to a term, symbol, construction, or theorem before earning and defining it; earn each piece from what came above so the exposition flows strictly top-down.
@@ -14,5 +14,5 @@ Aaron, 2026-12-14. Every rule below is a rule for **how to think about writing a
 4. **Golden rule: choose the clearest medium.**
    Use math when math communicates the point more clearly, and use English when English is more readable. Apply the exact same judgment across every discipline—whether choosing between an equation, Python/Gleam/SQL/R code, a statistical expression, or plain English prose.
 
-5. **Respect the reader's intelligence and time.**
-   Question every sentence as you think through drafting it: does it do real explanatory work, or is it throat-clearing, meta-commentary, or filler? Treat awareness of *Wikipedia: Signs of AI writing* (inflated significance, forced contrasts, performative interjections, mechanical symmetry, and summary wrap-ups) purely as an internal thinking discipline—never as a rigid checklist over prose.
+5. **Words are precious; time is precious.**
+   Every sentence must earn its place by causing a helpful realization or advancing the argument. Do not waste the reader's time on mundane facts, throat-clearing, meta-commentary, or obvious remarks that teach nothing new. Treat awareness of *Wikipedia: Signs of AI writing* (inflated significance, forced contrasts, performative interjections, mechanical symmetry, and summary wrap-ups) purely as an internal thinking discipline—never as a rigid checklist over prose.
