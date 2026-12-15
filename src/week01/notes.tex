@@ -282,7 +282,7 @@ A ``no solution'' statement is the typical place for contradiction: assuming a s
   \begin{steps}
     \ii Assume, for contradiction, that $b^2 + b + 1 = a^2$ with $a, b \geq 1$.
     \ii Since $b \geq 1$, we have $b^2 < b^2 + b + 1$ and $b^2 + b + 1 < b^2 + 2b + 1 = (b+1)^2$.
-    \ii By the \ilink{fact-squeeze}{squeeze between consecutive squares}, $b^2 + b + 1$ is not a perfect square, contradicting Step~1.
+    \ii By the \ilink{fact-squeeze}{squeeze between consecutive squares}, $b^2 + b + 1$ is not a perfect square, which contradicts Step~1.
   \end{steps}
   \emph{Second proof (factoring, as in ACPS).} From $a^2 - b^2 = b + 1$ we get $(a-b)(a+b) = b+1$. Since $a^2 > b^2$ and both are positive, $a > b$, so $a - b \geq 1$ and $a + b \geq b + 2$. Then $(a-b)(a+b) \geq b + 2 > b + 1$, a contradiction.
 \end{soln}
@@ -303,7 +303,7 @@ Both proofs use $b \geq 1$. At $b = 0$ the equation has the solution $a = 1$, be
     \ii Assume, for contradiction, that $\sqrt2 = a/b$ with positive integers $a, b$. By \ilink{T2}{(T2)}, among all such representations there is one with $b$ smallest; use it.
     \ii Then $a$ and $b$ are not both even: otherwise $\sqrt 2 = (a/2)/(b/2)$ with the smaller denominator $b/2$.
     \ii Squaring $\sqrt2 = a/b$ gives $a^2 = 2b^2$, so $a^2$ is even. An odd number has odd square, since $(2s+1)^2 = 2(2s^2+2s)+1$. So $a$ is even; write $a = 2t$.
-    \ii Then $4t^2 = 2b^2$, so $b^2 = 2t^2$ is even, and $b$ is even by the same reason as in Step~3. Now $a$ and $b$ are both even, contradicting Step~2.
+    \ii Then $4t^2 = 2b^2$, so $b^2 = 2t^2$ is even, and $b$ is even by the same reason as in Step~3. Now $a$ and $b$ are both even, which contradicts Step~2.
   \end{steps}
 \end{soln}
 
@@ -338,7 +338,7 @@ Two properties of integer polynomials appear throughout contest algebra. The \te
     \ii Assume, for contradiction, that such a $P$ exists, and set $p = P(0)$, which is prime.
     \ii For every integer $k \geq 1$, \ilink{fact-poly}{difference divisibility} with $a = kp$ and $b = 0$ gives $kp \mid P(kp) - p$. Since $p \mid kp$, also $p \mid P(kp) - p$, so $p \mid P(kp)$.
     \ii $P(kp)$ is a prime divisible by the prime $p$, so $P(kp) = p$ for every $k \geq 1$.
-    \ii Then the nonconstant polynomial $P$ takes the value $p$ infinitely many times, contradicting \ilink{fact-roots}{the finite-roots fact}.
+    \ii Then the nonconstant polynomial $P$ takes the value $p$ infinitely many times, which contradicts \ilink{fact-roots}{the finite-roots fact}.
   \end{steps}
   The proof uses that $p$ is prime twice: in Step~3, and to know $p > 1$. If $P(0)$ were $1$, divisibility by $1$ would force nothing.
 \end{soln}
@@ -413,7 +413,7 @@ To show a real root is irrational, write a supposed root $x = p/q$ in lowest ter
     \bottomrule
     \end{tabular}
     \end{center}
-    \ii An odd number is not $0$, contradicting Step~1.
+    \ii An odd number is not $0$; that contradicts Step~1.
   \end{steps}
 \end{soln}
 
@@ -426,14 +426,14 @@ To show a real root is irrational, write a supposed root $x = p/q$ in lowest ter
   Let $\mathcal F = \{E_1, E_2, \dots, E_s\}$ be a family of subsets of a set $X$, each with exactly $r$ elements. Suppose any $r+1$ sets in $\mathcal F$ (not necessarily distinct) have nonempty intersection. Prove that the intersection of all sets in $\mathcal F$ is nonempty.
 \end{example*}
 \begin{soln}
-  \emph{Investigation.} For $r=1$, each set is a singleton and any two intersect, so all sets coincide. For general $r$, suppose $\bigcap_j E_j = \varnothing$; to contradict the hypothesis we must exhibit $r+1$ sets with empty intersection. Start with $E_1 = \{x_1,\dots,x_r\}$: any intersection including $E_1$ lies inside $E_1$, so we only need, for each $x_i$, one set that misses $x_i$. Including $E_1$ itself gives $1+r$ sets, matching the hypothesis count $r+1$ exactly.
+  \emph{Investigation.} For $r=1$, each set is a singleton and any two intersect, so all sets coincide. For general $r$, suppose $\bigcap_j E_j = \varnothing$; to contradict the hypothesis we must exhibit $r+1$ sets with empty intersection. Start with $E_1 = \{x_1,\dots,x_r\}$: any intersection including $E_1$ lies inside $E_1$, so we only need, for each $x_i$, one set that misses $x_i$. Including $E_1$ itself gives $1+r$ sets; that count matches the hypothesis count $r+1$ exactly.
 
   \emph{Proof.}
   \begin{steps}
     \ii Assume, for contradiction, that $\bigcap_j E_j = \varnothing$, and list $E_1 = \{x_1,\dots,x_r\}$.
     \ii No $x_i$ lies in every set of $\mathcal F$, so for each $i$ choose $E_{j_i} \in \mathcal F$ with $x_i \notin E_{j_i}$.
     \ii The intersection $E_1 \cap E_{j_1} \cap \dots \cap E_{j_r}$ is a subset of $E_1$, and it contains none of $x_1,\dots,x_r$. So it is empty.
-    \ii These are $r+1$ sets of $\mathcal F$ (possibly with repeats) with empty intersection, contradicting the hypothesis.
+    \ii These are $r+1$ sets of $\mathcal F$ (possibly with repeats) with empty intersection, which contradicts the hypothesis.
   \end{steps}
 \end{soln}
 
@@ -472,7 +472,7 @@ To show a real root is irrational, write a supposed root $x = p/q$ in lowest ter
 
 \subsection{Mathematical induction}\label{sec:induction}
 
-Induction collapses an arbitrary-size problem $P(n)$ into a single local step: instead of building a solution from scratch for general $n$, assume size $k$ is already solved and bridge only the gap from $k$ to $k+1$. Paired with a starting case $P(n_0)$, that single transition covers every $n \geq n_0$ at once (a chain argument developed by Francesco Maurolico in 1575 and Blaise Pascal in 1654).
+Induction reduces an arbitrary-size problem $P(n)$ to a single local step: instead of building a solution from scratch for general $n$, assume size $k$ is already solved and bridge only the gap from $k$ to $k+1$. Paired with a starting case $P(n_0)$, that single transition covers every $n \geq n_0$ at once (a chain argument developed by Francesco Maurolico in 1575 and Blaise Pascal in 1654).
 
 \begin{theorem*}[Induction principle]\target{thm-induction}
   Let $P(n)$ be a statement depending on an integer $n$, and let $n_0$ be an integer. Suppose
@@ -488,7 +488,7 @@ To see why this follows from \ilink{T2}{(T2)}, suppose some $P(n)$ failed: then 
     \ii Assume (i) and (ii), and suppose, for contradiction, that $P(n)$ fails for some $n \geq n_0$.
     \ii The set $\{n - n_0 + 1 : n \geq n_0 \text{ and } P(n) \text{ fails}\}$ is a nonempty set of positive integers, so by \ilink{T2}{(T2)} it has a smallest element. Hence there is a smallest failing $n \geq n_0$; call it $m$.
     \ii By (i), $m \neq n_0$, so $m-1 \geq n_0$. Since $m - 1 < m$ and $m$ is the smallest failure, $P(m-1)$ holds.
-    \ii Applying (ii) with $k = m-1$ gives $P(m)$, contradicting the choice of $m$.
+    \ii Applying (ii) with $k = m-1$ gives $P(m)$, which contradicts the choice of $m$.
   \end{steps}
 \end{proof}
 
@@ -532,16 +532,16 @@ In every induction proof, write $P(n)$ with its range of $n$, check $P(n_0)$, st
 Finding the inductive step is the hard part of most competition induction problems. Five ways of finding it recur.
 
 \subsubsection*{Way 1: find $P(k)$ inside $P(k+1)$}
-Rewrite $P(k+1)$ until a copy of $P(k)$ appears, leaving a smaller remainder to handle. For the divisibility $p \mid n^p - n$ (\ilink{thm-fermat}{Fermat's little theorem}: a prime $p$ divides $n^p - n$ for every positive integer $n$), expanding $(k+1)^p - (k+1) = (k^p-k) + \sum_{j=1}^{p-1}\binom{p}{j}k^j$ leaves the interior binomial coefficients, handled by two short lemmas.
+Rewrite $P(k+1)$ until a copy of $P(k)$ appears, so only a smaller remainder stays behind. For the divisibility $p \mid n^p - n$ (\ilink{thm-fermat}{Fermat's little theorem}: a prime $p$ divides $n^p - n$ for every positive integer $n$), expanding $(k+1)^p - (k+1) = (k^p-k) + \sum_{j=1}^{p-1}\binom{p}{j}k^j$ leaves the interior binomial coefficients, which follow from two short lemmas.
 
 \begin{lemma*}[Euclid's lemma]\target{lem-euclid}
   Let $p$ be a prime and $a,b$ positive integers. If $p \mid ab$, then $p \mid a$ or $p \mid b$. More generally, if $p$ divides a product $a_1 a_2 \cdots a_k$ of positive integers, then $p$ divides some $a_i$.
 \end{lemma*}
-Consider all positive integers $x$ with $p \mid xb$. Both $p$ and $a$ belong to this set, and by division with remainder, the smallest element $d$ divides every other element of the set. A common divisor of $p$ and $a$ must equal $1$ when $p \nmid a$, so $d = 1$ lies in the set, giving $p \mid b$.
+Consider all positive integers $x$ with $p \mid xb$. Both $p$ and $a$ belong to this set, and by division with remainder, the smallest element $d$ divides every other element of the set. A common divisor of $p$ and $a$ must equal $1$ when $p \nmid a$, so $d = 1$ lies in the set, hence $p \mid b$.
 \begin{proof}
   \begin{steps}
     \ii Suppose $p \mid ab$ and $p \nmid a$. Let $S = \{x \in \NN : p \mid xb\}$. Then $p \in S$ and $a \in S$, so by \ilink{T2}{(T2)} $S$ has a smallest element $d$.
-    \ii \textbf{$d$ divides every element of $S$.} For $x \in S$, write $x = qd + r$ with $0 \le r < d$ by \ilink{T1}{(T1)}. Then $rb = xb - q(db)$ is divisible by $p$. If $r > 0$, then $r \in S$ and $r < d$, contradicting minimality; so $r=0$ and $d \mid x$.
+    \ii \textbf{$d$ divides every element of $S$.} For $x \in S$, write $x = qd + r$ with $0 \le r < d$ by \ilink{T1}{(T1)}. Then $rb = xb - q(db)$ is divisible by $p$. If $r > 0$, then $r \in S$ and $r < d$, which contradicts minimality; hence $r = 0$ and $d \mid x$.
     \ii Taking $x=p$ and $x=a$ gives $d \mid p$ and $d \mid a$. Since $p$ is prime, $d = 1$ or $d = p$; and $d = p$ would give $p \mid a$. So $d=1$, and $1 \in S$ gives $p \mid b$.
     \ii \textbf{Products of $k$ factors}, by induction on $k$. For $k = 1$ there is nothing to prove. If $p \mid a_1 \cdot (a_2 \cdots a_{k+1})$, then by Steps 1--3 $p \mid a_1$ or $p \mid a_2\cdots a_{k+1}$, and in the second case the induction hypothesis gives $p \mid a_i$ for some $i \geq 2$.
   \end{steps}
@@ -701,7 +701,7 @@ A polygon is \textbf{convex} if the segment joining any two of its points lies i
   \begin{steps}
     \ii Let $P(n)$ be ``every convex polygon with $n$ vertices has angle sum $180(n-2)$ degrees'', for $n \geq 3$. $P(3)$ is the triangle fact.
     \ii Assume $P(k)$ for some $k \geq 3$, and let $S$ be a convex polygon with vertices $v_1, \dots, v_{k+1}$ in order. Since $S$ is convex, the diagonal $v_1v_3$ lies inside $S$ and cuts it into the triangle $T = v_1v_2v_3$ and the polygon $U = v_1v_3v_4\cdots v_{k+1}$ with $k$ vertices.
-    \ii $U$ is convex: it is the part of $S$ on one side of the line $v_1v_3$, and the segment between two points of $U$ lies in $S$ (convexity of $S$) and on that side of the line. So $P(k)$ applies to $U$.
+    \ii $U$ is convex: $U$ is the subset of $S$ on one side of the line $v_1v_3$, and the segment between two points of $U$ lies in $S$ (convexity of $S$) and on that side of the line. So $P(k)$ applies to $U$.
     \Needspace{6\baselineskip}
     \ii The angle of $S$ at $v_2$ is the angle of $T$ there; the angles of $S$ at $v_1$ and at $v_3$ are each split by the diagonal into an angle of $T$ and an angle of $U$; the other angles of $S$ are angles of $U$. Hence the angle sum of $S$ is $180 + 180(k-2) = 180\bigl((k+1)-2\bigr)$, which is $P(k+1)$.
   \end{steps}
@@ -748,7 +748,7 @@ A \textbf{graph} consists of \textbf{vertices} (points) with some pairs joined b
   $2n$ points are given in space, and $n^2 + 1$ segments are drawn between pairs of them. Show that some three of the points are joined pairwise by segments.
 \end{example*}
 \begin{soln}
-  \emph{Investigation.} For $n=1$ ($2$ points), $2$ segments cannot exist. For $n=2$ ($4$ points, $5$ edges), deleting one edge from all $6$ pairs leaves two triangles. Splitting $2n$ vertices into two halves of size $n$ and drawing all $n^2$ edges between the halves gives a graph with no triangle, so $n^2+1$ cannot be lowered.
+  \emph{Investigation.} For $n=1$ ($2$ points), $2$ segments cannot exist. For $n=2$ ($4$ points, $5$ edges), deleting one edge from the $6$ pairs between $4$ points leaves two triangles. Splitting $2n$ vertices into two halves of size $n$ and drawing all $n^2$ edges between the halves gives a graph with no triangle, so $n^2+1$ cannot be lowered.
 
   Restating the problem as its contrapositive gives the induction claim: \emph{every triangle-free graph on $2n$ vertices has at most $n^2$ edges.} Going from $2k$ to $2k+2$ vertices raises the bound by $(k+1)^2-k^2 = 2k+1$, so we remove two vertices that account for at most $2k+1$ edges. Two joined vertices $A,B$ do: the edge $AB$, plus at most one edge from each of the $2k$ other vertices, since a vertex joined to both $A$ and $B$ forms a triangle.
 
@@ -892,7 +892,7 @@ Transforming the target inequality $P(k+1)$ until it becomes a true statement pr
   \end{center}
   For the left inequality, one step replaces $x$ by $n^x$ in the tower and by $x!$ in the factorial chain. So it suffices that $t! > n^t$ once $t$ is large, and $g_m$ is large for $m \geq 2$.
 
-  The right inequality does not carry itself forward. From $g_k < f_{k+1}$ we would need $g_k! < n^{f_{k+1}}$, but the only bound on $g_k!$ in terms of $g_k$ is $g_k! \leq g_k^{\,g_k} = n^{g_k \log_n g_k}$, and the extra factor $\log_n g_k$ in the exponent is not controlled. The way out uses the identity $g_{i+1}(n) = g_i(n!)$: the iterated factorials of $n$, after the first, are the iterated factorials of $n!$ (both sides are $n$ with $i+1$ factorial signs). So the product $G_m(n) = g_0(n)g_1(n)\cdots g_m(n)$ satisfies the recursion $G_m(n) = n \cdot G_{m-1}(n!)$, which a single $g_m$ does not. We prove a bound for $G_m$, and since the induction hypothesis is used at $n!$ in place of $n$, we prove it for \emph{all} $n \ge 3$ at once.
+  The right inequality does not carry itself forward. From $g_k < f_{k+1}$ we would need $g_k! < n^{f_{k+1}}$, but the only bound on $g_k!$ in terms of $g_k$ is $g_k! \leq g_k^{\,g_k} = n^{g_k \log_n g_k}$, and the extra factor $\log_n g_k$ in the exponent is not controlled. The way out uses the identity $g_{i+1}(n) = g_i(n!)$: the iterated factorials of $n$, after the first, are the iterated factorials of $n!$ (both sides are $n$ with $i+1$ factorial signs). So the product $G_m(n) = g_0(n)g_1(n)\cdots g_m(n)$ satisfies the recursion $G_m(n) = n \cdot G_{m-1}(n!)$---a recursion that $g_m$ alone lacks. We prove a bound for $G_m$, and since the induction hypothesis is used at $n!$ in place of $n$, we prove it for \emph{all} $n \ge 3$ at once.
 
   \emph{Proof.}
   \begin{steps}
@@ -984,7 +984,7 @@ Sometimes a fixed constant (like the outer $2$ and $3$ below) hides the recursiv
   ``Claim: in any set of $n \ge 1$ horses, all horses have the same color. Base case $n = 1$: true. Step: given $k+1$ horses $h_1, \dots, h_{k+1}$, the horses $h_1, \dots, h_k$ have one color and the horses $h_2, \dots, h_{k+1}$ have one color, by the hypothesis. These groups share $h_2$, so all $k+1$ horses have the same color.'' Locate the flaw.
 \end{example*}
 \begin{soln}
-  The step from $k = 1$ to $k = 2$ fails: the two subsets are $\{h_1\}$ and $\{h_2\}$, which have no horse in common, so ``these groups share $h_2$'' is false. An inductive step must hold for \emph{every} $k \geq n_0$, including the base index $k = 1$. Testing the step at the smallest $k$ catches this error.
+  The step from $k = 1$ to $k = 2$ fails: the two subsets are $\{h_1\}$ and $\{h_2\}$, which have no horse in common, so ``these groups share $h_2$'' is false. An inductive step must hold for \emph{every} $k \geq n_0$, at the base index $k = 1$ as well. Testing the step at the smallest $k$ catches this error.
 \end{soln}
 
 \begin{fig}
@@ -1018,7 +1018,7 @@ In any two-variable statement whose inductive step evaluates the hypothesis at a
   \ii For an inequality between products, compare the factors gained from $n$ to $n+1$: in \ilink{ex-factorial}{$n! > 2^n$}, the left side gains $n+1$ and the right side gains $2$, so only the base case needs work.
   \ii For an identity or a sum, show that both sides change by the same amount from $n$ to $n+1$. Instance: $1 + 3 + \dots + (2n-1) = n^2$, since the left side gains $2n+1$ and $(n+1)^2 - n^2 = 2n+1$.
   \ii If the step fails, insert a parameter into the bound ($3n + c$ in place of $3n$), solve the step inequality for $c$, then check the base case (\ilink{ex-wallis}{the bound for $Q_n$}).
-  \ii If the statement names no integer, induct on the number of lines, points, vertices or edges, and remove the piece that carries the fewest edges or the simplest shape (\ilink{ex-lines}{lines}, \ilink{ex-mantel}{Mantel}).
+  \ii If the statement names no integer, induct on the number of lines, points, vertices or edges, and remove a piece that carries the fewest edges or the simplest shape (\ilink{ex-lines}{lines}, \ilink{ex-mantel}{Mantel}).
   \ii For a nested expression, induct from the innermost layer outward, after naming every layer (\ilink{ex-radical}{the nested radical}).
   \ii Test the step at the smallest $k$ it is claimed for; that is where the \ilink{ex-horses}{horses} argument breaks.
 \end{shortcuts}
