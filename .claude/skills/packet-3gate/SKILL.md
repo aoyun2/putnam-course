@@ -32,7 +32,8 @@ Hard rules:
    - **Boredom / Wall-of-Text penalty (0–10):** fires on eyes-glazing-over blocks: prose paragraphs over ~3–4 lines, run-on symbol dumps that should be split or inline-defined next to their formulas, single `\ii` items over ~4–5 lines, or verbose prose where a 1-line equation says it faster.
    - **Exam Utility / Anti-Vibecode penalty (0–10):** fires on any `timesaver`, `shortcuts`, `caution`, or `howto` box that uses cryptic abstract meta-notation instead of a concrete usable move, sits before its tool is introduced, repeats adjacent bullets, uses cute/symmetrical AI titles (`Example (Lines kept and lines moved)`), or dumps standalone `\section{Definitions}` lists instead of defining symbols inline where needed.
 2. Do NOT use outside knowledge to silently bridge gaps in your head. If the text did not earn a move or explain why it works, flag it.
-3. Quote exact lines, headings, box titles, captions, or \InkLabel strings for every section/block scoring > 2 on ANY of the three penalties, naming which penalty fired:
+3. **Mandatory Cold-Start Grounding Audit:** Assume zero prior knowledge of each topic being introduced. For the opening 3 lines of every section or subsection that introduces a new concept, explicitly list every newly introduced noun and symbol and check: (a) whether a concrete motivating example or picture has already grounded *what it models and why we care*, and (b) whether every symbol was defined before use. If an abstract term (such as `"$n$ states"` or `"a random step"`) or an undefined symbol appears before concrete grounding, assign an automatic **Comprehension >= 5 (FAIL)** and report those exact ungrounded nouns/symbols first.
+4. Quote exact lines, headings, box titles, captions, or \InkLabel strings for every section/block scoring > 2 on ANY of the three penalties, naming which penalty fired:
    - Fails "what do you even MEAN?" (muddy shorthand, dangling "Throughout...", undefined symbol, unmotivated leap).
    - Wall of text / boredom (dense 5+ line paragraph or `\ii` dump that needs inline definitions, display math, or split sub-bullets).
    - Unusable / vibecoded box or standalone glossary (misplaced `timesaver`/`howto`, cute symmetrical title, separate `\section{Definitions}` dump).
@@ -41,12 +42,13 @@ Hard rules:
    - **Wrong medium / missing figure (`REDUCE ENGLISH`):** English prose doing a job better done by a **picture/diagram** (e.g., state graph, geometric sketch, tree) or by **math/code** — including TikZ/figure labels. Flag any spatial/structural mechanism explained only in prose with zero figure!
    - Stiff AI-ese / mechanical word-swap artifacts / pre-figure spoilers / figure narration / wasted words.
    - Awkward or rubric-leaking transitions: any pair of sentences that sounds abrupt, weird, or like an outline prompt peeking through when read aloud.
-4. State ONLY what hurts Comprehension, causes Boredom, or fails Exam Utility. NEVER propose a word-swap replacement. If every block scores <= 2 on ALL THREE penalties, reply CLEAN.
+5. State ONLY what hurts Comprehension, causes Boredom, or fails Exam Utility. NEVER propose a word-swap replacement. If every block scores <= 2 on ALL THREE penalties, reply CLEAN.
 ```
 
 When fixing findings as **Teacher**:
 - Never patch a muddy sentence by swapping one adjective or verb (`automatic` -> `easy to see`). Throw the sentence out and rethink the mathematical point from scratch at a chalkboard.
 - **Net-zero bloat rule:** Your revised draft must stay the same length or shorter than the previous draft (unless a required mathematical step or proof was missing).
+- **Fresh-context Round 2 rule:** Never reuse the Round 1 critic thread (`send_message`) and never send an author edit summary or changelog; always launch a brand-new `research` subagent for Round 2 so it reads cold with zero confirmation bias.
 - Cap Gate 2 at **2 rounds** max.
 
 ## Gate 3: Cold Visual + Razor Editor (inspect rendered PNGs)
@@ -57,4 +59,5 @@ After building the PDF (`python -B scripts/ink_figures.py ...` or plain `pdflate
    - Zero awkward stacked display equations chopping one question in two, zero floating punctuation (`\quad ?`), zero unexpected paragraph indents.
    - Zero figure label overlap/clipping, and zero labels written in clunky English where math notation is clearer.
    - Zero prose narrating what the reader already sees in the plot/diagram.
+- Note on Round 2: always spawn a brand-new fresh-context subagent (`invoke_subagent`) for Round 2 rather than continuing the Round 1 critic thread (`send_message`), and never pass the author's edit summary or changelog—Round 2 must read completely cold with zero confirmation bias.
 3. Run `python -B scripts/verify_all.py src/weekNN` until `0 findings`, copy built PDFs cleanly to `weekNN/`, delete `src/weekNN/*.pdf` and all scratch images before committing.
