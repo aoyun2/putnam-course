@@ -169,6 +169,13 @@
 \newenvironment{caution}
   {\begin{mdframed}[style=hbcaution,nobreak=true]\textbf{\color{RawSienna}Caution.}\ }
   {\end{mdframed}}
+% A high-leverage exam time-saver (1-2 sentences, optional label).
+\mdfdefinestyle{hbtimesaver}{skipabove=7pt,skipbelow=5pt,linewidth=2pt,
+  rightline=false,leftline=true,topline=false,bottomline=false,
+  linecolor=MidnightBlue,backgroundcolor=MidnightBlue!4}
+\newenvironment{timesaver}[1][Time-saver.]
+  {\begin{mdframed}[style=hbtimesaver,nobreak=true]\textbf{\color{MidnightBlue}#1}\ }
+  {\end{mdframed}}
 % An example too long for one page: example* (evan.sty's red frame) that may split.
 %   \begin{longexample}[title] ... \end{longexample}
 \declaretheoremstyle[headfont=\bfseries\color{RawSienna},mdframed={style=mdredbox,nobreak=false},
