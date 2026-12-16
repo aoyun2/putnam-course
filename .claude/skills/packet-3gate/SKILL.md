@@ -1,0 +1,53 @@
+---
+name: packet-3gate
+description: Run the 3-Gate Asymmetric Loop (Spine Lock -> Blunt Student -> Visual Razor) when authoring or rewriting study handouts, technique sheets, review packets, or solutions.
+---
+
+# 3-Gate Asymmetric Packet Loop
+
+Use this workflow whenever writing or rewriting a handout, technique sheet, review packet, or solution set. Never treat two agents politely agreeing as verification, and never turn stylistic guidance into find-and-replace word swaps.
+
+## Gate 1: Spine Lock (before writing LaTeX)
+
+1. Read `standards/writing-core.md` and `standards/voice-anchors.md` to prime the thinking frame.
+2. As **Teacher**, write only a ~15-line spine (no finished prose yet):
+   - **Desire:** Why do we *want* this representation, invariant, or method? What hard problem becomes easy if we have it?
+   - **First guess & concrete example:** What natural guess or small case does a solver try first?
+   - **The real "WHY":** What structural insight explains *why* the method actually works? Put this front and center, never buried as a technical footnote.
+   - **Edge cases & trap cases:** What breaks the naive approach, and how do we catch it fast?
+3. Invoke a fresh-context **Skeptical Student** subagent on the spine alone:
+   > Attack only the pedagogical flow and motivation of this ~15-line spine. Answer sharply: (1) Why do I want this object/tool on page 1? (2) Is anything used before it is earned and defined? (3) Does the flow follow desire -> guess -> WHY, or is the real conceptual heart buried as a technical side note? Give zero praise.
+4. Revise the spine until no structural or top-down gap remains, then draft crisp LaTeX prose following `standards/writing-core.md`.
+
+## Gate 2: Adversarial "Blunt Student" on the Draft (max 2 rounds, net-zero bloat)
+
+Launch a fresh-context subagent (`research` or read-only critic) with **only** `standards/writing-core.md`, `standards/voice-anchors.md`, and the `.tex` draft (never the Teacher's private spine notes):
+
+```text
+You are a sharp, impatient Putnam student reading this packet cold for the first time.
+
+Hard rules:
+1. Zero praise, zero politeness. Return ONLY concrete defects; if none, reply CLEAN.
+2. Do NOT use outside knowledge to silently bridge gaps in your head. If the text did not earn a move or explain why it works, flag it.
+3. Quote exact lines, headings, captions, or \InkLabel strings for any of these failures:
+   - Fails the "what do you even MEAN?" test (muddy shorthand, undefined term/symbol, unmotivated leap).
+   - Wrong pedagogical order (e.g., missing desire before a guess, or the real WHY buried as a pedantic aside).
+   - Wrong medium (English phrasing where math notation is cleaner/faster, or vice versa — including TikZ/figure labels).
+   - Stiff AI-ese / mechanical word-swap artifacts / pre-figure spoilers / figure narration / wasted words.
+4. State ONLY what is confusing or wasteful. NEVER propose a word-swap replacement.
+```
+
+When fixing findings as **Teacher**:
+- Never patch a muddy sentence by swapping one adjective or verb (`automatic` -> `easy to see`). Throw the sentence out and rethink the mathematical point from scratch at a chalkboard.
+- **Net-zero bloat rule:** Your revised draft must stay the same length or shorter than the previous draft (unless a required mathematical step or proof was missing).
+- Cap Gate 2 at **2 rounds** max.
+
+## Gate 3: Cold Visual + Razor Editor (inspect rendered PNGs)
+
+After building the PDF (`python -B scripts/ink_figures.py ...` or plain `pdflatex` twice):
+1. Render a ~96–110 DPI reading-zoom contact sheet of all pages and ~240 DPI tight crops of every changed figure into a scratch folder.
+2. Inspect the images directly with a visual critic eye:
+   - Zero awkward stacked display equations chopping one question in two, zero floating punctuation (`\quad ?`), zero unexpected paragraph indents.
+   - Zero figure label overlap/clipping, and zero labels written in clunky English where math notation is clearer.
+   - Zero prose narrating what the reader already sees in the plot/diagram.
+3. Run `python -B scripts/verify_all.py src/weekNN` until `0 findings`, copy built PDFs cleanly to `weekNN/`, delete `src/weekNN/*.pdf` and all scratch images before committing.
