@@ -15,6 +15,7 @@ Use this workflow whenever writing or rewriting **any** study surface: weekly no
    - **First guess & concrete example:** What natural guess or small case does a solver try first?
    - **The real "WHY":** What structural insight explains *why* the method actually works? Put this front and center, never buried as a technical footnote.
    - **Edge cases & trap cases:** What breaks the naive approach, and how do we catch it fast?
+   - **Scope & cross-packet arc check:** Does every proof stay inside stated prerequisites (flagging any external deep theorem cleanly instead of sketching out-of-scope machinery)? Does every multi-part setup get its own named subsection and full `\ilink`/`\xlink` bridges?
 3. Invoke a fresh-context **Skeptical Student** subagent on the spine alone:
    > Attack only the pedagogical flow and motivation of this ~15-line spine. Answer sharply: (1) Why do I want this object/tool on page 1? (2) Is anything used before it is earned and defined? (3) Does the flow follow desire -> guess -> WHY, or is the real conceptual heart buried as a technical side note? Give zero praise.
 4. Revise the spine until no structural or top-down gap remains, then draft crisp LaTeX prose following `standards/writing-core.md`.
@@ -37,7 +38,8 @@ Hard rules:
    - Fails "what do you even MEAN?" (muddy shorthand, dangling "Throughout...", undefined symbol, unmotivated leap).
    - Wall of text / boredom (dense 5+ line paragraph or `\ii` dump that needs inline definitions, display math, or split sub-bullets).
    - Unusable / vibecoded box or standalone glossary (misplaced `timesaver`/`howto`, cute symmetrical title, separate `\section{Definitions}` dump).
-   - Unlinked course reference (mentions an earlier/same-packet concept, definition, theorem, formula, or worked example without `\xlink` / `\ilink`).
+   - Out-of-scope prerequisite leak or unproved in-scope claim (importing unmotivated external machinery without stating it cleanly, or skipping proof of an in-scope claim).
+   - Unlinked reference or buried arc (mentions *any* numbered Proposition/Definition/Theorem/Example without `\ilink`/`\xlink`, or buries a major downstream setup inside an inline bold paragraph).
    - Wrong pedagogical order (e.g., missing desire before a guess, or the real WHY buried as a pedantic aside).
    - **Wrong medium / missing figure (`REDUCE ENGLISH`):** English prose doing a job better done by a **picture/diagram** (e.g., state graph, geometric sketch, tree) or by **math/code** — including TikZ/figure labels. Flag any spatial/structural mechanism explained only in prose with zero figure!
    - Stiff AI-ese / mechanical word-swap artifacts / pre-figure spoilers / figure narration / wasted words.

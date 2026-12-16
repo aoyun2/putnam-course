@@ -25,3 +25,9 @@ Aaron, 2026-12-15. Every rule below is a rule for **how to think about writing a
 
 8. **Think at a chalkboard, and pass the cold-reader *"what do you even MEAN?"* test.**
    Follow [voice anchors](voice-anchors.md) (the 3-Gate Asymmetric Loop: Spine Lock $\to$ Blunt Student $\to$ Visual Razor) to prime how you think before drafting and how an adversarial cold reader critiques afterward, never as a find-and-replace word list. Never echo internal thinking labels verbatim onto the page (such as turning a planning note about "desire" into an abrupt *"We want to, because..."* after a question instead of natural speech like *"Well, we would like to, because..."*). Always read adjacent sentences aloud together: if a transition sounds weird, abrupt, or like an outline prompt peeking through, rethink how a human teacher bridges those two thoughts—and whenever a sentence hides concrete mathematics behind vague wording, discard it and state the real point directly in present-tense math rather than swapping single words.
+
+9. **Respect scope and prerequisites (never sneak in an unmotivated higher-course proof).**
+   Before proving an auxiliary lemma, ask whether its machinery belongs inside the packet's stated background. Whenever an existence or compactness step belongs to a higher subject (such as real analysis), state clearly in one plain sentence what it requires rather than smuggling in an unmotivated `\sup` / Bolzano--Weierstrass sketch; every in-scope claim must be proved in full from established results.
+
+10. **Give real multi-packet arcs real sections and explicit bridges.**
+    Promote any foundational method or setup that drives a later showcase problem into its own named section or subsection with explicit motivation upfront, and hyperlink every theorem, lemma, definition, and example reference (`\ilink` within the packet, `\xlink` across packets) instead of leaving bare numbers or unlinked callbacks.
