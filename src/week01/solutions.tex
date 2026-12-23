@@ -23,13 +23,15 @@
 \section{Extra practice}
 
 \begin{prob}\target{sol-X1}\textbf{\xlink{week01}{prob-X1}{X1} (P\&B 4; German MO 1985).}\ Every point of space is colored red, green or blue. Then one color attains all distances.\par
-Suppose not, so each color misses some distance. Name the colors so that red misses $a$, green misses $b$ and blue misses $c$, with $a \geq b \geq c > 0$. The proof uses one fact about spheres and circles three times:
+What would it mean that the statement is false? Each color would miss some distance, and it need not be the same distance for the three colors. This gives us three numbers to work with. What can we do with one of them? If red misses the distance $a$, take a red point $O$. All points at distance $a$ from $O$ are not red. So a whole sphere has only two colors, and we have removed one color. If we can do this again inside the sphere, only one color is left, and this color cannot miss a distance.
+
+Name the colors so that red misses $a$, green misses $b$ and blue misses $c$, with $a \geq b \geq c > 0$. To find points at a given distance on the sphere, and later on a circle, we use the following fact:
 \begin{quote}
   on a sphere or a circle of radius $\rho$, the distance between two points takes every value in $(0, 2\rho]$.
 \end{quote}
 To see it, move one point continuously from the other point to the antipodal point. The distance changes continuously from $0$ to $2\rho$, so by the \xlink{week01}{ex-greece}{intermediate value theorem} it takes every value in between.
 
-Start with the largest missed distance $a$. A sphere of radius $a$ about a red point contains no red point, and since $a$ is the largest of the three missed distances, such a sphere is large enough to contain pairs at distance $b$ and at distance $c$. So let $S$ be the sphere of radius $a$ about a red point (any sphere of radius $a$ if no point is red). Every point of $S$ is green or blue. If $S$ had no green point, it would be all blue, and since $c \leq a < 2a$ the fact above gives two points of $S$ at distance $c$, both blue, which is impossible. So $S$ contains a green point $P$.
+With which color should we begin? The sphere has to contain two points at distance $b$ and two points at distance $c$, so it should be large. We begin with the largest missed distance $a$. Let $S$ be the sphere of radius $a$ about a red point (any sphere of radius $a$ if no point is red). Every point of $S$ is green or blue. If $S$ had no green point, it would be all blue, and since $c \leq a < 2a$ the fact above gives two points of $S$ at distance $c$, both blue, which is impossible. So $S$ contains a green point $P$.
 
 Let $C$ be the set of points of $S$ at distance $b$ from $P$. Since $0 < b \leq a < 2a$, $C$ is a circle. If $\theta$ is the angle at the center of $S$ between $P$ and a point of $C$, then $b = 2a\sin\frac\theta2$, and the radius of $C$ is
 \[
@@ -62,7 +64,7 @@ where the inequality uses $b \leq a$. No point of $C$ is green, since each is at
 \end{fig}
 
 \begin{prob}\target{sol-X2}\textbf{\xlink{week01}{prob-X2}{X2} (P\&B 8; Canadian MO 2002).}\ The functions $f \colon \NN \to \NN$ (where $\NN = \{1, 2, 3, \dots\}$) with $x f(y) + y f(x) = (x+y) f(x^2+y^2)$ for all $x, y \in \NN$ are exactly the constant functions.\par
-A constant function $f = K$ works, because both sides equal $(x+y)K$.
+A constant function $f = K$ works, because both sides equal $(x+y)K$. Are there others? If we try $f(x)=x$, the left side is $2xy$ and the right side is $(x+y)(x^2+y^2)$, which is much larger.
 
 For the converse, solve the equation for $f(x^2 + y^2)$:
 \[
@@ -78,9 +80,9 @@ and both are positive. So $f(a) < f(c)$ and $0 < f(c) - f(a) < f(b) - f(a)$, whi
 \end{prob}
 
 \begin{prob}\target{sol-X3}\textbf{\xlink{week01}{prob-X3}{X3} (Engel 8.13; Tournament of Towns).}\ With $a_0 = 9$ and $a_{n+1} = 3a_n^4 + 4a_n^3$, the number $a_{10}$ has more than $1000$ nines.\par
-We show that the last $2^{10} = 1024$ digits of $a_{10}$ are nines.
+We cannot calculate $a_{10}$, so we look at the first terms. We have $a_0=9$ and $a_1=3\cdot6561+4\cdot729=22599$, which ends in two nines. If the number of nines at the end doubles in each step, then $a_{10}$ ends in $2^{10}=1024$ nines, and this is why the problem says $1000$. How do we work with ``ends in nines''? A number that ends in nines is one less than a number that ends in zeros.
 
-A positive integer $N$ ends in at least $t$ nines exactly when $10^t \mid N + 1$: if $N + 1 = k \cdot 10^t$ with $k \geq 1$, then $N = (k-1)\cdot 10^t + (10^t - 1)$, and $10^t - 1$ is $t$ nines. So the quantity to follow is $a_n + 1$, and the recurrence factors in terms of it:
+In general, a positive integer $N$ ends in at least $t$ nines exactly when $10^t \mid N + 1$: if $N + 1 = k \cdot 10^t$ with $k \geq 1$, then $N = (k-1)\cdot 10^t + (10^t - 1)$, and $10^t - 1$ is $t$ nines. So we study $a_n + 1$ in place of $a_n$. For the number of zeros to double, $a_{n+1}+1$ should be divisible by $(a_n+1)^2$. It is:
 \[
   a_{n+1} + 1 = 3a_n^4 + 4a_n^3 + 1 = (a_n+1)^2\,(3a_n^2 - 2a_n + 1).
 \]
@@ -90,7 +92,7 @@ Formally, we prove $10^{2^n} \mid a_n + 1$ by induction. For $n = 0$, $a_0 + 1 =
 \end{prob}
 
 \begin{prob}\target{sol-X4}\textbf{\xlink{week01}{prob-X4}{X4} (P\&B 12).}\ $\abs{\sin nx} \leq n \abs{\sin x}$ for every real $x$ and every integer $n \geq 1$.\par
-Fix $x$ and induct on $n$. For $n = 1$ both sides are $\abs{\sin x}$. If $\abs{\sin kx} \leq k\abs{\sin x}$, expand $\sin(k+1)x = \sin kx\cos x + \cos kx\sin x$ and use the triangle inequality $\abs{u + v} \leq \abs u + \abs v$ together with $\abs{\cos x}, \abs{\cos kx} \leq 1$:
+The words ``every integer $n\ge1$'' suggest induction, and the addition formula gives $\sin(k+1)x$ from $\sin kx$ and $\sin x$. Fix $x$ and induct on $n$. For $n = 1$ both sides are $\abs{\sin x}$. If $\abs{\sin kx} \leq k\abs{\sin x}$, expand $\sin(k+1)x = \sin kx\cos x + \cos kx\sin x$ and use the triangle inequality $\abs{u + v} \leq \abs u + \abs v$ together with $\abs{\cos x}, \abs{\cos kx} \leq 1$:
 \[
   \abs{\sin(k+1)x} \leq \abs{\sin kx} + \abs{\sin x} \leq k\abs{\sin x} + \abs{\sin x} = (k+1)\abs{\sin x}.
 \]
@@ -100,7 +102,7 @@ Fix $x$ and induct on $n$. For $n = 1$ both sides are $\abs{\sin x}$. If $\abs{\
 \[
   \left(\frac n3\right)^n < n! < \left(\frac n2\right)^n.
 \]
-When $n$ increases by one, $n!$ is multiplied by $n + 1$, and $(n/c)^n$ is multiplied by
+How do the three expressions change from $n$ to $n+1$? The factorial $n!$ is multiplied by $n + 1$, and $(n/c)^n$ is multiplied by
 \[
   \frac{\bigl(\frac{n+1}{c}\bigr)^{n+1}}{\bigl(\frac nc\bigr)^n} = \frac{n+1}{c}\left(1 + \frac1n\right)^n.
 \]
@@ -131,7 +133,7 @@ The base case cannot be lowered: $5! = 120 > 2.5^5 \approx 97.7$, and the upper 
   x_1 + \dots + x_n = y_1 + \dots + y_m < mn
 \]
 with positive integers and $n, m > 1$, then there are nonempty sets $I \subseteq \{1, \dots, n\}$ and $J \subseteq \{1, \dots, m\}$, not both the full index set, with $\sum_{i \in I} x_i = \sum_{j \in J} y_j$.\par
-The natural move is to cancel a term: subtract the largest $y$ from the largest $x$, which leaves an equation of the same form with one fewer term. The new equation still satisfies the hypothesis because the largest $y$ is at least the average of the $y$'s, so the sum drops by at least the factor $\frac{m-1}{m}$.
+If some $x_i$ equals some $y_j$, we take this one term on each side. If not, how can we get a smaller equation of the same form? We subtract a $y$ from a larger $x$. Then the right side has one term less. But the hypothesis contains the number $mn$, and for the new equation the sum has to be less than $(m-1)n$. So the sum must become smaller by the factor $\frac{m-1}m$ at least. This holds if the $y$ that we subtract is at least the average of all the $y$'s, and so we subtract the largest one.
 
 We prove the statement for all $n, m \geq 1$ by induction on $n + m$. If $m = 1$, the hypothesis gives $x_1 + \dots + x_n < n$, which is false because each $x_i \geq 1$, so there is nothing to prove; the case $n = 1$ is the same. This covers $n + m = 2$ and every pair with $n = 1$ or $m = 1$.
 \end{prob}
@@ -156,6 +158,8 @@ The bound $mn$ cannot be raised. With $n = 2$ and $m = 3$, the equation $3 + 3 =
 \end{probcont}
 
 \begin{prob}\target{sol-X7}\textbf{\xlink{week01}{prob-X7}{X7} (P\&B 5).}\ Nine surfaces of area $1$ whose union has area $5$: some two overlap in area at least $\frac19$.\par
+Where does $\frac19$ come from? There are $\binom92=36$ pairs of surfaces, and $\frac19=\frac4{36}$. The number $4$ is $9-5$, the difference between the sum of the areas and the area of the union. So it is enough to show that the $36$ overlaps together have area at least $4$. Then they cannot all be less than $\frac19$.
+
 Write the surfaces as $A_1, \dots, A_9$. Adding their areas counts a point that lies in $k$ of them $k$ times, and subtracting all pairwise overlaps removes $\binom k2$. Since $\binom k2 \geq k - 1$, what is left counts each point of the union at most once:
 \[
   \operatorname{area}\Bigl(\bigcup A_i\Bigr) \geq \sum_i \operatorname{area}(A_i) - \sum_{i<j} \operatorname{area}(A_i \cap A_j).
@@ -175,7 +179,7 @@ There are $\binom92 = 36$ pairs. If every overlap were less than $\frac19$, thei
 \[
   \frac{1}{n+1} + \dots + \frac{1}{2n} = 1 - \frac12 + \dots - \frac{1}{2n}.
 \]
-Call the left side $g(n)$ and the right side $f(n)$. At $n = 1$ both are $\frac12$, so it is enough to show that they increase by the same amount from $n$ to $n + 1$. The right side gains two terms, and the left side gains two terms and loses $\frac{1}{n+1}$:
+Both sides are sums whose number of terms grows with $n$, and we have no formula for either. But their changes from $n$ to $n+1$ are short. Call the left side $g(n)$ and the right side $f(n)$. At $n = 1$ both are $\frac12$, so it is enough to show that they increase by the same amount from $n$ to $n + 1$. The right side gains two terms, and the left side gains two terms and loses $\frac{1}{n+1}$:
 \begin{align*}
   f(n+1) - f(n) &= \frac{1}{2n+1} - \frac{1}{2n+2}, \\
   g(n+1) - g(n) &= \frac{1}{2n+1} + \frac{1}{2n+2} - \frac{1}{n+1} = \frac{1}{2n+1} - \frac{1}{2n+2}.
@@ -189,7 +193,7 @@ There is also a direct proof. With $H_N = 1 + \frac12 + \dots + \frac1N$, the al
 \end{prob}
 
 \begin{prob}\target{sol-X9}\textbf{\xlink{week01}{prob-X9}{X9} (P\&B 13).}\ $\abs{\sin x_1} + \dots + \abs{\sin x_n} + \abs{\cos(x_1 + \dots + x_n)} \geq 1$.\par
-Dropping the last variable cannot increase the left side. For all real $S$ and $x$, expanding $\cos S = \cos\bigl((S + x) - x\bigr)$ and using $\abs{\cos x}, \abs{\sin(S+x)} \leq 1$ gives
+For one variable the inequality is $\abs{\sin x}+\abs{\cos x}\ge1$, which follows from $\sin^2x+\cos^2x=1$. How do we get to fewer variables? We would like to remove $x_n$, and it occurs in two places, in $\abs{\sin x_n}$ and inside the cosine. So we compare the cosine of the sum with $x_n$ and the cosine of the sum without $x_n$. If their absolute values differ by at most $\abs{\sin x_n}$, then the left side does not increase when we drop $x_n$. For all real $S$ and $x$, expanding $\cos S = \cos\bigl((S + x) - x\bigr)$ and using $\abs{\cos x}, \abs{\sin(S+x)} \leq 1$ gives
 \[
   \abs{\cos S} = \abs{\cos(S + x)\cos x + \sin(S + x)\sin x} \leq \abs{\cos(S + x)} + \abs{\sin x}.
 \]
@@ -206,7 +210,8 @@ So we need an odd $g$ with
   g(x) - g(x - 2) = \varphi(x) \quad\text{for all } x. \tag{$*$}
 \]
 Equation $(*)$ gives $g$ on $(2k - 1, 2k + 1]$ from its values on $(2k - 3, 2k - 1]$, which suggests building $g$ one interval of length $2$ at a time, starting from an arbitrary choice on $(-1, 1]$.
-
+\end{prob}
+\begin{probcont}
 Define $g(x) = 0$ for $-1 < x < 1$, $g(1) = f(1)$ and $g(-1) = -f(1)$. For $x > 1$ define $g(x) = g(x - 2) + \varphi(x)$: this defines $g$ on $(1, 3]$ from its values on $(-1, 1]$, then on $(3, 5]$, and so on, so by induction $g$ is defined on $(1, \infty)$. For $x < -1$ define $g(x) = -g(-x)$.
 
 The function $g$ is odd: on $(-1, 1)$ it is $0$, at $\pm 1$ it is $\pm f(1)$, and for $\abs x > 1$ oddness is the definition. It satisfies $(*)$ in three ranges of $x$. For $x > 1$, $(*)$ is the definition. For $x = 1$, $g(1) - g(-1) = 2f(1) = \varphi(1)$. For $x < 1$, we have $2 - x > 1$, so by oddness and the definition at $2 - x$,
@@ -214,12 +219,12 @@ The function $g$ is odd: on $(-1, 1)$ it is $0$, at $\pm 1$ it is $\pm f(1)$, an
   g(x) - g(x - 2) = -g(-x) + g(2 - x) = \varphi(2 - x) = \varphi(x).
 \]
 With $h = f - g$, the display above gives $h(2 - x) + h(x) = 0$. So $h$ is symmetric about $(1, 0)$, $g$ is symmetric about $(0, 0)$, and $f = g + h$.
-\end{prob}
+\end{probcont}
 
 \begin{prob}\target{sol-X11}\textbf{\xlink{week01}{prob-X11}{X11} (P\&B 22).}\ For each $n \geq 2$ some $m$ is a sum of $k$ nonzero squares for every $k = 2, 3, \dots, n$.\par
-The number $m = 2 \cdot 25^{n-2}$ works. Multiplying by $25 = 5^2$ keeps every representation as a sum of squares, and $5^2 = 3^2 + 4^2$ splits one of the squares into two, which adds one more count.
+For $n = 2$ we may take $m = 2 = 1^2 + 1^2$. Suppose we have a number for $n$. How do we get one more representation, with $n+1$ squares, and keep the others? We could split one of the squares into two. In general a square is not a sum of two nonzero squares, but $5^2=3^2+4^2$ is. So we first make every square divisible by $25$, by multiplying $m$ by $25$. This does not change the number of squares in any representation. In this way we get $m = 2 \cdot 25^{n-2}$.
 
-For $n = 2$, $m = 2 = 1^2 + 1^2$. Suppose $m$ is a sum of $k$ nonzero squares for each $k = 2, \dots, n$. If $m = a_1^2 + \dots + a_k^2$, then
+Here is the step in detail. Suppose $m$ is a sum of $k$ nonzero squares for each $k = 2, \dots, n$. If $m = a_1^2 + \dots + a_k^2$, then
 \begin{align*}
   25m &= (5a_1)^2 + (5a_2)^2 + \dots + (5a_k)^2 \\
       &= (3a_1)^2 + (4a_1)^2 + (5a_2)^2 + \dots + (5a_k)^2,
@@ -228,7 +233,7 @@ sums of $k$ and of $k + 1$ nonzero squares. Taking $k = 2, \dots, n$, $25m$ is a
 \end{prob}
 
 \begin{prob}\target{sol-X12}\textbf{\xlink{week01}{prob-X12}{X12} (Engel 8.3).}\ In a one-way road network with exactly one road between any two cities, some city can be reached from every other city directly or through one intermediate city.\par
-Call a city good if every other city reaches it directly or through one intermediate city. We induct on the number of cities; with one city, that city is good.
+Call a city good if every other city reaches it directly or through one intermediate city. How can we find a good city? With two or three cities we can check that there is one. If we add a city $P$ to a network with a good city $H$, then $H$ may stay good. When does it not? This happens only if $P$ cannot reach $H$ in two roads, and then many roads lead into $P$. Perhaps $P$ itself is good then. So we induct on the number of cities; with one city, that city is good.
 
 Take $n + 1$ cities, set one city $P$ aside, and apply the induction hypothesis to the other $n$: they have a good city $H$. Let $D$ be the set of these $n$ cities with a road into $H$, and $N$ the rest of them other than $H$. Each city of $N$ reaches $H$ through one intermediate city, which must lie in $D$, so each city of $N$ has a road to some city of $D$. Now look at the roads at $P$.
 
@@ -238,7 +243,7 @@ Otherwise the road between $P$ and $H$, and the road between $P$ and each city o
 \end{prob}
 
 \begin{prob}\target{sol-X13}\textbf{\xlink{week01}{prob-X13}{X13} (Engel 8.4).}\ $f(n) = \sum_{k=0}^{n} \binom{n+k}{k} 2^{-k} = 2^n$.\par
-Since $f(0) = 1$, it is enough to prove $f(n+1) = 2f(n)$. Split each coefficient of $f(n+1)$ by Pascal's rule $\binom{n+1+k}{k} = \binom{n+k}{k} + \binom{n+k}{k-1}$ (with $\binom{n+k}{-1} = 0$; a $k$-element subset of $n + 1 + k$ objects either avoids one fixed object or contains it):
+We have $f(0)=1$, and the claim says that $f$ doubles in each step. So we want to prove $f(n+1) = 2f(n)$. The two sums contain different binomial coefficients, $\binom{n+1+k}k$ and $\binom{n+k}k$, and Pascal's rule connects them. Split each coefficient of $f(n+1)$ by Pascal's rule $\binom{n+1+k}{k} = \binom{n+k}{k} + \binom{n+k}{k-1}$ (with $\binom{n+k}{-1} = 0$; a $k$-element subset of $n + 1 + k$ objects either avoids one fixed object or contains it):
 \[
   f(n+1) = \underbrace{\sum_{k=0}^{n+1} \binom{n+k}{k} 2^{-k}}_{A} + \underbrace{\sum_{k=1}^{n+1} \binom{n+k}{k-1} 2^{-k}}_{B}.
 \]
@@ -251,7 +256,7 @@ Since $\binom{2n+2}{n+1} = \frac{2n+2}{n+1}\binom{2n+1}{n} = 2\binom{2n+1}{n+1}$
 \end{prob}
 
 \begin{prob}\target{sol-X14}\textbf{\xlink{week01}{prob-X14}{X14} (Engel 8.7).}\ $a_0 = 1$, $a_{n+1} = \sqrt2^{\,a_n}$ is increasing and bounded by $2$.\par
-The function $T(t) = \sqrt2^{\,t}$ is increasing, because its base $\sqrt2$ exceeds $1$, so it preserves strict inequalities, and $T(2) = 2$. Both claims follow by induction. For monotonicity, $a_0 = 1 < \sqrt2 = a_1$, and $a_n < a_{n+1}$ gives $a_{n+1} = T(a_n) < T(a_{n+1}) = a_{n+2}$. For the bound, $a_0 = 1 < 2$, and $a_n < 2$ gives $a_{n+1} = T(a_n) < T(2) = 2$.
+The sequence is made by applying one function again and again, so we ask what this function does to an inequality. The function $T(t) = \sqrt2^{\,t}$ is increasing, because its base $\sqrt2$ exceeds $1$, so it preserves strict inequalities, and $T(2) = 2$. Both claims follow by induction. For monotonicity, $a_0 = 1 < \sqrt2 = a_1$, and $a_n < a_{n+1}$ gives $a_{n+1} = T(a_n) < T(a_{n+1}) = a_{n+2}$. For the bound, $a_0 = 1 < 2$, and $a_n < 2$ gives $a_{n+1} = T(a_n) < T(2) = 2$.
 \end{prob}
 
 \begin{prob}\target{sol-X15}\textbf{\xlink{week01}{prob-X15}{X15} (Engel 8.9).}\ A map (finitely many vertices in the plane joined by non-crossing edges) can be colored with two colors so that regions sharing an edge differ if and only if every vertex has even degree.\par
@@ -302,15 +307,16 @@ and dividing by $n!$ gives the right side.
 \end{prob}
 
 \begin{prob}\target{sol-X18}\textbf{\xlink{week01}{prob-X18}{X18} (Engel 8.21).}\ Given $2n + 1$ points $P_1, \dots, P_{2n+1}$ on the unit circle centered at $O$, all lying in an open half-plane bounded by a diameter (strictly on one side of that diameter), the sum $\overrightarrow{OP_1} + \dots + \overrightarrow{OP_{2n+1}}$ has length at least $1$.\par
-Induct on $n$, adding the two outermost points at each step. For $n = 0$ the sum is one unit vector.
-
+The number of points is odd, so from one case to the next we add two points. Which two? If we take away two points with vector sum $\vec S$, the other vectors have a sum $\vec R$ of length at least $1$ by the previous case. We want $\vec S+\vec R$ to be at least as long as $\vec R$, and this is so if the angle between $\vec S$ and $\vec R$ is at most $90^\circ$. The two outermost points are a good choice, because $\vec S$ then has the direction of the bisector, in the middle of all the other vectors. So we induct on $n$ and take away the two outermost points. For $n = 0$ the sum is one unit vector.
+\end{prob}
+\begin{probcont}
 Let $2n + 3$ points be given in an open half-plane bounded by a diameter. Order them by angle and let $P_1$ and $P_{2n+3}$ be the two extreme ones. The angle $\theta = \angle P_1 O P_{2n+3}$ is less than $180^\circ$, and every $\overrightarrow{OP_i}$ lies in this angle. By the induction hypothesis $\vec R = \overrightarrow{OP_2} + \dots + \overrightarrow{OP_{2n+2}}$ has length at least $1$, and as a sum of vectors in an angle less than $180^\circ$ it lies in the same angle. The vector $\vec S = \overrightarrow{OP_1} + \overrightarrow{OP_{2n+3}}$ points along the bisector of the angle, so the angle $\varphi$ between $\vec S$ and $\vec R$ is at most $\theta/2 < 90^\circ$ and $\vec S \cdot \vec R = \abs{\vec S}\,\abs{\vec R}\cos\varphi \geq 0$. Therefore
 \[
   \abs{\vec S + \vec R}^2 = \abs{\vec S}^2 + 2\,\vec S \cdot \vec R + \abs{\vec R}^2 \geq \abs{\vec R}^2 \geq 1.
 \]
 
 The odd number of points is needed. The two points at angles $\pm(90^\circ - \varepsilon)$ lie in the half-plane $x > 0$, and their sum is $(2\sin\varepsilon, 0)$, which has length less than $1$ once $\sin\varepsilon < \frac12$.
-\end{prob}
+\end{probcont}
 
 \begin{prob}\target{sol-X19}\textbf{\xlink{week01}{prob-X19}{X19} (Engel 8.23).}\ A graph on $n$ vertices with no four vertices joined pairwise has at most $n^2/3$ edges.\par
 Call four pairwise joined vertices a tetrahedron. The approach is the one in \xlink{week01}{ex-mantel}{Mantel's theorem}: remove a few vertices that carry few edges and apply induction to the rest. If the graph has a triangle, remove its three vertices. Every other vertex is joined to at most two of them, since three would complete a tetrahedron, so going from $n + 3$ vertices to $n$ removes at most $2n + 3$ edges, and
@@ -334,7 +340,7 @@ The bound is attained when $3 \mid n$: split the vertices into three groups of $
 \end{probcont}
 
 \begin{prob}\target{sol-X20}\textbf{\xlink{week01}{prob-X20}{X20} (Engel 8.26).}\ In an $m \times n$ matrix with distinct entries, if in every column at least $p$ of the largest entries ($0 \le p \le m$) are marked and in every row at least $q$ of the largest ($0 \le q \le n$), then at least $pq$ entries are marked twice.\par
-We delete one row (or column) and use induction. To decide which one, look at the largest entry $M$ that is marked only once, say for its column. Every entry marked for $M$'s row is larger than $M$, so it is marked twice; that row contributes $q$ doubly marked entries, and deleting it costs each column at most one mark.
+The number $pq=(p-1)q+q$ suggests induction. If we delete a row, each column loses at most one mark, so $p$ becomes $p-1$, and the smaller matrix has $(p-1)q$ entries that are marked twice. The deleted row has to give us the other $q$. So we need a row in which all the marked entries are marked twice. How do we find one? Every entry that spoils a row is marked only once. Take the largest entry $M$ in the matrix that is marked only once, and suppose it is marked for its column. The entries marked for the row of $M$ are larger than $M$, because $M$ itself was not marked for the row. So none of them is marked only once.
 
 We induct on $m + n$ (with $m, n \geq 1$), for all $0 \leq p \leq m$ and $0 \leq q \leq n$ at once. If $p = 0$ or $q = 0$ there is nothing to prove. If $m = 1$, then $p = 1$, every column's only entry is marked for its column, and so every entry marked for the row is marked twice: at least $q = pq$ of them. The case $n = 1$ is the same with rows and columns exchanged.
 
@@ -344,6 +350,8 @@ Delete the row of $M$, leaving an $(m-1) \times n$ matrix with $m - 1 \geq 1$. I
 \end{prob}
 
 \begin{prob}\target{sol-X21}\textbf{\xlink{week01}{prob-X21}{X21} (Engel 8.28).}\ From any $2n - 1$ integers, $n = 2^k$, one can choose $n$ whose sum is divisible by $n$.\par
+The numbers $n=2^k$ double, so we ask how the case $2^{k+1}$ could follow from the case $2^k$. A sum of $2^{k+1}$ numbers can be made from two groups of $2^k$ numbers. If the sums of the groups are $2^kt_1$ and $2^kt_2$, then together they are divisible by $2^{k+1}$ exactly when $t_1+t_2$ is even. With two groups we cannot be sure of this. With three groups we can, because among three integers two have the same parity. So the question is whether we can find three groups.
+
 Induct on $k$. For $k = 0$, choose the one integer; every integer is divisible by $1$.
 
 Assume the statement for $2^k$, and take $2^{k+2} - 1$ integers (that is, $2n - 1$ for $n = 2^{k+1}$). We apply the hypothesis three times to get disjoint groups of $2^k$ numbers, each with sum divisible by $2^k$:
@@ -356,7 +364,7 @@ Two of $t_1, t_2, t_3$ have the same parity, say $t_1$ and $t_2$. The $2^{k+1}$ 
 \end{prob}
 
 \begin{prob}\target{sol-X22}\textbf{\xlink{week01}{prob-X22}{X22} (Engel 8.30).}\ After exactly $n$ moves a knight starting at the origin can be on $1, 8, 33$ squares for $n = 0, 1, 2$, and on $7n^2 + 4n + 1$ squares for $n \geq 3$.\par
-Let $R_n$ be the set of squares reachable in exactly $n$ moves. A move changes $x$ by at most $2$, $y$ by at most $2$, $\abs x + \abs y$ by at most $3$, and $x + y$ by an odd number. So by induction on $n$, $R_n$ is contained in
+If we draw the squares for $n=1,2,3$, they soon fill an octagon, but only the squares of one color. What keeps the knight inside the octagon? Let $R_n$ be the set of squares reachable in exactly $n$ moves. A move changes $x$ by at most $2$, $y$ by at most $2$, $\abs x + \abs y$ by at most $3$, and $x + y$ by an odd number. So by induction on $n$, $R_n$ is contained in
 \[
   O_n = \bigl\{(x, y) : \abs x \leq 2n,\ \abs y \leq 2n,\ \abs x + \abs y \leq 3n,\ x + y \equiv n \pmod 2\bigr\},
 \]
@@ -394,7 +402,7 @@ As a check, $n = 3$ gives $76$ and $n = 4$ gives $129$, the sizes of $R_3$ and $
 \end{fig}
 
 \begin{prob}\target{sol-X23}\textbf{\xlink{week01}{prob-X23}{X23} (Engel 8.32; Tournament of Towns 1988).}\ Yes: the quadrant can be filled so that every row and every column contains every positive integer exactly once.\par
-We fill larger and larger square corners, doubling the side each time. Let $A_0 = (1)$ and
+How do we begin? If we fill the first row with $1,2,3,\dots$, we have to think of infinitely many squares at once. We fill a finite square corner first, so that every row and column contains $1,\dots,N$, and then enlarge it. A larger square needs new numbers. In the rows we already have, the next squares must contain the numbers $N+1,N+2,\dots$, and the simplest way to get them is to copy the corner and add $N$ to every entry. The copy to the right and the copy above contain the new numbers, and the square diagonally above the corner can then contain the old numbers again. So the side doubles each time. Let $A_0 = (1)$ and
 \[
   A_{k+1} = \begin{pmatrix} B_k & A_k \\ A_k & B_k \end{pmatrix},
 \]
@@ -409,7 +417,7 @@ By induction, each row and each column of $A_k$ contains $1, \dots, 2^k$ once ea
 \end{prob}
 
 \begin{prob}\target{sol-X24}\textbf{\xlink{week01}{prob-X24}{X24} (Engel 8.33).}\ The sum of $\frac{1}{xy}$ over $\gcd(x, y) = 1$, $x, y \leq n$, $x + y > n$ equals $1$.\par
-For $n = 1$ the only pair is $(1, 1)$, and the sum is $1$. We show that the sum does not change from $n$ to $n + 1$ by comparing the pairs counted for $n$ but not for $n + 1$ with the pairs counted for $n + 1$ but not for $n$.
+For $n = 1$ the only pair is $(1, 1)$, and the sum is $1$. For $n=2$ it is $\frac12+\frac12$, and for $n=3$ it is $\frac13+\frac13+\frac16+\frac16$. The sum is always $1$, although the pairs change. So we ask which pairs leave and which pairs enter. We show that the sum does not change from $n$ to $n + 1$ by comparing the pairs counted for $n$ but not for $n + 1$ with the pairs counted for $n + 1$ but not for $n$.
 
 Counted for $n$ but not for $n + 1$ are the coprime pairs with $x + y = n + 1$, that is, $(x, n + 1 - x)$ with $1 \leq x \leq n$ and $\gcd(x, n+1) = 1$. Counted for $n + 1$ but not for $n$ are the coprime pairs with a coordinate equal to $n + 1$, that is, $(n + 1, y)$ and $(x, n + 1)$ with $1 \leq x, y \leq n$ coprime to $n + 1$; their coordinate sum exceeds $n + 1$ automatically, and $(n+1, n+1)$ is excluded because $\gcd(n+1, n+1) > 1$.
 
@@ -421,7 +429,7 @@ matches the term of the pair $(x, n + 1 - x)$ with the terms of $(x, n + 1)$ and
 \end{prob}
 
 \begin{prob}\target{sol-X25}\textbf{\xlink{week01}{prob-X25}{X25} (Engel 8.37).}\ $1007, 10017, 100117, \dots$ are divisible by $53$.\par
-Let $a_k$ be the number written as $100$, then $k$ ones, then $7$. Inserting one more $1$ moves the leading $100$ one place to the left, and consecutive numbers differ by
+We could divide each number by $53$, but there are infinitely many. Is the difference of two neighbors simpler than the numbers themselves? Let $a_k$ be the number written as $100$, then $k$ ones, then $7$. Inserting one more $1$ moves the leading $100$ one place to the left, and consecutive numbers differ by
 \[
   a_{k+1} - a_k = 9010 \cdot 10^k \qquad (10017 - 1007 = 9010,\ 100117 - 10017 = 90100).
 \]
@@ -429,7 +437,7 @@ Since $a_0 = 1007 = 53 \cdot 19$ and $9010 = 53 \cdot 170$, induction gives $53 
 \end{prob}
 
 \begin{prob}\target{sol-X26}\textbf{\xlink{week01}{prob-X26}{X26} (Engel 8.38).}\ $12008, 120308, 1203308, \dots$ are divisible by $19$.\par
-Let $b_k$ be the number written as $120$, then $k$ threes, then $08$. The first number is $b_0 = 12008 = 19 \cdot 632$, and consecutive numbers differ by $b_{k+1} - b_k = 108300 \cdot 10^k$ (for example $120308 - 12008 = 108300$ and $1203308 - 120308 = 1083000$). Since $108300 = 19 \cdot 5700$, induction gives $19 \mid b_k$ for all $k$.
+As in \ilink{sol-X25}{the previous problem}, we look at the differences. Let $b_k$ be the number written as $120$, then $k$ threes, then $08$. The first number is $b_0 = 12008 = 19 \cdot 632$, and consecutive numbers differ by $b_{k+1} - b_k = 108300 \cdot 10^k$ (for example $120308 - 12008 = 108300$ and $1203308 - 120308 = 1083000$). Since $108300 = 19 \cdot 5700$, induction gives $19 \mid b_k$ for all $k$.
 \end{prob}
 
 \end{document}
