@@ -42,17 +42,17 @@
 
 \subsection{How to work on a problem}
 
-A finished competition proof hides how it was found. Before writing a proof, run an \textbf{investigation} (ACPS \S2.2) to turn an opaque statement into concrete data and a simpler target; only once the mechanism is clear do we write the formal \textbf{argument}.
+A solution in a book begins with the right idea, and it does not say where the idea came from. When we work on a problem, we do not have the idea yet. We compute, guess, draw and try to simplify, and most of this never appears in the proof. ACPS (\S2.2) calls this part the \textbf{investigation}, and the proof we write at the end the \textbf{argument}. In the examples of this handout both are written out.
 
-Start with \textbf{orientation}: record every qualifier (positive or nonnegative, finite or infinite, integer or real), separate hypothesis from conclusion in our own notation, and restate the goal. When we do not see how to start, four moves get us going:
+First we make sure that we have read the problem (\textbf{orientation}). Are the numbers integers or real numbers? Are they positive, or can they be $0$? Is the set finite? What is given, and what do we have to show? If we do not know how to start, there are four things we can always try:
 \begin{itemize}
-  \ii \textbf{Small cases} (ACPS: get our hands dirty). Compute $n=1,2,3$, make a table, and record why the pattern appears.
+  \ii \textbf{Small cases} (ACPS: get our hands dirty). Compute $n=1,2,3$, make a table, and find out why the pattern appears.
   \ii \textbf{Penultimate step.} Name a simpler claim that yields the conclusion in one step (for instance $A \le B$ and $B \le A$ when the goal is $A=B$; $A$ even and $B$ odd when the goal is $A \neq B$).
   \ii \textbf{Wishful thinking.} Drop the hardest obstacle, solve that smaller question, and test what transfers back.
   \ii \textbf{Fewer variables} (ACPS: make it easier). Cut down the number of variables, fix some of them at small values, or replace a large specific number by a letter.
 \end{itemize}
 
-A \textbf{strategy} is a general approach like these four moves; a \textbf{tactic} is a structured method such as contradiction or induction; a \textbf{tool} is a sharp local lemma like the squeeze below. The \textbf{crux move} is the observation that makes the rest routine.
+ACPS uses four words for the parts of a solution. A \textbf{strategy} is a general approach like the four above. A \textbf{tactic} is a method with a fixed form, such as contradiction or induction. A \textbf{tool} is a small result that we can use again, like the following one. The \textbf{crux move} is the observation after which only routine work is left.
 
 \begin{fact*}[Squeeze between consecutive squares]\target{fact-squeeze}
   Call an integer $N$ a \textbf{perfect square} if $N = s^2$ for some integer $s$. If $m^2 < N < (m+1)^2$ for some integer $m \geq 0$, then $N$ is not a perfect square.
@@ -206,9 +206,11 @@ A \textbf{strategy} is a general approach like these four moves; a \textbf{tacti
 
 \subsection{Argument by contradiction}
 
-Contradiction turns an absence---``no integer solution exists'' or ``there is no largest prime''---into a concrete object we can grab, factor, bound, or minimize until it reaches a contradiction. Instead of checking infinitely many cases one by one, suppose a finite list holds all primes and compute directly with it.
+Euclid proved that there are infinitely many primes. We cannot write down infinitely many primes, and we do not know a formula for them. But suppose there were only finitely many. Then we could write them all in a list, multiply them, and add $1$. Now we have a number to work with, and it leads to a prime that is not in the list.
 
-This is \textbf{argument by contradiction}: to prove a statement $S$, assume $S$ is false and deduce something impossible; then $S$ must be true. The impossibility may contradict a hypothesis of the problem (the \emph{indirect method}) or a fact known to be true (\emph{reductio ad absurdum}). Contradiction is strongest when negating the conclusion gives a concrete handle: a ``does not exist'' statement gives a supposed solution, an ``infinitely many'' claim gives a finite list to multiply or maximize, and a ``some object has $P$'' claim turns into ``every object fails $P$''.
+This is \textbf{argument by contradiction}. To prove a statement $S$, we assume that $S$ is false and deduce something impossible; then $S$ must be true. The impossible statement may contradict a hypothesis of the problem (the \emph{indirect method}) or a known fact (\emph{reductio ad absurdum}).
+
+The method is useful when ``$S$ is false'' gives us something that $S$ itself does not give. If $S$ says that no solution exists, its negation gives us a solution to calculate with. If $S$ says that there are infinitely many objects of some kind, its negation gives us a finite list, with a product and a largest element. If $S$ says that some object has a property $P$, its negation says that every object fails to have it, and we may apply this to any object we like.
 
 \subsubsection*{Euclid's theorem and primes mod $4$}
 Suppose a finite list $p_1, \dots, p_n$ contained every prime. The number $p_1 \cdots p_n + 1$ leaves remainder $1$ on division by every $p_i$, yet \ilink{T4}{(T4)} guarantees that $p_1 \cdots p_n + 1$ has a prime factor $p$. That prime cannot appear on the list.
@@ -226,7 +228,7 @@ Suppose a finite list $p_1, \dots, p_n$ contained every prime. The number $p_1 \
 
 \noindent Euclid's construction guarantees only that $N = p_1 \cdots p_n + 1$ has a prime factor outside the list, not that $N$ itself is prime: for the first six primes, $2\cdot3\cdot5\cdot7\cdot11\cdot13+1 = 30031 = 59\cdot 509$.
 
-Many errors in contradiction arguments come from negating quantified or conditional statements incorrectly:
+A proof by contradiction starts with the negation of the statement, so we have to be able to write down the negation of every kind of statement:
 \begin{center}
 \begin{tabular}{ll}
   \toprule
@@ -269,7 +271,7 @@ A small variation of Euclid's proof handles primes $\equiv 3 \pmod 4$ (see \ilin
 \end{remark*}
 
 \subsubsection*{Equations with no solutions}
-A ``no solution'' statement is the typical place for contradiction: assuming a solution exists gives numbers to compute with.
+To show that an equation has no solution, we assume that we have one and look for something wrong with it.
 
 \Needspace{10\baselineskip}
 \begin{example*}[ACPS 2.3.1: no positive solutions of $b^2 + b + 1 = a^2$]\target{ex-bsquare}
@@ -322,7 +324,7 @@ Two properties of integer polynomials appear throughout contest algebra. The \te
     \ii \textbf{Difference divisibility.} Write $P(x) = \sum_{j=0}^d c_j x^j$ with $c_j \in \ZZ$. Then $P(a)-P(b) = \sum_{j=1}^d c_j(a^j-b^j)$, and \ilink{T5}{(T5)} shows that $a-b$ divides every $a^j-b^j$, hence divides the sum.
     \ii \textbf{Factoring out a root.} A nonzero constant ($d=0$) has no roots. If $d \geq 1$ and $P(r)=0$, then $P(x) = P(x) - P(r) = \sum_{j \ge 1} c_j(x^j - r^j)$, and \ilink{T5}{(T5)} gives $x - r$ as a factor of each term. So $P(x) = (x-r)Q(x)$ with $\deg Q = d-1$ and the same leading coefficient as $P$.
     \ii \textbf{At most $d$ roots.} Suppose $P$ had distinct roots $r_1,\dots,r_{d+1}$. Factoring out $x-r_1,\dots,x-r_d$ in turn by Step~2 (each $r_j$ with $j > i$ is still a root after removing $x - r_i$, because $r_j - r_i \neq 0$) gives $P(x) = c\prod_{j=1}^d (x-r_j)$ with $c\neq 0$. Then $P(r_{d+1}) = c \prod_{j=1}^d (r_{d+1} - r_j) \neq 0$, a contradiction.
-    \ii \textbf{Finitely many repeats.} If $P$ is nonconstant and $v$ is a number, then $P(x) - v$ is a nonzero polynomial of degree $\deg P$, so $P(x)=v$ has at most $\deg P$ solutions.
+    \ii \textbf{Finitely many repeats.} If $P$ is nonconstant and $v$ is a number, then $P(x) - v$ is a nonzero polynomial of degree $\deg P$, so $P(x)=v$ has at most $\deg P$ solutions. \qedhere
   \end{steps}
 \end{proof}
 
@@ -378,6 +380,7 @@ Contradiction can also prove that something \emph{does} exist: the negation ``no
   \]
   At $x = \pm u$ with $u^2$ a root of $P$, the term $P(x^2)$ is $0$ at both points, while $x - 1$ has opposite signs.
 
+  \Needspace{8\baselineskip}
   \emph{Proof.}
   \begin{steps}
     \ii Assume, for contradiction, that $Q$ has no real root. If $Q(s) < 0 < Q(t)$ for some $s, t$, the \textbf{intermediate value theorem} would give a root between $s$ and $t$. So $Q(x)$ has the same sign for every real $x$. Replacing $a, b, c, d, e$ by their negatives turns $P$ into $-P$ (same roots) and $Q$ into $-Q$, so we may assume $Q(x) > 0$ for all real $x$.
@@ -391,7 +394,7 @@ Contradiction can also prove that something \emph{does} exist: the negation ``no
 \end{soln}
 
 \subsubsection*{Rational roots and parity}
-To show a real root is irrational, write a supposed root $x = p/q$ in lowest terms (so $p$ and $q$ are not both even), clear denominators, and reduce modulo $2$ via \ilink{T1}{(T1)}. This is the method of \ilink{ex-sqrt2}{the irrationality of $\sqrt2$} applied to any polynomial equation.
+The proof for $\sqrt2$ works for other polynomial equations. Write a rational root as $x=p/q$ in lowest terms, so that $p$ and $q$ are not both even. Multiply by the denominators and look at the equation modulo $2$ (\ilink{T1}{(T1)}).
 
 \Needspace{10\baselineskip}
 \begin{example*}[No rational root of $x^5 + x + 1$]\target{ex-parity}
@@ -472,7 +475,7 @@ To show a real root is irrational, write a supposed root $x = p/q$ in lowest ter
 
 \subsection{Mathematical induction}\label{sec:induction}
 
-Induction reduces an arbitrary-size problem $P(n)$ to a single local step: instead of building a solution from scratch for general $n$, assume size $k$ is already solved and bridge only the gap from $k$ to $k+1$. Paired with a starting case $P(n_0)$, that single transition covers every $n \geq n_0$ at once (a chain argument developed by Francesco Maurolico in 1575 and Blaise Pascal in 1654).
+To prove $1+3+\dots+(2n-1)=n^2$ for $n=100$, we do not have to add up a hundred numbers if we already know that the first $99$ add up to $99^2$. We add $199$ and get $9801+199=10000$. The same step takes us from any $k$ to $k+1$, because $k^2+(2k+1)=(k+1)^2$. So it is enough to check $n=1$ and to do this one step for a general $k$. The first clear uses of this method are by Francesco Maurolico (1575) and Blaise Pascal (1654).
 
 \begin{theorem*}[Induction principle]\target{thm-induction}
   Let $P(n)$ be a statement depending on an integer $n$, and let $n_0$ be an integer. Suppose
@@ -519,7 +522,7 @@ In every induction proof, write $P(n)$ with its range of $n$, check $P(n_0)$, st
   Prove that $n! > 2^n$ for every integer $n \geq 4$.
 \end{example*}
 \begin{soln}
-  \emph{Investigation.} The left side gains a factor $n+1$ from $n$ to $n+1$ and the right side gains a factor $2$. Once $n + 1 > 2$, the left side grows faster, so the step is easy; the base case is where the work is. For $n = 1, 2, 3$: $1 < 2$, $2 < 4$, $6 < 8$, so the inequality is false there, and $4! = 24 > 16$ is the first true case.
+  \emph{Investigation.} The left side gains a factor $n+1$ from $n$ to $n+1$ and the right side gains a factor $2$. Once $n + 1 > 2$, the left side grows faster, so the step is easy, and we only have to find out where the inequality starts to hold. For $n = 1, 2, 3$: $1 < 2$, $2 < 4$, $6 < 8$, so the inequality is false there, and $4! = 24 > 16$ is the first true case.
 
   \emph{Proof.}
   \begin{steps}
@@ -529,15 +532,16 @@ In every induction proof, write $P(n)$ with its range of $n$, check $P(n_0)$, st
   \end{steps}
 \end{soln}
 
-Finding the inductive step is the hard part of most competition induction problems. Five ways of finding it recur.
+In the examples so far it was clear how $P(k+1)$ follows from $P(k)$. In competition problems it usually is not. Here are five ways to find the step.
 
 \subsubsection*{Way 1: find $P(k)$ inside $P(k+1)$}
-Rewrite $P(k+1)$ until a copy of $P(k)$ appears, so only a smaller remainder stays behind. For the divisibility $p \mid n^p - n$ (\ilink{thm-fermat}{Fermat's little theorem}: a prime $p$ divides $n^p - n$ for every positive integer $n$), expanding $(k+1)^p - (k+1) = (k^p-k) + \sum_{j=1}^{p-1}\binom{p}{j}k^j$ leaves the interior binomial coefficients, which follow from two short lemmas.
+Sometimes we can rewrite $P(k+1)$ so that a copy of $P(k)$ appears, and only the rest needs a proof. Take \ilink{thm-fermat}{Fermat's little theorem}: a prime $p$ divides $n^p-n$ for every positive integer $n$. If we expand, we get $(k+1)^p - (k+1) = (k^p-k) + \sum_{j=1}^{p-1}\binom{p}{j}k^j$. The first bracket is the statement for $k$. What is left are the binomial coefficients in the interior of a row of Pascal's triangle, and we have to show that $p$ divides them.
 
 \begin{lemma*}[Euclid's lemma]\target{lem-euclid}
   Let $p$ be a prime and $a,b$ positive integers. If $p \mid ab$, then $p \mid a$ or $p \mid b$. More generally, if $p$ divides a product $a_1 a_2 \cdots a_k$ of positive integers, then $p$ divides some $a_i$.
 \end{lemma*}
 Consider all positive integers $x$ with $p \mid xb$. Both $p$ and $a$ belong to this set, and by division with remainder, the smallest element $d$ divides every other element of the set. A common divisor of $p$ and $a$ must equal $1$ when $p \nmid a$, so $d = 1$ lies in the set, hence $p \mid b$.
+\Needspace{8\baselineskip}
 \begin{proof}
   \begin{steps}
     \ii Suppose $p \mid ab$ and $p \nmid a$. Let $S = \{x \in \NN : p \mid xb\}$. Then $p \in S$ and $a \in S$, so by \ilink{T2}{(T2)} $S$ has a smallest element $d$.
@@ -627,7 +631,7 @@ Euclid's lemma also gives a contradiction proof of a fact used constantly in num
 Euclid's lemma and $p \nmid (p-1)!$ give $p \mid x^{p-1} - 1$, hence $p \mid x^p - x$. If $p \mid x$, then $p \mid x^p - x$ directly.
 
 \subsubsection*{Way 2: choose what to induct on}
-When a problem names no integer parameter, build the geometric or combinatorial configuration one piece at a time and induct on the number of pieces.
+Not every problem contains an integer $n$. Then we look for something that can be counted, such as lines, points or edges, and we ask what happens when one more is added.
 
 \Needspace{10\baselineskip}
 \begin{example*}[P\&B \S1.2; ACPS 2.3.7: two-coloring the regions of lines]\target{ex-lines}
@@ -686,7 +690,7 @@ When a problem names no integer parameter, build the geometric or combinatorial 
 \end{remark*}
 
 \subsubsection*{Way 3: remove a piece, use the hypothesis, put the piece back}
-Strip a well-chosen piece (a triangle, a vertex, an edge) from a configuration of size $k+1$ to reach size $k$, apply $P(k)$, and account for what the removed piece contributes. The choice of piece is the whole difficulty: it must leave a configuration of the same kind.
+To prove a statement about an object of size $k+1$, we take something away, so that an object of size $k$ is left. The hypothesis applies to it, and then we put the piece back and see what changes. The object that is left has to be of the same kind (convex, or without triangles, for example), or the hypothesis says nothing about it. So the piece has to be chosen with care.
 
 A polygon is \textbf{convex} if the segment joining any two of its points lies inside it. The interior angle sum of a triangle is $180^\circ$.
 
@@ -799,7 +803,7 @@ A \textbf{graph} consists of \textbf{vertices} (points) with some pairs joined b
 \end{fig}
 
 \subsubsection*{Way 4: strengthen the statement}
-If the inductive step stalls, the induction hypothesis may be too weak. Replacing $P(n)$ by a stronger statement asks more at $n+1$ but gives us a stronger assumption at $n$.
+It can be easier to prove more than we were asked. In the step from $k$ to $k+1$ we have to prove a statement and may use the same statement for $k$. If we make it stronger, there is more to prove, but there is also more to use.
 
 \Needspace{10\baselineskip}
 \begin{example*}[ACPS 2.3.10: a bound for the product of the odd-over-even fractions]\target{ex-wallis}
@@ -892,7 +896,7 @@ Transforming the target inequality $P(k+1)$ until it becomes a true statement pr
   \end{center}
   For the left inequality, one step replaces $x$ by $n^x$ in the tower and by $x!$ in the factorial chain. So it suffices that $t! > n^t$ once $t$ is large, and $g_m$ is large for $m \geq 2$.
 
-  The right inequality does not carry itself forward. From $g_k < f_{k+1}$ we would need $g_k! < n^{f_{k+1}}$, but the only bound on $g_k!$ in terms of $g_k$ is $g_k! \leq g_k^{\,g_k} = n^{g_k \log_n g_k}$, and the extra factor $\log_n g_k$ in the exponent is not controlled. The way out uses the identity $g_{i+1}(n) = g_i(n!)$: the iterated factorials of $n$, after the first, are the iterated factorials of $n!$ (both sides are $n$ with $i+1$ factorial signs). So the product $G_m(n) = g_0(n)g_1(n)\cdots g_m(n)$ satisfies the recursion $G_m(n) = n \cdot G_{m-1}(n!)$---a recursion that $g_m$ alone lacks. We prove a bound for $G_m$, and since the induction hypothesis is used at $n!$ in place of $n$, we prove it for \emph{all} $n \ge 3$ at once.
+  The right inequality does not carry itself forward. From $g_k < f_{k+1}$ we would need $g_k! < n^{f_{k+1}}$, but the only bound on $g_k!$ in terms of $g_k$ is $g_k! \leq g_k^{\,g_k} = n^{g_k \log_n g_k}$, and the extra factor $\log_n g_k$ in the exponent is not controlled. The way out uses the identity $g_{i+1}(n) = g_i(n!)$: the iterated factorials of $n$, after the first, are the iterated factorials of $n!$ (both sides are $n$ with $i+1$ factorial signs). So the product $G_m(n) = g_0(n)g_1(n)\cdots g_m(n)$ satisfies the recursion $G_m(n) = n \cdot G_{m-1}(n!)$, and $g_m$ alone satisfies no such recursion. We prove a bound for $G_m$, and since the induction hypothesis is used at $n!$ in place of $n$, we prove it for \emph{all} $n \ge 3$ at once.
 
   \emph{Proof.}
   \begin{steps}
@@ -924,7 +928,7 @@ Transforming the target inequality $P(k+1)$ until it becomes a true statement pr
 \end{soln}
 
 \subsubsection*{Way 5: generalize, then induct}
-Sometimes a fixed constant (like the outer $2$ and $3$ below) hides the recursive relation that drives the inductive step. Replacing fixed constants by a running variable reveals it.
+A problem may contain fixed numbers, such as the $2$ and the $3$ in the next example, and induction needs a statement that changes from step to step. So we replace a number by a letter and look for the general statement of which the problem is one case.
 
 \Needspace{10\baselineskip}
 \begin{example*}[Engel 8.5; Tournament of Towns 1987: a nested radical]\target{ex-radical}

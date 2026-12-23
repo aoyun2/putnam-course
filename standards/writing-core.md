@@ -1,27 +1,63 @@
 # Writing core
 
-Aaron, 2026-12-15. Every rule below is a rule for **how to think about writing a packet**—grounded in how Evan Chen thinks in *OTIS Excerpts* and Paul Zeitz investigates in *The Art and Craft of Problem Solving*—never a mechanical rule, template, or post-hoc checker gate for finished prose.
+Follows the writing core of `aoyun2/berkeley`, adapted to a problem-solving course.
 
-1. **Start from the goal and leverage, never from a definitional triviality.**
-   Before designing a section, ask: *what is our GOAL with this concept or method—what does it ACCOMPLISH, and what hard thing does it MAKE EASIER?* Never waste an opening on dry facts, obvious properties, or flaws of a previous definition (for example, opening bases with *"a spanning set can contain redundant vectors"* misses the point). Lead with the capability that changes how the reader solves problems—decomposing vectors uniquely into a coordinate system tailored to the problem, splitting an operator into directions where it acts as scalar multiplication, turning an absence into a concrete object to compute with, or collapsing a size-$n$ problem into a single local step. Build every definition and theorem around achieving that goal.
+## Start from the topic, not from this document
 
-2. **Follow the arc of discovery: desire $\to$ guess $\to$ the real "WHY".**
-   Before arranging subsections, ask three questions in order: (1) *Why do we want this representation or tool?* (What hard task becomes easy if we have it?) (2) *What natural guess and computation does a solver try first?* (Work it out cleanly on a concrete example.) (3) *Why does that guess actually work?* Put the true conceptual heart of the chapter front and center as the answer to *"why does this work?"*—never demote it to a pedantic technical patch (for example, orthogonal projection in Fourier series is not a footnote to avoid term-by-term integration; it is the exact reason the coefficient formulas work even for discontinuous waves).
+Every topic has its own central idea, its own difficulties, and its own reason for existing. The way to teach it comes from those, and it is different each time. There is no standard opening, no standard order of sections, no number of examples or exercises that a handout must have, and no box that must appear (Aaron, 2026-12-22: "Every single topic needs a unique methodology for teaching it because the core ideas, the foundational ideas, are unique").
 
-3. **Think top-down from what the reader already knows (picture/example before $n$-generalization).**
-   Stay inside the mind of a reader who has only read up to the current sentence, assuming zero prior familiarity with the new topic. Never introduce an abstract $n$-object noun (`"$n$ states"`, `"$n$ variables"`) or use a symbol before a concrete picture or small motivating example has grounded *what it models and why we care*; earn every definition from what came above so the exposition flows strictly top-down. Whenever you mention any concept, definition, theorem, formula, or worked example from earlier in the course or earlier in the packet across any discipline, hyperlink it directly (`\xlink` across weeks, `\ilink` within the packet)—never leave bare course references unlinked.
+Before writing, answer these for the topic in question, from the mathematics or the code itself:
 
-4. **Put depth where the real difficulty lives.**
-   Whenever you introduce a definition, term, or trick, ask: *"why would a sharp student think to put that there?"* Unpack those genuine conceptual leaps honestly (for instance, why a constant term is needed so a trig sum is not forced to have average value $0$, or why multiplying by $\cos x$ turns $\cos x$ into $\cos^2 x\ge 0$ while keeping cross integrals $0$). Once the core hurdle is cleared, trust the reader and move briskly past routine algebra without repeating the same point across extra boxes.
+- What does someone who understands this see that someone who only knows the procedure does not see?
+- What would a good student believe just before learning it, and where exactly is that belief wrong or incomplete?
+- What is the smallest case in which the idea is already completely present?
+- Which later facts become obvious once the idea is understood? Those need little space. Which stay hard anyway? Those need the space.
+- What activity makes the idea clear: a computation, a picture, a prediction of what code prints, an attempt at a proof that fails, two examples side by side, a change of one number?
 
-5. **Golden rule — REDUCE ENGLISH: Picture $\to$ Math $\to$ English as glue.**
-   English should be the glue tying pictures and formulas together, never the main course. If an idea is clearer in a **picture or diagram** (e.g., a directed state graph for a Markov chain, a geometric configuration, a game tree, or a bijection), draw the figure and let it carry the weight instead of writing a 6-line paragraph explaining it. If it is clearer in **math or code**, write math or code (for instance, `(b) terms of $f(x)\cos x$` and `$\int_{-\pi}^{\pi} 2\cos^2 x\,dx = 2\pi$`, never `(b) the three terms of $f$ times $\cos x$` or `integral $2\pi$`). Reserve English strictly for short connective glue, keep equation formatting natural (never chop one question across stacked display equations or leave `\quad ?` floating), and apply the exact same discipline across every subject.
+[Topic notes](topic-notes.md) records the answers for each week. Write or correct the entry first. If the entry could be moved to another topic by changing the nouns, it is not an answer yet.
 
-6. **Words are precious; time is precious.**
-   Every sentence must earn its place by causing a helpful realization or advancing the argument. Do not waste the reader's time on mundane facts, throat-clearing, meta-commentary, or obvious remarks that teach nothing new, and never pack 5+ lines of symbols or theorems into one dense prose block—define symbols inline where first needed and split dense blocks into crisp bullets or display equations. Treat awareness of *Wikipedia: Signs of AI writing* (inflated significance, forced contrasts, performative interjections, mechanical symmetry, and summary wrap-ups) purely as an internal thinking discipline—never as a rigid checklist over prose.
+Two tests of the finished handout:
 
-7. **Keep rigor in the math, not fog in the prose.**
-   Take Evan Chen's *"won't get too technical"* habit from *OTIS Excerpts* seriously: keep every definition, hypothesis, and proof completely rigorous, while explaining the intuition in plain, everyday English you would actually say aloud at a chalkboard. Never compress a simple concrete idea into dense textbook-speak (for example, do not write *"makes the unknown coefficients completely linear"* when the real point is *"the unknown shift $\varphi$ is stuck inside $\sin$, so expanding it pulls both unknowns out front as plain numbers we can solve for"*).
+- **Exchange test.** Take the opening paragraph and the order of ideas, and replace the subject by last week's subject. If the text still works, it teaches a format and not this topic.
+- **Next-day test.** Close the handout and say what the idea is in two sentences, then derive one result of the week from them. If the handout does not make that possible, the idea is missing, however complete the results are.
 
-8. **Think at a chalkboard, and pass the cold-reader *"what do you even MEAN?"* test.**
-   Follow [voice anchors](voice-anchors.md) (the 3-Gate Asymmetric Loop: Spine Lock $\to$ Blunt Student $\to$ Visual Razor) to prime how you think before drafting and how an adversarial cold reader critiques afterward, never as a find-and-replace word list. Never echo internal thinking labels verbatim onto the page (such as turning a planning note about "desire" into an abrupt *"We want to, because..."* after a question instead of natural speech like *"Well, we would like to, because..."*). Always read adjacent sentences aloud together: if a transition sounds weird, abrupt, or like an outline prompt peeking through, rethink how a human teacher bridges those two thoughts—and whenever a sentence hides concrete mathematics behind vague wording, discard it and state the real point directly in present-tense math rather than swapping single words.
+A pass over many handouts that makes the same kind of change to each one is a warning sign, because it exchanges one formula for another.
+
+## What to learn from other teachers
+
+Aaron has named several teachers. Each is good at something different, and each is a source of moves to consider when the topic calls for them.
+
+- **Evan Chen, Paul Zeitz**: show how a solver finds the first step, including attempts that fail. This course teaches problem solving, so they come first. A solution without the way to its first step teaches only that the problem is solved.
+- **Tom Leinster** (*Galois Theory*, [arXiv:2408.07499](https://arxiv.org/abs/2408.07499)): tries to prove the wanted statement, sees what fails, and makes that the definition. Suits definitions that look arbitrary (normal, generalized eigenvector, linear independence).
+- **BetterExplained**: rebuilds an idea from an everyday quantity until the formula is what one would have written down. Suits formulas that are usually memorized (correlation, variance, the determinant).
+- **3Blue1Brown**: one picture that is transformed until the statement is visible. Suits geometry (projection, linear maps, eigenvectors, change of basis).
+- **Engel**: puts the idea in one paragraph and then twenty problems that need it in different disguises. Suits invariants, coloring, the extremal principle.
+
+Do not imitate one of them across a whole course, and do not copy text.
+
+## Requirements that hold for every topic
+
+These protect the reader. None of them says how to teach.
+
+- **Nothing is used before it is defined**, and no formula, condition or definition appears before the reader can see what it is for.
+- **Complete.** Every result, trick and edge case that can be examined is there, and every claim within the course is proved. When a proof needs a later week or a university course, say so in one plain sentence.
+- **Inside the course.** The vocabulary and notation of the course books and of `course-profile.md`.
+- **Prerequisites come first**, in Section 1, when earlier material is used.
+- **Figures show the mechanism**, with checked numbers, after the text they illustrate, and the text does not describe what the figure already shows.
+- **Exercises** for the reader have answers in `solutions.tex` and never give away a graded problem. Add one where the reader should do a step themselves, and only there.
+- **Solutions are walkthroughs**: what a solver notices, why the method applies, each step justified, the answer stated.
+- **Every worked problem separates the investigation from the proof**: how the first step was found, then the argument in full.
+
+## Sentences
+
+- Say what is true, in the words a person who understands it would say aloud. Give the reason next to the step it supports.
+- Literal statements. No metaphors, no personified theorems, no invented names.
+- Say a thing once. Do not announce a box and then repeat it, and do not close a paragraph by restating it.
+- Links go on words of the sentence. Repeat the noun instead of "this" or "the second" when another sentence stands in between.
+- Spend words where a reader would get stuck.
+
+What must not appear: a passage that says what people get wrong and then gives the right idea ("students often confuse", "it is tempting to", "most people think", "it may seem", "the key insight is"): state the correct fact and its reason, or show the example that decides it. Aaron, 2026-12-22, about exactly this. Knowing where a topic is difficult decides where the explanation is longer. It is never written in the handout. Also not allowed: commentary on the handout (what is coming, how hard or important something is); verdicts without reasons (*powerful*, *key*, *crucial*, *elegant*); question, one-word answer, explanation; pairs of clipped matching sentences; strings of sentences beginning with "So", "But", "And"; an "if …, then …" attached by a colon; "not X but Y" for effect; a closing moral; and dense paragraphs that define four terms at once because they fit on the page.
+
+When a passage reads badly, write it again from the topic. Replacing phrases has never fixed one.
+
+[Voice anchors](voice-anchors.md) has before-and-after examples.
