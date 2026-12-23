@@ -213,3 +213,9 @@ Aaron: "Putnam totally doesnt use the standards of berkeley. The figures are not
 - Computed: 1/Q_n²−3n = 1, 1.1111, 1.24, 1.3747, 1.5120, 1.6506, 1.7901, 1.9300, 2.0703, 2.2109 for n = 1..10; R_2..R_6 for N=6: 2.5885, 3.3503, 3.7414, 3.4996, 2.4495; Q(2)=1, Q(−2)=−3; max of d_n for n < 3000 is 401; step condition for general c expanded with sympy.
 - Checks: `verify_all.py` 0 findings; every page viewed at 100 DPI and compared with Math 110 week 1; changed figures viewed at 240 DPI. No independent reader has read the new text.
 - Leakage: no graded problem is solved or hinted at in the notes, the quick exercises or the solutions.
+
+## 23 December 2026, second revision: the search in front of the reader
+
+Aaron: "This doesnt go through the problem solving process at all"; "The idea is by bounding the number strictly between two squares it cannot be a square and bounding is a very useful tool"; "all of training for olympiads is connecting tools/ideas/tricks/lemmas/theorems to ideas in the problem statement".
+
+Sections 2-4 were written again around ideas and the words that lead to them (bounding, pairing, elimination; infinitely many, no solution, integer coefficients, has a real root; for every n, exactly one, no n, the step fails). Every example goes from the statement to the tool, with the attempts that stop. New small examples: n^2+n+7 is a square only for n = 1, 6 (checked to 10^4); product of the divisors of 12; r = 2 in Tomescu; n^k - n for k = 2..6. New figure: gap between 4^2 and 5^2. The boxes at the end of sections begin with the words of the problem. All examples, problems and targets kept; solutions unchanged. Checks: verify_all 0 findings, pages viewed at 100 DPI. No independent reader.

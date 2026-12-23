@@ -30,36 +30,65 @@
 \end{enumerate}
 
 \Needspace{24\baselineskip}
-\section{Working on a problem}
+\section{From the statement to an idea}
+
+A competition problem does not say which theorem to use. It contains words such as ``never a square'', ``the largest value'', ``infinitely many'' or ``for every $n$'', and we have to connect them with something that we know how to do. We collect such connections all through the course. This section has the first three.
+
+\subsection{Bounding: a number between two squares}
 
 \begin{example*}[ACPS 1.2.1; Hungary 1926]\target{ex-hungary}
   Prove that $n(n+1)(n+2)(n+3)$ is never a perfect square for any positive integer $n$.
 \end{example*}
 
-We do not know yet why this should be true, so we compute the first few products.
-\begin{center}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}cccc@{}}
-\toprule
-$n$ & $n(n+1)(n+2)(n+3)$ & nearest square & product of two factors \\
-\midrule
-$1$ & $24$ & $5^2 - 1$ & $4 \cdot 6$ \\
-$2$ & $120$ & $11^2 - 1$ & $10 \cdot 12$ \\
-$3$ & $360$ & $19^2 - 1$ & $18 \cdot 20$ \\
-$4$ & $840$ & $29^2 - 1$ & $28 \cdot 30$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-Each product is one less than a square. If this holds for every $n$, the problem is solved, because of the following fact.
+An integer $N$ is a \vocab{perfect square} if $N=s^2$ for some integer $s$. We have to show that there is no such $s$. This is hard to begin with, because ``there is no $s$'' gives us nothing to calculate. So we start from the end. The last line of the proof will be ``hence the product is not a square''. What could the line before it be?
+
+Look at the squares themselves: $0,1,4,9,16,25,36,\dots$ There is no square between $16$ and $25$, because there is no integer between $4$ and $5$. So one possible line is: the product lies strictly between two consecutive squares.
+
+\begin{fig}\target{fig-gap}
+\begin{tikzpicture}[x=0.27cm,y=1cm]
+  \InkRegion[inkblue]{(16.35,-0.17) rectangle (24.65,0.17)}
+  \draw[figaxis] (-1.5,0) -- (40,0);
+  \draw[black] plot[only marks,mark=inkdot,mark size=2pt] coordinates {(0,0) (1,0) (4,0) (9,0) (16,0) (25,0) (36,0)};
+  \foreach \x/\l in {0/0^2,1.6/1^2,4/2^2,9/3^2,16/4^2,25/5^2,36/6^2} \node[font=\footnotesize] at (\x,-0.48) {$\l$};
+  \node[font=\footnotesize] at (20.5,0.45) {\InkLabel[inkblue]{no squares}};
+\end{tikzpicture}
+\figcap{An integer strictly between $4^2$ and $5^2$ cannot be a square.}
+\end{fig}
 
 \begin{fact*}[Squeeze between consecutive squares]\target{fact-squeeze}
-  Call an integer $N$ a \vocab{perfect square} if $N = s^2$ for some integer $s$. If $m^2 < N < (m+1)^2$ for some integer $m \geq 0$, then $N$ is not a perfect square.
+  If $m^2 < N < (m+1)^2$ for some integer $m \geq 0$, then $N$ is not a perfect square.
 \end{fact*}
 \begin{proof}
   Suppose $N = s^2$, where we may take $s \geq 0$. Then $m^2 < s^2 < (m+1)^2$ gives $m < s < m+1$, because squaring is increasing on the nonnegative numbers. There is no integer between $m$ and $m+1$.
 \end{proof}
 
-It remains to show that the product is always one less than a square. A number $m(m+2)$ has this property, since $m(m+2) = (m+1)^2 - 1$, and the last column of the table consists of such numbers.
+We have replaced the goal ``not a square'' by two inequalities, and inequalities can be proved by calculation. We do not even have to know $N$ exactly. It is enough to know between which squares it is. A statement from which the conclusion follows in one step is called a \vocab{penultimate step}, and to look for one is often the best way to begin. For example, to prove $A=B$ we can prove $A\le B$ and $B\le A$, and to prove $A\ne B$ we can show that one is even and the other is odd.
+
+The idea of enclosing an integer between two others is called \vocab{bounding}. It works because the integers have gaps, and it is used in all of number theory, often to reduce infinitely many cases to a few. When is $n^2+n+7$ a square, for example, for a positive integer $n$? It is always larger than $n^2$. It is smaller than $(n+1)^2=n^2+2n+1$ as soon as $n>6$. So no $n>6$ is possible, and we only have to look at $n=1,\dots,6$. The values are $9,13,19,27,37,49$, and the answer is $n=1$ and $n=6$.
+
+Back to the problem. Now we know what to look for: between which two consecutive squares is $n(n+1)(n+2)(n+3)$? We try the first few $n$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$n$ & $n(n+1)(n+2)(n+3)$ & lies between \\
+\midrule
+$1$ & $24$ & $16$ and $25$ \\
+$2$ & $120$ & $100$ and $121$ \\
+$3$ & $360$ & $324$ and $361$ \\
+$4$ & $840$ & $784$ and $841$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The product is between two squares each time, as we hoped. But the table says more. The upper square is always larger by exactly $1$. So we try to prove that the product is $s^2-1$ for some integer $s$.
+
+How can a product of four factors be of this form? We know that $s^2-1=(s-1)(s+1)$, which is a product of two numbers that differ by $2$. So we should group the four factors into two products that differ by $2$. There are three ways to form two pairs:
+\begin{align*}
+  n(n+1) &\text{ and } (n+2)(n+3) &&\text{differ by } 4n+6,\\
+  n(n+2) &\text{ and } (n+1)(n+3) &&\text{differ by } 2n+3,\\
+  n(n+3) &\text{ and } (n+1)(n+2) &&\text{differ by } 2.
+\end{align*}
+The third way works for every $n$, since $n(n+3)=n^2+3n$ and $(n+1)(n+2)=n^2+3n+2$. For $n=1$ it gives $4\cdot6=5^2-1$.
 
 \begin{fig}\target{fig-oneless}
 \begin{tikzpicture}
@@ -82,12 +111,6 @@ It remains to show that the product is always one less than a square. A number $
 \figcap{Moving the last column under the others turns $4\cdot6$ dots into a $5\times5$ square with one dot missing.}
 \end{fig}
 
-For $n=1$ the factors $4$ and $6$ are $1\cdot4$ and $2\cdot3$. For $n=2$ the factors $10$ and $12$ are $2\cdot5$ and $3\cdot4$. So we multiply the outer two numbers and the inner two numbers:
-\[
-  n(n+3) = n^2+3n, \qquad (n+1)(n+2) = n^2+3n+2.
-\]
-These differ by $2$ for every $n$, and we can write down the proof.
-
 \begin{soln}
   Let $m = n^2+3n$, which is positive. Then
   \[
@@ -96,13 +119,17 @@ These differ by $2$ for every $n$, and we can write down the proof.
   and $m^2 < m^2+2m = (m+1)^2-1 < (m+1)^2$. By the \ilink{fact-squeeze}{squeeze between consecutive squares}, the product is not a perfect square.
 \end{soln}
 
-The solution begins with $m=n^2+3n$ and does not say where this comes from. ACPS calls the search that comes before it the \vocab{investigation}, and the proof that is written down at the end the \vocab{argument}. In the investigation we found the end of the argument first: the product lies between two consecutive squares, and from this the claim follows in one step. A statement from which the conclusion follows in one step is called a \vocab{penultimate step}. For $A=B$ it can be that $A\le B$ and $B\le A$, and for $A\ne B$ that $A$ is even and $B$ is odd.
+The solution is three lines long, and a reader would ask where $m=n^2+3n$ comes from. It comes from everything that we did before: we looked for a penultimate step, computed small cases, noticed the $1$, and tried the pairs. ACPS calls this part the \vocab{investigation}, and the proof that is written down at the end the \vocab{argument}. The \vocab{crux move} is the step after which only routine work is left. Here it is the third way of forming pairs.
+
+There are other facts that could have been the line before the last. A square leaves remainder $0$ or $1$ on division by $4$, so a number with remainder $2$ or $3$ is not a square. This does not help here, because the product of four consecutive integers is divisible by $4$. It is still worth testing first, since it takes only a few seconds.
+
+\subsection{Pairing: is a number of things even or odd?}
 
 \begin{example*}[ACPS 2.2.3: the lockers]\target{ex-lockers}
   Lockers numbered $1, 2, \dots, 1000$ start closed. For $k = 2, 3, \dots, 1000$ in turn, a person changes the state (open to closed, closed to open) of every locker whose number is a multiple of $k$. Which lockers are closed at the end?
 \end{example*}
 
-The number $1000$ plays no special role, so we first take $10$ lockers.
+We cannot carry out $999$ rounds with $1000$ lockers. But does the number $1000$ matter? Locker $7$ is changed only in rounds up to $7$, so its final state does not depend on how many lockers there are. We can do the problem with $10$ lockers and get the correct answer for the first ten.
 \begin{center}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}l*{10}{c}@{}}
@@ -114,13 +141,11 @@ at the end & closed & open & open & closed & open & open & open & open & closed 
 \bottomrule
 \end{tabular}
 \end{center}
-The closed lockers are $1$, $4$ and $9$. To see why, follow one locker. Locker $n$ is changed once for each divisor of $n$ except $1$. It is closed at the end if the number of changes is even, that is, if the number of divisors of $n$, which we call $\tau(n)$, is odd. So we want to know for which $n$ the number $\tau(n)$ is odd.
+Lockers $1$, $4$ and $9$ are closed. This suggests the perfect squares, but why should squares have anything to do with it?
 
-\begin{soln}
-  If $e$ divides $n$, then so does $n/e$. So the divisors of $n$ form pairs $\{e, n/e\}$. The two members of a pair are different unless $e^2=n$. If $n$ is not a perfect square, all divisors are in pairs of two and $\tau(n)$ is even. If $n$ is a perfect square, the divisor $\sqrt n$ is left over and $\tau(n)$ is odd.
+The problem describes the process round by round. To fill in the table we did something else: we took one locker and asked in which rounds it is changed. Locker $n$ is changed in round $k$ if $k$ divides $n$. So the number of changes is the number of divisors of $n$ other than $1$. A locker that starts closed is closed again after an even number of changes. If $\tau(n)$ denotes the number of divisors of $n$, including $1$, the question has become: for which $n$ is $\tau(n)$ odd?
 
-  Locker $n$ is changed $\tau(n)-1$ times, so it is closed at the end exactly when $n$ is a perfect square. Since $31^2=961$ and $32^2=1024$, these are the $31$ lockers $1,4,9,\dots,961$.
-\end{soln}
+We do not need to know $\tau(n)$ for this, only whether it is even or odd. To show that a number of things is even, we do not have to count them. It is enough to put them into pairs. Is there a natural way to pair the divisors of $n$? Each divisor $e$ comes with another one, $n/e$. For $12$ the pairs are $1\cdot12$, $2\cdot6$ and $3\cdot4$. For $36$ we get $1\cdot36$, $2\cdot18$, $3\cdot12$, $4\cdot9$, and then $6\cdot6$, where the partner of $6$ is $6$ itself.
 
 \begin{fig}
 \begin{tikzpicture}[x=0.62cm,y=0.62cm]
@@ -142,11 +167,23 @@ The closed lockers are $1$, $4$ and $9$. To see why, follow one locker. Locker $
 \figcap{Each arc joins $e$ and $n/e$. Only $6$ has no partner, because $6\cdot 6=36$.}
 \end{fig}
 
+\begin{soln}
+  If $e$ divides $n$, then so does $n/e$. So the divisors of $n$ form pairs $\{e, n/e\}$, and the two members of a pair are different unless $e^2=n$. If $n$ is not a perfect square, all divisors are in pairs of two and $\tau(n)$ is even. If $n$ is a perfect square, the divisor $\sqrt n$ is left over and $\tau(n)$ is odd.
+
+  Locker $n$ is changed $\tau(n)-1$ times, so it is closed at the end exactly when $n$ is a perfect square. Since $31^2=961$ and $32^2=1024$, these are the $31$ lockers $1,4,9,\dots,961$.
+\end{soln}
+
+Two ideas in this solution will come back. The first is to change the point of view: the problem tells us what happens to all lockers in one round, and we asked what happens to one locker in all rounds. The second is \vocab{pairing}. When a problem asks whether a number of things is even or odd, or asks for a sum or product of many things, look for a partner for each of them, and then look for the ones that are their own partners. The same pairs give the product of all divisors of $12$, for example. Each pair has product $12$ and there are three pairs, so the product is $12^3$.
+
+\subsection{Elimination: getting rid of a variable}
+
 \begin{example*}[ACPS 2.2.2; AIME 1985]\target{ex-aime}
   Let $a_n = 100 + n^2$ for $n = 1, 2, 3, \dots$, and let $d_n = \gcd(a_n, a_{n+1})$. Find the largest value of $d_n$.
 \end{example*}
 
-The sequence begins $101, 104, 109, 116, 125$, and $d_1=d_2=d_3=d_4=1$, which does not help. As with the lockers, the number $100$ is probably not special. We replace it by a letter $u$ and look at small $u$. The table shows $\gcd(u+n^2,\, u+(n+1)^2)$.
+A question for the largest value has two parts. We have to find a number that $d_n$ never exceeds, and an $n$ for which $d_n$ is equal to it. First we need a guess. The sequence begins $101, 104, 109, 116, 125$, and $d_1=d_2=d_3=d_4=1$. If the largest value occurs at a large $n$, we will not find it in this way.
+
+As with the lockers, we ask whether the number in the problem matters. There is nothing special about $100$, so we replace it by a letter $u$ and take small values of $u$, for which everything should happen earlier. The table shows $\gcd(u+n^2,\, u+(n+1)^2)$.
 \begin{center}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}c*{7}{c}@{}}
@@ -159,13 +196,17 @@ $3$ & $1$ & $1$ & $1$ & $1$ & $1$ & $\mathbf{13}$ & $1$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-The largest values are $5$, $9$, $13$, which is $4u+1$, and they first occur at $n=2u$. We can check this for every $u$:
+The largest values are $5,9,13$, which is $4u+1$, and they first occur at $n=2u$. This is true for every $u$, because
 \[
-  u+(2u)^2 = u(4u+1), \qquad u+(2u+1)^2 = (u+1)(4u+1).
+  u+(2u)^2 = u(4u+1) \qquad\text{and}\qquad u+(2u+1)^2 = (u+1)(4u+1).
 \]
-For $u=100$ we get the value $401$ at $n=200$. It remains to show that $d_n$ is never larger than $401$.
+For $u=100$ we expect the answer $401$, at $n=200$.
 
-A common divisor of $a_n$ and $a_{n+1}$ also divides $ra_n+sa_{n+1}$ for all integers $r,s$. We would like to choose $r$ and $s$ so that $n$ cancels. The difference $a_{n+1}-a_n=2n+1$ contains only the first power of $n$. To cancel the $n^2$ in $a_n$, we multiply the difference by $2n-1$, because $(2n-1)(2n+1)=4n^2-1$ has no term with $n$.
+It remains to show that $d_n\le401$ for every $n$. What do we know about $d_n$? It divides $a_n$ and $a_{n+1}$, and therefore it divides every combination $ra_n+sa_{n+1}$ with integers $r,s$. The simplest one is the difference
+\[
+  a_{n+1}-a_n = (n+1)^2-n^2 = 2n+1.
+\]
+So $d_n\le2n+1$. This is a bound, but it grows with $n$. We want a bound that is the same for all $n$, so we want a combination in which $n$ does not appear. We have $a_n$, which contains $n^2$, and $2n+1$, which contains $n$. We can produce an $n^2$ from $2n+1$ if we multiply it by $2n-1$, which gives $4n^2-1$. And $4a_n=4n^2+400$. If we subtract, $n$ disappears, and $401$ is left.
 
 \begin{soln}
   The number $d_n$ divides $a_n$ and $a_{n+1}-a_n=2n+1$. So it divides
@@ -175,28 +216,45 @@ A common divisor of $a_n$ and $a_{n+1}$ also divides $ra_n+sa_{n+1}$ for all int
   and $d_n\le401$ for every $n$. For $n=200$ we have $a_{200}=40100=100\cdot401$ and $a_{201}=40501=101\cdot401$, so $d_{200}=401$. The largest value is $401$.
 \end{soln}
 
+The fact that we used is one of the most useful in number theory: \emph{a number that divides $a$ and $b$ divides every combination $ra+sb$.} Whenever a problem gives a common divisor, look for a combination that is simpler than $a$ and $b$. In the next section we will see it twice with the combination $1$.
+
+\subsection{Names for what we did}
+
 ACPS has names for the ways in which we started these problems.
 \begin{itemize}
-  \ii \vocab{Get your hands dirty.} Compute small cases until there is a pattern, and then look for the reason behind it, as in all three problems.
-  \ii \vocab{Penultimate step.} Look for a statement from which the conclusion follows in one step, such as ``the product lies between two consecutive squares'' in \ilink{ex-hungary}{the first problem}.
-  \ii \vocab{Make it easier.} Use fewer variables, small numbers, or a letter in place of a large number: \ilink{ex-lockers}{ten lockers} instead of $1000$, and \ilink{ex-aime}{$u$ in place of $100$}.
-  \ii \vocab{Wishful thinking.} Ask for what would solve the problem, and see whether we can have it. In \ilink{ex-aime}{the problem about $d_n$} we asked for a combination of $a_n$ and $a_{n+1}$ without $n$.
+  \ii \vocab{Penultimate step.} Look for a statement from which the conclusion follows in one step. For \ilink{ex-hungary}{the product of four consecutive integers} it was that the product lies between two consecutive squares.
+  \ii \vocab{Get your hands dirty.} Compute small cases, and look for a pattern and for the reason behind it.
+  \ii \vocab{Make it easier.} Use fewer variables, smaller numbers, or a letter in place of a number, as with \ilink{ex-lockers}{ten lockers} and with \ilink{ex-aime}{$u$ in place of $100$}.
+  \ii \vocab{Wishful thinking.} Ask for what would solve the problem, and see whether we can have it. We wished for \ilink{ex-aime}{a combination without $n$}.
 \end{itemize}
 Before all of these comes \vocab{orientation}: are the numbers integers or real numbers, can they be $0$ or negative, is the set finite, what is given, and what has to be shown?
 
-A general approach like the four above is called a \vocab{strategy}. A \vocab{tactic} is a method with a fixed form, such as contradiction and induction below, and a \vocab{tool} is a small result that is used often, such as the \ilink{fact-squeeze}{squeeze}. The \vocab{crux move} of a solution is the step after which only routine work is left. In \ilink{ex-hungary}{the first problem} it is to multiply the outer two and the inner two numbers.
+A general approach like the four above is called a \vocab{strategy}. A \vocab{tactic} is a method with a fixed form, such as contradiction and induction below, and a \vocab{tool} is a small result that is used often, such as the \ilink{fact-squeeze}{squeeze}.
+
+\begin{shortcuts}
+  \ii \textbf{``Is not a square'', ``find all $n$ for which \dots is a square''.} Try to place the number between $m^2$ and $(m+1)^2$. Test the remainder modulo $4$ first.
+  \ii \textbf{``Is even'', ``is odd'', open or closed, on or off.} Pair the objects, and find those that are their own partners.
+  \ii \textbf{A gcd, or a number that divides two others.} Combine the two so that the variable disappears.
+  \ii \textbf{``Find the largest value''.} Prove a bound for all cases and give one case in which it is reached.
+  \ii \textbf{A large number such as $1000$ or $2026$.} Replace it by a small number or by a letter.
+\end{shortcuts}
 
 \section{Contradiction}
 
-\subsection{Infinitely many primes}
-
-There is no formula for the primes, so we cannot prove that there are infinitely many of them by writing them down. The opposite statement is easier to work with. If there are only finitely many primes, we can list them all, and we can calculate with the list.
+\subsection{``Infinitely many'': the negation gives a finite list}
 
 \begin{theorem*}[Euclid]\target{thm-euclid}
   There are infinitely many prime numbers.
 \end{theorem*}
+
+How can we prove this? If we had a formula that produces a new prime for each $n$, we would be done, but nobody knows a useful one. There are infinitely many primes to be found and we have no way to write them down.
+
+Now consider the opposite statement, that there are only finitely many primes. It is false, but it gives us something that the theorem does not: a complete list $p_1,\dots,p_n$. With a list we can calculate. To get a contradiction we need a prime that is not on the list. Every number larger than $1$ has a prime factor, so it is enough to find a number that none of $p_1,\dots,p_n$ divides.
+
+It is easy to find a number that all of them divide, namely $N=p_1p_2\cdots p_n$. What about the next number? If $p_i$ divided both $N$ and $N+1$, it would divide the difference, as in \ilink{ex-aime}{the problem about $d_n$}, and the difference is $1$. So none of them divides $N+1$.
+
 \begin{proof}
-  Suppose that $p_1,\dots,p_n$ are all the primes, and let $N=p_1p_2\cdots p_n$. Then $N$ is a multiple of every $p_i$, so $N+1$ leaves remainder $1$ on division by every $p_i$. Hence no $p_i$ divides $N+1$. But $N+1\ge2$ has a prime factor by \ilink{T4}{(T4)}. This prime is not among $p_1,\dots,p_n$, which contradicts the assumption that the list is complete.
+  Suppose that $p_1,\dots,p_n$ are all the primes, and let $N=p_1p_2\cdots p_n$. The number $N+1\ge2$ has a prime factor by \ilink{T4}{(T4)}. It is one of the $p_i$, since these are all the primes. Then $p_i$ divides $N$ and $N+1$, and hence $1$, a contradiction.
 \end{proof}
 
 \begin{fig}\target{fig-euclid}
@@ -223,35 +281,37 @@ The number $N+1$ does not have to be prime itself. For the first six primes,
 \]
 and the new primes are $59$ and $509$.
 
-This is a \vocab{proof by contradiction}. To prove a statement $S$, we assume that $S$ is false and derive something impossible, so $S$ has to be true. What we derive may contradict something given in the problem or a known fact. The method is useful when the negation of $S$ contains an object to work with and $S$ does not. If $S$ says that an equation has no solution, its negation gives us a solution. If $S$ says that there are infinitely many objects of some kind, its negation gives us a finite list, which has a product and a largest element. If $S$ says that some object has a property, then by its negation every object lacks the property, and we may choose the object to which we apply this.
+This is a \vocab{proof by contradiction}. To prove a statement $S$, we assume that $S$ is false and derive something impossible, so $S$ has to be true. When is it a good idea? Compare what $S$ and its negation give us. If $S$ says that there are infinitely many objects, or that an equation has no solution, then $S$ gives us nothing to calculate with. Its negation gives us a finite list, which has a product and a largest element, or it gives us a solution. In such cases we should start from the negation.
 
 \begin{example*}[Infinitely many primes $\equiv 3 \pmod 4$]\target{ex-threemod4}
   Prove that there are infinitely many primes $p$ with $p \equiv 3 \pmod 4$.
 \end{example*}
 
-Suppose again that $p_1,\dots,p_k$ are all of them. This time we need a number that is not divisible by any $p_i$ and that must have a prime factor $\equiv3\pmod4$. An odd number whose prime factors are all $\equiv1\pmod 4$ is itself $\equiv 1\pmod4$\target{fact-onemod4}, because
+The words ``infinitely many primes'' suggest Euclid's proof, so we try to repeat it. Suppose $p_1,\dots,p_k$ are all the primes $\equiv3\pmod4$. Their product plus $1$ again has a prime factor that is not on the list. But this is no contradiction now, because the list contains only the primes $\equiv3\pmod4$. For the list $3$, the number is $4=2\cdot2$, and the new prime is $2$. We need a number whose prime factors cannot all be of the wrong kind.
+
+Which numbers must have a prime factor $\equiv3\pmod4$? Ask the opposite: what can we say about a number whose prime factors are all $\equiv1\pmod4$? A product of two numbers $\equiv1$ is again $\equiv1$\target{fact-onemod4}, because
 \[
   (4s+1)(4t+1) = 4(4st+s+t)+1.
 \]
-So every odd number $\equiv3\pmod4$ has a prime factor $\equiv 3\pmod4$, and we look for a number of this kind that is not divisible by any $p_i$. In place of $p_1\cdots p_k+1$ we take $4p_1\cdots p_k-1$.
+So such a number is itself $\equiv1\pmod4$. Therefore an odd number that is $\equiv3\pmod4$ must have a prime factor $\equiv3\pmod4$. We want a number with this remainder that no $p_i$ divides. Euclid's trick was to go one step away from a common multiple, and one step below a multiple of $4$ has remainder $3$. So we take $4p_1\cdots p_k-1$.
 
 \begin{soln}
   Suppose that $p_1,\dots,p_k$ are all the primes $\equiv3\pmod4$, and let $N=4p_1\cdots p_k-1$. Then $N$ is odd and $N\equiv3\pmod4$, so $N$ has a prime factor $q\equiv3\pmod4$. Then $q=p_i$ for some $i$, and $q$ divides both $4p_1\cdots p_k$ and $N$. Hence $q$ divides their difference $1$, a contradiction.
 \end{soln}
 
-For the list $3,7,11$ we get $N=923=13\cdot71$, and $71\equiv3\pmod4$ is not on the list.
+For the list $3,7,11$ we get $N=923=13\cdot71$, and $71\equiv3\pmod4$ is new.
 
 \begin{quickex}
 \target{quick-plusone}Let $p_1,\dots,p_k$ be primes $\equiv3\pmod4$. Give an example in which $4p_1\cdots p_k+1$ has no prime factor $\equiv 3\pmod 4$.
 \end{quickex}
 
 \begin{remark*}[Primes $\equiv1\pmod4$]
-  The same proof does not work for primes $\equiv1\pmod4$, because a number $\equiv1\pmod4$ need not have a prime factor $\equiv1\pmod4$: $21=3\cdot7$. There are infinitely many of these primes too. The proof uses the odd prime factors of numbers $n^2+1$, which are all $\equiv1\pmod4$. We prove this in the number theory weeks.
+  Can we do the same for primes $\equiv1\pmod4$? We would need a number that must have a prime factor of this kind, and $N\equiv1\pmod4$ is not enough: $21=3\cdot7$. There are infinitely many of these primes too, and the numbers that work are of the form $n^2+1$. We prove this in the number theory weeks.
 \end{remark*}
 
 \subsection{The negation of a statement}
 
-The first line of a proof by contradiction is the negation of the claim.
+The first line of a proof by contradiction is the negation of the claim, and everything after it depends on this line.
 \begin{center}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}ll@{}}
@@ -274,13 +334,14 @@ For example, the negation of ``if $n$ is prime, then $n$ is odd'' is ``some prim
 The negation of $x < y$ is $x \geq y$. The case $x=y$ belongs to it.
 \end{caution}
 
-\subsection{Equations without solutions}
-
-If an equation is supposed to have no solution, we assume that we have one and calculate with it.
+\subsection{``No solution'': the negation gives a solution}
 
 \begin{example*}[ACPS 2.3.1: no positive solutions of $b^2 + b + 1 = a^2$]\target{ex-bsquare}
   Show that $b^2 + b + 1 = a^2$ has no solution in positive integers $a, b$.
 \end{example*}
+
+The equation says that $b^2+b+1$ is a square. So the claim is that $b^2+b+1$ is never a square, and we have met this kind of claim in \ilink{ex-hungary}{the first problem}. Between which consecutive squares is $b^2+b+1$? It is a little larger than $b^2$. The next square is $b^2+2b+1$, which is larger again.
+
 \begin{soln}
   Suppose $a,b$ is a solution. Since $b\ge1$,
   \[
@@ -301,19 +362,25 @@ If an equation is supposed to have no solution, we assume that we have one and c
 \figcap{For $b=3$, the $b^2+b+1$ dots are more than a $b\times b$ square and fewer than a $(b+1)\times(b+1)$ square.}
 \end{fig}
 
-We can also factor, as ACPS does. A solution satisfies $(a-b)(a+b)=b+1$. Here $a>b$, so $a-b\ge1$ and $a+b\ge b+2$, and the left side is at least $b+2$, a contradiction. Both proofs use $b\ge1$, and for $b=0$ there is the solution $a=1$.
+There is a second way to read the equation. It contains two squares, and a difference of squares can be factored: $a^2-b^2=b+1$ becomes $(a-b)(a+b)=b+1$. This is useful because factors are easy to bound. Here $a>b$, so $a-b\ge1$ and $a+b\ge b+2$, and the left side is at least $b+2$, a contradiction. When you see two squares in an equation between integers, always try to write it as a product.
+
+Both proofs use $b\ge1$. For $b=0$ there is the solution $a=1$.
 
 \begin{example*}[ACPS 2.3.2: $\sqrt2$ is irrational]\target{ex-sqrt2}
   Show that $\sqrt 2$ is not a rational number.
 \end{example*}
 
-Suppose $\sqrt2=a/b$ with positive integers $a,b$. Then $a^2=2b^2$, so $a^2$ is even. An odd number has an odd square, since $(2s+1)^2=2(2s^2+2s)+1$, so $a$ is even. Write $a=2t$. Then $4t^2=2b^2$, so $b^2=2t^2$, and $b$ is even too. This is not yet a contradiction, because a fraction such as $\frac{4}{2}$ can have an even numerator and an even denominator. But such a fraction can be reduced, and we could have done so at the start.
+``Irrational'' means that there is no fraction equal to $\sqrt2$, so again only the negation gives us something: two positive integers $a,b$ with $\sqrt2=a/b$. Squaring removes the root, and we get an equation between integers, $a^2=2b^2$. What can be wrong with it?
+
+The factor $2$ tells us that $a^2$ is even. An odd number has an odd square, since $(2s+1)^2=2(2s^2+2s)+1$, so $a$ is even too. Write $a=2t$ and put this into the equation: $4t^2=2b^2$, so $b^2=2t^2$. This is the equation that we started with, with $b$ and $t$ in place of $a$ and $b$. So $b$ is even as well.
+
+Is this a contradiction? Not yet. There are fractions in which both numbers are even, such as $\frac42$. But such a fraction can be reduced to one with a smaller denominator. For our $a$ and $b$ we could do this again and again, since the same argument applies to the reduced fraction, and the denominators would be smaller and smaller positive integers. That is impossible. The shortest way to write this down is to begin with the smallest possible denominator.
 
 \begin{soln}
   Suppose $\sqrt2$ is rational. Among all fractions $a/b=\sqrt2$ with positive integers $a,b$, choose one with the smallest $b$, which exists by \ilink{T2}{(T2)}. By the calculation above, $a$ and $b$ are both even. Then $\sqrt2$ is also the quotient of $a/2$ and $b/2$, and the denominator $b/2$ is smaller than $b$, a contradiction.
 \end{soln}
 
-There is also a proof by areas. The equation $a^2=2b^2$ says that a square of side $a$ has the same area as two squares of side $b$. Put the two squares of side $b$ into opposite corners of the square of side $a$.
+To choose the smallest object, and then to construct a smaller one, is an idea with many applications. It is the subject of Week~4. It also works with a picture in place of the calculation with even numbers. The equation $a^2=2b^2$ says that a square of side $a$ has the same area as two squares of side $b$. So let us put the two squares of side $b$ into opposite corners of the square of side $a$.
 
 \begin{fig}\target{fig-sqrt2}
 \begin{tikzpicture}[scale=0.19]
@@ -337,17 +404,20 @@ Since the areas are equal, the part that is covered twice is as large as the par
 \[
   (2b-a)^2 = 2(a-b)^2, \qquad\text{so}\qquad \sqrt2 = \frac{2b-a}{a-b}.
 \]
-From $b<a<2b$ we get $0<a-b<b$, so this fraction has a smaller denominator than $a/b$. If we started with the smallest denominator, this is a contradiction.
+We have found a second pair of squares with the same property, and a smaller one: from $b<a<2b$ we get $0<a-b<b$. If $b$ was the smallest denominator, this is a contradiction.
 
 \begin{caution}
 For $\sqrt4=a/b$ the same steps give $a^2=4b^2$, $a=2t$ and $b^2=t^2$, and it does not follow that $b$ is even. The proof for $\sqrt2$ uses that $b^2=2t^2$ still contains one factor $2$.
 \end{caution}
 
-The method works for other polynomial equations. We write a rational root as $x=p/q$ in lowest terms, multiply by the denominators, and look at the equation modulo $2$.
-
 \begin{example*}[No rational root of $x^5 + x + 1$]\target{ex-parity}
   Prove that $x^5 + x + 1 = 0$ has no rational solution.
 \end{example*}
+
+First take an easier question: can $x$ be an integer? If $x$ is even, $x^5+x+1$ is odd. If $x$ is odd, $x^5+x$ is even, and $x^5+x+1$ is odd again. An odd number is not $0$. So we do not have to know anything about the size of $x^5+x+1$. It is enough that it always has the wrong remainder. This is the standard way to show that an integer expression is never $0$: \emph{find a number $m$ for which the remainder modulo $m$ is never $0$,} and $m=2$ is the first one to try.
+
+For a rational number we get back to integers by clearing denominators. As for $\sqrt2$, we take the fraction in lowest terms, so that numerator and denominator are not both even.
+
 \begin{soln}
   Suppose $x=p/q$ is a solution with $\gcd(p,q)=1$. Multiplying by $q^5$ gives
   \[
@@ -356,13 +426,19 @@ The method works for other polynomial equations. We write a rational root as $x=
   The numbers $p$ and $q$ are not both even. If both are odd, all three terms are odd and so is their sum. If exactly one of them is even, then $pq^4$ is even and exactly one of $p^5$, $q^5$ is odd, so the sum is odd again. But $0$ is even, a contradiction.
 \end{soln}
 
-For $x^2+x-6=0$ the same steps give $p^2+pq-6q^2=0$, and the left side is even when $p$ is even and $q$ is odd. So there is no contradiction, and in fact the equation has the roots $2$ and $-3$.
+The method can fail even if we do everything correctly. For $x^2+x-6=0$ the same steps give $p^2+pq-6q^2=0$, and the left side is even when $p$ is even and $q$ is odd. So there is no contradiction, and there should be none, since the equation has the roots $2$ and $-3$.
 
-\subsection{Polynomials with integer coefficients}
+\subsection{``Integer coefficients'': differences of values}
 
-The numbers $x^2+x+41$ are prime for $x=0,1,\dots,39$. For $x=40$ and $x=41$ we get $41^2$ and $41\cdot43$. Both are multiples of $41$, which is the value at $x=0$. In general, if $P$ has integer coefficients, then $P(a)-P(b)$ is a combination of the numbers $a^j-b^j$, and these are all divisible by $a-b$.
+\begin{example*}[P\&B \S1.1; Euler: no polynomial takes only prime values]\target{ex-euler}
+  Prove that there is no polynomial $P$ with integer coefficients and degree at least $1$ such that $P(0), P(1), P(2), \dots$ are all prime.
+\end{example*}
 
-The \vocab{degree} of a nonzero polynomial is the largest power of $x$ with a nonzero coefficient, and a \vocab{root} of $P$ is a number $r$ with $P(r) = 0$.
+Euler found that $x^2+x+41$ is prime for $x=0,1,\dots,39$. Where does it stop, and could we have predicted it? For $x=41$ every term is divisible by $41$, so the value is divisible by $41$, and it is larger than $41$. The number $41$ is the constant term $P(0)$. This works for every polynomial with integer coefficients. If $p=P(0)$, then all the other terms of $P(p)$, $P(2p)$, $P(3p),\dots$ contain a factor $p$, and so these values are all divisible by $p$.
+
+Suppose now that all values are prime. A prime that is divisible by the prime $p$ is equal to $p$. So $P(p)=P(2p)=P(3p)=\dots=p$. The polynomial takes the same value infinitely many times, and a polynomial that is not constant cannot do that.
+
+We used two facts, and we state them in general, because both are used in most problems about polynomials. The first one is about the words ``integer coefficients''. We looked at $P(kp)$ and $P(0)$, but the same is true for any two integers: $P(a)-P(b)$ is a combination of the numbers $a^j-b^j$, and these are divisible by $a-b$. The \vocab{degree} of a nonzero polynomial is the largest power of $x$ with a nonzero coefficient, and a \vocab{root} of $P$ is a number $r$ with $P(r) = 0$.
 
 \begin{fact*}[Difference divisibility and finite roots]\target{fact-poly}\target{fact-roots}
   Let $P$ be a polynomial with integer coefficients. Then $a - b \mid P(a) - P(b)$ for all integers $a \ne b$. Furthermore, a nonzero polynomial of degree $d$ with real coefficients has at most $d$ real roots, so a nonconstant polynomial takes each value only finitely many times.
@@ -377,9 +453,6 @@ The \vocab{degree} of a nonzero polynomial is the largest power of $x$ with a no
   \end{steps}
 \end{proof}
 
-\begin{example*}[P\&B \S1.1; Euler: no polynomial takes only prime values]\target{ex-euler}
-  Prove that there is no polynomial $P$ with integer coefficients and degree at least $1$ such that $P(0), P(1), P(2), \dots$ are all prime.
-\end{example*}
 \begin{soln}
   Suppose there is such a $P$, and let $p=P(0)$. For every $k\ge1$, \ilink{fact-poly}{difference divisibility} gives $kp\mid P(kp)-p$, so $p$ divides $P(kp)$. But $P(kp)$ is prime, so $P(kp)=p$. Then $P$ takes the value $p$ infinitely many times, which contradicts \ilink{fact-roots}{the second part of the fact}.
 \end{soln}
@@ -406,21 +479,21 @@ The \vocab{degree} of a nonzero polynomial is the largest power of $x$ with a no
 \figcap{For $P(x)=2x+3$ and $p=3$, the values at $p,2p,3p$ are multiples of $p$. They could all be prime only if the red points were on the line $y=p$.}
 \end{fig}
 
-The solution uses that $p$ is prime, and not only that $P(kp)$ is. If $P(0)$ were $1$, then $p\mid P(kp)$ would say nothing.
+The solution uses that $p$ itself is prime. If $P(0)$ were $1$, then $p\mid P(kp)$ would say nothing.
 
-\subsection{Proving that something exists}
-
-If we assume that no object has a certain property, then we know something about every object. For a real root of a polynomial this can be used together with a fact from calculus. By the \vocab{intermediate value theorem}, a polynomial (or any continuous function) that is negative at $s$ and positive at $t$ is $0$ somewhere between $s$ and $t$. So a polynomial without real roots has the same sign at every point, and we get an inequality at any point that we choose.
+\subsection{``Has a real root'': look for a change of sign}
 
 \begin{example*}[ACPS 2.3.3; Greece 1995]\target{ex-greece}
   Let $a, b, c, d, e$ be real numbers such that the equation $ax^2 + (c+b)x + (e+d) = 0$ has a real root greater than $1$. Show that $ax^4 + bx^3 + cx^2 + dx + e = 0$ has at least one real root.
 \end{example*}
 
-Write $P(x) = ax^2 + (c+b)x + (e+d)$ and $Q(x) = ax^4 + bx^3 + cx^2 + dx + e$. Suppose that $Q$ has no real root. We have to find two points at which the signs of $Q$ cannot be the same. What we know is $P(y)=0$ for some $y>1$. The polynomial $P(x^2)$ has the same leading term as $Q(x)$, so we compare the two:
+Let $Q(x) = ax^4 + bx^3 + cx^2 + dx + e$. We cannot solve $Q(x)=0$, so we need a way to know that there is a root without finding it. This is what the \vocab{intermediate value theorem} from calculus does: a polynomial (or any continuous function) that is negative at $s$ and positive at $t$ is $0$ somewhere between $s$ and $t$. So the penultimate step will be: here are two points at which $Q$ has different signs.
+
+Where should we look for them? We have not used what is given. Let $P(x)=ax^2+(c+b)x+(e+d)$, and let $y>1$ be its root. The coefficients of $P$ are made from those of $Q$, so there should be a relation between the two polynomials. In $Q$ the coefficient $a$ belongs to $x^4$, and in $P$ to $x^2$. This suggests to compare $Q(x)$ with $P(x^2)=ax^4+(c+b)x^2+(e+d)$:
 \[
   Q(x) - P(x^2) = bx^3 - bx^2 + dx - d = (x - 1)(bx^2 + d).
 \]
-If $x^2=y$, then $P(x^2)=0$ and only the right side is left. There are two such points, $\sqrt y$ and $-\sqrt y$. The factor $bx^2+d$ is the same at both, and $x-1$ has different signs.
+Now we can use the root. If $x^2=y$, then $P(x^2)=0$, and $Q(x)=(x-1)(bx^2+d)$. There are two numbers with $x^2=y$, namely $\sqrt y$ and $-\sqrt y$. The factor $bx^2+d$ is the same for both, and $x-1$ is positive for one and negative for the other, because $y>1$. These are our two points, and we have also found out why the root has to be greater than $1$.
 
 \begin{soln}
   Let $y>1$ be a root of $P$ and $u=\sqrt y>1$. By the identity above,
@@ -452,20 +525,22 @@ If $x^2=y$, then $P(x^2)=0$ and only the right side is left. There are two such 
 \figcap{$Q(x)=x^4-5x^2+x+3$. Here $P(x)=x^2-5x+4$ has the root $4$, so $u=2$.}
 \end{fig}
 
-The assumption that $Q$ has no root led us to look for two points with different signs. Once we have the points, they prove the claim directly, and the final solution no longer needs a contradiction.
+ACPS writes this as a proof by contradiction. If $Q$ has no real root, then by the intermediate value theorem it has the same sign everywhere, say $Q>0$. This is an inequality for every $x$, and we may choose the $x$ at which we use it. The choices $u$ and $-u$ give a contradiction. Both versions depend on the same two points.
 
 \subsection{Contradiction and contrapositive}
 
-The \vocab{contrapositive} of ``if $A$ then $B$'' is ``if not $B$ then not $A$''. Each of the two is false exactly when $A$ is true and $B$ is false, so proving one proves the other. For example, we showed that $a$ is even if $a^2$ is even by showing that the square of an odd number is odd.
+The \vocab{contrapositive} of ``if $A$ then $B$'' is ``if not $B$ then not $A$''. Each of the two is false exactly when $A$ is true and $B$ is false, so proving one proves the other. We have already used this: to show that $a$ is even if $a^2$ is even, we showed that the square of an odd number is odd. We did so because ``$a$ is odd'' gives us a formula, $a=2s+1$, and ``$a^2$ is even'' does not give one for $a$.
 
 \begin{example*}[P\&B \S1.1; Tomescu: $r+1$ sets sharing an element]\target{ex-tomescu}
   Let $\mathcal F = \{E_1, E_2, \dots, E_s\}$ be a family of subsets of a set $X$, each with exactly $r$ elements. Suppose any $r+1$ sets in $\mathcal F$ (not necessarily distinct) have nonempty intersection. Prove that the intersection of all sets in $\mathcal F$ is nonempty.
 \end{example*}
 
-We prove the contrapositive. The number $r+1$ suggests taking one set $E_1$ and one more set for each of its $r$ elements.
+The numbers in the statement are unusual: the sets have $r$ elements, and the condition is about $r+1$ sets. Why $r+1$? We test whether $r$ sets would be enough. For $r=2$ take $\{1,2\}$, $\{1,3\}$, $\{2,3\}$. Any two of them have a common element, but the three together have none. So the condition for $r$ sets is too weak, and a proof has to use the number $r+1$.
+
+We have to find an element that lies in all the sets, and we do not know which one. The negation is more useful: no element lies in all the sets, so \emph{for each element there is a set that does not contain it.} From this we want to construct $r+1$ sets without a common element. Start with one set $E_1$. Its $r$ elements are the only candidates for a common element, and for each of them there is a set that excludes it. This makes $1+r$ sets, and now we see where the number comes from.
 
 \begin{soln}
-  Suppose the intersection of all sets in $\mathcal F$ is empty, and let $E_1=\{x_1,\dots,x_r\}$. No $x_i$ lies in every set, so for each $i$ there is a set $E_{j_i}\in\mathcal F$ with $x_i\notin E_{j_i}$. An intersection that includes $E_1$ contains only elements of $E_1$. So
+  We prove the contrapositive. Suppose the intersection of all sets in $\mathcal F$ is empty, and let $E_1=\{x_1,\dots,x_r\}$. No $x_i$ lies in every set, so for each $i$ there is a set $E_{j_i}\in\mathcal F$ with $x_i\notin E_{j_i}$. An intersection that includes $E_1$ contains only elements of $E_1$. So
   \[
     E_1\cap E_{j_1}\cap\dots\cap E_{j_r}
   \]
@@ -488,17 +563,21 @@ We prove the contrapositive. The number $r+1$ suggests taking one set $E_1$ and 
 The solution assumes ``not $B$'' and arrives at ``not $A$'', without using $A$ on the way. Such a proof should be written as a proof of the contrapositive. In the proof for \ilink{ex-sqrt2}{$\sqrt2$}, on the other hand, two consequences of the same assumption contradict each other, and there is no simpler form.
 
 \begin{shortcuts}
-  \ii To show that $N$ is not a perfect square, find $m$ with $m^2 < N < (m+1)^2$ (\ilink{ex-hungary}{Hungary 1926}, \ilink{ex-bsquare}{$b^2+b+1$}).
-  \ii For infinitely many primes of a given form, multiply the supposed complete list and add or subtract a small number, so that the result needs a prime factor of the given form and is divisible by none on the list. For primes $\equiv 5 \pmod 6$ take $N = 6p_1\cdots p_k - 1$: its prime factors are $\equiv1$ or $5\pmod6$, and if all were $\equiv1$, then $N$ would be too. For the list $5,11$, $N = 329 = 7 \cdot 47$ and $47 \equiv 5 \pmod 6$.
-  \ii For irrationality, write the number as a fraction in lowest terms (or with the smallest denominator), clear denominators, and reduce modulo $2$.
-  \ii To show that a polynomial has a real root, find two points where its signs differ (\ilink{ex-greece}{Greece 1995}).
+  \ii \textbf{``Infinitely many''.} Suppose there are finitely many and use the list. For primes of a given form, multiply the list and add or subtract a small number, so that the result needs a prime factor of this form and none on the list divides it. For primes $\equiv 5 \pmod 6$ take $N = 6p_1\cdots p_k - 1$: its prime factors are $\equiv1$ or $5\pmod6$, and if all were $\equiv1$, then $N$ would be too. For the list $5,11$, $N = 329 = 7 \cdot 47$ and $47 \equiv 5 \pmod 6$.
+  \ii \textbf{``No integer solution''.} Suppose there is one. Then try, in this order: a remainder that cannot occur, a factorization, \ilink{ex-bsquare}{bounds}.
+  \ii \textbf{``Irrational'', ``no rational root''.} Write the number as a fraction in lowest terms (or with the smallest denominator), clear denominators, and look at the equation modulo $2$ or another small number.
+  \ii \textbf{``Polynomial with integer coefficients''.} Use $a-b\mid P(a)-P(b)$, and choose $a$ and $b$ so that it says something.
+  \ii \textbf{``Has a real root''.} Find two points at which the signs are different, using what is given (\ilink{ex-greece}{Greece 1995}).
+  \ii \textbf{An unusual number in the hypothesis, such as $r+1$.} Find an example that shows why a smaller number is not enough. It often shows how the proof goes (\ilink{ex-tomescu}{Tomescu}).
 \end{shortcuts}
 
 \section{Induction}\label{sec:induction}
 
-\subsection{The induction principle}\target{sec-induction}
+\subsection{``For every $n$'': one step instead of infinitely many cases}\target{sec-induction}
 
-To prove $1+3+\dots+(2n-1)=n^2$ for $n=100$, we do not have to add a hundred numbers if we already know that the first $99$ add up to $99^2$. We add $199$ and get $9801+199=10000$. The same step takes us from any $k$ to $k+1$, because $k^2+(2k+1)=(k+1)^2$. So it is enough to check $n=1$ and to do this one step for a general $k$.
+Add the odd numbers: $1$, $1+3=4$, $1+3+5=9$, $1+3+5+7=16$. It seems that $1+3+\dots+(2n-1)=n^2$. We can check this for as many $n$ as we like, but there are infinitely many. How can a proof of finite length deal with all of them?
+
+Suppose somebody has checked $n=99$, so that the first $99$ odd numbers add up to $99^2=9801$. To check $n=100$ we do not begin again. We add the next odd number, $199$, and get $10000=100^2$. The work for $n=100$ is only the step from $99$, and there is nothing special about $99$. From any $k$ to $k+1$ we add $2k+1$, and $k^2+(2k+1)=(k+1)^2$.
 
 \begin{fig}\target{fig-gnomon}
 \begin{tikzpicture}
@@ -532,6 +611,8 @@ To prove $1+3+\dots+(2n-1)=n^2$ for $n=100$, we do not have to add a hundred num
 \figcap{The next odd number is the number of dots that turns a $k\times k$ square into a $(k+1)\times(k+1)$ square.}
 \end{fig}
 
+So one calculation, with a letter $k$, contains all the steps at the same time. Together with the case $n=1$ it proves the formula for every $n$.
+
 \begin{theorem*}[Induction principle]\target{thm-induction}
   Let $P(n)$ be a statement depending on an integer $n$, and let $n_0$ be an integer. Suppose
   \begin{enumerate}
@@ -544,13 +625,15 @@ To prove $1+3+\dots+(2n-1)=n^2$ for $n=100$, we do not have to add a hundred num
   Suppose $P(n)$ is false for some $n\ge n_0$. By \ilink{T2}{(T2)}, applied to the positive integers $n-n_0+1$ for which $P(n)$ is false, there is a smallest such $n$. Call it $m$. By (i), $m\ne n_0$, so $m-1\ge n_0$. Since $m$ is the smallest, $P(m-1)$ is true. Then $P(m)$ is true by (ii), a contradiction.
 \end{proof}
 
+In the proof, a statement about all $n$ is attacked through the \emph{smallest} $n$ for which it is false, as we took the smallest denominator for \ilink{ex-sqrt2}{$\sqrt2$}. The smallest counterexample has the advantage that everything below it is true.
+
 Both parts are needed. The statement ``$n^2+n$ is odd'' passes the inductive step, because $(k+1)^2+(k+1)$ and $k^2+k$ differ by the even number $2(k+1)$. But it is false for every $n$, since $n^2+n=n(n+1)$ is even. There is no $n_0$ for which the base case holds.
 
 \begin{example*}[ACPS 2.3.6: $n! > 2^n$]\target{ex-factorial}
   Prove that $n! > 2^n$ for every integer $n \geq 4$.
 \end{example*}
 
-From $k$ to $k+1$, the left side is multiplied by $k+1$ and the right side by $2$. So the step works for every $k\ge1$. The inequality is false for $n=1,2,3$ ($1<2$, $2<4$, $6<8$), and it first holds for $n=4$, where the induction has to start.
+Both sides are products of $n$ factors, so we ask by what each side is multiplied when $n$ increases by $1$. The left side is multiplied by $k+1$ and the right side by $2$. Since $k+1\ge2$, the left side can only gain. So the step is no problem for any $k\ge1$. Why does the statement begin with $4$? For $n=1,2,3$ the left side is still behind ($1<2$, $2<4$, $6<8$), and $4!=24$ is the first value larger than $2^n$.
 
 \begin{soln}
   For $n=4$ we have $4!=24>16=2^4$. Assume $k!>2^k$ for some $k\ge4$. Then
@@ -561,30 +644,35 @@ From $k$ to $k+1$, the left side is multiplied by $k+1$ and the right side by $2
 
 A written induction proof states $P(n)$ and the range of $n$, checks $P(n_0)$, assumes $P(k)$ for some $k\ge n_0$, and shows where $P(k)$ is used in the proof of $P(k+1)$. If the step works only for $k\ge k_1$ with $k_1>n_0$, we check the cases $n_0,\dots,k_1$ separately and start the induction at $k_1$.
 
-\subsection{Finding \texorpdfstring{$P(k)$ in $P(k+1)$}{P(k) in P(k+1)}}
+In competition problems the difficulty is almost never the form of the proof. It is to find out how the case $k+1$ is connected with the case $k$. The rest of this section is about ways to find the connection.
 
-In $1+3+\dots+(2k+1)$ and in $(k+1)!$ the previous case is visible. In the next theorem we have to expand first.
+\subsection{Look for the old case inside the new one}
+
+Is $n^2-n$ always even? Is $n^3-n$ always divisible by $3$? Both are true, since $n^2-n=(n-1)n$ is a product of two consecutive integers and $n^3-n=(n-1)n(n+1)$ of three. We might expect that $n^4-n$ is always divisible by $4$, but $2^4-2=14$. For $5$ it seems to work again: $2^5-2=30$, $3^5-3=240$, $4^5-4=1020$. For $6$ it does not: $2^6-2=62$. It works for $2,3,5$ and fails for $4,6$.
 
 \begin{theorem*}[Fermat's little theorem]\target{thm-fermat}
   Let $p$ be a prime. Then $p \mid n^p - n$ for every positive integer $n$.
 \end{theorem*}
 
-For $p=3$ and $p=5$, expanding $(k+1)^p-(k+1)$ gives
+How do we prove it? Factoring helped for $p=2$ and $p=3$, but $n^5-n=(n-1)n(n+1)(n^2+1)$, and it is not clear why one of the factors is divisible by $5$. The theorem is a statement for every $n$, so we can try induction. We have to connect $(k+1)^p-(k+1)$ with $k^p-k$. So we expand and look for $k^p-k$ in the result:
 \begin{align*}
   (k+1)^3-(k+1) &= (k^3-k)+3k^2+3k,\\
   (k+1)^5-(k+1) &= (k^5-k)+5k^4+10k^3+10k^2+5k.
 \end{align*}
-The first bracket is the previous case, and the other coefficients are divisible by $3$ and by $5$. With $4$ in place of $p$ we get $(k^4-k)+4k^3+6k^2+4k$, and $4$ does not divide $6$. The theorem is false for $4$ as well, since $2^4-2=14$. So we need to know that a prime $p$ divides the binomial coefficients $\binom p1,\dots,\binom p{p-1}$. In
+The old case is there, and what is left is visibly divisible by $3$ and by $5$. What happens for $4$, where the theorem is false? There $(k+1)^4-(k+1)=(k^4-k)+4k^3+6k^2+4k$, and $4$ does not divide $6$. So everything depends on the binomial coefficients $\binom p1,\dots,\binom p{p-1}$, and we need to know why a prime $p$ divides them. In
 \[
   \binom pj = \frac{p!}{j!\,(p-j)!}
 \]
-the numerator has the factor $p$, and the factors of the denominator are all smaller than $p$. To conclude that the $p$ does not cancel, we use that a prime cannot divide a product without dividing one of the factors.
+the numerator contains the factor $p$, and the denominator is a product of numbers smaller than $p$. If $p$ is prime, these numbers should not be able to cancel it. For $4$ they can: in $\binom42=\frac{4!}{2!\,2!}$ the two factors $2$ of the denominator cancel the $4$. The property of primes that we need is that a prime cannot divide a product without dividing one of the factors.
 
 \begin{lemma*}[Euclid's lemma]\target{lem-euclid}
   Let $p$ be a prime and $a,b$ positive integers. If $p \mid ab$, then $p \mid a$ or $p \mid b$. More generally, if $p$ divides a product $a_1 a_2 \cdots a_k$ of positive integers, then $p$ divides some $a_i$.
 \end{lemma*}
+
+Suppose $p\mid ab$ and $p\nmid a$. We want $p\mid b$, which we may write as $p\mid 1\cdot b$. So we know two numbers whose product with $b$ is divisible by $p$, namely $p$ and $a$, and we want to show that $1$ is a third one. If $x$ and $y$ have this property, so has every combination $rx+sy$, and in particular every remainder that we get by dividing one such number by another. Remainders are smaller, so in this way we can go down until nothing smaller is left.
+
 \begin{proof}
-  Suppose $p\mid ab$ and $p\nmid a$. We have to show $p\mid 1\cdot b$. Let $S$ be the set of all positive integers $x$ with $p\mid xb$. It contains $p$ and $a$, and we want to show that it contains $1$.
+  Suppose $p\mid ab$ and $p\nmid a$, and let $S$ be the set of all positive integers $x$ with $p\mid xb$. It contains $p$ and $a$.
   \begin{steps}
     \ii By \ilink{T2}{(T2)}, $S$ has a smallest element $d$. We show that $d$ divides every $x\in S$. Write $x=qd+r$ with $0\le r<d$ by \ilink{T1}{(T1)}. Then $rb=xb-q(db)$ is divisible by $p$. If $r$ were positive, it would be an element of $S$ smaller than $d$. So $r=0$.
     \ii In particular $d\mid p$ and $d\mid a$. Since $p$ is prime, $d=1$ or $d=p$, and $d=p$ is impossible because $p\nmid a$. So $d=1$, and $1\in S$ means $p\mid b$.
@@ -631,13 +719,13 @@ the numerator has the factor $p$, and the factors of the denominator are all sma
   The bracket is divisible by $p$ by the induction hypothesis, and every term of the sum by \ilink{lem-binom}{the lemma}. So $p\mid(k+1)^p-(k+1)$.
 \end{proof}
 
-Euclid's lemma leads to a second proof of the theorem. It begins with the remainders of the multiples of a number.
+\subsection{``Exactly one'': show that nothing occurs twice}
 
 \begin{example*}[ACPS 2.3.4: inverses modulo a prime]\target{ex-inverse}
   Let $p$ be a prime and $x$ an integer not divisible by $p$. Prove that there is exactly one $y \in \{1, 2, \dots, p-1\}$ with $xy \equiv 1 \pmod p$.
 \end{example*}
 
-For $p=7$ and $x=3$, the numbers $3,6,9,12,15,18$ leave the remainders $3,6,2,5,1,4$ on division by $7$. Each of $1,\dots,6$ occurs once. The remainder $1$ comes from $3\cdot5$, so $y=5$.
+Try $p=7$ and $x=3$. The numbers $3\cdot1,3\cdot2,\dots,3\cdot6$ leave the remainders $3,6,2,5,1,4$ on division by $7$. So $y=5$, and it is the only one. But the calculation shows more than we asked for. Not only the remainder $1$, but every remainder from $1$ to $6$ occurs exactly once.
 
 \begin{fig}\target{fig-times3}
 \begin{tikzpicture}[x=1.05cm,y=1cm]
@@ -656,9 +744,13 @@ For $p=7$ and $x=3$, the numbers $3,6,9,12,15,18$ leave the remainders $3,6,2,5,
 \figcap{Multiplication by $3$ modulo $7$ rearranges $1,\dots,6$. The red arrow is $3\cdot5\equiv1$.}
 \end{fig}
 
+This is easier to prove than the original claim. To show that $1$ occurs, we would have to find the $y$, and there is no simple formula for it. To show that \emph{no remainder occurs twice}, we can suppose that two are equal and calculate. And that is enough: if $p-1$ numbers are all different and all lie in $\{1,\dots,p-1\}$, they must be all of these numbers. We will use this argument again and again. For finite sets of the same size, ``nothing occurs twice'' and ``everything occurs'' are the same.
+
 \begin{soln}
-  Consider $x,2x,\dots,(p-1)x$. By \ilink{lem-euclid}{Euclid's lemma} none of them is divisible by $p$, since $p$ divides neither $x$ nor any of $1,\dots,p-1$. No two of them have the same remainder: if $ux\equiv vx$ with $1\le v<u\le p-1$, then $p\mid(u-v)x$, although $p$ divides neither $x$ nor $u-v$, which lies between $0$ and $p$. So the remainders are $p-1$ different numbers in $\{1,\dots,p-1\}$. Each of these numbers occurs exactly once, and in particular the number $1$ does.
+  Consider $x,2x,\dots,(p-1)x$. By \ilink{lem-euclid}{Euclid's lemma} none of them is divisible by $p$, since $p$ divides neither $x$ nor any of $1,\dots,p-1$. Suppose two of them have the same remainder, $ux\equiv vx$ with $1\le v<u\le p-1$. Then $p\mid(u-v)x$, although $p$ divides neither $x$ nor $u-v$, which lies between $0$ and $p$. This contradicts Euclid's lemma. So the remainders are $p-1$ different numbers in $\{1,\dots,p-1\}$. Each of these numbers occurs exactly once, and in particular the number $1$ does.
 \end{soln}
+
+The rearrangement gives a second proof of \ilink{thm-fermat}{Fermat's little theorem}. If two lists contain the same numbers in a different order, they have the same product. So we multiply all the numbers $n,2n,\dots,(p-1)n$ and compare with $1\cdot2\cdots(p-1)$.
 
 \begin{proof}[Second proof of Fermat's little theorem]
   If $p\mid n$, then $p\mid n^p-n$. Suppose $p\nmid n$. Congruences can be multiplied: if $a \equiv a'$ and $b \equiv b' \pmod p$, then $ab - a'b' = a(b - b') + b'(a - a')$ is divisible by $p$. The remainders of $n,2n,\dots,(p-1)n$ are the numbers $1,2,\dots,p-1$ in some order, so multiplying all of them gives
@@ -669,15 +761,15 @@ For $p=7$ and $x=3$, the numbers $3,6,9,12,15,18$ leave the remainders $3,6,2,5,
 \end{proof}
 The second proof also gives the form $n^{p-1}\equiv1\pmod p$ for $p\nmid n$.
 
-\subsection{Taking a piece away}
-
-A problem about lines, points or polygons often contains no formula from which we could read off the step. Then we decide what to count, take one piece away, and apply the hypothesis to what is left. The hypothesis can be used only if what is left is an object of the same kind.
+\subsection{No $n$ in the problem: decide what to count}
 
 \begin{example*}[P\&B \S1.2; ACPS 2.3.7: two-coloring the regions of lines]\target{ex-lines}
   Finitely many lines divide the plane into regions. Show that the regions can be colored with two colors so that any two regions sharing a boundary segment have different colors.
 \end{example*}
 
-We add the lines one at a time. One line gives two half-planes, and we color them differently. Suppose the regions of some lines are colored correctly, and draw a new line $\ell$. It cuts some regions into two parts, which have the same color although they share a piece of $\ell$. Elsewhere the coloring is still correct. So we have to make the two sides of $\ell$ different without changing anything for neighbors on the same side. Swapping the two colors on one side of $\ell$ does this.
+There is no $n$ here. But there are finitely many lines, so we can draw them one after another and see what happens to the coloring. One line gives two half-planes, and we color one of them. Two lines give four regions, which we color alternately. Now draw a third line $\ell$ over the colored picture. What goes wrong? Each region that $\ell$ cuts now consists of two parts, which have the same color and share a piece of $\ell$. Away from $\ell$ nothing has changed, and there the coloring is still correct.
+
+So the coloring is wrong exactly along $\ell$, and it is wrong everywhere along $\ell$. We need to change it so that the two sides of $\ell$ become different, but two neighbors on the same side must stay different. If we change only one region, we spoil its other borders. If we swap the two colors in \emph{all} regions on one side of $\ell$, neighbors on this side stay different, and along $\ell$ exactly one of the two parts changes.
 
 \begin{fig}
 \begin{tikzpicture}[scale=0.82]
@@ -723,13 +815,13 @@ We add the lines one at a time. One line gives two half-planes, and we color the
 
 The only property of the new line that we used is that it has two sides. So the same proof works for the regions formed by circles (Engel 8.8), with the inside and the outside of the new circle as its two sides.
 
-A polygon is \vocab{convex} if the segment joining any two of its points lies inside it. The angles of a triangle add up to $180^\circ$.
-
 \begin{example*}[ACPS 2.3.5: the angle sum of a polygon]\target{ex-polygon}
   Prove that the interior angles of every convex polygon with $n \geq 3$ vertices add up to $180(n-2)$ degrees.
 \end{example*}
 
-A diagonal cuts a quadrilateral into two triangles, with angle sum $2\cdot180^\circ$. In general we cut off the triangle at one vertex. This leaves a polygon with one vertex fewer, and the angle sum decreases by $180^\circ$.
+A polygon is \vocab{convex} if the segment joining any two of its points lies inside it. The angles of a triangle add up to $180^\circ$, and this is the case $n=3$. A quadrilateral can be cut by a diagonal into two triangles, which gives $2\cdot180^\circ$. For the step we need a polygon with $k$ vertices inside a polygon with $k+1$ vertices. If we cut off the triangle at one vertex, that vertex disappears and the others stay.
+
+Before we use the induction hypothesis we have to ask whether it applies. It is a statement about \emph{convex} polygons. Is the polygon that is left convex?
 
 \begin{soln}
   For $n=3$ the claim is the angle sum of a triangle. Assume it for some $k\ge3$, and let $S$ be a convex polygon with vertices $v_1,\dots,v_{k+1}$ in order. Since $S$ is convex, the diagonal $v_1v_3$ lies inside $S$ and cuts it into the triangle $T=v_1v_2v_3$ and the polygon $U=v_1v_3v_4\cdots v_{k+1}$.
@@ -777,9 +869,11 @@ A \vocab{graph} consists of \vocab{vertices} (points), some pairs of which are j
   $2n$ points are given in space, and $n^2 + 1$ segments are drawn between pairs of them. Show that some three of the points are joined pairwise by segments.
 \end{example*}
 
-With $n^2$ segments the claim would be false. Divide the $2n$ points into two groups of $n$ and join every point of one group to every point of the other. This gives $n^2$ edges, and there is no triangle, because two of its three vertices would have to be in the same group.
+Where does the number $n^2+1$ come from? As with \ilink{ex-tomescu}{the $r+1$ sets}, we ask whether one less would be enough. So we try to draw $n^2$ edges without a triangle. For $4$ points, the four sides of a square work. There is no triangle, because opposite corners are not joined. In general we can divide the $2n$ points into two groups of $n$ and join every point of one group to every point of the other. This gives $n^2$ edges, and there is no triangle, because two of its three vertices would have to be in the same group.
 
-So we want to show that a graph on $2n$ vertices without triangles has at most $n^2$ edges. From $k$ to $k+1$ the number of vertices increases by $2$ and the bound by $(k+1)^2-k^2=2k+1$. We therefore look for two vertices whose removal destroys at most $2k+1$ edges. If $A$ and $B$ are joined by an edge, no other vertex is joined to both of them, since that would be a triangle. So each of the other $2k$ vertices accounts for at most one edge, and $AB$ is one more.
+So $n^2$ is the largest number of edges that we can hope to have without a triangle, and the problem says that it really is the largest. In this form it is easier to handle: \emph{a graph on $2n$ vertices without triangles has at most $n^2$ edges.} (This is the contrapositive.) Now we have a graph whose edges we want to bound from above, and we know something about it.
+
+For the step we take away two vertices, since $2k+2$ becomes $2k$. How many edges may disappear with them? The bound goes down from $(k+1)^2$ to $k^2$, which is $2k+1$. So we wish for two vertices that together have at most $2k+1$ edges. We have not used that there are no triangles. Take two vertices $A$ and $B$ that are joined by an edge. If a third vertex were joined to both, there would be a triangle. So each of the other $2k$ vertices has at most one edge to $A$ or $B$, and with the edge $AB$ this is at most $2k+1$. This is exactly what we wished for.
 
 \begin{fig}\target{fig-mantel}
 \begin{tikzpicture}
@@ -815,9 +909,7 @@ So we want to show that a graph on $2n$ vertices without triangles has at most $
   We show by induction that a graph on $2n$ vertices without triangles has at most $n^2$ edges. For $n=1$ there are two vertices and at most one edge. Assume the claim for some $k\ge1$, and let $G$ be a graph on $2k+2$ vertices without triangles. If $G$ has no edges, we are done. Otherwise let $AB$ be an edge. The graph that is left when we remove $A$ and $B$ has $2k$ vertices and no triangles, so it has at most $k^2$ edges. Each of its vertices is joined to at most one of $A$ and $B$. So $G$ has at most $k^2+2k+1=(k+1)^2$ edges.
 \end{soln}
 
-\subsection{Proving more than was asked}
-
-In the step we prove $P(k+1)$ and may use $P(k)$. If we replace $P(n)$ by a stronger statement, there is more to prove, and there is also more that we may use.
+\subsection{The step fails: prove more than was asked}
 
 \begin{example*}[ACPS 2.3.10: a bound for the product of the odd-over-even fractions]\target{ex-wallis}
   Prove that for every positive integer $n$,
@@ -826,11 +918,13 @@ In the step we prove $P(k+1)$ and may use $P(k)$. If we replace $P(n)$ by a stro
   \]
 \end{example*}
 
-Since $Q_{k+1} = Q_k \cdot \frac{2k+1}{2k+2}$, the step from $Q_k<\frac1{\sqrt{3k}}$ to $Q_{k+1}<\frac1{\sqrt{3k+3}}$ would need
+Induction looks easy here, because $Q_{k+1} = Q_k \cdot \frac{2k+1}{2k+2}$, so the old case is inside the new one. We assume $Q_k<\frac1{\sqrt{3k}}$ and want $Q_{k+1}<\frac1{\sqrt{3k+3}}$. This would follow from
 \[
   \frac{2k+1}{2k+2}\cdot\frac1{\sqrt{3k}} \le \frac{1}{\sqrt{3k+3}}.
 \]
-Squaring and multiplying out, this becomes $12k^3+24k^2+15k+3 \le 12k^3+24k^2+12k$, which is false for every $k$. To see how much room there is, we compute $1/Q_n^2$ and compare it with $3n$.
+We square and multiply out, and get $12k^3+24k^2+15k+3 \le 12k^3+24k^2+12k$. This is false for every $k$. The two sides are nearly equal, but the inequality goes the wrong way.
+
+Does this mean that the claim is false? No, only that it does not follow from the case before. The assumption $Q_k<\frac1{\sqrt{3k}}$ is too weak to give the next case. If we could assume something stronger about $Q_k$, the step might work. Of course we then have to prove the stronger statement for $Q_{k+1}$ as well. So we need to find out how much stronger the truth is. The claim says that $1/Q_n^2$ is larger than $3n$. By how much?
 
 \begin{fig}\target{fig-wallis}
 \begin{tikzpicture}
@@ -848,11 +942,11 @@ Squaring and multiplying out, this becomes $12k^3+24k^2+15k+3 \le 12k^3+24k^2+12
 \figcap{The claim is that these numbers are positive. They appear to be at least $1$.}
 \end{fig}
 
-The numbers suggest that $1/Q_n^2\ge3n+1$, that is, $Q_n\le\frac1{\sqrt{3n+1}}$. This is stronger than the claim, and we try the step again with a general constant $c$ in place of $1$. From $Q_k\le\frac{1}{\sqrt{3k+c}}$ we get $Q_{k+1}\le\frac1{\sqrt{3k+3+c}}$ if
+It starts with $1$ and increases. So $1/Q_n^2\ge3n+1$ seems to be true, that is, $Q_n\le\frac1{\sqrt{3n+1}}$. Does the step work for this statement? We do the calculation with a letter $c$ in place of $1$, so that we see what the step needs. From $Q_k\le\frac{1}{\sqrt{3k+c}}$ we get $Q_{k+1}\le\frac1{\sqrt{3k+3+c}}$ if
 \[
   (2k+1)^2(3k+3+c) \le (2k+2)^2(3k+c).
 \]
-The terms with $k^3$ and $k^2$ cancel, and $0\le(4c-3)k+3(c-1)$ is left. This holds for all $k\ge1$ if $c\ge1$. For $c=0$ it is false, as we saw. The base case $Q_1=\frac12\le\frac{1}{\sqrt{3+c}}$ holds only if $c\le1$. So $c=1$ is the constant for which the proof works.
+The terms with $k^3$ and $k^2$ cancel, and $0\le(4c-3)k+3(c-1)$ is left. For $c=0$ this is false, as we saw. For $c\ge1$ it is true for all $k$. So the step wants $c$ to be large. The base case wants it to be small, because $Q_1=\frac12\le\frac{1}{\sqrt{3+c}}$ means $c\le1$. Only $c=1$ satisfies both.
 
 \begin{soln}
   We show $Q_n\le\frac1{\sqrt{3n+1}}$ by induction. For $n=1$ both sides are $\frac12$. If the inequality holds for $k$, then
@@ -865,6 +959,8 @@ The terms with $k^3$ and $k^2$ cancel, and $0\le(4c-3)k+3(c-1)$ is left. This ho
   \]
   which is true. Hence $Q_n\le\frac1{\sqrt{3n+1}}<\frac{1}{\sqrt{3n}}$ for every $n\ge1$.
 \end{soln}
+
+It seems strange that a stronger statement is easier to prove. In an induction the statement appears twice, once as what we have to prove and once as what we may use. If we make it stronger, we have to prove more, and we may also use more.
 
 \begin{caution}
 We changed the inequality that we wanted into one that is true. This proves the first only because every change can be reversed, here because both sides were positive. Squaring numbers of unknown sign cannot be reversed: $1<(-2)^2$, but $1>-2$.
@@ -881,8 +977,7 @@ We changed the inequality that we wanted into one that is true. This proves the 
   \]
 \end{example*}
 
-\Needspace{10\baselineskip}
-For $n=3$ the first values are the following.
+The function $f_m$ is a tower of powers and $g_m$ is a chain of factorials. For $n=3$ the first values are the following.
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}cccc@{}}
@@ -896,18 +991,19 @@ $3$ & $3^{27}$ & $720!$ & $3^{3^{27}}$ \\
 \end{tabular}
 \end{center}
 
-\emph{The left inequality.} The step replaces $f_m$ by $n^{f_m}$ and $g_m$ by $g_m!$. So it is enough to know that $t!>n^t$ for large $t$, and that $g_m$ is large.
+\emph{The left inequality.} From $m$ to $m+1$ the tower goes from $f_m$ to $n^{f_m}$ and the chain from $g_m$ to $g_m!$. So we compare $t!$ with $n^t$. This is \ilink{ex-factorial}{the inequality $n!>2^n$} with $n$ in place of $2$: the factorial wins as soon as $t$ is large. We only have to check that $g_m$ is large enough.
 
-\emph{The right inequality.} Suppose $g_k<f_{k+1}$. We want $g_k!<n^{f_{k+1}}$. The simplest bound for the factorial is $g_k!\le g_k^{\,g_k}$, and written as a power of $n$ this is $n^{g_k\log_n g_k}$. The hypothesis bounds $g_k$, but the exponent has the additional factor $\log_ng_k$. So the hypothesis is too weak, and we look for a stronger statement in which the step works.
+\emph{The right inequality.} We assume $g_k<f_{k+1}$ and want $g_k!<n^{f_{k+1}}$. A factorial is smaller than a power, $g_k!\le g_k^{\,g_k}$, but the base is $g_k$ and we need the base $n$. Written with base $n$, the bound is $n^{g_k\log_n g_k}$. The hypothesis is about $g_k$, and the exponent is larger by the factor $\log_ng_k$. So the step fails, as it did for $Q_n$, and we look for a stronger statement.
 
-We use that $g_{i+1}(n)=g_i(n!)$, since both sides are $n$ with $i+1$ factorial signs. If we multiply all of them, $G_m(n)=g_0(n)\,g_1(n)\cdots g_m(n)$, we get
+What should it be? The exponent that we need to control contains $g_k$ multiplied by something else. This suggests to look at products. There is also a second way to go from $m$ to $m+1$ that we have not used. The chain $g_{m+1}(n)$ is $n$ with $m+1$ factorial signs, so we can also put the first sign at the beginning: $g_{m+1}(n)=g_m(n!)$. If we multiply all the numbers of the chain, $G_m(n)=g_0(n)\,g_1(n)\cdots g_m(n)$, then this gives
 \[
   G_{m}(n) = n\cdot G_{m-1}(n!).
 \]
-This recursion has no logarithm in it. It relates $G_m$ at $n$ to $G_{m-1}$ at $n!$, so the induction hypothesis has to include all $n\ge3$ at the same time. The statement that we prove is
+Here no logarithm appears. The new case at $n$ is connected with the old case at $n!$, so we have to assume the old case for all $n\ge3$ at the same time. We try
 \[
   G_m(n)<n^{G_{m-1}(n)} \qquad\text{for all } m\ge1 \text{ and all } n\ge3.
 \]
+For $m=1$ it says $n\cdot n!<n^n$, which is true, and in the solution we see that the step works.
 
 \begin{soln}
   \begin{steps}
@@ -954,7 +1050,9 @@ value & $1.414$ & $1.861$ & $2.448$ & $2.748$ & $2.761$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-From $N$ to $N+1$ the innermost root changes, and the hypothesis for $N$ does not appear in the expression for $N+1$. So we do not induct on $N$. We look at the outermost root instead. The expression is $\sqrt{2X}$ with $X=\sqrt{3\sqrt{4\cdots}}$, and $\sqrt{2X}<3$ follows from $X<4$, since $\sqrt8<3$. In the same way, $\sqrt{3Y}<4$ follows from $Y<5$, since $\sqrt{15}<4$. So we expect that the part of the expression that begins with $\sqrt{m\cdots}$ is less than $m+1$. For $m=2$ this is the claim.
+The first idea is induction on $N$. But from $N$ to $N+1$ the innermost root changes, and the expression for $N$ is not a part of the expression for $N+1$. The old case is not inside the new one.
+
+What is inside this expression? After the first root and the factor $2$ comes a similar expression that begins with $3$ in place of $2$. Call it $X$. We want $\sqrt{2X}<3$, that is, $X<\frac92$. So we need a bound for the expression that begins with $3$, and for this we need a bound for the one that begins with $4$, and so on. The number $N$ stays the same, and what changes is the number at the beginning. We need one statement that contains all these bounds: the expression that begins with $m$ is less than some number $b_m$, with $b_2=3$. Which $b_m$? If $b_m=m+1$, we need $\sqrt{m(m+2)}\le m+1$. And we know that $m(m+2)=(m+1)^2-1$ from \ilink{ex-hungary}{the first problem of this week}. So $b_m=m+1$ works.
 
 \begin{soln}
   Fix $N$. Let $R_N=\sqrt N$ and $R_m=\sqrt{mR_{m+1}}$ for $m=N-1,\dots,2$. The expression in the problem is $R_2$. We show $R_m<m+1$, beginning with $m=N$ and going down to $m=2$. This is induction on $N-m$. First, $R_N=\sqrt N<N+1$. If $R_{m+1}<m+2$, then
@@ -982,19 +1080,22 @@ From $N$ to $N+1$ the innermost root changes, and the hypothesis for $N$ does no
 \figcap{The numbers $R_m$ for $N=6$. The induction goes from right to left, and the claim is the pair of points at $m=2$.}
 \end{fig}
 
-Here we replaced the numbers $2$ and $3$ of the problem by $m$ and $m+1$, as we replaced $3n$ by $3n+c$ in \ilink{ex-wallis}{the bound for $Q_n$}. Then the problem is one case of a general statement, and the other cases can be used as the induction hypothesis.
+The $2$ and the $3$ in the problem are special values of $m$ and $m+1$. When a problem contains fixed numbers and we cannot see how to do induction, we can try to replace them by letters. Then the problem is one case of a general statement, and the other cases can be used as the induction hypothesis.
 
 \begin{caution}
 In \ilink{ex-towers}{the problem about towers}, the step for $n$ used the hypothesis for $n!$. If the hypothesis is used at another value of a second variable, the statement $P(k)$ has to say ``for all $n$'', and it is proved for all $n$ before going on to $k+1$.
 \end{caution}
 
-\subsection{A step that fails}
+\subsection{A step that fails for one \texorpdfstring{$k$}{k}}
 
 \begin{example*}[A false proof that all horses have one color]\target{ex-horses}
   ``Claim: in any set of $n \ge 1$ horses, all horses have the same color. Base case $n = 1$: true. Step: given $k+1$ horses $h_1, \dots, h_{k+1}$, the horses $h_1, \dots, h_k$ have one color and the horses $h_2, \dots, h_{k+1}$ have one color, by the hypothesis. These groups share $h_2$, so all $k+1$ horses have the same color.'' Locate the flaw.
 \end{example*}
+
+The claim is false, so one of the lines is wrong. The base case is true. To find the mistake in the step, we do not read it again with a general $k$, where it looks convincing. We put in numbers. The claim is false for $2$ horses, so the step from $k=1$ to $2$ must be wrong.
+
 \begin{soln}
-  For $k=1$ the two groups are $\{h_1\}$ and $\{h_2\}$, and they have no horse in common. The step is correct for every $k\ge2$, but it does not lead from $P(1)$ to $P(2)$, and $P(2)$ is false.
+  For $k=1$ the two groups are $\{h_1\}$ and $\{h_2\}$, and they have no horse in common. The words ``these groups share $h_2$'' are false. For every $k\ge2$ the step is correct, but it does not lead from $P(1)$ to $P(2)$.
 \end{soln}
 
 \begin{fig}\target{fig-horses}
@@ -1026,12 +1127,13 @@ In \ilink{ex-towers}{the problem about towers}, the step for $n$ used the hypoth
 \end{quickex}
 
 \begin{shortcuts}
-  \ii Test the step for the smallest $k$. This is where it fails for \ilink{ex-horses}{the horses}.
-  \ii For an inequality between products, compare the factors by which the two sides are multiplied from $n$ to $n+1$ (\ilink{ex-factorial}{$n! > 2^n$}).
-  \ii For an identity with a sum, show that both sides increase by the same amount from $n$ to $n+1$, as in $1 + 3 + \dots + (2n-1) = n^2$, where the amount is $2n+1$.
-  \ii If the step fails, put a constant $c$ into the bound, find out for which $c$ the step works, and then check the base case (\ilink{ex-wallis}{the bound for $Q_n$}).
-  \ii If the problem contains no integer, induct on the number of lines, points, vertices or edges, and take away a piece that changes little (\ilink{ex-lines}{lines}, \ilink{ex-mantel}{Mantel}).
-  \ii For a nested expression, give each layer a name and go from the innermost layer outward (\ilink{ex-radical}{the nested radical}).
+  \ii \textbf{``For every $n$''.} Write down the cases $k$ and $k+1$ and look for the first inside the second. Try the step for the smallest $k$ (\ilink{ex-horses}{the horses}).
+  \ii \textbf{An inequality between products, or an identity with a sum.} Compare by what each side is multiplied, or how much it increases, from $n$ to $n+1$ (\ilink{ex-factorial}{$n! > 2^n$}; both sides of $1 + 3 + \dots + (2n-1) = n^2$ increase by $2n+1$).
+  \ii \textbf{No integer in the problem.} Count lines, points, vertices or edges, and take away a piece that changes little (\ilink{ex-lines}{lines}, \ilink{ex-mantel}{Mantel}). Check that the hypothesis applies to what is left.
+  \ii \textbf{The step fails by a little.} Put a constant $c$ into the bound, find out for which $c$ the step works, and then check the base case (\ilink{ex-wallis}{the bound for $Q_n$}).
+  \ii \textbf{Fixed numbers or a nested expression.} Replace the numbers by letters, give each layer a name, and go from the innermost layer outward (\ilink{ex-radical}{the nested radical}).
+  \ii \textbf{``Exactly one'' in a finite set.} Show that nothing occurs twice (\ilink{ex-inverse}{inverses modulo $p$}).
+  \ii \textbf{``At least $M+1$ \dots force \dots''.} Find the example with $M$, and use it to see what the proof has to do (\ilink{ex-mantel}{Mantel}).
 \end{shortcuts}
 
 \section{Problem set}

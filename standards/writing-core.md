@@ -23,6 +23,19 @@ Two tests of the finished handout:
 
 A pass over many handouts that makes the same kind of change to each one is a warning sign, because it exchanges one formula for another.
 
+## The reader follows a search, not a result
+
+Aaron, 2026-12-23, about a version that was correct, short and well laid out: "Nothing walks the reader through the story, the exigence, the motivations, the intuition required." In the days before, a pass over both repositories had replaced most of the questions in the text by statements (Math 110 went from 134 questions to 16, Math 54 from 169 to 28), and with the questions went the reasons. This section has priority over every rule about brevity.
+
+- **Begin with a need.** Before a definition, theorem or tool, the reader has a problem that cannot be solved, or can be solved only with much work, without it. The text says what we want, what we can do so far, and where that stops.
+- **Ask the question that a thinking person would ask at this point, and let the text work on it.** "What could the line before the last one be?" "Which of these can we compute without knowing the basis?" The answer is a calculation, an attempt or an example, and usually leads to the next question. (A question that is answered at once by one word is not of this kind.)
+- **Show attempts that do not work** when a reader would try them, and say what we learn from the failure.
+- **A tool enters at the moment when it is needed,** with the reason why it is the natural thing to try, and is stated in general only then. Afterwards say what else it is good for, with a second small example, and use it again later with a link to the first use.
+- **Say what made us think of it.** Connect the words in the problem with the idea: "not a square" with bounding between two squares, "infinitely many" with a finite list, "for every vector" with a basis, "closest" with a right angle.
+- **After the solution, look back** in one or two sentences: which step decided it, and which hypothesis was used where.
+
+The test: cover the next paragraph and ask why the next step is taken. If the text so far does not make a reader want it, something is missing.
+
 ## What to learn from other teachers
 
 Aaron has named several teachers. Each is good at something different, and each is a source of moves to consider when the topic calls for them.
@@ -49,7 +62,8 @@ These protect the reader. None of them says how to teach.
 - **References are links.** Every theorem, definition and example that is named is linked (`\ilink` in the packet, `\xlink` across weeks). A method that a later problem depends on gets a named subsection of its own.
 - **A sketch is not a proof.** When a key step is left to a higher course, say so, and do not end with a proof symbol.
 - **Technique sheets give the general method** with parameters and its variants; a numerical case is only a check.
-- **A worked problem shows how the first step is found**, in the running text after the problem statement, and the solution then contains only what the text has not already proved. There are no "Investigation." and "Proof." labels and no fixed sequence of parts. In November and December 2026 every example in Week 1 had the form Investigation, Proof, numbered steps, and most of them said the same thing twice (Aaron, 2026-12-23: "The figures are not right and neither is the writing"). Numbered steps are for long proofs with separate parts.
+- **A worked problem is worked on in front of the reader.** After the statement, ordinary text goes from the words of the problem to an idea: what the last line but one could be, what small cases show, what was tried and why it stopped, where the tool comes from. The solution is then written down once, as it would be handed in. No "Investigation." and "Proof." labels and no fixed sequence of parts.
+- **Ideas are collected through the course.** Each week ends its sections with a list that begins with the words of a problem and names what to try (the `shortcuts` box). Olympiad training is mostly this: connecting the statement, or a reformulation of it, with a tool. [The list of ideas](ideas.md) records every idea with the place where it was introduced; later weeks link to it when they use it again.
 - **The same look as the Berkeley handouts.** `templates/handout.sty`, `templates/figure-ink.sty` and `scripts/check_handout.py` are copies of the Berkeley files apart from the link macros, `probcont` and the link check. A packet does not redefine arrow tips, axis styles or `\S` in its preamble, defined terms use `\vocab`, and figure labels are `\footnotesize`. Before a packet is finished, put its pages beside a Berkeley handout and compare them.
 
 ## Sentences
