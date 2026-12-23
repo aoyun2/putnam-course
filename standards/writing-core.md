@@ -46,6 +46,9 @@ These protect the reader. None of them says how to teach.
 - **Figures show the mechanism**, with checked numbers, after the text they illustrate, and the text does not describe what the figure already shows.
 - **Exercises** for the reader have answers in `solutions.tex` and never give away a graded problem. Add one where the reader should do a step themselves, and only there.
 - **Solutions are walkthroughs**: what a solver notices, why the method applies, each step justified, the answer stated.
+- **References are links.** Every theorem, definition and example that is named is linked (`\ilink` in the packet, `\xlink` across weeks). A method that a later problem depends on gets a named subsection of its own.
+- **A sketch is not a proof.** When a key step is left to a higher course, say so, and do not end with a proof symbol.
+- **Technique sheets give the general method** with parameters and its variants; a numerical case is only a check.
 - **Every worked problem separates the investigation from the proof**: how the first step was found, then the argument in full.
 
 ## Sentences

@@ -15,6 +15,8 @@ Use this workflow whenever writing or rewriting **any** study surface: weekly no
    - **First guess & concrete example:** What natural guess or small case does a solver try first?
    - **The real "WHY":** What structural insight explains *why* the method actually works? Put this front and center, never buried as a technical footnote.
    - **Edge cases & trap cases:** What breaks the naive approach, and how do we catch it fast?
+   - **Problem-set & solution design (Gate 1):** Do problems state all needed hypotheses without self-spoiling or handing away the answer inside the prompt, and avoid solution-spoiling hints? Are all solutions structured as OTIS-Excerpts walkthroughs with full details rather than unlabeled answer-spoiler dumps above `(a)`? Do exam/quiz figures show only the given setup rather than plotting the answer?
+   - **Scope & cross-packet arc check:** Does every proof stay inside stated prerequisites (flagging any external deep theorem cleanly instead of sketching out-of-scope machinery)? Does every multi-part setup get its own named subsection and full `\ilink`/`\xlink` bridges?
 3. Invoke a fresh-context **Skeptical Student** subagent on the spine alone:
    > Attack only the pedagogical flow and motivation of this ~15-line spine. Answer sharply: (1) Why do I want this object/tool on page 1? (2) Is anything used before it is earned and defined? (3) Does the flow follow desire -> guess -> WHY, or is the real conceptual heart buried as a technical side note? Give zero praise.
 4. Revise the spine until no structural or top-down gap remains, then draft crisp LaTeX prose following `standards/writing-core.md`.
@@ -30,18 +32,19 @@ Hard rules:
 1. Zero praise, zero politeness. Score every section/block on THREE opposing 0–10 penalties (lower is better; ALL THREE must score <= 2 to pass):
    - **Comprehension penalty (0–10):** fires on anything that makes a cold reader ask "what do you even MEAN?", "throughout WHAT?", "where did that symbol come from?", unlinked references, or missing WHY.
    - **Boredom / Wall-of-Text penalty (0–10):** fires on eyes-glazing-over blocks: prose paragraphs over ~3–4 lines, run-on symbol dumps that should be split or inline-defined next to their formulas, single `\ii` items over ~4–5 lines, or verbose prose where a 1-line equation says it faster.
-   - **Exam Utility / Anti-Vibecode penalty (0–10):** fires on any `timesaver`, `shortcuts`, `caution`, or `howto` box that uses cryptic abstract meta-notation instead of a concrete usable move, sits before its tool is introduced, repeats adjacent bullets, uses cute/symmetrical AI titles (`Example (Lines kept and lines moved)`), or dumps standalone `\section{Definitions}` lists instead of defining symbols inline where needed.
+   - **Exam Utility / Anti-Vibecode penalty (0–10):** fires on any `timesaver`, `shortcuts`, `caution`, or `howto` box that packs multiple rules into an un-bulleted paragraph wall (use compact `\begin{itemize}` bullets), uses cryptic abstract meta-notation instead of a concrete usable move, sits before its tool is introduced, repeats adjacent bullets, uses cute/symmetrical AI titles (`Example (Lines kept and lines moved)`), dumps standalone `\section{Definitions}` lists instead of defining symbols inline where needed, or breaks problem/solution quality (missing hypotheses, self-spoiling prompts, unlabeled answer dumps before `(a)`).
 2. Do NOT use outside knowledge to silently bridge gaps in your head. If the text did not earn a move or explain why it works, flag it.
 3. **Mandatory Cold-Start Grounding Audit:** Assume zero prior knowledge of each topic being introduced. For the opening 3 lines of every section or subsection that introduces a new concept, explicitly list every newly introduced noun and symbol and check: (a) whether a concrete motivating example or picture has already grounded *what it models and why we care*, and (b) whether every symbol was defined before use. If an abstract term (such as `"$n$ states"` or `"a random step"`) or an undefined symbol appears before concrete grounding, assign an automatic **Comprehension >= 5 (FAIL)** and report those exact ungrounded nouns/symbols first.
 4. Quote exact lines, headings, box titles, captions, or \InkLabel strings for every section/block scoring > 2 on ANY of the three penalties, naming which penalty fired:
    - Fails "what do you even MEAN?" (muddy shorthand, dangling "Throughout...", undefined symbol, unmotivated leap).
    - Wall of text / boredom (dense 5+ line paragraph or `\ii` dump that needs inline definitions, display math, or split sub-bullets).
    - Unusable / vibecoded box or standalone glossary (misplaced `timesaver`/`howto`, cute symmetrical title, separate `\section{Definitions}` dump).
-   - Unlinked course reference (mentions an earlier/same-packet concept, definition, theorem, formula, or worked example without `\xlink` / `\ilink`).
+   - Out-of-scope prerequisite leak or unproved in-scope claim (importing unmotivated external machinery without stating it cleanly, or skipping proof of an in-scope claim).
+   - Unlinked reference or buried arc (mentions *any* numbered Proposition/Definition/Theorem/Example without `\ilink`/`\xlink`, or buries a major downstream setup inside an inline bold paragraph).
    - Wrong pedagogical order (e.g., missing desire before a guess, or the real WHY buried as a pedantic aside).
    - **Wrong medium / missing figure (`REDUCE ENGLISH`):** English prose doing a job better done by a **picture/diagram** (e.g., state graph, geometric sketch, tree) or by **math/code** — including TikZ/figure labels. Flag any spatial/structural mechanism explained only in prose with zero figure!
-   - Stiff AI-ese / mechanical word-swap artifacts / pre-figure spoilers / figure narration / wasted words.
-   - Awkward or rubric-leaking transitions: any pair of sentences that sounds abrupt, weird, or like an outline prompt peeking through when read aloud.
+   - Stiff AI-ese / mechanical word-swap artifacts / pre-figure spoilers / figure narration / wasted words / answer-plotting figures.
+   - Awkward or rubric-leaking transitions, self-spoiling prompts, unlabeled pre-part answer dumps, or dense un-bulleted callout walls on formula sheets.
 5. State ONLY what hurts Comprehension, causes Boredom, or fails Exam Utility. NEVER propose a word-swap replacement. If every block scores <= 2 on ALL THREE penalties, reply CLEAN.
 ```
 
