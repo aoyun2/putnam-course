@@ -58,17 +58,17 @@
 \AtBeginEnvironment{description}{\hb@listbreak}
 % Keep headings and results with what follows them.
 \let\oldsubsection\subsection
-\renewcommand{\subsection}{\Needspace{14\baselineskip}\oldsubsection}
+\renewcommand{\subsection}{\Needspace{9\baselineskip}\oldsubsection}
 \let\oldsection\section
-\renewcommand{\section}{\Needspace{20\baselineskip}\oldsection}
-\BeforeBeginEnvironment{theorem}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{theorem*}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{proposition}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{proposition*}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{lemma}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{lemma*}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{corollary}{\Needspace{14\baselineskip}}
-\BeforeBeginEnvironment{corollary*}{\Needspace{14\baselineskip}}
+\renewcommand{\section}{\Needspace{12\baselineskip}\oldsection}
+\BeforeBeginEnvironment{theorem}{\Needspace{8\baselineskip}}
+\BeforeBeginEnvironment{theorem*}{\Needspace{8\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{8\baselineskip}}
+\BeforeBeginEnvironment{proposition*}{\Needspace{8\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\Needspace{8\baselineskip}}
+\BeforeBeginEnvironment{lemma*}{\Needspace{8\baselineskip}}
+\BeforeBeginEnvironment{corollary}{\Needspace{8\baselineskip}}
+\BeforeBeginEnvironment{corollary*}{\Needspace{8\baselineskip}}
 
 % ---- Space between blocks ----
 % Every block (a proof, a box, a table) ends with a visible gap before the
@@ -169,6 +169,18 @@
 \newenvironment{caution}
   {\begin{mdframed}[style=hbcaution,nobreak=true]\textbf{\color{RawSienna}Caution.}\ }
   {\end{mdframed}}
+% A quick exercise in the running text, to do before reading on (writing core, rule 13).
+% Numbered through the packet; answers go in solutions.tex under "Quick exercises".
+%   \begin{quickex}
+%   \target{quick-name}Show that ...
+%   \end{quickex}
+\newcounter{quickex}
+\mdfdefinestyle{hbquickex}{skipabove=8pt,skipbelow=6pt,linewidth=2pt,
+  rightline=false,leftline=true,topline=false,bottomline=false,
+  linecolor=ForestGreen!75!black,backgroundcolor=ForestGreen!5}
+\newenvironment{quickex}
+  {\refstepcounter{quickex}\begin{mdframed}[style=hbquickex,nobreak=true]\textbf{\color{ForestGreen!60!black}Quick exercise~\arabic{quickex}.}\ }
+  {\end{mdframed}}
 % A high-leverage exam time-saver (1-2 sentences, optional label).
 \mdfdefinestyle{hbtimesaver}{skipabove=7pt,skipbelow=5pt,linewidth=2pt,
   rightline=false,leftline=true,topline=false,bottomline=false,
@@ -189,6 +201,11 @@
 \declaretheorem[style=hbblueboxbreak,name=Proposition,numbered=no]{longproposition}
 % Numbered proof steps.
 \newenvironment{steps}{\begin{enumerate}[label=\arabic*.,leftmargin=1.5em,itemsep=2pt,topsep=4pt]}{\end{enumerate}}
+\newenvironment{probcont}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
+% Proof idea / sketch when an analytic or higher-course step is deferred (no QED box).
+\newenvironment{proofidea}[1][Idea of the proof]
+  {\begin{proof}[#1]\renewcommand{\qedsymbol}{}}
+  {\end{proof}}
 % Run-in labels.
 \newcommand{\tool}[1]{\textbf{#1}}
 \newcommand{\why}[1]{\par\vspace{2pt}\textbf{\color{ForestGreen!70!black}Why.}\ #1\par}
@@ -200,7 +217,6 @@
 % A problem (or solution) that cannot split across pages:
 %   \begin{prob}\textbf{HW11 P2.}\ statement...\end{prob}
 \newenvironment{prob}{\par\bigskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
-\newenvironment{probcont}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par}
 \providecommand{\hint}[1]{\par\smallskip\noindent\emph{Hint:}\ #1\par}
 \ifhb@pink\RequirePackage{berkeleypink}\fi
 
@@ -314,7 +330,10 @@
   keywordstyle=[3]\color{codelit}\bfseries,commentstyle=\color{codecm}\itshape,stringstyle=\color{codestr},
   backgroundcolor=\color{figbg},frame=single,rulecolor=\color{black!18},framesep=0pt,framexleftmargin=6pt,framexrightmargin=6pt,framextopmargin=4.5pt,framexbottommargin=4.5pt,xleftmargin=6.4pt,xrightmargin=6.4pt,
   numbers=none,aboveskip=6pt,belowskip=6pt,breaklines=true,upquote=true}
-\lstdefinestyle{hcodeinline}{basicstyle=\ttfamily\footnotesize\color{codeid},columns=fullflexible,keepspaces=true,showstringspaces=false,
+% Highlighted inline code is footnotesize; \inlinecodetextsize in a preamble gives it the size of the text (and of \cd).
+\newcommand{\hb@inlinesize}{\footnotesize}
+\newcommand{\inlinecodetextsize}{\renewcommand{\hb@inlinesize}{}}
+\lstdefinestyle{hcodeinline}{basicstyle=\ttfamily\hb@inlinesize\color{codeid},columns=fullflexible,keepspaces=true,showstringspaces=false,
   identifierstyle=\color{codeid},keywordstyle=\color{codekw}\bfseries,keywordstyle=[2]\color{codefn}\bfseries,
   keywordstyle=[3]\color{codelit}\bfseries,commentstyle=\color{codecm}\itshape,stringstyle=\color{codestr},
   breaklines=false,upquote=true}

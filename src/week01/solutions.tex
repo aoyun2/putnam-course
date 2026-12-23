@@ -2,21 +2,23 @@
 \usepackage[mdthm,colorsec,noasy]{evan}
 \usepackage{handout}
 \usepackage{figure-ink}
-\tikzset{
-  >={Stealth[length=4.6pt,width=2pt,inset=1.2pt]},
-  figaxis/.style={ink arrow,draw=inkslate,line width=.35pt},
-  figguide/.style={ink guide,draw=inkslate}
-}
-\renewcommand{\S}{\ensuremath{\mathsection}}
 
 \title{Week 1: Contradiction and Induction}
-\subtitle{Solutions to the extra practice}
+\subtitle{Solutions to the quick exercises and the extra practice}
 \author{Aaron Xiong}
 \date{21 December 2026}
 \ihead{}
 
 \begin{document}
 \maketitle
+
+\section{Quick exercises}
+
+\noindent\textbf{\xlink{week01}{quick-plusone}{Quick exercise 1.}} For the list $3$ we get $4\cdot3+1=13$, which is a prime $\equiv1\pmod4$. The number $4p_1\cdots p_k+1$ is $\equiv1\pmod4$ for every list, so nothing forces it to have a prime factor $\equiv3\pmod4$.
+
+\medskip\noindent\textbf{\xlink{week01}{quick-c}{Quick exercise 2.}} The step works, since $0\le(4c-3)k+3(c-1)$ holds for $c=2$ and every $k\ge1$. The base case fails, because $Q_1=\frac12$ is larger than $\frac1{\sqrt5}$. The statement is equivalent to $1/Q_n^2-3n\ge2$. The values of the left side for $n=8$ and $n=9$ are about $1.93$ and $2.07$, so the statement is true for $n=9$, and by the step it is true for all $n\ge9$.
+
+\medskip\noindent\textbf{\xlink{week01}{quick-horses}{Quick exercise 3.}} Yes. The step is correct for every $k\ge2$, and the assumption is $P(2)$. So induction starting at $n_0=2$ would prove $P(n)$ for all $n\ge2$.
 
 \section{Extra practice}
 

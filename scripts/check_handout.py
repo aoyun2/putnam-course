@@ -708,6 +708,7 @@ BANNED = [(re.compile(p, re.I), kind) for p, kind in (
     (r"\b(?:Prof\.|Professor)\s", "meta-commentary: do not name an instructor"),
     (r"\b(?:Hammond|DeNero|Hilfinger|Massari)\b", "meta-commentary: do not name an instructor"),
     (r"\bstarter files?\b", "meta-commentary: do not name a starter file"),
+    (r"\b(?:in|of|to) this (?:handout|packet)\b|\bin this (?:sub)?section,? (?:I|we)\b|\blet me tell you\b|\b(?:look at|read) it first\b|\bnow we(?:'re| are) ready\b|\b(?:see|prove|write) (?:it|this)[^.]{0,30} later\b", "meta-commentary: write about the mathematics, not about the handout"),
 )]
 
 def _published_exam(path):
@@ -1126,6 +1127,23 @@ def check_local_styles(path):
     return found
 
 
+def check_bold_math(path):
+    """Flag \\mathbf around a whole expression: it sets variables upright and breaks accents such as \\widetilde. Bold an answer with \\boldsymbol."""
+    text = re.sub(r"(?<!\\)%.*", "", open(path, encoding="utf-8").read())
+    found = []
+    for m in re.finditer(r"\\mathbf\{", text):
+        i, depth = m.end(), 1
+        while depth and i < len(text):
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        inner = text[m.end():i - 1]
+        if len(inner) > 3 and not re.fullmatch(r"[A-Za-z0-9]+", inner):
+            found.append((text.count("\n", 0, m.start()) + 1,
+                          "bold-math: \\mathbf on an expression sets it upright and breaks accents; use \\boldsymbol",
+                          inner[:60]))
+    return found
+
+
 # Student-facing Stat 20 R may use only calls from the Fall 2026 notes.
 # Hidden graders (tests.R, browser CHECKS) and the browser prelude are exempt.
 _STAT20_BANNED_R = (
@@ -1324,6 +1342,7 @@ def main():
             + check_colon_tics(f)
             + check_notation_and_captions(f)
             + check_local_styles(f)
+            + check_bold_math(f)
             + check_links(f)
             if f.endswith(".tex")
             else []

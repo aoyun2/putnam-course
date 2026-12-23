@@ -653,8 +653,8 @@
   \pgfmathparse{360*rnd}\let\ink@a\pgfmathresult
   \pgfmathparse{0.12*\ink@R+0.05*rnd}\let\ink@br\pgfmathresult
   \pgfpathcircle{\pgfpointpolar{\ink@a}{0.88*\ink@R pt}}{\ink@br pt}%
-  % Marks are drawn in a fresh scope before the path color is applied.
-  % \tikz@textcolor is that path's color, so \draw[inkred] plot[mark=inkdot] stays red.
+  % Marks are drawn before the path color special. A color option stores the
+  % name in \tikz@textcolor immediately; an uncolored mark (figdot) leaves it empty.
   \ink@usemarkcolor
   \pgfusepath{fill}%
  \endpgfscope

@@ -201,3 +201,15 @@ ACPS 2.2.1 (Russia 1995) and 2.3.8–2.3.9 finish by strong induction: Week 2.
 - Every section opening and transition was written again from its own topic: the investigation as the part a book leaves out, contradiction from Euclid's list of all primes, induction from the sum of the first 99 odd numbers, and each of the five ways from the situation in which it is needed. No problem, example, proof, figure or trap was removed or changed.
 - `standards/topic-notes.md` is new (the idea and the way of teaching for each week); `writing-core.md` and `voice-anchors.md` were carried over from `aoyun2/berkeley` and adapted.
 - Commands: `python -B scripts/ink_figures.py src/week01/notes.tex`; `python -B scripts/verify_all.py src/week01` (0 findings after removing the built PDF from `src/`). No independent cold read has been done on this version.
+
+## 23 December 2026: rebuilt on the current Berkeley standards
+
+Aaron: "Putnam totally doesnt use the standards of berkeley. The figures are not right and neither is the writing."
+
+- Cause: the writing core of this repository required every worked problem to separate investigation and proof, so all examples had the same form and most said the same thing twice. The rule is replaced. `handout.sty`, `figure-ink.sty` and `check_handout.py` were older copies; they now match Berkeley apart from the link macros, `probcont` and the link check. The preamble no longer overrides arrow tips, axis styles or `\S`.
+- Text: Sections 2-4 written again (Working on a problem; Contradiction; Induction). All 19 examples, all 41 problems, every theorem and every link target are kept. The solution of Greece 1995 is now direct, and the remark on contrapositive uses Tomescu and sqrt 2.
+- Added: area proof for sqrt 2, three quick exercises with answers in `solutions.tex`.
+- Figures: new are 4·6 dots as 5²−1, multiples near 30, b²+b+1 dots, area figure for sqrt 2 (a=17, b=12), Q(x)=x⁴−5x²+x+3 with u=2, odd-number squares, multiplication by 3 mod 7, 1/Q_n²−3n, R_m for N=6, horses. Replaced: induction chain, plot of the step condition for c, plot of R_2 against N. Redrawn: divisor pairs, Tomescu, Pascal, lines, polygon, Mantel.
+- Computed: 1/Q_n²−3n = 1, 1.1111, 1.24, 1.3747, 1.5120, 1.6506, 1.7901, 1.9300, 2.0703, 2.2109 for n = 1..10; R_2..R_6 for N=6: 2.5885, 3.3503, 3.7414, 3.4996, 2.4495; Q(2)=1, Q(−2)=−3; max of d_n for n < 3000 is 401; step condition for general c expanded with sympy.
+- Checks: `verify_all.py` 0 findings; every page viewed at 100 DPI and compared with Math 110 week 1; changed figures viewed at 240 DPI. No independent reader has read the new text.
+- Leakage: no graded problem is solved or hinted at in the notes, the quick exercises or the solutions.

@@ -49,7 +49,8 @@ These protect the reader. None of them says how to teach.
 - **References are links.** Every theorem, definition and example that is named is linked (`\ilink` in the packet, `\xlink` across weeks). A method that a later problem depends on gets a named subsection of its own.
 - **A sketch is not a proof.** When a key step is left to a higher course, say so, and do not end with a proof symbol.
 - **Technique sheets give the general method** with parameters and its variants; a numerical case is only a check.
-- **Every worked problem separates the investigation from the proof**: how the first step was found, then the argument in full.
+- **A worked problem shows how the first step is found**, in the running text after the problem statement, and the solution then contains only what the text has not already proved. There are no "Investigation." and "Proof." labels and no fixed sequence of parts. In November and December 2026 every example in Week 1 had the form Investigation, Proof, numbered steps, and most of them said the same thing twice (Aaron, 2026-12-23: "The figures are not right and neither is the writing"). Numbered steps are for long proofs with separate parts.
+- **The same look as the Berkeley handouts.** `templates/handout.sty`, `templates/figure-ink.sty` and `scripts/check_handout.py` are copies of the Berkeley files apart from the link macros, `probcont` and the link check. A packet does not redefine arrow tips, axis styles or `\S` in its preamble, defined terms use `\vocab`, and figure labels are `\footnotesize`. Before a packet is finished, put its pages beside a Berkeley handout and compare them.
 
 ## Sentences
 
