@@ -38,6 +38,9 @@ TeX checks (the source):
                       such as "the restriction rule" that no box title or bold lead-in defines.
                       Cite a numbered result by its number and an unnumbered one by the exact name
                       in its box title (scripts/link_refs.py links both).
+  slogan-title, question-title, label-and-gloss-title
+                      a title, heading, box title or shortcut label that is a slogan, a question, or a
+                      topic followed by a colon and an explanation. Name the object, result or method.
 The visual review is still required; these checks find the common defects automatically.
 """
 import glob, math, os, re, subprocess, sys
@@ -708,6 +711,9 @@ BANNED = [(re.compile(p, re.I), kind) for p, kind in (
     (r"\b(?:Prof\.|Professor)\s", "meta-commentary: do not name an instructor"),
     (r"\b(?:Hammond|DeNero|Hilfinger|Massari)\b", "meta-commentary: do not name an instructor"),
     (r"\bstarter files?\b", "meta-commentary: do not name a starter file"),
+    (r"(?<=[.!?:)}] )(?:But |And |So )?(?:What (?:goes|went|can go) wrong|Which ones?|Why so many|Is (?:this|that) (?:a contradiction|a failure|enough|allowed)|"
+     r"What made this work|Do we need a new idea|Is it correct|How can that happen|When is that so|What can we use|What is it, then|"
+     r"Where do we begin|How do we go on|What should we expect|Is there (?:one|a difference|a faster way))\?", "clipped-question: name the object that is asked about, or state the fact"),
     (r"\b(?:in|of|to) this (?:handout|packet)\b|\bin this (?:sub)?section,? (?:I|we)\b|\blet me tell you\b|\b(?:look at|read) it first\b|\bnow we(?:'re| are) ready\b|\b(?:see|prove|write) (?:it|this)[^.]{0,30} later\b", "meta-commentary: write about the mathematics, not about the handout"),
 )]
 
@@ -734,6 +740,56 @@ def check_banned(path):
         if re.search(r"\b(?:SELECT|INSERT|UPDATE|DELETE|CREATE|WITH)\b", body) and ";" in body and len(body) >= 18:
             found.append((text.count("\n", 0, m.start()) + 1,
                           "inline-statement: display a full statement in a code block", body[:70]))
+    return found
+
+
+# Titles and labels (Aaron, 2026-12-23: titles read like slogans in every course). A title names the object,
+# result or method the way a textbook index does.
+TITLE_WORDS = re.compile(
+    r"\b(?:at a glance|in disguise|under the hood|big picture|behind the scenes|traps?|gotchas?|pitfalls?|modular|skeletons?|toolkit|toolbox|"
+    r"time-savers?|playbook|roadmap|router|recipes?|anatomy|secrets?|magic|tricks?|core|canonical move|instant|fastest|smart|powerful|crucial|"
+    r"peel(?:s|ing)?|surviv\w+|kills?|hidden|forces|decides|settles?|matters?|work together|drops?|dropping|undoing|"
+    r"one \w+ at a time|source of truth|get(?:ting)? rid of|what we did|the whole (?:story|point)|meets)\b", re.I)
+TITLE_CMD = re.compile(r"\\(subtitle|section|subsection|subsubsection)\*?\{")
+TITLE_BOX = re.compile(r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|example|longexample|timesaver)\*?\}\[")
+TITLE_LABEL = re.compile(r"\\ii\s*(?:\\target\{[^}]*\})?\s*\\textbf\{|\\begin\{howto\}\{")
+
+
+def _group(s, i):
+    close = {"{": "}", "[": "]"}[s[i]]
+    depth = brace = 0
+    for j in range(i, len(s)):
+        if close == "]":
+            brace += (s[j] == "{") - (s[j] == "}")
+        if s[j] == s[i] and brace == 0:
+            depth += 1
+        elif s[j] == close and brace == 0:
+            depth -= 1
+            if depth == 0:
+                return s[i + 1:j]
+    return ""
+
+
+def check_titles(path):
+    # titles of the instructor's own practice final and review sheet stay as the instructor wrote them
+    if _published_exam(path) or re.search(r"math110[/\\]finals[/\\](?:practice-final|review-questions)", path):
+        return []
+    text = re.sub(r"(?<!\\)%.*", "", open(path, encoding="utf-8").read())
+    found = []
+    for rx, heading in ((TITLE_CMD, True), (TITLE_BOX, False), (TITLE_LABEL, False)):
+        for m in rx.finditer(text):
+            title = " ".join(_group(text, m.end() - 1).split())
+            words = re.sub(r"\\(?:cd|pycd|sqlcd|gleamcd|rcd)\{[^{}]*\}|\$[^$]*\$|\\[ix]link\{[^{}]*\}(?:\{[^{}]*\})*", " ", title)
+            line = text.count("\n", 0, m.start()) + 1
+            if re.match(r"R\d+\.", title):
+                continue
+            hit = TITLE_WORDS.search(words)
+            if hit:
+                found.append((line, "slogan-title: name the object, result or method", f"{hit.group(0)!r} in {title[:80]}"))
+            elif heading and "?" in words:
+                found.append((line, "question-title: name the topic", title[:80]))
+            elif heading and m.group(1) != "subtitle" and re.search(r"[a-z)]: +[a-z`]", words) and len(words.split()) > 4:
+                found.append((line, "label-and-gloss-title: name the topic without an explanation after a colon", title[:80]))
     return found
 
 
@@ -1337,6 +1393,7 @@ def main():
             else check_tex(f)
             + check_references(f)
             + check_banned(f)
+            + check_titles(f)
             + check_ink(f)
             + check_unlinked_weeks(f)
             + check_colon_tics(f)

@@ -28,7 +28,7 @@ A pass over many handouts that makes the same kind of change to each one is a wa
 Aaron, 2026-12-23, about a version that was correct, short and well laid out: "Nothing walks the reader through the story, the exigence, the motivations, the intuition required." In the days before, a pass over both repositories had replaced most of the questions in the text by statements (Math 110 went from 134 questions to 16, Math 54 from 169 to 28), and with the questions went the reasons. This section has priority over every rule about brevity.
 
 - **Begin with a need.** Before a definition, theorem or tool, the reader has a problem that cannot be solved, or can be solved only with much work, without it. The text says what we want, what we can do so far, and where that stops.
-- **Ask the question that a thinking person would ask at this point, and let the text work on it.** "What could the line before the last one be?" "Which of these can we compute without knowing the basis?" The answer is a calculation, an attempt or an example, and usually leads to the next question. (A question that is answered at once by one word is not of this kind.)
+- **Ask the question that a thinking person would ask at this point, and let the text work on it.** "What could the line before the last one be?" "Which of these can we compute without knowing the basis?" The answer is a calculation, an attempt or an example, and usually leads to the next question. (A question that is answered at once by one word is not of this kind. Neither is a clipped question that would fit any topic: "What goes wrong?", "Which one?", "Do we need a new idea?", "Is this a contradiction? Not yet." A question names the object that it asks about, or the statement takes its place. Aaron, 2026-12-23, about exactly this kind of language.)
 - **Show attempts that do not work** when a reader would try them, and say what we learn from the failure.
 - **A tool enters at the moment when it is needed,** with the reason why it is the natural thing to try, and is stated in general only then. Afterwards say what else it is good for, with a second small example, and use it again later with a link to the first use.
 - **Say what made us think of it.** Connect the words in the problem with the idea: "not a square" with bounding between two squares, "infinitely many" with a finite list, "for every vector" with a basis, "closest" with a right angle.
@@ -65,6 +65,19 @@ These protect the reader. None of them says how to teach.
 - **A worked problem is worked on in front of the reader.** After the statement, ordinary text goes from the words of the problem to an idea: what the last line but one could be, what small cases show, what was tried and why it stopped, where the tool comes from. The solution is then written down once, as it would be handed in. No "Investigation." and "Proof." labels and no fixed sequence of parts.
 - **Ideas are collected through the course.** Each week ends its sections with a list that begins with the words of a problem and names what to try (the `shortcuts` box). Olympiad training is mostly this: connecting the statement, or a reformulation of it, with a tool. [The list of ideas](ideas.md) records every idea with the place where it was introduced; later weeks link to it when they use it again.
 - **The same look as the Berkeley handouts.** `templates/handout.sty`, `templates/figure-ink.sty` and `scripts/check_handout.py` are copies of the Berkeley files apart from the link macros, `probcont` and the link check. A packet does not redefine arrow tips, axis styles or `\S` in its preamble, defined terms use `\vocab`, and figure labels are `\footnotesize`. Before a packet is finished, put its pages beside a Berkeley handout and compare them.
+
+## Titles and labels
+
+Aaron, 2026-12-23: "Still seeing a lot of ai slop language, especially in subtitles across all courses." The rule covers subtitles, headings, box titles, names of proof steps, bold labels in shortcuts and formula sheets, table headers, and titles in figures.
+
+- **A title names the object, the result or the method, as the index of a textbook does**: "The Spanning Set Theorem", "Normal operators", "Parity by pairing", "The area of a triangle from its side lengths". A theorem title may be the short statement of the theorem ("Distinct eigenvalues give independent eigenvectors").
+- **No explanation after a colon.** "Pairing: is a number of things even or odd?" is a title and a lecture. The title is "Parity by pairing", and the question belongs in the text.
+- **No questions, slogans or teasers**: "One vector at a time", "One number decides the rest", "Which factor to differentiate", "When the original integral returns", "Trust the docstring".
+- **No figurative verbs or nouns**: peel off, survive, split on, drop, force, trap, skeleton, recipe, anatomy, router, tipping point.
+- **No packaging words**: modular, core, key, canonical, fastest, instant, at a glance, one-shot, patterns, workflow, gotcha, edge-case trade-offs.
+- Links repeat the title, so a title that is renamed is renamed in every link.
+
+The test: could a reader who has not read the section find it from this title in the table of contents? `check_titles` in `scripts/check_handout.py` finds the common patterns; it does not replace reading the list of all titles of a handout once, by itself, before it is published. Titles on the instructor's own exams and review sheets stay as the instructor wrote them.
 
 ## Sentences
 

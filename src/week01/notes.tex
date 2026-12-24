@@ -4,7 +4,7 @@
 \usepackage{figure-ink}
 
 \title{Week 1: Contradiction and Induction}
-\subtitle{P\&B \S1.1, \S1.2 (up to strong induction); ACPS \S1.2, \S2.1--2.3; Engel Ch.~8; OTIS Excerpts}
+\subtitle{Bounding, parity, contradiction, induction}
 \author{Aaron Xiong}
 \date{21 December 2026}
 \ihead{}
@@ -30,11 +30,11 @@
 \end{enumerate}
 
 \Needspace{24\baselineskip}
-\section{From the statement to an idea}
+\section{Bounding, pairing, elimination}
 
 A competition problem does not say which theorem to use. It contains words such as ``never a square'', ``the largest value'', ``infinitely many'' or ``for every $n$'', and we have to connect them with something that we know how to do. We collect such connections all through the course. This section has the first three.
 
-\subsection{Bounding: a number between two squares}
+\subsection{Bounding between consecutive squares}
 
 \begin{example*}[ACPS 1.2.1; Hungary 1926]\target{ex-hungary}
   Prove that $n(n+1)(n+2)(n+3)$ is never a perfect square for any positive integer $n$.
@@ -123,9 +123,9 @@ The solution is three lines long, and a reader would ask where $m=n^2+3n$ comes 
 
 There are other facts that could have been the line before the last. A square leaves remainder $0$ or $1$ on division by $4$, so a number with remainder $2$ or $3$ is not a square. This does not help here, because the product of four consecutive integers is divisible by $4$. It is still worth testing first, since it takes only a few seconds.
 
-\subsection{Pairing: is a number of things even or odd?}
+\subsection{Parity by pairing}
 
-\begin{example*}[ACPS 2.2.3: the lockers]\target{ex-lockers}
+\begin{example*}[The lockers (ACPS 2.2.3)]\target{ex-lockers}
   Lockers numbered $1, 2, \dots, 1000$ start closed. For $k = 2, 3, \dots, 1000$ in turn, a person changes the state (open to closed, closed to open) of every locker whose number is a multiple of $k$. Which lockers are closed at the end?
 \end{example*}
 
@@ -173,9 +173,9 @@ We do not need to know $\tau(n)$ for this, only whether it is even or odd. To sh
   Locker $n$ is changed $\tau(n)-1$ times, so it is closed at the end exactly when $n$ is a perfect square. Since $31^2=961$ and $32^2=1024$, these are the $31$ lockers $1,4,9,\dots,961$.
 \end{soln}
 
-Two ideas in this solution will come back. The first is to change the point of view: the problem tells us what happens to all lockers in one round, and we asked what happens to one locker in all rounds. The second is \vocab{pairing}. When a problem asks whether a number of things is even or odd, or asks for a sum or product of many things, look for a partner for each of them, and then look for the ones that are their own partners. The same pairs give the product of all divisors of $12$, for example. Each pair has product $12$ and there are three pairs, so the product is $12^3$.
+We will use two ideas of this solution again. The first is to change the point of view: the problem tells us what happens to all lockers in one round, and we asked what happens to one locker in all rounds. The second is \vocab{pairing}. When a problem asks whether a number of things is even or odd, or asks for a sum or product of many things, look for a partner for each of them, and then look for the ones that are their own partners. The same pairs give the product of all divisors of $12$, for example. Each pair has product $12$ and there are three pairs, so the product is $12^3$.
 
-\subsection{Elimination: getting rid of a variable}
+\subsection{Eliminating a variable from a gcd}
 
 \begin{example*}[ACPS 2.2.2; AIME 1985]\target{ex-aime}
   Let $a_n = 100 + n^2$ for $n = 1, 2, 3, \dots$, and let $d_n = \gcd(a_n, a_{n+1})$. Find the largest value of $d_n$.
@@ -202,7 +202,7 @@ The largest values are $5,9,13$, which is $4u+1$, and they first occur at $n=2u$
 \]
 For $u=100$ we expect the answer $401$, at $n=200$.
 
-It remains to show that $d_n\le401$ for every $n$. What do we know about $d_n$? It divides $a_n$ and $a_{n+1}$, and therefore it divides every combination $ra_n+sa_{n+1}$ with integers $r,s$. The simplest one is the difference
+It remains to show that $d_n\le401$ for every $n$. All that we know about $d_n$ is that it divides $a_n$ and $a_{n+1}$, and therefore it divides every combination $ra_n+sa_{n+1}$ with integers $r,s$. The simplest one is the difference
 \[
   a_{n+1}-a_n = (n+1)^2-n^2 = 2n+1.
 \]
@@ -218,7 +218,7 @@ So $d_n\le2n+1$. This is a bound, but it grows with $n$. We want a bound that is
 
 The fact that we used is one of the most useful in number theory: \emph{a number that divides $a$ and $b$ divides every combination $ra+sb$.} Whenever a problem gives a common divisor, look for a combination that is simpler than $a$ and $b$. In the next section we will see it twice with the combination $1$.
 
-\subsection{Names for what we did}
+\subsection{Strategies, tactics and tools}
 
 ACPS has names for the ways in which we started these problems.
 \begin{itemize}
@@ -241,17 +241,17 @@ A general approach like the four above is called a \vocab{strategy}. A \vocab{ta
 
 \section{Contradiction}
 
-\subsection{``Infinitely many'': the negation gives a finite list}
+\subsection{Infinitely many primes}
 
 \begin{theorem*}[Euclid]\target{thm-euclid}
   There are infinitely many prime numbers.
 \end{theorem*}
 
-How can we prove this? If we had a formula that produces a new prime for each $n$, we would be done, but nobody knows a useful one. There are infinitely many primes to be found and we have no way to write them down.
+If we had a formula that produces a new prime for each $n$, we would be done, but nobody knows a useful one. There are infinitely many primes to be found and we have no way to write them down.
 
 Now consider the opposite statement, that there are only finitely many primes. It is false, but it gives us something that the theorem does not: a complete list $p_1,\dots,p_n$. With a list we can calculate. To get a contradiction we need a prime that is not on the list. Every number larger than $1$ has a prime factor, so it is enough to find a number that none of $p_1,\dots,p_n$ divides.
 
-It is easy to find a number that all of them divide, namely $N=p_1p_2\cdots p_n$. What about the next number? If $p_i$ divided both $N$ and $N+1$, it would divide the difference, as in \ilink{ex-aime}{the problem about $d_n$}, and the difference is $1$. So none of them divides $N+1$.
+It is easy to find a number that all of them divide, namely $N=p_1p_2\cdots p_n$. Consider the next number, $N+1$. If $p_i$ divided both $N$ and $N+1$, it would divide the difference, as in \ilink{ex-aime}{the problem about $d_n$}, and the difference is $1$. So none of them divides $N+1$.
 
 \begin{proof}
   Suppose that $p_1,\dots,p_n$ are all the primes, and let $N=p_1p_2\cdots p_n$. The number $N+1\ge2$ has a prime factor by \ilink{T4}{(T4)}. It is one of the $p_i$, since these are all the primes. Then $p_i$ divides $N$ and $N+1$, and hence $1$, a contradiction.
@@ -281,7 +281,7 @@ The number $N+1$ does not have to be prime itself. For the first six primes,
 \]
 and the new primes are $59$ and $509$.
 
-This is a \vocab{proof by contradiction}. To prove a statement $S$, we assume that $S$ is false and derive something impossible, so $S$ has to be true. When is it a good idea? Compare what $S$ and its negation give us. If $S$ says that there are infinitely many objects, or that an equation has no solution, then $S$ gives us nothing to calculate with. Its negation gives us a finite list, which has a product and a largest element, or it gives us a solution. In such cases we should start from the negation.
+This is a \vocab{proof by contradiction}. To prove a statement $S$, we assume that $S$ is false and derive something impossible, so $S$ has to be true. To see when this helps, compare what $S$ and its negation give us. If $S$ says that there are infinitely many objects, or that an equation has no solution, then $S$ gives us nothing to calculate with. Its negation gives us a finite list, which has a product and a largest element, or it gives us a solution. In such cases we should start from the negation.
 
 \begin{example*}[Infinitely many primes $\equiv 3 \pmod 4$]\target{ex-threemod4}
   Prove that there are infinitely many primes $p$ with $p \equiv 3 \pmod 4$.
@@ -334,9 +334,9 @@ For example, the negation of ``if $n$ is prime, then $n$ is odd'' is ``some prim
 The negation of $x < y$ is $x \geq y$. The case $x=y$ belongs to it.
 \end{caution}
 
-\subsection{``No solution'': the negation gives a solution}
+\subsection{Equations without integer or rational solutions}
 
-\begin{example*}[ACPS 2.3.1: no positive solutions of $b^2 + b + 1 = a^2$]\target{ex-bsquare}
+\begin{example*}[No positive solutions of $b^2 + b + 1 = a^2$ (ACPS 2.3.1)]\target{ex-bsquare}
   Show that $b^2 + b + 1 = a^2$ has no solution in positive integers $a, b$.
 \end{example*}
 
@@ -366,7 +366,7 @@ There is a second way to read the equation. It contains two squares, and a diffe
 
 Both proofs use $b\ge1$. For $b=0$ there is the solution $a=1$.
 
-\begin{example*}[ACPS 2.3.2: $\sqrt2$ is irrational]\target{ex-sqrt2}
+\begin{example*}[$\sqrt2$ is irrational (ACPS 2.3.2)]\target{ex-sqrt2}
   Show that $\sqrt 2$ is not a rational number.
 \end{example*}
 
@@ -374,7 +374,7 @@ Both proofs use $b\ge1$. For $b=0$ there is the solution $a=1$.
 
 The factor $2$ tells us that $a^2$ is even. An odd number has an odd square, since $(2s+1)^2=2(2s^2+2s)+1$, so $a$ is even too. Write $a=2t$ and put this into the equation: $4t^2=2b^2$, so $b^2=2t^2$. This is the equation that we started with, with $b$ and $t$ in place of $a$ and $b$. So $b$ is even as well.
 
-Is this a contradiction? Not yet. There are fractions in which both numbers are even, such as $\frac42$. But such a fraction can be reduced to one with a smaller denominator. For our $a$ and $b$ we could do this again and again, since the same argument applies to the reduced fraction, and the denominators would be smaller and smaller positive integers. That is impossible. The shortest way to write this down is to begin with the smallest possible denominator.
+This is not yet a contradiction. There are fractions in which both numbers are even, such as $\frac42$. But such a fraction can be reduced to one with a smaller denominator. For our $a$ and $b$ we could do this again and again, since the same argument applies to the reduced fraction, and the denominators would be smaller and smaller positive integers. That is impossible. The shortest way to write this down is to begin with the smallest possible denominator.
 
 \begin{soln}
   Suppose $\sqrt2$ is rational. Among all fractions $a/b=\sqrt2$ with positive integers $a,b$, choose one with the smallest $b$, which exists by \ilink{T2}{(T2)}. By the calculation above, $a$ and $b$ are both even. Then $\sqrt2$ is also the quotient of $a/2$ and $b/2$, and the denominator $b/2$ is smaller than $b$, a contradiction.
@@ -428,9 +428,9 @@ For a rational number we get back to integers by clearing denominators. As for $
 
 The method can fail even if we do everything correctly. For $x^2+x-6=0$ the same steps give $p^2+pq-6q^2=0$, and the left side is even when $p$ is even and $q$ is odd. So there is no contradiction, and there should be none, since the equation has the roots $2$ and $-3$.
 
-\subsection{``Integer coefficients'': differences of values}
+\subsection{Polynomials with integer coefficients}
 
-\begin{example*}[P\&B \S1.1; Euler: no polynomial takes only prime values]\target{ex-euler}
+\begin{example*}[No polynomial takes only prime values (Euler; P\&B \S1.1)]\target{ex-euler}
   Prove that there is no polynomial $P$ with integer coefficients and degree at least $1$ such that $P(0), P(1), P(2), \dots$ are all prime.
 \end{example*}
 
@@ -481,7 +481,7 @@ We used two facts, and we state them in general, because both are used in most p
 
 The solution uses that $p$ itself is prime. If $P(0)$ were $1$, then $p\mid P(kp)$ would say nothing.
 
-\subsection{``Has a real root'': look for a change of sign}
+\subsection{Real roots and the intermediate value theorem}
 
 \begin{example*}[ACPS 2.3.3; Greece 1995]\target{ex-greece}
   Let $a, b, c, d, e$ be real numbers such that the equation $ax^2 + (c+b)x + (e+d) = 0$ has a real root greater than $1$. Show that $ax^4 + bx^3 + cx^2 + dx + e = 0$ has at least one real root.
@@ -489,7 +489,7 @@ The solution uses that $p$ itself is prime. If $P(0)$ were $1$, then $p\mid P(kp
 
 Let $Q(x) = ax^4 + bx^3 + cx^2 + dx + e$. We cannot solve $Q(x)=0$, so we need a way to know that there is a root without finding it. This is what the \vocab{intermediate value theorem} from calculus does: a polynomial (or any continuous function) that is negative at $s$ and positive at $t$ is $0$ somewhere between $s$ and $t$. So the penultimate step will be: here are two points at which $Q$ has different signs.
 
-Where should we look for them? We have not used what is given. Let $P(x)=ax^2+(c+b)x+(e+d)$, and let $y>1$ be its root. The coefficients of $P$ are made from those of $Q$, so there should be a relation between the two polynomials. In $Q$ the coefficient $a$ belongs to $x^4$, and in $P$ to $x^2$. This suggests to compare $Q(x)$ with $P(x^2)=ax^4+(c+b)x^2+(e+d)$:
+To find them we use what is given. Let $P(x)=ax^2+(c+b)x+(e+d)$, and let $y>1$ be its root. The coefficients of $P$ are made from those of $Q$, so there should be a relation between the two polynomials. In $Q$ the coefficient $a$ belongs to $x^4$, and in $P$ to $x^2$. This suggests to compare $Q(x)$ with $P(x^2)=ax^4+(c+b)x^2+(e+d)$:
 \[
   Q(x) - P(x^2) = bx^3 - bx^2 + dx - d = (x - 1)(bx^2 + d).
 \]
@@ -531,7 +531,7 @@ ACPS writes this as a proof by contradiction. If $Q$ has no real root, then by t
 
 The \vocab{contrapositive} of ``if $A$ then $B$'' is ``if not $B$ then not $A$''. Each of the two is false exactly when $A$ is true and $B$ is false, so proving one proves the other. We have already used this: to show that $a$ is even if $a^2$ is even, we showed that the square of an odd number is odd. We did so because ``$a$ is odd'' gives us a formula, $a=2s+1$, and ``$a^2$ is even'' does not give one for $a$.
 
-\begin{example*}[P\&B \S1.1; Tomescu: $r+1$ sets sharing an element]\target{ex-tomescu}
+\begin{example*}[Sets of $r$ elements with a common element (Tomescu; P\&B \S1.1)]\target{ex-tomescu}
   Let $\mathcal F = \{E_1, E_2, \dots, E_s\}$ be a family of subsets of a set $X$, each with exactly $r$ elements. Suppose any $r+1$ sets in $\mathcal F$ (not necessarily distinct) have nonempty intersection. Prove that the intersection of all sets in $\mathcal F$ is nonempty.
 \end{example*}
 
@@ -573,7 +573,7 @@ The solution assumes ``not $B$'' and arrives at ``not $A$'', without using $A$ o
 
 \section{Induction}\label{sec:induction}
 
-\subsection{``For every $n$'': one step instead of infinitely many cases}\target{sec-induction}
+\subsection{The principle of induction}\target{sec-induction}
 
 Add the odd numbers: $1$, $1+3=4$, $1+3+5=9$, $1+3+5+7=16$. It seems that $1+3+\dots+(2n-1)=n^2$. We can check this for as many $n$ as we like, but there are infinitely many. How can a proof of finite length deal with all of them?
 
@@ -629,7 +629,7 @@ In the proof, a statement about all $n$ is attacked through the \emph{smallest} 
 
 Both parts are needed. The statement ``$n^2+n$ is odd'' passes the inductive step, because $(k+1)^2+(k+1)$ and $k^2+k$ differ by the even number $2(k+1)$. But it is false for every $n$, since $n^2+n=n(n+1)$ is even. There is no $n_0$ for which the base case holds.
 
-\begin{example*}[ACPS 2.3.6: $n! > 2^n$]\target{ex-factorial}
+\begin{example*}[$n! > 2^n$ (ACPS 2.3.6)]\target{ex-factorial}
   Prove that $n! > 2^n$ for every integer $n \geq 4$.
 \end{example*}
 
@@ -646,7 +646,7 @@ A written induction proof states $P(n)$ and the range of $n$, checks $P(n_0)$, a
 
 In competition problems the difficulty is almost never the form of the proof. It is to find out how the case $k+1$ is connected with the case $k$. The rest of this section is about ways to find the connection.
 
-\subsection{Look for the old case inside the new one}
+\subsection{The inductive step}
 
 Is $n^2-n$ always even? Is $n^3-n$ always divisible by $3$? Both are true, since $n^2-n=(n-1)n$ is a product of two consecutive integers and $n^3-n=(n-1)n(n+1)$ of three. We might expect that $n^4-n$ is always divisible by $4$, but $2^4-2=14$. For $5$ it seems to work again: $2^5-2=30$, $3^5-3=240$, $4^5-4=1020$. For $6$ it does not: $2^6-2=62$. It works for $2,3,5$ and fails for $4,6$.
 
@@ -719,9 +719,9 @@ Suppose $p\mid ab$ and $p\nmid a$. We want $p\mid b$, which we may write as $p\m
   The bracket is divisible by $p$ by the induction hypothesis, and every term of the sum by \ilink{lem-binom}{the lemma}. So $p\mid(k+1)^p-(k+1)$.
 \end{proof}
 
-\subsection{``Exactly one'': show that nothing occurs twice}
+\subsection{Existence and uniqueness modulo a prime}
 
-\begin{example*}[ACPS 2.3.4: inverses modulo a prime]\target{ex-inverse}
+\begin{example*}[Inverses modulo a prime (ACPS 2.3.4)]\target{ex-inverse}
   Let $p$ be a prime and $x$ an integer not divisible by $p$. Prove that there is exactly one $y \in \{1, 2, \dots, p-1\}$ with $xy \equiv 1 \pmod p$.
 \end{example*}
 
@@ -761,13 +761,13 @@ The rearrangement gives a second proof of \ilink{thm-fermat}{Fermat's little the
 \end{proof}
 The second proof also gives the form $n^{p-1}\equiv1\pmod p$ for $p\nmid n$.
 
-\subsection{No $n$ in the problem: decide what to count}
+\subsection{Induction on the number of lines, sides or vertices}
 
-\begin{example*}[P\&B \S1.2; ACPS 2.3.7: two-coloring the regions of lines]\target{ex-lines}
+\begin{example*}[Two-coloring the regions of lines (P\&B \S1.2; ACPS 2.3.7)]\target{ex-lines}
   Finitely many lines divide the plane into regions. Show that the regions can be colored with two colors so that any two regions sharing a boundary segment have different colors.
 \end{example*}
 
-There is no $n$ here. But there are finitely many lines, so we can draw them one after another and see what happens to the coloring. One line gives two half-planes, and we color one of them. Two lines give four regions, which we color alternately. Now draw a third line $\ell$ over the colored picture. What goes wrong? Each region that $\ell$ cuts now consists of two parts, which have the same color and share a piece of $\ell$. Away from $\ell$ nothing has changed, and there the coloring is still correct.
+There is no $n$ here. But there are finitely many lines, so we can draw them one after another and see what happens to the coloring. One line gives two half-planes, and we color one of them. Two lines give four regions, which we color alternately. Now draw a third line $\ell$ over the colored picture. Each region that $\ell$ cuts now consists of two parts, which have the same color and share a piece of $\ell$. Away from $\ell$ nothing has changed, and there the coloring is still correct.
 
 So the coloring is wrong exactly along $\ell$, and it is wrong everywhere along $\ell$. We need to change it so that the two sides of $\ell$ become different, but two neighbors on the same side must stay different. If we change only one region, we spoil its other borders. If we swap the two colors in \emph{all} regions on one side of $\ell$, neighbors on this side stay different, and along $\ell$ exactly one of the two parts changes.
 
@@ -815,7 +815,7 @@ So the coloring is wrong exactly along $\ell$, and it is wrong everywhere along 
 
 The only property of the new line that we used is that it has two sides. So the same proof works for the regions formed by circles (Engel 8.8), with the inside and the outside of the new circle as its two sides.
 
-\begin{example*}[ACPS 2.3.5: the angle sum of a polygon]\target{ex-polygon}
+\begin{example*}[The angle sum of a polygon (ACPS 2.3.5)]\target{ex-polygon}
   Prove that the interior angles of every convex polygon with $n \geq 3$ vertices add up to $180(n-2)$ degrees.
 \end{example*}
 
@@ -909,9 +909,9 @@ For the step we take away two vertices, since $2k+2$ becomes $2k$. How many edge
   We show by induction that a graph on $2n$ vertices without triangles has at most $n^2$ edges. For $n=1$ there are two vertices and at most one edge. Assume the claim for some $k\ge1$, and let $G$ be a graph on $2k+2$ vertices without triangles. If $G$ has no edges, we are done. Otherwise let $AB$ be an edge. The graph that is left when we remove $A$ and $B$ has $2k$ vertices and no triangles, so it has at most $k^2$ edges. Each of its vertices is joined to at most one of $A$ and $B$. So $G$ has at most $k^2+2k+1=(k+1)^2$ edges.
 \end{soln}
 
-\subsection{The step fails: prove more than was asked}
+\subsection{Strengthening the statement}
 
-\begin{example*}[ACPS 2.3.10: a bound for the product of the odd-over-even fractions]\target{ex-wallis}
+\begin{example*}[A bound for $\frac12\cdot\frac34\cdots\frac{2n-1}{2n}$ (ACPS 2.3.10)]\target{ex-wallis}
   Prove that for every positive integer $n$,
   \[
     Q_n := \frac{1 \cdot 3 \cdot 5 \cdots (2n-1)}{2 \cdot 4 \cdot 6 \cdots (2n)} < \frac{1}{\sqrt{3n}}.
@@ -924,7 +924,7 @@ Induction looks easy here, because $Q_{k+1} = Q_k \cdot \frac{2k+1}{2k+2}$, so t
 \]
 We square and multiply out, and get $12k^3+24k^2+15k+3 \le 12k^3+24k^2+12k$. This is false for every $k$. The two sides are nearly equal, but the inequality goes the wrong way.
 
-Does this mean that the claim is false? No, only that it does not follow from the case before. The assumption $Q_k<\frac1{\sqrt{3k}}$ is too weak to give the next case. If we could assume something stronger about $Q_k$, the step might work. Of course we then have to prove the stronger statement for $Q_{k+1}$ as well. So we need to find out how much stronger the truth is. The claim says that $1/Q_n^2$ is larger than $3n$. By how much?
+This does not mean that the claim is false, only that it does not follow from the case before. The assumption $Q_k<\frac1{\sqrt{3k}}$ is too weak to give the next case. If we could assume something stronger about $Q_k$, the step might work. Of course we then have to prove the stronger statement for $Q_{k+1}$ as well. So we need to find out how much stronger the truth is. The claim says that $1/Q_n^2$ is larger than $3n$. By how much?
 
 \begin{fig}\target{fig-wallis}
 \begin{tikzpicture}
@@ -946,7 +946,7 @@ It starts with $1$ and increases. So $1/Q_n^2\ge3n+1$ seems to be true, that is,
 \[
   (2k+1)^2(3k+3+c) \le (2k+2)^2(3k+c).
 \]
-The terms with $k^3$ and $k^2$ cancel, and $0\le(4c-3)k+3(c-1)$ is left. For $c=0$ this is false, as we saw. For $c\ge1$ it is true for all $k$. So the step wants $c$ to be large. The base case wants it to be small, because $Q_1=\frac12\le\frac{1}{\sqrt{3+c}}$ means $c\le1$. Only $c=1$ satisfies both.
+The terms with $k^3$ and $k^2$ cancel, and $0\le(4c-3)k+3(c-1)$ is left. For $c=0$ this is false, as we saw. For $c\ge1$ it is true for all $k$. So the step is true for large $c$. The base case is true only for small $c$, because $Q_1=\frac12\le\frac{1}{\sqrt{3+c}}$ means $c\le1$. Only $c=1$ satisfies both.
 
 \begin{soln}
   We show $Q_n\le\frac1{\sqrt{3n+1}}$ by induction. For $n=1$ both sides are $\frac12$. If the inequality holds for $k$, then
@@ -970,7 +970,7 @@ We changed the inequality that we wanted into one that is true. This proves the 
 \target{quick-c}Which part of the induction fails for the statement $Q_n\le\frac{1}{\sqrt{3n+2}}$? Is this statement true for some $n$?
 \end{quickex}
 
-\begin{example*}[P\&B 1.2; 5th Putnam (1942): towers against iterated factorials]\target{ex-towers}
+\begin{example*}[Towers and iterated factorials (Putnam 1942; P\&B \S1.2)]\target{ex-towers}
   For an integer $n \geq 3$ let $f_1(n) = n$ and $f_{m+1}(n) = n^{f_m(n)}$, so $f_m(n)$ is a tower of $m$ copies of $n$. Let $g_0(n) = n$ and $g_{m+1}(n) = (g_m(n))!$, so $g_m(n)$ is $n$ with $m$ factorial signs applied in turn (P\&B write it $n!!\cdots!$; here $n!!$ means $(n!)!$, not the double factorial). Prove that for every $m \geq 1$,
   \[
     f_m(n) < g_m(n) < f_{m+1}(n).
@@ -995,7 +995,7 @@ $3$ & $3^{27}$ & $720!$ & $3^{3^{27}}$ \\
 
 \emph{The right inequality.} We assume $g_k<f_{k+1}$ and want $g_k!<n^{f_{k+1}}$. A factorial is smaller than a power, $g_k!\le g_k^{\,g_k}$, but the base is $g_k$ and we need the base $n$. Written with base $n$, the bound is $n^{g_k\log_n g_k}$. The hypothesis is about $g_k$, and the exponent is larger by the factor $\log_ng_k$. So the step fails, as it did for $Q_n$, and we look for a stronger statement.
 
-What should it be? The exponent that we need to control contains $g_k$ multiplied by something else. This suggests to look at products. There is also a second way to go from $m$ to $m+1$ that we have not used. The chain $g_{m+1}(n)$ is $n$ with $m+1$ factorial signs, so we can also put the first sign at the beginning: $g_{m+1}(n)=g_m(n!)$. If we multiply all the numbers of the chain, $G_m(n)=g_0(n)\,g_1(n)\cdots g_m(n)$, then this gives
+The exponent that we need to control contains $g_k$ multiplied by something else. This suggests to look at products. There is also a second way to go from $m$ to $m+1$ that we have not used. The chain $g_{m+1}(n)$ is $n$ with $m+1$ factorial signs, so we can also put the first sign at the beginning: $g_{m+1}(n)=g_m(n!)$. If we multiply all the numbers of the chain, $G_m(n)=g_0(n)\,g_1(n)\cdots g_m(n)$, then this gives
 \[
   G_{m}(n) = n\cdot G_{m-1}(n!).
 \]
@@ -1032,7 +1032,7 @@ For $m=1$ it says $n\cdot n!<n^n$, which is true, and in the solution we see tha
   \end{steps}
 \end{soln}
 
-\begin{example*}[Engel 8.5; Tournament of Towns 1987: a nested radical]\target{ex-radical}
+\begin{example*}[A nested radical (Tournament of Towns 1987; Engel 8.5)]\target{ex-radical}
   Prove that for every integer $N \geq 2$,
   \[
     \sqrt{2\sqrt{3\sqrt{4 \cdots \sqrt{(N-1)\sqrt N}}}} < 3.
@@ -1052,7 +1052,7 @@ value & $1.414$ & $1.861$ & $2.448$ & $2.748$ & $2.761$ \\
 \end{center}
 The first idea is induction on $N$. But from $N$ to $N+1$ the innermost root changes, and the expression for $N$ is not a part of the expression for $N+1$. The old case is not inside the new one.
 
-What is inside this expression? After the first root and the factor $2$ comes a similar expression that begins with $3$ in place of $2$. Call it $X$. We want $\sqrt{2X}<3$, that is, $X<\frac92$. So we need a bound for the expression that begins with $3$, and for this we need a bound for the one that begins with $4$, and so on. The number $N$ stays the same, and what changes is the number at the beginning. We need one statement that contains all these bounds: the expression that begins with $m$ is less than some number $b_m$, with $b_2=3$. Which $b_m$? If $b_m=m+1$, we need $\sqrt{m(m+2)}\le m+1$. And we know that $m(m+2)=(m+1)^2-1$ from \ilink{ex-hungary}{the first problem of this week}. So $b_m=m+1$ works.
+What is inside this expression? After the first root and the factor $2$ comes a similar expression that begins with $3$ in place of $2$. Call it $X$. We want $\sqrt{2X}<3$, that is, $X<\frac92$. So we need a bound for the expression that begins with $3$, and for this we need a bound for the one that begins with $4$, and so on. The number $N$ stays the same, and what changes is the number at the beginning. We need one statement that contains all these bounds: the expression that begins with $m$ is less than some number $b_m$, with $b_2=3$. With $b_m=m+1$, we need $\sqrt{m(m+2)}\le m+1$. And we know that $m(m+2)=(m+1)^2-1$ from \ilink{ex-hungary}{the first problem of this week}. So $b_m=m+1$ works.
 
 \begin{soln}
   Fix $N$. Let $R_N=\sqrt N$ and $R_m=\sqrt{mR_{m+1}}$ for $m=N-1,\dots,2$. The expression in the problem is $R_2$. We show $R_m<m+1$, beginning with $m=N$ and going down to $m=2$. This is induction on $N-m$. First, $R_N=\sqrt N<N+1$. If $R_{m+1}<m+2$, then
@@ -1086,7 +1086,7 @@ The $2$ and the $3$ in the problem are special values of $m$ and $m+1$. When a p
 In \ilink{ex-towers}{the problem about towers}, the step for $n$ used the hypothesis for $n!$. If the hypothesis is used at another value of a second variable, the statement $P(k)$ has to say ``for all $n$'', and it is proved for all $n$ before going on to $k+1$.
 \end{caution}
 
-\subsection{A step that fails for one \texorpdfstring{$k$}{k}}
+\subsection{Checking the step for small \texorpdfstring{$k$}{k}}
 
 \begin{example*}[A false proof that all horses have one color]\target{ex-horses}
   ``Claim: in any set of $n \ge 1$ horses, all horses have the same color. Base case $n = 1$: true. Step: given $k+1$ horses $h_1, \dots, h_{k+1}$, the horses $h_1, \dots, h_k$ have one color and the horses $h_2, \dots, h_{k+1}$ have one color, by the hypothesis. These groups share $h_2$, so all $k+1$ horses have the same color.'' Locate the flaw.
@@ -1130,7 +1130,7 @@ The claim is false, so one of the lines is wrong. The base case is true. To find
   \ii \textbf{``For every $n$''.} Write down the cases $k$ and $k+1$ and look for the first inside the second. Try the step for the smallest $k$ (\ilink{ex-horses}{the horses}).
   \ii \textbf{An inequality between products, or an identity with a sum.} Compare by what each side is multiplied, or how much it increases, from $n$ to $n+1$ (\ilink{ex-factorial}{$n! > 2^n$}; both sides of $1 + 3 + \dots + (2n-1) = n^2$ increase by $2n+1$).
   \ii \textbf{No integer in the problem.} Count lines, points, vertices or edges, and take away a piece that changes little (\ilink{ex-lines}{lines}, \ilink{ex-mantel}{Mantel}). Check that the hypothesis applies to what is left.
-  \ii \textbf{The step fails by a little.} Put a constant $c$ into the bound, find out for which $c$ the step works, and then check the base case (\ilink{ex-wallis}{the bound for $Q_n$}).
+  \ii \textbf{A step that is almost true.} Put a constant $c$ into the bound, find out for which $c$ the step works, and then check the base case (\ilink{ex-wallis}{the bound for $Q_n$}).
   \ii \textbf{Fixed numbers or a nested expression.} Replace the numbers by letters, give each layer a name, and go from the innermost layer outward (\ilink{ex-radical}{the nested radical}).
   \ii \textbf{``Exactly one'' in a finite set.} Show that nothing occurs twice (\ilink{ex-inverse}{inverses modulo $p$}).
   \ii \textbf{``At least $M+1$ \dots force \dots''.} Find the example with $M$, and use it to see what the proof has to do (\ilink{ex-mantel}{Mantel}).
