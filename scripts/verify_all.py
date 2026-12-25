@@ -68,9 +68,12 @@ def check_tex_file(tex_path: pathlib.Path) -> list[tuple]:
         + ch.check_unlinked_weeks(p)
         + ch.check_colon_tics(p)
         + ch.check_notation_and_captions(p)
+        + ch.check_titles(p)
+        + ch.check_figure_sources(p)
+        + ch.check_local_styles(p)
+        + ch.check_bold_math(p)
+        + ch.check_links(p)
     )
-    if tex_path.name in ("handout.tex", "notes.tex"):
-        res += ch.check_figures(p)
     return res
 
 

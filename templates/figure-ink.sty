@@ -713,6 +713,13 @@
  \fi
 }
 \newcommand{\InkRegion}[2][inkblue]{\path[fill=white] #2;\path[ink grain=#1] #2;}
+% A matrix whose cells have names. Shading, arrows and braces are attached to
+% the cells (m-2-1.south west), never to guessed coordinates:
+%   \matrix (m) [ink matrix] {a & b \\ 0 & c \\};
+\usetikzlibrary{matrix}
+\tikzset{ink matrix/.style={matrix of math nodes,left delimiter=(,right delimiter=),
+  inner sep=1.5pt,row sep=0pt,column sep=0pt,
+  nodes={anchor=center,minimum width=2.1em,minimum height=1.55em,inner sep=0pt}}}
 \newcommand{\InkClear}[2][]{\path[fill=white,#1] #2;}
 \AtBeginDocument{%
  \@ifpackageloaded{pgfplots}{\pgfplotsset{ybar interval/.append style={x tick label as interval=false},every axis/.append style={every outer x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every outer y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner x axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every inner y axis line/.append style={postaction={decorate,decoration={ink v3 arrow}}},every tick/.append style={ink v3 stroke,line width=0.46pt}}}}{}%

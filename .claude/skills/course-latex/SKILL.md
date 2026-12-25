@@ -28,6 +28,10 @@ The three initial pilot packets are worked references, not a scope restriction.
   on arrows/axes (`ink arrow`, `figvec`, `figaxis`, `figdot`, `figbox`, and PGFPlots
   axes all carry V4 ink automatically); use `ink plot` for solid plotted curves and
   `plot[only marks, mark=inkdot|inkring]` for points/markers (never raw `\fill circle`).
+- **Named cells and anchors**: shade or point at matrix entries only through
+  `\matrix (m) [ink matrix] {...};` and its cells `(m-2-1.north west)`; attach
+  arrows, braces and shading to node anchors, never to guessed coordinates. Then
+  run `scripts/check_figures.py` and look at its `--sheet` output.
 - **Glyph halos, never label boxes**: a label over stipple, a fill or a line uses
   `\InkLabel{...}`; never `fill=white` on a label node. Move a label off a
   dimension line (`above=1pt`) rather than patching the line. Any style that draws

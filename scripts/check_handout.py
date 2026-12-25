@@ -46,6 +46,8 @@ The visual review is still required; these checks find the common defects automa
 import glob, math, os, re, subprocess, sys
 import pymupdf
 
+import check_figures
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     import link_refs
@@ -255,130 +257,6 @@ def _rect_overlaps(a, b, pad=0.0):
     return not (a.x1 < b.x0 - pad or a.x0 > b.x1 + pad or a.y1 < b.y0 - pad or a.y0 > b.y1 + pad)
 
 
-def _pix_dark_mask(doc, xref, smask):
-    """Return (w, h, dark_mask_bool_2d) for an image XObject (numpy-accelerated when available)."""
-    pix_rgb = pymupdf.Pixmap(doc, xref)
-    if pix_rgb.colorspace is None or pix_rgb.colorspace.n != 3 or pix_rgb.alpha:
-        pix_rgb = pymupdf.Pixmap(pymupdf.csRGB, pix_rgb)
-    pix_a = pymupdf.Pixmap(doc, smask) if smask else None
-    pw, ph = pix_rgb.width, pix_rgb.height
-    try:
-        import numpy as np
-        arr_rgb = np.frombuffer(pix_rgb.samples, dtype=np.uint8).reshape(ph, pix_rgb.stride)[:, : pw * 3].reshape(ph, pw, 3).astype(np.uint16)
-        if pix_a is not None:
-            a = np.frombuffer(pix_a.samples, dtype=np.uint8).reshape(pix_a.height, pix_a.stride)[:, : pw * pix_a.n : pix_a.n].astype(np.uint16)
-            mn_rgb = arr_rgb.min(axis=2)
-            comp_min = (255 * (255 - a) + mn_rgb * a) // 255
-            mask = (a >= 70) & (comp_min < 175)
-        else:
-            mask = arr_rgb.min(axis=2) < 175
-        return pw, ph, mask
-    except ImportError:
-        return pw, ph, (pix_rgb, pix_a)
-
-
-def label_on_ink(page, doc):
-    """Characters drawn directly on top of dark ink pixels in an embedded inked figure raster."""
-    imgs = page.get_images(full=True)
-    if not imgs:
-        return []
-    rasters = []
-    for img in imgs:
-        xref, smask = img[0], img[1]
-        rects = [r for r in page.get_image_rects(xref) if r.width > 50 and r.height > 35]
-        if not rects:
-            continue
-        try:
-            rasters.append((rects, _pix_dark_mask(doc, xref, smask)))
-        except Exception:
-            continue
-    if not rasters:
-        return []
-    found = {}
-    d = page.get_text("dict")
-    for b in d.get("blocks", []):
-        for ln in b.get("lines", []):
-            txt = "".join(s["text"] for s in ln.get("spans", [])).strip()
-            if not txt:
-                continue
-            r = pymupdf.Rect(ln["bbox"])
-            if r.height <= 0 or r.width <= 0:
-                continue
-            cx0 = r.x0 + min(1.0, 0.15 * r.width)
-            cx1 = r.x1 - min(1.0, 0.15 * r.width)
-            cy0 = r.y0 + 0.25 * r.height
-            cy1 = r.y1 - 0.25 * r.height
-            if cx1 <= cx0 or cy1 <= cy0:
-                continue
-            for rects, (pw, ph, mask_or_pix) in rasters:
-                for ir in rects:
-                    if not (cx0 >= ir.x0 and cx1 <= ir.x1 and cy0 >= ir.y0 and cy1 <= ir.y1):
-                        continue
-                    px0 = max(0, int((cx0 - ir.x0) / ir.width * pw))
-                    px1 = min(pw - 1, int((cx1 - ir.x0) / ir.width * pw))
-                    py0 = max(0, int((cy0 - ir.y0) / ir.height * ph))
-                    py1 = min(ph - 1, int((cy1 - ir.y0) / ir.height * ph))
-                    bw, bh = px1 - px0 + 1, py1 - py0 + 1
-                    if bw < 3 or bh < 3:
-                        continue
-                    if not isinstance(mask_or_pix, tuple):
-                        sub = mask_or_pix[py0 : py1 + 1, px0 : px1 + 1]
-                        vert_hit = int(sub.sum(axis=0).max()) >= 0.70 * bh
-                        frac_hit = int(sub.sum()) > 0.18 * (bw * bh)
-                        horiz_need = max(12, int(0.50 * bw))
-                        horiz_hit = False
-                        if not (vert_hit or frac_hit):
-                            for row in sub:
-                                if int(row.sum()) >= horiz_need:
-                                    # check longest contiguous run in this candidate row
-                                    hr = 0
-                                    for v in row:
-                                        hr = hr + 1 if v else 0
-                                        if hr >= horiz_need:
-                                            horiz_hit = True
-                                            break
-                                    if horiz_hit:
-                                        break
-                    else:
-                        pix_rgb, pix_a = mask_or_pix
-                        mv_rgb = memoryview(pix_rgb.samples)
-                        mv_a = memoryview(pix_a.samples) if pix_a is not None else None
-                        col_dark = [0] * bw
-                        max_hrun = 0
-                        total_dark = 0
-                        for y in range(py0, py1 + 1):
-                            off_rgb = y * pix_rgb.stride
-                            off_a = y * pix_a.stride if pix_a is not None else 0
-                            hrun = 0
-                            best_row_run = 0
-                            for ix, x in enumerate(range(px0, px1 + 1)):
-                                idx = off_rgb + x * 3
-                                a = mv_a[off_a + x * pix_a.n] if mv_a is not None else 255
-                                if a < 70:
-                                    dark = False
-                                else:
-                                    r_c = (255 * (255 - a) + mv_rgb[idx] * a) // 255
-                                    g_c = (255 * (255 - a) + mv_rgb[idx + 1] * a) // 255
-                                    b_c = (255 * (255 - a) + mv_rgb[idx + 2] * a) // 255
-                                    dark = min(r_c, g_c, b_c) < 175
-                                if dark:
-                                    col_dark[ix] += 1
-                                    total_dark += 1
-                                    hrun += 1
-                                    if hrun > best_row_run:
-                                        best_row_run = hrun
-                                else:
-                                    hrun = 0
-                            if best_row_run > max_hrun:
-                                max_hrun = best_row_run
-                        vert_hit = max(col_dark) >= 0.70 * bh
-                        horiz_hit = max_hrun >= max(12, int(0.50 * bw))
-                        frac_hit = total_dark > 0.18 * (bw * bh)
-                    if vert_hit or horiz_hit or frac_hit:
-                        found.setdefault((round(r.x0 / 15), round(r.y0 / 10)), f"'{txt[:45]}' at ({r.x0:.0f},{r.y0:.0f})")
-    return list(found.values())
-
-
 def short_arrow_shafts(page, min_pt=7.0):
     """Flag inked arrowheads whose attached shaft stroke is missing or stubby (< min_pt)."""
     ds = page.get_drawings()
@@ -533,8 +411,6 @@ def check_pdf(path):
                     found.append((n, "long-idea-box", f"{rect.height:.0f}pt tall"))
         for where in label_on_line(doc[i]):
             found.append((n, "label-on-line", where))
-        for where in label_on_ink(doc[i], doc):
-            found.append((n, "label-on-ink", where))
         for where in short_arrow_shafts(doc[i]):
             found.append((n, "short-arrow-shaft", where))
         for idx_r in range(len(rs) - 1):
@@ -607,6 +483,7 @@ def check_pdf(path):
                 consec += 1
                 if consec == 4:
                     found.append((i + 1, "figure-drought", f"4+ consecutive exposition pages without a figure (ending p.{i+1})"))
+    found += check_figures.check(path)
     return found
 
 
@@ -697,9 +574,6 @@ def figures_in(texts):
     return sum(len(FIGURE.findall(t)) for t in texts)
 
 
-def check_figures(path):
-    """Disabled: comparing figure counts against HEAD blocks approved course-scope trims."""
-    return []
 
 
 # Objective course-policy hygiene checks only (calendar leakage, instructor names, starter files).
@@ -856,6 +730,45 @@ def check_ink(path):
 
 
 FRAMES = re.compile(r"figbox|figpanel|\bdraw\b(?!\s*=\s*none)")
+
+
+def _numbers_box(path):
+    """Bounding box of a path that is written with plain numbers, else None."""
+    pts = re.findall(r"\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)", path)
+    if not pts:
+        return None
+    xs, ys = [float(p[0]) for p in pts], [float(p[1]) for p in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def check_figure_sources(path):
+    """Shapes that are placed by eye over something whose size TeX decides."""
+    text = open(path, encoding="utf-8").read()
+    found = []
+    for m in re.finditer(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", text, re.S):
+        fig = m.group(0)
+        line = lambda k: text.count("\n", 0, m.start() + k) + 1
+        # shading over a matrix: the cells have no coordinates, so every guess is wrong somewhere
+        for scope in re.finditer(r"\\begin\{scope\}(?:(?!\\begin\{scope\}).)*?\\end\{scope\}", fig, re.S):
+            sc = scope.group(0)
+            node = re.search(r"\\node\s*(?:\(\w+\))?\s*\[([^\]]*)\]\s*(?:\(\w+\)\s*)?at\s*\((-?[\d.]+),(-?[\d.]+)\)\s*\{[^;]*?\\begin\{[pbvB]matrix\}(.*?)\\end\{[pbvB]matrix\}", sc, re.S)
+            if not node:
+                continue
+            opts, x, y, cells = node.group(1), float(node.group(2)), float(node.group(3)), node.group(4)
+            rows = cells.count("\\\\") + 1
+            cols = max(r.count("&") for r in cells.split("\\\\")) + 1
+            w, h = 0.75 * cols + 1.4, 0.45 * rows
+            x0 = x if "anchor=west" in opts else x - w if "anchor=east" in opts else x - w / 2
+            for sh in re.finditer(r"\\InkRegion(?:\[[^\]]*\])?\{([^}]*)\}|\\path\[[^\]]*(?:inkgrain|ink grain)[^\]]*\]([^;]*);", sc):
+                box = _numbers_box(sh.group(1) or sh.group(2) or "")
+                if box and min(box[2], x0 + w) - max(box[0], x0) > 0.2 and min(box[3], y + h / 2) - max(box[1], y - h / 2) > 0.2:
+                    found.append((line(scope.start() + sh.start()), "guessed-matrix-coordinates",
+                                  "use \\matrix (m) [ink matrix] and shade its cells (m-2-1.north west)"))
+        # cells of one row: a label must not make its box taller than the empty ones
+        for nd in re.finditer(r"\\node\[([^\]]*\bfigbox\b[^\]]*minimum height=0?\.([0-4]\d*)cm[^\]]*)\]", fig):
+            if "inner sep=0pt" not in nd.group(1) and "inner ysep=0pt" not in nd.group(1):
+                found.append((line(nd.start()), "uneven-cells", "add inner sep=0pt, so that a label does not change the height of its box"))
+    return found
 
 
 def check_box_arrows(text):
@@ -1395,6 +1308,7 @@ def main():
             + check_banned(f)
             + check_titles(f)
             + check_ink(f)
+            + check_figure_sources(f)
             + check_unlinked_weeks(f)
             + check_colon_tics(f)
             + check_notation_and_captions(f)
