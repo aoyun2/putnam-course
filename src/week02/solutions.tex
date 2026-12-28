@@ -1,0 +1,260 @@
+\documentclass[10pt]{scrartcl}
+\usepackage[mdthm,colorsec,noasy]{evan}
+\usepackage{handout}
+\usepackage{figure-ink}
+
+\title{Week 2: Strong Induction and Recursion}
+\subtitle{Solutions to the quick exercise and the extra practice}
+\author{Aaron Xiong}
+\date{28 December 2026}
+\ihead{}
+
+\begin{document}
+\maketitle
+
+\section{Quick exercise}
+
+\noindent\textbf{\xlink{week02}{quick-busneag}{Quick exercise 1.}} Only the case $n=2$ changes. If $0<a_1,a_2\le1$, then $g=\sqrt{a_1a_2}\le1$, so the factor $g-1$ is at most $0$ while $a_1+a_2-2g\ge0$, and the product is at most $0$: the inequality for two numbers is reversed. The doubling step and the backward step use only the case $n=2$, the case for smaller groups, and the fact that the geometric means stay in $(0,1]$; with $\le$ in place of $\ge$ they go through word for word.
+
+\section{Extra practice}
+
+Throughout, $F_0=0$, $F_1=1$, $F_{-1}=1$, and the \xlink{week02}{fact-fibadd}{addition formula} $F_{m+n}=F_{m+1}F_n+F_mF_{n-1}$, the \xlink{week02}{fact-fibdouble}{doubling formulas} and \xlink{week02}{fact-cassini}{Cassini's identity} $F_{n+1}F_{n-1}-F_n^2=(-1)^n$ are those of the handout.
+
+\begin{prob}\target{sol-X1}\textbf{\xlink{week02}{prob-X1}{X1} (P\&B 25).}\ $F_{3n}=F_{n+1}^3+F_n^3-F_{n-1}^3$.\par
+The index $3n$ is $2n+n$, and we have formulas for $F_{2n}$ and $F_{2n+1}$. The addition formula with the indices $2n$ and $n$ gives
+\[
+  F_{3n}=F_{2n+1}F_n+F_{2n}F_{n-1}=F_n\bigl(F_{n+1}^2+F_n^2\bigr)+F_n(F_{n+1}+F_{n-1})F_{n-1}.
+\]
+So $F_{3n}=F_n^3+F_n\bigl(F_{n+1}^2+F_{n+1}F_{n-1}+F_{n-1}^2\bigr)$. The bracket is the second factor of a difference of cubes, and the first factor $F_{n+1}-F_{n-1}$ is $F_n$:
+\[
+  F_n\bigl(F_{n+1}^2+F_{n+1}F_{n-1}+F_{n-1}^2\bigr)=(F_{n+1}-F_{n-1})\bigl(F_{n+1}^2+F_{n+1}F_{n-1}+F_{n-1}^2\bigr)=F_{n+1}^3-F_{n-1}^3.
+\]
+Hence $F_{3n}=F_{n+1}^3+F_n^3-F_{n-1}^3$. Check: $n=2$ gives $8=8+1-1$.
+\end{prob}
+
+\begin{prob}\target{sol-X2}\textbf{\xlink{week02}{prob-X2}{X2} (Engel's list, 7 and 8).}\par
+The two sums telescope, because a Fibonacci number is a difference of its two neighbors: $F_{2i+1}=F_{2i+2}-F_{2i}$ and $F_{2i}=F_{2i+1}-F_{2i-1}$. So
+\[
+  \sum_{i=0}^nF_{2i+1}=\sum_{i=0}^n(F_{2i+2}-F_{2i})=F_{2n+2}-F_0=F_{2n+2},\qquad 1+\sum_{i=1}^nF_{2i}=1+F_{2n+1}-F_1=F_{2n+1}.
+\]
+For the third identity we know a formula for the right side, $F_{2n-1}=F_n^2+F_{n-1}^2$, so we write the left side in terms of $F_n$ and $F_{n-1}$: $F_{n+1}=F_n+F_{n-1}$ and $F_{n-2}=F_n-F_{n-1}$. Then
+\[
+  F_nF_{n+1}-F_{n-2}F_{n-1}=F_n^2+F_nF_{n-1}-F_nF_{n-1}+F_{n-1}^2=F_{2n-1}.
+\]
+For the fourth, write $F_{n+2}=F_{n+1}+F_n$ and $F_{n+3}=2F_{n+1}+F_n$:
+\[
+  F_{n+1}F_{n+2}-F_nF_{n+3}=F_{n+1}^2-F_nF_{n+1}-F_n^2=F_{n+1}(F_{n+1}-F_n)-F_n^2=F_{n+1}F_{n-1}-F_n^2=(-1)^n
+\]
+by Cassini's identity.
+\end{prob}
+
+\begin{prob}\target{sol-X3}\textbf{\xlink{week02}{prob-X3}{X3} (Engel's list, 10).}\ $F_1F_2+\dots+F_{2n-1}F_{2n}=F_{2n}^2$.\par
+For $n=1$ both sides are $1$. From $n$ to $n+1$ the left side gains $F_{2n}F_{2n+1}+F_{2n+1}F_{2n+2}=F_{2n+1}(F_{2n}+F_{2n+2})$, and the right side gains
+\[
+  F_{2n+2}^2-F_{2n}^2=(F_{2n+2}-F_{2n})(F_{2n+2}+F_{2n})=F_{2n+1}(F_{2n+2}+F_{2n}).
+\]
+The two gains are equal, so the identity holds for all $n$ by induction.
+\end{prob}
+
+\begin{prob}\target{sol-X4}\textbf{\xlink{week02}{prob-X4}{X4} (Engel's list, 15).}\par
+All three are limits of finite sums or products, so we look for finite versions that telescope.
+
+\emph{The sum of $1/F_{2^k}$.} The partial sums are $1,2,\frac73,\frac{50}{21},\dots$, and $3-\frac73=\frac23=\frac{F_3}{F_4}$, $3-\frac{50}{21}=\frac{13}{21}=\frac{F_7}{F_8}$. This suggests $\sum_{k=0}^N1/F_{2^k}=3-F_{2^N-1}/F_{2^N}$ for $N\ge1$, and for that we need $\frac1{F_{2m}}=\frac{F_{m-1}}{F_m}-\frac{F_{2m-1}}{F_{2m}}$ for $m=2^{N-1}$. By the doubling formulas,
+\[
+  F_{m-1}F_{2m}-F_mF_{2m-1}=F_m\bigl(F_{m-1}F_{m+1}+F_{m-1}^2-F_m^2-F_{m-1}^2\bigr)=F_m(F_{m-1}F_{m+1}-F_m^2)=(-1)^mF_m,
+\]
+so $\frac{F_{m-1}}{F_m}-\frac{F_{2m-1}}{F_{2m}}=\frac{(-1)^m}{F_{2m}}$, which is $\frac1{F_{2m}}$ for even $m$. Summing over the powers of two $m=2,4,8,\dots,2^{N-1}$ telescopes:
+\[
+  \sum_{k=0}^N\frac1{F_{2^k}}=\frac1{F_1}+\frac1{F_2}+\Bigl(\frac{F_1}{F_2}-\frac{F_{2^N-1}}{F_{2^N}}\Bigr)=3-\frac{F_{2^N-1}}{F_{2^N}}.
+\]
+By Binet's formula $F_{j-1}/F_j\to1/\alpha=\alpha-1$, so the sum is $3-(\alpha-1)=4-\alpha$.
+
+\emph{The alternating sum.} Cassini's identity, divided by $F_nF_{n+1}$, gives $\frac{F_{n+2}}{F_{n+1}}-\frac{F_{n+1}}{F_n}=\frac{(-1)^{n+1}}{F_nF_{n+1}}$. So $\sum_{n=1}^N\frac{(-1)^{n+1}}{F_nF_{n+1}}=\frac{F_{N+2}}{F_{N+1}}-\frac{F_2}{F_1}\to\alpha-1$.
+
+\emph{The product.} By Cassini, $1+\frac{(-1)^n}{F_n^2}=\frac{F_{n-1}F_{n+1}}{F_n^2}$, and
+\[
+  \prod_{n=2}^N\frac{F_{n-1}}{F_n}\cdot\frac{F_{n+1}}{F_n}=\frac{F_1}{F_N}\cdot\frac{F_{N+1}}{F_2}=\frac{F_{N+1}}{F_N}\to\alpha.
+\]
+Engel prints the first sum as $\sum_{n\ge1}1/F_n$; that sum is about $3.3599$, while $4-\alpha\approx2.3820$, so the indices $2^k$ are intended.
+\end{prob}
+
+\begin{prob}\target{sol-X5}\textbf{\xlink{week02}{prob-X5}{X5} (ACPS 2.3.32(c)).}\ $F_n<2^n$.\par
+$F_1=1<2$ and $F_2=1<4$. If $F_{n-1}<2^{n-1}$ and $F_n<2^n$, then $F_{n+1}=F_n+F_{n-1}<2^n+2^{n-1}<2^{n+1}$. The step uses two earlier cases, so the two base cases are needed.
+\end{prob}
+
+\begin{prob}\target{sol-X6}\textbf{\xlink{week02}{prob-X6}{X6} (P\&B 27).}\par
+For which polygons is the sum of distances constant? For an equilateral triangle it is (Viviani's theorem), and in a strip between two parallel lines the sum of the distances to the two lines is the width. So a rectangle that is not a square works for $n=4$. In general, write a convex polygon as the set of points $x$ with $u_i\cdot x\le c_i$ ($i=1,\dots,n$), where $u_i$ is the outer unit normal of side $i$. The distance from an interior point $x$ to side $i$ is $c_i-u_i\cdot x$, so the sum of the distances is
+\[
+  \sum_{i=1}^n c_i-\Bigl(\sum_{i=1}^n u_i\Bigr)\cdot x,
+\]
+which is constant exactly when $\sum u_i=0$. The normals of a regular $n$-gon add up to $0$. Move one side of a regular $n$-gon outward by a small distance, parallel to itself. For a small move all $n$ lines still bound sides, so the polygon still has $n$ sides with the same normals, and the sum of distances is constant. The two neighbors of the moved side become longer, and for $n\ge4$ there is a side that is not a neighbor and keeps its length, so the sides are not all equal. (For $n=3$ every side is a neighbor of the moved one, and an equiangular triangle is equilateral.)
+\end{prob}
+
+\begin{prob}\target{sol-X7}\textbf{\xlink{week02}{prob-X7}{X7} (P\&B 32).}\par
+The right side is the left side with all $a_i$ replaced by their geometric mean $g$, as in \xlink{week02}{ex-busneag}{the example of P\&B \S1.2}, so we use \xlink{week02}{thm-amgm}{forward--backward induction}. For $n=2$: $(1+a)(1+b)=1+a+b+ab\ge1+2\sqrt{ab}+ab=(1+\sqrt{ab})^2$ by AM--GM. From $m$ to $2m$: with $g_1,g_2$ the geometric means of the two halves,
+\[
+  \prod_{i=1}^{2m}(1+a_i)\ge(1+g_1)^m(1+g_2)^m=\bigl((1+g_1)(1+g_2)\bigr)^m\ge(1+\sqrt{g_1g_2})^{2m}.
+\]
+From $n+1$ to $n$: apply the case $n+1$ to $a_1,\dots,a_n,g$, whose geometric mean is $g$; this gives $\prod(1+a_i)\cdot(1+g)\ge(1+g)^{n+1}$, and we divide by $1+g>0$. Every $n\ge2$ is reached from a power of $2$ by going down, and $n=1$ is an equality.
+\end{prob}
+
+\begin{prob}\target{sol-X8}\textbf{\xlink{week02}{prob-X8}{X8} (Engel 8.10(d)).}\par
+Color the vertices with $1,2,3$ as in \xlink{week02}{ex-threecolor}{the three-coloring}. Then every triangle has one vertex of each color, and we can ask whether $1\to2\to3$ runs counterclockwise or clockwise around it. Color the triangle black in the first case and white in the second. If two triangles share a side, say with colors $1$ and $2$ at its ends, their third vertices both have color $3$ and lie on opposite sides of the line through the shared side. Going from $1$ to $2$, one third vertex is on the left and the other on the right, so the two orientations are different, and so are the colors.
+\end{prob}
+
+\begin{prob}\target{sol-X9}\textbf{\xlink{week02}{prob-X9}{X9} (Engel 8.14).}\par
+The values $a_1\approx1.414$ and $a_2\approx1.848$ are $2\cos\frac\pi4$ and $2\cos\frac\pi8$, and $2+2\cos t=4\cos^2\frac t2$ is a half-angle formula. So we guess $a_n=2\cos\frac{\pi}{2^{n+1}}$. It holds for $n=1$, and if it holds for $n$, then
+\[
+  a_{n+1}=\sqrt{2+a_n}=\sqrt{4\cos^2\frac{\pi}{2^{n+2}}}=2\cos\frac{\pi}{2^{n+2}},
+\]
+since the cosine is positive there.
+\end{prob}
+
+\begin{prob}\target{sol-X10}\textbf{\xlink{week02}{prob-X10}{X10} (Engel 8.15).}\par
+Let $s_n=\alpha^n+\alpha^{-n}$. Multiplying $s_1$ by $s_n$ gives $s_{n+1}$ and an extra term: $s_1s_n=s_{n+1}+s_{n-1}$. So $s_{n+1}=s_1s_n-s_{n-1}$, a recursion of order two. With $s_0=2$ and $s_1\in\ZZ$, strong induction gives $s_n\in\ZZ$ for all $n$.
+\end{prob}
+
+\begin{prob}\target{sol-X11}\textbf{\xlink{week02}{prob-X11}{X11} (Engel 8.19).}\par
+As in X10, $s_n=z^n+z^{-n}$ satisfies $s_{n+1}=s_1s_n-s_{n-1}$, with $s_0=2=2\cos0$ and $s_1=2\cos\theta$. If $s_{n-1}=2\cos(n-1)\theta$ and $s_n=2\cos n\theta$, then
+\[
+  s_{n+1}=4\cos\theta\cos n\theta-2\cos(n-1)\theta=2\cos(n+1)\theta,
+\]
+because $2\cos\theta\cos n\theta=\cos(n+1)\theta+\cos(n-1)\theta$.
+\end{prob}
+
+\begin{prob}\target{sol-X12}\textbf{\xlink{week02}{prob-X12}{X12} (Engel 8.27).}\par
+For $n=1$ there is no chord. For $n\ge2$ we prove the stronger bound $(3n-4)/2$: four points labeled $a,b,a,b$ in order have $4$ such chords (the four sides), which is $(3\cdot4-4)/2$, so this bound is attained, and $(3n+4)/2$ follows.
+
+A chord between two points that are not neighbors on the circle divides the other points into two groups, as a diagonal divides a polygon. So we use strong induction on $n$. Let $C$ be a set of chords without crossings, each joining an $a$ and a $b$.
+
+If $C$ contains a chord $pq$ with $k\ge1$ points on one side and $n-2-k\ge1$ on the other, every other chord of $C$ lies on one side, since a chord with ends on both sides would cross $pq$. The two sides, each with $p$ and $q$, contain $k+2$ and $n-k$ points, both between $3$ and $n-1$, and $pq$ is counted on both sides. By the induction hypothesis,
+\[
+  \abs C\le\frac{3(k+2)-4}2+\frac{3(n-k)-4}2-1=\frac{3n-4}2.
+\]
+Otherwise every chord of $C$ joins neighbors on the circle. For $n=2$ there is at most one chord, which is $(3\cdot2-4)/2$. For $n=3$ the three pairs cannot all have different labels, so $\abs C\le2<\frac52$. For $n\ge4$, $\abs C\le n\le\frac{3n-4}2$.
+\end{prob}
+
+\begin{prob}\target{sol-X13}\textbf{\xlink{week02}{prob-X13}{X13} (ACPS 2.3.11).}\par
+(a) If $a$ or $b$ is even, so is $abc$. If both are odd, then $a^2+b^2\equiv1+1=2\pmod4$, but a square leaves remainder $0$ or $1$ modulo $4$, so $c^2=a^2+b^2$ is impossible. (b) Suppose $abc$ is odd. Then $a,b,c$ are all odd, $a^2+b^2$ is even and $c^2$ is odd, a contradiction.
+\end{prob}
+
+\begin{prob}\target{sol-X14}\textbf{\xlink{week02}{prob-X14}{X14} (ACPS 2.3.12).}\par
+We follow \xlink{week01}{ex-sqrt2}{the proof for $\sqrt2$}, with a fraction $a/b$ in lowest terms. (a) $a^2=3b^2$ gives $3\mid a^2$, so $3\mid a$ by \xlink{week01}{lem-euclid}{Euclid's lemma}; with $a=3t$, $b^2=3t^2$, so $3\mid b$ as well, a contradiction. (b) $a^2=6b^2$ gives $2\mid a$; with $a=2t$, $2t^2=3b^2$, so $2\mid3b^2$; since $\gcd(2,3)=1$, Euclid's lemma gives $2\mid b^2$ and then $2\mid b$, a contradiction. (c) $a^2=49b^2$ gives $7\mid a$; with $a=7t$, $t^2=b^2$, and no factor $7$ is left to force $7\mid b$. The argument needs a prime that occurs to an odd power.
+\end{prob}
+
+\begin{prob}\target{sol-X15}\textbf{\xlink{week02}{prob-X15}{X15} (ACPS 2.3.13, 2.3.14).}\par
+(a) If $r$ were the smallest positive real number, $r/2$ would be positive and smaller. (b) $\log_{10}2$ is positive. If $\log_{10}2=p/q$ with positive integers $p,q$, then $10^{p/q}=2$ and $10^p=2^q$. The left side is divisible by $5$ and the right side is not.
+\end{prob}
+
+\begin{prob}\target{sol-X16}\textbf{\xlink{week02}{prob-X16}{X16} (ACPS 2.3.15).}\par
+Squaring removes one of the roots: if $\sqrt2+\sqrt3=r$ is rational, then $r^2=5+2\sqrt6$, so $\sqrt6=(r^2-5)/2$ is rational, which contradicts X14(b).
+\end{prob}
+
+\begin{prob}\target{sol-X17}\textbf{\xlink{week02}{prob-X17}{X17} (ACPS 2.3.16).}\par
+No. The rules imply that the square of every nonzero number is positive: if $0<z$, then $0<z\cdot z$; if $z<0$, adding $-z$ gives $0<-z$, and $0<(-z)(-z)=z^2$. So $0<1^2=1$ and $0<i^2=-1$. Adding $1$ to $0<-1$ gives $1<0$, which together with $0<1$ contradicts the rule that exactly one of the three relations holds.
+\end{prob}
+
+\begin{prob}\target{sol-X18}\textbf{\xlink{week02}{prob-X18}{X18} (ACPS 2.3.17, 2.3.18).}\par
+(a) If $a+b=c$ were rational, $b=c-a$ would be rational. (b) False. Consider $x=\sqrt2^{\sqrt2}$. If $x$ is rational, then $a=b=\sqrt2$ is a counterexample. If $x$ is irrational, then $a=x$, $b=\sqrt2$ is one, since $x^{\sqrt2}=\sqrt2^{2}=2$. We do not need to know which case occurs.
+\end{prob}
+
+\begin{prob}\target{sol-X19}\textbf{\xlink{week02}{prob-X19}{X19} (ACPS 2.3.22; Putnam 1995).}\par
+Suppose neither set is closed: $t_1,t_2\in T$ with $t_1t_2\in U$, and $u_1,u_2\in U$ with $u_1u_2\in T$. The product $t_1t_2u_1u_2$ is the product of the three elements $t_1t_2,u_1,u_2$ of $U$, so it lies in $U$; it is also the product of the three elements $t_1,t_2,u_1u_2$ of $T$, so it lies in $T$. This contradicts $T\cap U=\varnothing$.
+\end{prob}
+
+\begin{prob}\target{sol-X20}\textbf{\xlink{week02}{prob-X20}{X20} (ACPS 2.2.13, 2.3.23).}\par
+Let $R(n)$ be the number of regions; $R(0)=1$. Add the $n$-th line to $n-1$ lines in general position. It meets the others in $n-1$ different points, which cut it into $n$ pieces. Each region of the old lines is an intersection of half-planes, hence convex, so the new line meets it in at most one piece, and each piece divides one old region into two. So $R(n)=R(n-1)+n$, and $R(n)=1+(1+2+\dots+n)=\frac{n^2+n+2}2$.
+\end{prob}
+
+\begin{prob}\target{sol-X21}\textbf{\xlink{week02}{prob-X21}{X21} (ACPS 2.3.24, 2.3.25).}\par
+(a) The empty set has one subset. The subsets of $\{1,\dots,n+1\}$ are the $2^n$ subsets of $\{1,\dots,n\}$ and the same sets with $n+1$ added, $2^{n+1}$ in all. (b) For $n=1$ both sides are $1$. If it holds for $n$, then $a^n+\frac{a^n-1}{a-1}=\frac{a^{n+1}-a^n+a^n-1}{a-1}=\frac{a^{n+1}-1}{a-1}$.
+\end{prob}
+
+\begin{prob}\target{sol-X22}\textbf{\xlink{week02}{prob-X22}{X22} (ACPS 2.3.26).}\par
+For complex $a,b$, $\abs{a+b}^2=(a+b)(\bar a+\bar b)=\abs a^2+\abs b^2+2\operatorname{Re}(a\bar b)\le\abs a^2+\abs b^2+2\abs a\abs b=(\abs a+\abs b)^2$, since the real part of a number is at most its absolute value; real numbers are a special case. Then, by induction on $n$, $\abs{z_1+\dots+z_{n+1}}\le\abs{z_1+\dots+z_n}+\abs{z_{n+1}}\le\abs{z_1}+\dots+\abs{z_{n+1}}$.
+\end{prob}
+
+\begin{prob}\target{sol-X23}\textbf{\xlink{week02}{prob-X23}{X23} (ACPS 2.3.27, 2.3.29).}\par
+(a) $7-1=6$, and $7^{n+1}-1=7(7^n-1)+6$. (b) For $n=2$, $(1+x)^2=1+2x+x^2>1+2x$ since $x\ne0$. If $(1+x)^n>1+nx$, multiply by $1+x>0$: $(1+x)^{n+1}>(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x$.
+\end{prob}
+
+\begin{prob}\target{sol-X24}\textbf{\xlink{week02}{prob-X24}{X24} (ACPS 2.3.30).}\par
+In binary, $2n$ is $n$ followed by the digit $0$, and $2n+1$ is $n$ followed by $1$. So the number $s(n)$ of $1$s satisfies $s(1)=1$, $s(2n)=s(n)$ and $s(2n+1)=s(n)+1$, which are the rules for $f$, since $f(2n+1)=f(2n)+1=f(n)+1$. Both functions are determined by these rules, by strong induction on $n$ (each rule computes the value at $n\ge2$ from the value at $\lfloor n/2\rfloor$), so $f=s$.
+\end{prob}
+
+\begin{prob}\target{sol-X25}\textbf{\xlink{week02}{prob-X25}{X25} (ACPS 2.4.7, 2.4.8).}\par
+(a) Let $T=1+2+\dots+k=\frac{k(k+1)}2$. Two copies of the staircase of $T$ dots form a $k\times(k+1)$ rectangle, so $8T$ dots form four such rectangles. These are the four rectangles of \xlink{week02}{fig-amgm}{the AM--GM figure} with $x=k+1$ and $y=k$: they fill a square of side $2k+1$ except for a central square of side $1$. So $8T+1=(2k+1)^2$.
+
+(b) Let $T_k=1+\dots+k$. Draw a square of side $T_n$ and divide it into L-shaped bands: the $k$-th band is the square of side $T_k$ minus the square of side $T_{k-1}$, a band of width $k$. Its area is
+\[
+  T_k^2-T_{k-1}^2=(T_k-T_{k-1})(T_k+T_{k-1})=k\cdot k^2=k^3,
+\]
+and in the picture it consists of $k$ squares of side $k$ (for even $k$ the two halves of one of them meet at the corner of the band). Adding the bands, $1^3+\dots+n^3=T_n^2$.
+\end{prob}
+
+\begin{prob}\target{sol-X26}\textbf{\xlink{week02}{prob-X26}{X26} (ACPS 2.4.9).}\par
+A sum of $k\ge2$ consecutive integers starting at $a\ge1$ is $N=\frac{k(2a+k-1)}2$. So $2N=k\cdot(2a+k-1)$, a product of two factors of different parity (their difference $2a-1$ is odd), the second one larger than the first, and both at least $2$.
+
+If $N=2^m$, then $2N=2^{m+1}$ would have an odd factor at least $3$, which is impossible. Conversely, if $N$ is not a power of $2$, write $N=de$ with $d\ge3$ odd. Then $2N=d\cdot2e$, and $d\ne2e$ have different parity. Let $k$ be the smaller and $L$ the larger of $d$ and $2e$, and $a=\frac{L-k+1}2$, a positive integer because $L-k$ is odd. Then $k\ge2$, $L=2a+k-1$, and $N=\frac{kL}2$ is the sum of $a,a+1,\dots,a+k-1$. For example $N=12=3\cdot4$ gives $k=3$, $L=8$, $a=3$, and $12=3+4+5$.
+\end{prob}
+
+\begin{prob}\target{sol-X27}\textbf{\xlink{week02}{prob-X27}{X27} (ACPS 2.4.10).}\par
+Look at Sal's trip instead of Pat's walk. Sal left at the usual time and drove the usual route, except that the stretch from the meeting point to the station and back was not driven. This saved $10$ minutes, so $5$ minutes each way, and Sal met Pat $5$ minutes before 5 pm. Pat walked from 4:00 to 4:55, that is, $55$ minutes. (Pat's walking speed does not matter.)
+\end{prob}
+
+\begin{prob}\target{sol-X28}\textbf{\xlink{week02}{prob-X28}{X28} (ACPS 2.4.12).}\par
+Let $t$ be the number of hours from sunrise to noon, and $p$, $d$ the speeds. The road from A to the meeting point is ridden by Pat in the morning and by Dana after noon: $pt=11.25\,d$. The road from the meeting point to B: $dt=5p$. Dividing, $\frac pd=\frac{11.25}t=\frac t5$, so $t^2=56.25$ and $t=7.5$. Sunrise was at 4:30 am.
+\end{prob}
+
+\begin{prob}\target{sol-X29}\textbf{\xlink{week02}{prob-X29}{X29} (ACPS 2.4.13).}\par
+The straight segment from $(7,11)$ to $(-17,-3)$ crosses the second quadrant, where the bug is slow, so first we show that entering the quadrant never helps. Take a part of a path inside the quadrant, from an entry point $P$ to an exit point $Q$ on the axes; it takes at least $2\abs{PQ}$ seconds. If $P$ and $Q$ are on the same axis, replace it by the segment $PQ$ on that axis, which takes $\abs{PQ}$ seconds. Otherwise replace it by the segments $PO$ and $OQ$ through the origin; since the angle at $O$ is a right angle, $\abs{PO}+\abs{OQ}\le\sqrt2\,\abs{PQ}<2\abs{PQ}$. So a fastest path stays out of the open quadrant, where the time is the length.
+
+For such a path, follow the angle of its points around the origin. It starts at $(7,11)$, at the angle $\theta_A\approx57.5^\circ$, and ends at $(-17,-3)$, at about $-170^\circ$ when measured continuously, because it may not pass through the angles between $90^\circ$ and $180^\circ$. So it crosses the ray from $O$ at the angle $\theta_A-180^\circ\approx-122.5^\circ$, which points away from $A=(7,11)$, at some point $X$ (perhaps $X=O$). Then
+\[
+  \text{length}\ge\abs{AX}+\abs{XB}=\abs{AO}+\abs{OX}+\abs{XB}\ge\abs{AO}+\abs{OB},
+\]
+because $A$, $O$, $X$ lie on a line in this order. So the fastest path is the two segments through the origin, of length $\sqrt{170}+\sqrt{298}\approx30.30$ (and the same time in seconds). A numerical search over paths through two axis points gives the same minimum. The argument used only two facts: the angle at $O$ around the allowed region is more than $180^\circ$, and $\sqrt2$ times the slow speed is at most the fast one. Whenever both hold, the fastest path goes through the corner.
+\end{prob}
+
+\begin{prob}\target{sol-X30}\textbf{\xlink{week02}{prob-X30}{X30} (ACPS 2.4.14, 2.4.15).}\par
+(a) Watch the minute hand from the hour hand. Relative to the hour hand, the minute hand turns $1-\frac1{12}=\frac{11}{12}$ of a full turn per hour, and it has to gain one full turn. This takes $\frac{12}{11}$ hours, so the hands meet at $1{:}05\frac5{11}$, about $1{:}05{:}27$. (b) Let the escalator move $e$ steps per second and have $N$ steps. At one step per second Sonia is on it for $20$ seconds, so $N=20+20e$; at two steps per second for $16$ seconds, so $N=32+16e$. Then $e=3$ and $N=80$.
+\end{prob}
+
+\begin{prob}\target{sol-X31}\textbf{\xlink{week02}{prob-X31}{X31} (ACPS 2.4.18; Putnam 1984).}\par
+The expression is $\abs{P-Q}^2$ for the point $P=(u,\sqrt{2-u^2})$ on the circle $x^2+y^2=2$ and the point $Q=(v,9/v)$ on the hyperbola $xy=9$. By AM--GM, $\abs Q^2=v^2+81/v^2\ge18$, so $\abs Q\ge3\sqrt2$, and $\abs{P-Q}\ge\abs Q-\abs P\ge3\sqrt2-\sqrt2=2\sqrt2$. Equality holds for $u=1$, $v=3$, where $P=(1,1)$ and $Q=(3,3)$ lie on one ray from the origin. The minimum is $8$.
+\end{prob}
+
+\begin{prob}\target{sol-X32}\textbf{\xlink{week02}{prob-X32}{X32} (ACPS 2.4.19).}\par
+Unfold two faces that meet along an edge into a $1\times2$ rectangle in which the two corners are opposite. The straight segment between them has length $\sqrt5$, and on the cube it is a path over the two faces. No path is shorter: a path starts on the three faces at the first corner and ends on the three faces at the other, and it leaves the first three faces at a point $X$ of an edge shared by a face $A$ at the start and a face $B$ at the end. The path from the start to $X$ is at least the straight distance in $A$, and from $X$ to the end at least the straight distance in $B$. In the unfolding of $A$ and $B$ these two segments join the opposite corners of a $1\times2$ rectangle, so their sum is at least $\sqrt5$.
+\end{prob}
+
+\begin{prob}\target{sol-X33}\textbf{\xlink{week02}{prob-X33}{X33} (ACPS 2.4.20; AIME 2006).}\par
+A term $\sqrt{y^2-h^2}$ is the leg of a right triangle with hypotenuse $y$ and leg $h$. So the first equation says: in a triangle with sides $x,y,z$, the foot of the altitude to the side $x$ divides it into the two pieces $\sqrt{z^2-\frac1{16}}$ and $\sqrt{y^2-\frac1{16}}$, and the altitude has length $\frac14$. Indeed, given a solution, mark a segment of length $x$, put a point at height $\frac14$ above the point that divides it into these two pieces; its distances to the ends are $z$ and $y$. So $x,y,z$ are the sides of a triangle with altitudes $h_x=\frac14$, $h_y=\frac15$, $h_z=\frac16$. If $K$ is its area, then $x=2K/h_x=8K$, $y=10K$, $z=12K$. The triangle with sides $8,10,12$ has area $\sqrt{15\cdot7\cdot5\cdot3}=15\sqrt7$ by Heron's formula, so the triangle with sides $8K,10K,12K$ has area $15\sqrt7K^2$. This equals $K$, so $K=\frac1{15\sqrt7}$ and $x+y+z=30K=\frac2{\sqrt7}$. The triangle is acute ($12^2<8^2+10^2$), so all feet lie inside the sides and these values do satisfy the equations.
+\end{prob}
+
+\begin{prob}\target{sol-X34}\textbf{\xlink{week02}{prob-X34}{X34} (ACPS 2.4.23).}\par
+The term $\sqrt{(2k-1)^2+a_k^2}$ is the length of the vector $(2k-1,a_k)$. Placed end to end, the $n$ vectors go from $(0,0)$ to $(1+3+\dots+(2n-1),\,17)=(n^2,17)$, and a broken line is at least as long as the segment between its ends. So the sum is at least $\sqrt{n^4+17^2}$, with equality when all vectors point the same way, that is, $a_k=17(2k-1)/n^2$. Hence $S_{10}=\sqrt{10^4+289}=\sqrt{10289}\approx101.43$.
+\end{prob}
+
+\begin{prob}\target{sol-X35}\textbf{\xlink{week02}{prob-X35}{X35} (Engel 14.18).}\par
+Putting weights on one at a time offers many choices at the start, and it is not clear which choices keep all later letters possible. So work backwards: start with all weights on the pans and take them off one by one, and arrange that after each removal the heavier pan is the required one. Read backwards, the removals are a way of putting the weights on.
+
+Put the weights on the two pans so that, in the order $m_1>m_2>\dots>m_n$, they alternate between the pans, with $m_1$ on the pan required by the last letter. If the weights on the pans alternate in this way, the pan with the heaviest weight is heavier, because the differences $m_1-m_2$, $m_3-m_4,\dots$ are positive.
+
+Removing the lightest weight keeps the alternation and keeps the heavier pan. Removing the heaviest weight keeps the alternation and makes the other pan the heavier one. So, going backwards through the word, remove the lightest weight when the next letter is the same and the heaviest when it changes. Every state has the required heavier pan, and putting the weights on in the reverse order of removal produces the word.
+\end{prob}
+
+\begin{prob}\target{sol-X36}\textbf{\xlink{week02}{prob-X36}{X36} (Engel 14.19).}\par
+Exactly when $n$ is a power of $2$. If $n=2^k$, pour the glasses in pairs: pouring from one of two equal glasses into the other empties it. This leaves $2^{k-1}$ glasses with equal amounts, and we repeat.
+
+\medskip
+Now let the total amount be $1$, so each glass starts with $\frac1n$, and work backwards from the final state $1,0,\dots,0$. If a step pours from glass $i$ into glass $j$ and leaves amounts $x_i'$, $x_j'$, the amounts before were $x_j=\frac{x_j'}2$ and $x_i=x_i'+\frac{x_j'}2$. \par
+
+So if all amounts after a step are dyadic fractions (of the form $a/2^b$ with integers $a,b$), the amounts before it are dyadic too. The final state is dyadic, so by induction going backwards, every state is, and so is the first: $\frac1n=\frac a{2^b}$, that is, $na=2^b$. An odd prime factor of $n$ would divide $2^b$, which is impossible by Euclid's lemma, so $n$ is a power of $2$.
+\end{prob}
+
+\begin{prob}\target{sol-X37}\textbf{\xlink{week02}{prob-X37}{X37} (Engel 14.21).}\par
+Build the row from the end. The last number comes after all the others, so it must be larger than all of them or smaller than all of them: it is $n$ or $1$. The remaining $n-1$ numbers are consecutive integers and form a row with the same property. Going backwards, at each position except the first we choose the largest or the smallest of the numbers that are left, and every sequence of such choices gives a valid row. So there are $2^{n-1}$ arrangements.
+\end{prob}
+
+\end{document}

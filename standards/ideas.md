@@ -23,3 +23,17 @@ Read this list before writing a week. When a problem uses an idea on the list, s
 | exactly one, in a finite set | show that nothing occurs twice | week01 `ex-inverse` |
 | the inductive step fails by a little | strengthen the statement with an unknown constant | week01 `ex-wallis` |
 | fixed numbers, nested expression | replace the numbers by letters; prove all cases together | week01 `ex-radical` |
+| a recursion or equation that reaches back two or more terms | strong induction with as many base cases as the step reaches back | week02 `ex-russia`, `thm-strong` |
+| a polygon, a tree, a set | cut into smaller pieces of the same kind of unknown sizes; assume all smaller cases | week02 `ex-diagonal`, `fact-tree` |
+| two pieces that carry colorings or labels | rename the colors in one piece so that they agree where the pieces meet | week02 `ex-threecolor` |
+| a strictly increasing integer-valued function | one known value f(N) = N fixes all values below N | week02 `ex-putnam63` |
+| an inequality between a mean of n numbers and the same expression at the mean | forward–backward induction: 2, then 2m, then n from n + 1 by adding the mean | week02 `thm-amgm`, `ex-busneag` |
+| an identity for Fibonacci numbers | the addition formula from tilings; Cassini; M^n; telescoping | week02 `fact-fibadd`, `fact-cassini` |
+| a linear recursion u_{n+1} = p u_n + q u_{n−1} | try u_n = x^n; the roots of x² = px + q | week02 `fact-binet` |
+| gcd of two terms of a sequence | the Euclidean algorithm on the indices, by induction on the sum | week02 `thm-fibgcd` |
+| every positive integer is a sum of ... | greedy: take the largest term; the remainder is too small to need it again | week02 `ex-zeckendorf` |
+| a process that halves (every second person, binary digits) | a recursion from n to n/2 | week02 `ex-josephus` |
+| conditions that some expressions are integers | draw the point with those coordinates; count lattice points | week02 `ex-lattice` |
+| two processes at different times | draw both against time in one picture | week02 `ex-monk` |
+| motion relative to something that moves | the frame in which it stands still | week02 `ex-hat` |
+| can this state be reached; a reversible rule | work backwards; finitely many states and a reversible rule give a period | week02 `ex-circle`, `ex-1993` |

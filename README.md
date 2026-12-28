@@ -41,7 +41,8 @@ The full week-by-week schedule is in the [syllabus](syllabus.pdf).
 
 | Week | Topic | Problem set | Quiz |
 |---|---|---|---|
-| 1 | Contradiction; ordinary induction | due Sun 27 Dec | Mon 28 Dec |
+| 1 | Contradiction; ordinary induction | due Sun 27 Dec; nothing turned in by Mon 28 Dec (late window to Tue 29 Dec) | Mon 28 Dec |
+| 2 | Strong induction; Cauchy induction; recursion | due Sun 3 Jan | Mon 4 Jan |
 
 ## Repository layout
 

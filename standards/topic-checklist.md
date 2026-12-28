@@ -21,7 +21,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Euclid's lemma, p | C(p, j), Fermat's little theorem by induction; Mantel's theorem
 - Induction errors: smallest case of the step, missing base case, step valid only from some point, circular step, two variables
 - P&B 1.2 worked example (5th Putnam 1942): towers against iterated factorials (strengthening to a product; hypothesis used at n!)
-- Exercises (all of P&B 1.1–1.2 up to strong induction and the Engel 8 problems placed here): graded set and extra practice X1–X26; Engel 8.20 (any square removed from a 2^n × 2^n board) generalizes graded Problem 11 and is added to the extra practice after the set is graded
+- Exercises (all of P&B 1.1–1.2 up to strong induction and the Engel 8 problems placed here): graded set and extra practice X1–X26; Engel 8.20 (any square removed from a 2^n × 2^n board) generalizes graded Problem 11 and is added to the extra practice after the set is graded, together with ACPS 2.3.34 (the same statement for a 2^1999 board)
 
 **Week 2. Strong induction; forward–backward induction; recursion** [P&B 1.2; ACPS 2.3–2.4; Engel 8]
 - Strong induction; induction with several base cases
@@ -33,6 +33,8 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Josephus problem (recursion on n); the Thue–Morse sequence
 - Strategies (ACPS 2.4): draw a picture, recast the problem, change the point of view; working backwards (Engel 14.3)
 - Deferred exercises: P&B 23, 24 (after strong induction); Engel 8.10, 8.11, 8.14, 8.15, 8.19, 8.22, 8.24, 8.27, 8.29, 8.34, 8.39 (strong induction, recursions and Fibonacci-type sequences)
+- Added on 28 Dec 2026 from the sweep of the cited sections: every simple polygon has an interior diagonal and a triangulation (Engel 8.10(a),(b), P&B 29), and the angle sum 180(n − 2) for simple polygons (the Week 1 convex case extended); the 3-coloring of a triangulation (ACPS 2.3.9) and the gallery theorem ⌊n/3⌋ (Chvátal, Fisk; ACPS 2.2.23, 2.4.3); a tree with n vertices has n − 1 edges; the P&B 1.2 Cauchy-induction example (Bușneag–Maftei: Σ 1/(1 + a_i) ≥ n/(1 + GM) for a_i ≥ 1); Russia 1995 (ACPS 2.2.1, 2.3.8); the tiling interpretation of F_n and the addition formula F_{m+n} = F_{m+1}F_n + F_mF_{n−1}; continued-fraction convergents F_{n+1}/F_n; Prouhet's equal power sums for the Thue–Morse split; the monk (ACPS 2.1.2) and ACPS 2.4.1, 2.4.2, 2.4.4, 2.4.5 with 2.4.17, 2.4.6; Engel 14.17 and 14.20 (working backwards; a reversible rule on finitely many states is periodic)
+- Exercises of the cited sections, all placed: P&B 25–32 (graded or extra practice); ACPS 2.3.11–2.3.35 and 2.4.7–2.4.29 (extra practice, or deferred below); Engel 14.17–14.21 (handout and extra practice). Engel identity 15(a) is misprinted in the book (Σ 1/F_n); the handout proves Σ 1/F_{2^k} = 4 − α
 
 **Week 3. Pigeonhole principle** [P&B 1.3; ACPS 3.3; Engel 4]
 - Basic and generalized (strong) forms; averaging form
@@ -58,6 +60,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Semi-invariants for games and algorithms
 - Symmetry as a tactic (ACPS 3.1): geometric and algebraic symmetry; symmetric configurations and symmetric strategies
 - Tiling arguments: checkerboard and multi-color colorings, roots-of-unity weights, Klein four-group colorings; de Bruijn's brick theorems; a rectangle tiled by rectangles each with an integer side has an integer side; knight's tours
+- Deferred exercises (from Week 2): ACPS 2.3.31 (BAMO 2006, gray squares die out within n steps; a monovariant), ACPS 2.4.29 (marbles on a circular track; collisions as passing through)
 
 ## Unit 2: Number theory I
 
@@ -73,6 +76,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Congruences, inverses, complete and reduced residue systems
 - Fermat's little theorem, Euler's theorem, Wilson's theorem; Euler's totient function (formula)
 - Carmichael numbers and Korselt's criterion; Fermat pseudoprimes
+- Deferred exercises (from Week 2): ACPS 2.3.19 (properties of congruence notation), ACPS 2.3.20 (inverses modulo m in the reduced residue system)
 
 **Week 8. CRT; linear Diophantine equations; factoring; floor** [104 NT 1; NTSEP; P&B 5.1.3, 5.2.7, 5.3.1–5.3.2]
 - Chinese remainder theorem (construction and uniqueness)
@@ -82,6 +86,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Floor function identities (Hermite's identity), Legendre's formula for v_p(n!)
 - Beatty's theorem (complementary Beatty sequences)
 - Perfect powers: squares and cubes modulo small numbers; no perfect power strictly between consecutive powers; integer points under a curve (floor sums)
+- Deferred exercises (from Week 2): ACPS 2.4.21 (Σ⌊ai/b⌋ = Σ⌊bj/a⌋ for coprime a, b; lattice points under a line), ACPS 2.4.27 (distinct terms of (1 + x^7 + x^13)^100; exponents 7a + 13b)
 
 **Week 9. Lifting the exponent; integer sequences** [104 NT; PFTB 4; P&B 5.1.1]
 - Lifting the exponent lemma (odd p and p = 2)
@@ -105,6 +110,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Regions formed by lines and by chords of a circle (Moser's circle problem); parking functions ((n + 1)^{n−1})
 - Catalan objects: plane trees, non-crossing chords, stair-step tilings, coin stacks; the central binomial series (1 − 4x)^{−1/2}
 - Deferred exercises: Engel 8.31 (regions cut by lines and by chords)
+- Deferred exercises (from Week 2): ACPS 2.4.16 (cubes colored so that three 3×3×3 arrangements show one color each; counting faces, general n)
 
 **Week 11. Inclusion–exclusion; permutations; probability** [Path 6; P&B 6.1.2, 6.2.4, 6.3; Engel 5]
 - Inclusion–exclusion; derangements; surjections and Stirling numbers of the second kind
@@ -129,6 +135,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - The exponential formula for exponential generating functions; alternating (zigzag) permutations and Euler zigzag numbers
 - ∏(1 + x^{2^n}) = 1/(1 − x) and binary expansions; the generalized binomial theorem; constant-term extraction by averaging over the unit circle; snake oil
 - Uniqueness of base representations (balanced ternary, base −2 and −4); subset sums divisible by p by roots of unity (IMO 1995)
+- Deferred exercises (from Week 2): ACPS 2.4.25 (number of triangulations of an n-gon; Catalan numbers)
 
 ## Unit 4: Algebra I
 
@@ -176,6 +183,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Fixed-point method for recursive limits; contractions; uniqueness of the fixed point of cos x
 - e = lim (1 + 1/n)ⁿ; Cesàro means; Cauchy's criterion; absolute convergence implies convergence; Leibniz test; d'Alembert's ratio test
 - Engel and alternating Engel expansions of reals (greedy series of reciprocals)
+- Deferred exercises (from Week 2): ACPS 2.4.22 (a_{n+1} = √(1 − a_n) converges to (√5 − 1)/2), ACPS 2.4.24 (lim 2^n a_n for the half-angle recursion)
 
 ## Unit 6: Geometry I
 
@@ -282,6 +290,7 @@ Sources in brackets are where the item appears in the course books; P&B sections
 - Unit distances (at most O(n^{3/2})) by Zarankiewicz counting; the Szemerédi–Trotter theorem and the crossing lemma (statements)
 - Error-correcting codes: Hamming distance, perfect codes; Lindsey's lemma
 - Deferred exercises: Engel 8.35 (n points, not all collinear, determine at least n lines)
+- Deferred exercises (from Week 2): ACPS 2.3.33 (Pick's theorem by induction), ACPS 2.4.26 (Taiwan 1995, k lattice pairs), ACPS 2.4.28 (Pick's theorem by tiling)
 
 ## Unit 9: Linear and abstract algebra
 

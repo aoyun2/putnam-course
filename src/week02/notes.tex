@@ -1,0 +1,1001 @@
+\documentclass[10pt]{scrartcl}
+\usepackage[mdthm,colorsec,noasy]{evan}
+\usepackage{handout}
+\usepackage{figure-ink}
+
+\title{Week 2: Strong Induction and Recursion}
+\subtitle{Strong induction, Cauchy induction, Fibonacci numbers, recasting a problem}
+\author{Aaron Xiong}
+\date{28 December 2026}
+\ihead{}
+
+\begin{document}
+\maketitle
+
+\section{Prerequisites}
+
+\begin{enumerate}[label=(T\arabic*),leftmargin=2.6em,itemsep=8pt]
+  \ii \target{T1}\tool{Induction principle.} If $P(n_0)$ is true, and $P(k)$ implies $P(k+1)$ for every $k\ge n_0$, then $P(n)$ is true for every $n\ge n_0$ (\xlink{week01}{thm-induction}{Week~1, induction principle}).
+  \why{A smallest $n$ for which $P(n)$ is false would have $P(n-1)$ true, and then $P(n)$ follows.}
+
+  \ii \target{T2}\tool{Well-ordering principle.} Every nonempty set of positive integers has a smallest element (\xlink{week01}{T2}{Week~1, (T2)}).
+
+  \ii \target{T3}\tool{Common divisors divide combinations.} If $d\mid a$ and $d\mid b$, then $d\mid ra+sb$ for all integers $r,s$. In particular $\gcd(a,b)=\gcd(a,\,b-qa)$ for every integer $q$ (\xlink{week01}{ex-aime}{Week~1, eliminating a variable from a gcd}).
+  \why{$ra+sb$ is a sum of multiples of $d$. The two pairs $a,b$ and $a,b-qa$ have the same common divisors, since each pair is made of combinations of the other.}
+
+  \ii \target{T4}\tool{Euclid's lemma, general form.} If $m\mid ab$ and $\gcd(m,a)=1$, then $m\mid b$.
+  \why{The proof of \xlink{week01}{lem-euclid}{Euclid's lemma (Week~1)} goes through word for word with $m$ in place of $p$: the smallest positive $x$ with $m\mid xb$ divides both $m$ and $a$, so it is $1$.}
+
+  \ii \target{T5}\tool{Binomial coefficients.} $\binom ab$ is the number of $b$-element subsets of an $a$-element set, $\binom ab=\binom{a-1}{b}+\binom{a-1}{b-1}$ for $a\ge1$ (with $\binom ab=0$ when $b<0$ or $b>a$), and $(x+y)^j=\sum_{i=0}^j\binom ji x^iy^{j-i}$ (\xlink{week01}{T3}{Week~1, binomial theorem}).
+  \why{A $b$-element subset of $\{1,\dots,a\}$ either avoids $a$ or contains it.}
+
+  \ii \target{T6}\tool{Strengthening the statement.} When the step from $P(k)$ to $P(k+1)$ fails because $P(k)$ says too little, prove a stronger statement whose step works (\xlink{week01}{ex-wallis}{Week~1, the bound for $Q_n$}).
+
+  \ii \target{T7}\tool{A hypothesis for all values of a second variable.} If the step for $(k+1,n)$ uses the case $k$ at another value of $n$, the statement $P(k)$ must say ``for all $n$'' (\xlink{week01}{ex-towers}{Week~1, towers and iterated factorials}).
+
+  \ii \target{T8}\tool{Angle sum of a convex polygon.} The angles of a convex polygon with $n$ vertices add up to $180(n-2)$ degrees (\xlink{week01}{ex-polygon}{Week~1, the angle sum of a polygon}).
+  \why{Cut off the triangle at one vertex; what is left is convex with $n-1$ vertices.}
+
+  \ii \target{T9}\tool{Intermediate value theorem.} A continuous function that is negative at $s$ and positive at $t$ is $0$ somewhere between $s$ and $t$ (\xlink{week01}{ex-greece}{Week~1, Greece 1995}).
+\end{enumerate}
+
+\section{Strong induction}
+
+\subsection{A step that uses two earlier cases}
+
+\begin{example*}[ACPS 2.2.1 and 2.3.8; Russia 1995]\target{ex-russia}
+  The sequence $a_0, a_1, a_2, \dots$ satisfies
+  \[
+    a_{m+n} + a_{m-n} = \tfrac12\,(a_{2m} + a_{2n})
+  \]
+  for all integers $m \ge n \ge 0$. If $a_1 = 1$, determine $a_{1995}$.
+\end{example*}
+
+The equation connects four terms at once, and only $a_1$ is given. Before we can guess anything we need values, so we put in the smallest pairs $(m,n)$ and see what each one gives.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$(m,n)$ & equation & gives \\
+\midrule
+$(0,0)$ & $2a_0=a_0$ & $a_0=0$ \\
+$(m,0)$ & $2a_m=\frac12 a_{2m}$ & $a_{2m}=4a_m$, so $a_2=4$, $a_4=16$ \\
+$(2,1)$ & $a_3+a_1=\frac12(a_4+a_2)=10$ & $a_3=9$ \\
+$(3,1)$ & $a_4+a_2=\frac12(a_6+a_2)$ & $a_6=36$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The values $0,1,4,9,16,36$ suggest $a_n=n^2$. Squares do satisfy the equation, since
+\[
+  (m+n)^2+(m-n)^2=2m^2+2n^2=\tfrac12\bigl((2m)^2+(2n)^2\bigr).
+\]
+But that does not prove that the sequence consists of squares: we have to show that the equation and $a_1=1$ leave no other choice.
+
+We try induction. Which pair $(m,n)$ produces the term $a_{u+1}$ from earlier terms? The pair $(u,1)$ does:
+\[
+  a_{u+1}+a_{u-1}=\tfrac12(a_{2u}+a_2)=\tfrac12(4a_u+4)=2a_u+2.
+\]
+The new term is expressed by $a_u$ \emph{and} $a_{u-1}$. An induction hypothesis about $a_u$ alone does not give $a_{u+1}$. We need to know both earlier terms, and this is allowed: when we come to $a_{u+1}$, all the terms before it have already been found.
+
+\begin{soln}
+  We show $a_n=n^2$ for all $n\ge0$. The table gives $a_0=0$ and $a_1=1$. Let $u\ge1$ and suppose $a_k=k^2$ for all $k\le u$. The equation with $m=u$, $n=1$ and the rule $a_{2u}=4a_u$ give
+  \[
+    a_{u+1}=2a_u+2-a_{u-1}=2u^2+2-(u-1)^2=(u+1)^2.
+  \]
+  Hence $a_n=n^2$ for all $n$, and $a_{1995}=1995^2=3\,980\,025$.
+\end{soln}
+
+The step used the two cases $u$ and $u-1$. For this reason the induction needs two base cases, $a_0$ and $a_1$: from $a_0$ alone the step could not produce $a_1$.
+
+\begin{theorem*}[Strong induction (P\&B \S1.2)]\target{thm-strong}
+  Let $P(n)$ be a statement depending on an integer $n$, and let $n_0\le n_1$ be integers. Suppose
+  \begin{enumerate}
+    \ii[(i)] $P(n_0), P(n_0+1), \dots, P(n_1)$ are true, and
+    \ii[(ii)] for every $k>n_1$: if $P(j)$ is true for all $n_0\le j<k$, then $P(k)$ is true.
+  \end{enumerate}
+  Then $P(n)$ is true for all $n\ge n_0$.
+\end{theorem*}
+\begin{proof}
+  Let $Q(n)$ be the statement ``$P(j)$ is true for all $n_0\le j\le n$''. By (i), $Q(n_1)$ is true. If $Q(k-1)$ is true for some $k>n_1$, then (ii) gives $P(k)$, so $Q(k)$ is true. By the \ilink{T1}{induction principle} $Q(n)$ holds for all $n\ge n_1$, and $Q(n)$ contains $P(n)$. For $n_0\le n<n_1$, $P(n)$ is in (i).
+\end{proof}
+
+So strong induction is ordinary induction for the statement $Q$, which collects all the cases up to $n$. We may use it whenever the case $k$ depends on cases further back than $k-1$. The base cases in (i) have to include every case that the step in (ii) cannot reach. In the problem above the step produced $a_{u+1}$ from $a_u$ and $a_{u-1}$, so it started at $u+1=2$, and $a_0,a_1$ had to be base cases.
+
+Here is a second small example of the same bookkeeping. Every integer $n\ge8$ is of the form $3x+5y$ with integers $x,y\ge0$. If $n-3$ is of this form, so is $n$: add one more $3$. The step goes back three places, so the base cases are $8=3+5$, $9=3\cdot3$ and $10=5\cdot2$. From them the step gives $11,12,13$, then $14,15,16$, and so on. The number $7$ is not of this form, so $8$ is the right place to start.
+
+\begin{caution}
+If the step reaches back $r$ places, $r$ consecutive base cases are needed. With only $8$ and $9$ as base cases, the step from $n-3$ reaches $11,12,14,15,\dots$ but never $10,13,16,\dots$.
+\end{caution}
+
+\subsection{A polygon cut into two smaller polygons}
+
+In \xlink{week01}{ex-polygon}{Week~1} we proved that the angles of a convex polygon add up to $180(n-2)$ degrees, by cutting off one triangle. For a polygon that is not convex this does not work, because the segment $v_1v_3$ may run outside. A polygon whose sides do not cross is called \vocab{simple}; a \vocab{diagonal} is a segment joining two vertices that are not neighbors.
+
+\begin{example*}[Engel 8.10(a),(b); P\&B 29]\target{ex-diagonal}
+  (a) Every simple polygon with $n\ge4$ vertices has a diagonal that lies inside it. (b) Every simple polygon can be cut into triangles by diagonals that lie inside it and do not cross. Such a decomposition is a \vocab{triangulation}.
+\end{example*}
+
+For (a) we have to find two vertices that ``see'' each other through the inside of the polygon. A natural candidate is the segment $AC$ between the two neighbors of a vertex $B$, because it cuts off a triangle as in the convex case. At which $B$ should we try? At a vertex with an angle larger than $180^\circ$ the triangle $ABC$ lies outside the polygon, so we want a vertex at which the angle is less than $180^\circ$. Such a vertex always exists: take the leftmost vertex (the lowest of them, if there are several). The whole polygon lies to the right of the vertical line through it, so its angle is less than $180^\circ$.
+
+The segment $AC$ can still fail, as in panel (a) below, because other vertices may lie inside the triangle $ABC$. In that case we try to join $B$ to one of these vertices, and we have to choose the vertex carefully. A segment from $B$ to a vertex $D$ inside the triangle could cross a side of the polygon that comes even closer to $B$. Move a line parallel to $AC$ from $AC$ towards $B$. The last vertex inside the triangle that it meets is the vertex $D$ farthest from the line $AC$. Between $D$ and $B$ there is then no vertex in the triangle, and no side can cross $BD$ without having an endpoint there.
+
+\begin{fig}\target{fig-diagonal}
+\begin{tikzpicture}[scale=1.05]
+  \begin{scope}
+    \InkRegion[inkslate]{(0,1.3) -- (2.4,0) -- (3.9,0.4) -- (1.4,1.4) -- (3.9,2.4) -- (2.2,2.8) -- cycle}
+    \InkStroke[black!85,line width=0.6pt]{(0,1.3) -- (2.4,0) -- (3.9,0.4) -- (1.4,1.4) -- (3.9,2.4) -- (2.2,2.8) -- cycle}
+    \draw[ink guide,draw=inkred] (2.2,2.8) -- (2.4,0);
+    \InkStroke[inkblue,line width=0.8pt]{(0,1.3) -- (1.4,1.4)}
+    \draw[black] plot[only marks,mark=inkdot,mark size=1.6pt] coordinates {(0,1.3) (2.4,0) (3.9,0.4) (1.4,1.4) (3.9,2.4) (2.2,2.8)};
+    \node[font=\footnotesize,left=2pt] at (0,1.3) {$B$};
+    \node[font=\footnotesize,below=2pt] at (2.4,0) {$C$};
+    \node[font=\footnotesize,above=2pt] at (2.2,2.8) {$A$};
+    \node[font=\footnotesize,below left=1pt] at (1.42,1.36) {$D$};
+    \node[font=\footnotesize] at (2.0,-0.75) {(a) $AC$ outside, $BD$ inside};
+  \end{scope}
+  \begin{scope}[xshift=6.2cm]
+    \InkRegion[inkblue]{(0,1.3) -- (2.4,0) -- (3.9,0.4) -- (1.4,1.4) -- cycle}
+    \InkRegion[inkred]{(0,1.3) -- (1.4,1.4) -- (3.9,2.4) -- (2.2,2.8) -- cycle}
+    \InkStroke[black!85,line width=0.6pt]{(0,1.3) -- (2.4,0) -- (3.9,0.4) -- (1.4,1.4) -- (3.9,2.4) -- (2.2,2.8) -- cycle}
+    \InkStroke[black!85,line width=0.6pt]{(0,1.3) -- (1.4,1.4)}
+    \draw[black] plot[only marks,mark=inkdot,mark size=1.6pt] coordinates {(0,1.3) (2.4,0) (3.9,0.4) (1.4,1.4) (3.9,2.4) (2.2,2.8)};
+    \node[font=\footnotesize,left=2pt] at (0,1.3) {$B$};
+    \node[font=\footnotesize,below left=1pt] at (1.42,1.36) {$D$};
+    \node[font=\footnotesize] at (2.0,-0.75) {(b) two polygons with $4$ vertices};
+  \end{scope}
+\end{tikzpicture}
+\figcap{The vertex $D$ lies inside the triangle $ABC$, so $AC$ leaves the polygon. The diagonal $BD$ cuts the hexagon into two quadrilaterals.}
+\end{fig}
+
+\begin{soln}
+  \begin{steps}
+    \ii \textbf{A diagonal inside.} Let $B$ be the leftmost vertex (the lowest one if several are leftmost), and $A$, $C$ its neighbors. The angle at $B$ is less than $180^\circ$. If no other vertex lies in the closed triangle $ABC$, then no side of the polygon meets the segment $AC$ except at $A$ and $C$, because a side that entered the triangle without a vertex in it would have to cross $AB$ or $BC$, which are sides, and sides do not cross. So $AC$ is a diagonal inside the polygon; it is a diagonal because $n\ge4$.
+
+    \smallskip Otherwise let $D$ be a vertex in the triangle $ABC$, other than $A,B,C$, at the largest distance from the line $AC$. The part of the triangle between $B$ and the parallel to $AC$ through $D$ contains no vertex except $B$ and vertices on that parallel, so by the same argument no side meets $BD$ except at its ends, and $BD$ is a diagonal inside the polygon.
+    \ii \textbf{Triangulation.} We use \ilink{thm-strong}{strong induction} on the number $n$ of vertices. A triangle is its own triangulation. Let $n\ge4$, and suppose every simple polygon with fewer than $n$ vertices has a triangulation. A diagonal inside the polygon from Step~1 cuts it into two simple polygons. If the diagonal joins $v_1$ and $v_j$, they have $j$ and $n-j+2$ vertices, and both numbers are between $3$ and $n-1$. Each part has a triangulation, and together they form one of the whole polygon. \qedhere
+  \end{steps}
+\end{soln}
+
+Why strong induction? The diagonal from Step~1 can be any diagonal, and we do not know the sizes $j$ and $n-j+2$ of the two parts. All we know is that both are smaller than $n$. So the hypothesis must cover every smaller polygon.
+
+The same cut proves the angle sum for every simple polygon, the statement that \xlink{week01}{ex-polygon}{Week~1} left open. If the parts have $j$ and $n-j+2$ vertices and the statement holds for them, the angles add up to $180(j-2)+180(n-j)=180(n-2)$ degrees, since the angles of the two parts at $v_1$ and at $v_j$ together make the angles of the polygon there.
+
+\subsection{Coloring a triangulation}
+
+\begin{example*}[ACPS 2.3.9; Engel 8.10(c)]\target{ex-threecolor}
+  In a triangulation of a polygon, call two vertices adjacent if they are joined by a side of one of the triangles. Prove that the vertices can be colored with three colors so that adjacent vertices have different colors.
+\end{example*}
+
+Three colors are needed, since a single triangle needs them. To use induction we again need a way to break the polygon into smaller triangulated polygons. Take any side $xy$ of the polygon and the triangle $T=xyz$ of the triangulation that contains it. The two other sides $xz$ and $yz$ of $T$ are diagonals or sides of the polygon, and $T$ divides the polygon into $T$ and at most two smaller triangulated polygons $L$ (along $xz$) and $R$ (along $yz$), as in the figure. We do not know their sizes, so we assume the statement for all smaller polygons.
+
+\begin{fig}\target{fig-threecolor}
+\begin{tikzpicture}[scale=1.05]
+  \begin{scope}
+    \InkRegion[inkamber]{(0,1.3) -- (1.4,1.4) -- (2.2,2.8) -- cycle}
+    \InkRegion[inkblue]{(0,1.3) -- (2.4,0) -- (3.9,0.4) -- (1.4,1.4) -- cycle}
+    \InkRegion[inkslate]{(1.4,1.4) -- (3.9,2.4) -- (2.2,2.8) -- cycle}
+    \InkStroke[black!85,line width=0.6pt]{(0,1.3) -- (2.4,0) -- (3.9,0.4) -- (1.4,1.4) -- (3.9,2.4) -- (2.2,2.8) -- cycle}
+    \InkStroke[black!85,line width=0.6pt]{(0,1.3) -- (1.4,1.4)}
+    \InkStroke[black!85,line width=0.6pt]{(2.4,0) -- (1.4,1.4)}
+    \InkStroke[black!85,line width=0.6pt]{(1.4,1.4) -- (2.2,2.8)}
+    \draw[black] plot[only marks,mark=inkdot,mark size=1.6pt] coordinates {(0,1.3) (2.4,0) (3.9,0.4) (1.4,1.4) (3.9,2.4) (2.2,2.8)};
+    \node[font=\footnotesize,left=2pt] at (0,1.3) {$x$};
+    \node[font=\footnotesize,above=2pt] at (2.2,2.8) {$y$};
+    \node[font=\footnotesize,below left=1pt] at (1.42,1.36) {$z$};
+    \node[font=\footnotesize] at (1.2,1.85) {\InkLabel{$T$}};
+    \node[font=\footnotesize] at (2.25,0.55) {\InkLabel{$L$}};
+    \node[font=\footnotesize] at (2.65,2.3) {\InkLabel{$R$}};
+    \node[font=\footnotesize] at (2.0,-0.75) {(a) $T$ on the side $xy$};
+  \end{scope}
+  \begin{scope}[xshift=6.2cm]
+    \InkRegion[inkslate]{(0,1.3) -- (2.4,0) -- (3.9,0.4) -- (1.4,1.4) -- (3.9,2.4) -- (2.2,2.8) -- cycle}
+    \InkStroke[black!85,line width=0.6pt]{(0,1.3) -- (2.4,0) -- (3.9,0.4) -- (1.4,1.4) -- (3.9,2.4) -- (2.2,2.8) -- cycle}
+    \InkStroke[black!85,line width=0.6pt]{(0,1.3) -- (1.4,1.4)}
+    \InkStroke[black!85,line width=0.6pt]{(2.4,0) -- (1.4,1.4)}
+    \InkStroke[black!85,line width=0.6pt]{(1.4,1.4) -- (2.2,2.8)}
+    \draw[inkred] plot[only marks,mark=inkdot,mark size=2.3pt] coordinates {(0,1.3) (3.9,0.4) (3.9,2.4)};
+    \draw[inkgreen] plot[only marks,mark=inkdot,mark size=2.3pt] coordinates {(2.4,0) (2.2,2.8)};
+    \draw[inkblue] plot[only marks,mark=inkdot,mark size=2.3pt] coordinates {(1.4,1.4)};
+    \node[font=\footnotesize] at (2.0,-0.75) {(b) three colors};
+  \end{scope}
+\end{tikzpicture}
+\figcap{Here $L$ is a quadrilateral and $R$ a triangle. A guard at the one blue vertex sees every triangle.}
+\end{fig}
+
+How can colorings of $L$ and $R$ be combined? The parts share only the vertex $z$, and each shares an edge with $T$. Color $L$ by the hypothesis. Then $x$ and $z$ have two different colors, and we give $y$ the third color, which makes $T$ correct. Now color $R$ by the hypothesis. Its vertices $z$ and $y$ have two different colors, but perhaps not the colors that they already have. We rename the three colors in $R$ (a renaming of three colors does not spoil a correct coloring) so that $z$ and $y$ get the colors they have in $T$.
+
+\begin{soln}
+  We use strong induction on the number $n\ge3$ of vertices; a triangle gets three colors. Let $n\ge4$, and let $xy$, $T=xyz$, $L$, $R$ be as above; one of $L$, $R$ may be missing. Color $L$ (or the edge $xz$, if $L$ is missing) with three colors by the induction hypothesis, give $y$ the color that $x$ and $z$ do not have, and color $R$ by the induction hypothesis with the colors renamed so that $y$ and $z$ keep their colors. Two adjacent vertices lie together in $L$, in $T$ or in $R$, because every side of a triangle of the triangulation belongs to one of these three parts. So they have different colors.
+\end{soln}
+
+\begin{example*}[The gallery problem (ACPS 2.2.23 and 2.4.3; Chv\'atal 1975, Fisk 1978)]\target{ex-gallery}
+  The walls of a gallery form a simple polygon with $n\ge3$ sides. Show that $\lfloor n/3\rfloor$ guards, standing at fixed points, can together see every point of the gallery.
+\end{example*}
+
+A guard at a vertex sees every triangle of a triangulation that has this vertex as a corner, because a triangle is convex. So we want a set of vertices that contains a corner of every triangle. By the coloring, each color class is such a set, since every triangle has one vertex of each color. The three classes together have $n$ vertices, so the smallest one has at most $n/3$ vertices, hence at most $\lfloor n/3\rfloor$. In the figure the colors are used $3$, $2$ and $1$ times, and one guard is enough. For some galleries $\lfloor n/3\rfloor$ guards are needed (ACPS): a comb with $r$ narrow triangular teeth has $3r$ vertices, and if the teeth are narrow enough, no point of the gallery sees the tips of two teeth, so each tooth needs its own guard.
+
+\subsection{Squeezing a function between known values}
+
+\begin{example*}[Putnam 1963; P\&B \S1.2]\target{ex-putnam63}
+  Let $f\colon\NN\to\NN$ be strictly increasing, with $f(2)=2$ and $f(mn)=f(m)f(n)$ for every pair of relatively prime positive integers $m,n$. Prove that $f(n)=n$ for every positive integer $n$.
+\end{example*}
+
+The condition says nothing about $f(m)$ for a single $m$; it only relates the value at a product to the values at the factors. For induction we would like to get $f(k)$ from smaller values, and $k$ might be a prime, which has no useful factorization. The other condition, that $f$ is increasing, helps here. Suppose that for some $N\ge k$ we know $f(N)=N$. Then
+\[
+  f(1)<f(2)<\dots<f(N)=N
+\]
+are $N$ different positive integers, the largest of which is $N$. So they are $1,2,\dots,N$ in this order, and $f(l)=l$ for every $l\le N$. In other words, one known value $f(N)=N$ fixes all values below $N$.
+
+\begin{fig}\target{fig-squeeze63}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.5\linewidth, height=5.0cm,
+  axis lines*=left, xmin=0.3, xmax=12.7, ymin=0, ymax=13.5,
+  xtick={1,...,12}, ytick={1,4,8,12},
+  xlabel={$l$}, ylabel={$f(l)$}, ylabel style={rotate=-90},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  clip=false]
+  \addplot[ink guide,draw=inkslate,domain=0.5:11.6] {x};
+  \addplot[only marks,mark=inkdot,inkblue] coordinates {(2,2) (3,3) (4,4) (5,5) (6,6) (7,7) (8,8) (9,9) (10,10) (11,11)};
+  \addplot[only marks,mark=inkdot,inkred,mark size=2.4pt] coordinates {(1,1) (12,12)};
+  \node[anchor=west,font=\footnotesize] at (axis cs:12.3,12) {\InkLabel[inkred]{$f(12)=12$}};
+  \node[anchor=west,font=\footnotesize] at (axis cs:2.2,1.0) {\InkLabel[inkred]{$f(1)=1$}};
+\end{axis}
+\end{tikzpicture}
+\figcap{Twelve different integers from $1$ to $12$, in increasing order, can only be $1,2,\dots,12$.}
+\end{fig}
+
+So for the step at $k$ we look for a number $N\ge k$ whose value we can compute from smaller values. The multiplicative condition gives $f(N)=f(a)f(b)=ab=N$ as soon as $N=ab$ with $\gcd(a,b)=1$ and $a,b<k$. A convenient choice is a number $N\equiv2\pmod4$, since $N=2\cdot\frac N2$ with $\frac N2$ odd. Among $k,k+1,k+2,k+3$ there is exactly one such number. Then $N=2(2m+1)$ with $m\ge1$, and for $k>3$ both factors are less than $k$: $2<k$, and $2m+1=N/2\le(k+3)/2<k$. The step therefore works for $k>3$, and $f(3)=3$ has to be a base case.
+
+How can we find $f(3)$? We know $f(3)>f(2)=2$, so we need an upper bound. All we can compare are values at different arguments, through monotonicity, and products of values at coprime arguments, through the second condition. So we look for two numbers close to each other whose factorizations involve $3$ and $2$:
+\[
+  f(3)f(5)=f(15)<f(18)=f(2)f(9)=2f(9), \qquad f(9)<f(10)=f(2)f(5)=2f(5).
+\]
+Together, $f(3)f(5)<4f(5)$, so $f(3)<4$ and $f(3)=3$.
+
+\begin{soln}
+  First, $f(2)=f(1)f(2)$ gives $f(1)=1$, and the calculation above gives $f(3)=3$. Let $k>3$ and suppose $f(j)=j$ for all $j<k$. One of $k,\dots,k+3$ is $N=2(2m+1)$ with $m\ge1$, and $2m+1=N/2\le(k+3)/2<k$. Since $\gcd(2,2m+1)=1$, $f(N)=f(2)f(2m+1)=N$. The values $f(1)<\dots<f(N)$ are $N$ different positive integers with largest value $N$, so $f(l)=l$ for all $l\le N$, in particular for $l=k$.
+\end{soln}
+
+The step works only from $k=4$ on, so the cases below it, $f(1)$, $f(2)$ and $f(3)$, are base cases, and $f(3)$ needed its own argument.
+
+A function $f\colon\NN\to\CC$ with $f(1)=1$ and $f(mn)=f(m)f(n)$ for relatively prime $m,n$ is called \vocab{multiplicative}. Examples are $f(n)=n^c$ for a constant $c$, and the number $\tau(n)$ of divisors of $n$ from \xlink{week01}{ex-lockers}{the lockers}; Euler's function and the M\"obius function in Week~23 are others. A multiplicative function is determined by its values at prime powers.
+
+\begin{theorem*}[Erd\H{o}s 1946]\target{thm-erdos}
+  A multiplicative function $f\colon\NN\to\RR$ with $f(n)\le f(n+1)$ for all $n$ is either constant or of the form $f(n)=n^c$ with a constant $c>0$.
+\end{theorem*}
+We do not prove this theorem here. The example is its special case $f(2)=2$, in which $c=1$.
+
+\subsection{Induction on a structure}
+
+Strong induction is the natural form whenever an object falls apart into smaller objects of the same kind, as a polygon did along a diagonal. A second example is a tree. A \vocab{graph} has vertices and edges (\xlink{week01}{ex-mantel}{Week~1, Mantel's theorem}); it is \vocab{connected} if any two vertices are joined by a path of edges, and a \vocab{cycle} is a closed path through distinct vertices. A \vocab{tree} is a connected graph without cycles.
+
+\begin{fact*}[A tree with $n$ vertices has $n-1$ edges]\target{fact-tree}
+  Every tree with $n\ge1$ vertices has exactly $n-1$ edges.
+\end{fact*}
+
+\begin{fig}\target{fig-tree}
+\begin{tikzpicture}[x=0.9cm,y=0.75cm]
+  \coordinate (a) at (0,1); \coordinate (b) at (1,0); \coordinate (c) at (1,2);
+  \coordinate (d) at (2,1); \coordinate (e) at (3.4,1); \coordinate (f) at (4.4,2); \coordinate (g) at (4.4,0);
+  \InkStroke[inkblue,line width=0.6pt]{(a) -- (d)}
+  \InkStroke[inkblue,line width=0.6pt]{(b) -- (d)}
+  \InkStroke[inkblue,line width=0.6pt]{(c) -- (d)}
+  \InkStroke[inkgreen,line width=0.6pt]{(e) -- (f)}
+  \InkStroke[inkgreen,line width=0.6pt]{(e) -- (g)}
+  \InkStroke[inkred,line width=0.9pt]{(d) -- (e)}
+  \draw[inkblue] plot[only marks,mark=inkdot,mark size=2pt] coordinates {(a) (b) (c) (d)};
+  \draw[inkgreen] plot[only marks,mark=inkdot,mark size=2pt] coordinates {(e) (f) (g)};
+  \node[font=\footnotesize] at (2.7,1.32) {\InkLabel[inkred]{$e$}};
+  \node[font=\footnotesize] at (1,-0.8) {\InkLabel[inkblue]{$4$ vertices}};
+  \node[font=\footnotesize] at (4.0,-0.8) {\InkLabel[inkgreen]{$3$ vertices}};
+\end{tikzpicture}
+\figcap{Removing the edge $e$ leaves two trees.}
+\end{fig}
+
+\begin{proof}
+  Strong induction on $n$. A tree with one vertex has no edge. Let $n\ge2$; a connected graph with at least two vertices has an edge $e=uv$. Remove $e$. If $u$ and $v$ were still joined by a path, the path and $e$ would form a cycle. So the vertices split into those that can still be reached from $u$ and those reachable from $v$, two connected graphs without cycles with $j$ and $n-j$ vertices, where $1\le j\le n-1$. By the induction hypothesis they have $j-1$ and $n-j-1$ edges, and with $e$ the tree has $n-1$ edges.
+\end{proof}
+
+When the object is a set, the induction is on its number of elements, and the step removes one element: a subset of $\{1,\dots,n\}$ either contains $n$ or does not. This gives, for example, that an $n$-element set has $2^n$ subsets. When there are two numbers, as in the \xlink{week01}{ex-towers}{towers} of Week~1, we can induct on their sum; we do this in \ilink{thm-fibgcd}{the gcd of Fibonacci numbers} below.
+
+\begin{shortcuts}
+  \ii \textbf{A recursion or equation that reaches back two or more terms.} Use strong induction, with as many base cases as the step reaches back (\ilink{ex-russia}{Russia 1995}).
+  \ii \textbf{``Every integer $n\ge n_0$ is of the form \dots''.} Find a step from $n-r$ to $n$ and check $r$ consecutive base cases ($3x+5y$ from $n-3$).
+  \ii \textbf{A polygon, a tree, a set.} Cut it into smaller pieces of the same kind, of sizes that you do not control, and assume the statement for all smaller sizes (\ilink{ex-diagonal}{diagonals}, \ilink{fact-tree}{trees}).
+  \ii \textbf{Two pieces with colorings or labels.} Rename the colors in one piece so that the pieces agree where they meet (\ilink{ex-threecolor}{three colors}).
+  \ii \textbf{A strictly increasing function with integer values.} One known value $f(N)=N$ fixes all values below it; look for $N$ that factors into smaller coprime parts (\ilink{ex-putnam63}{Putnam 1963}).
+\end{shortcuts}
+
+\section{Forward--backward induction}
+
+\subsection{The inequality between arithmetic and geometric means}
+
+For positive numbers $x_1,\dots,x_n$, the \vocab{arithmetic mean} is $A=\frac1n(x_1+\dots+x_n)$ and the \vocab{geometric mean} is $G=\sqrt[n]{x_1x_2\cdots x_n}$. The claim is that always $G\le A$.
+
+For two numbers, $\frac{a+b}2\ge\sqrt{ab}$ is equivalent to $a+b-2\sqrt{ab}=(\sqrt a-\sqrt b)^2\ge0$. With $x=\sqrt a$ and $y=\sqrt b$ it says $(x+y)^2\ge4xy$, and this can be seen in a square of side $x+y$.
+
+\begin{fig}\target{fig-amgm}
+\begin{tikzpicture}[scale=1.3]
+  \InkRegion[inkblue]{(0,0) rectangle (2,1)}
+  \InkRegion[inkblue]{(2,0) rectangle (3,2)}
+  \InkRegion[inkblue]{(1,2) rectangle (3,3)}
+  \InkRegion[inkblue]{(0,1) rectangle (1,3)}
+  \InkStroke[black!85,line width=0.6pt]{(0,0) rectangle (3,3)}
+  \InkStroke[black!85,line width=0.5pt]{(2,0) -- (2,1) -- (0,1)}
+  \InkStroke[black!85,line width=0.5pt]{(3,2) -- (2,2) -- (2,0)}
+  \InkStroke[black!85,line width=0.5pt]{(1,3) -- (1,2) -- (3,2)}
+  \InkStroke[black!85,line width=0.5pt]{(0,1) -- (1,1) -- (1,3)}
+  \node[font=\footnotesize] at (1.5,1.5) {$(x-y)^2$};
+  \node[font=\footnotesize] at (1,0.5) {\InkLabel{$xy$}};
+  \node[font=\footnotesize] at (2.5,1) {\InkLabel{$xy$}};
+  \node[font=\footnotesize] at (2,2.5) {\InkLabel{$xy$}};
+  \node[font=\footnotesize] at (0.5,2) {\InkLabel{$xy$}};
+  \node[font=\footnotesize,below=2pt] at (1,0) {$x$};
+  \node[font=\footnotesize,below=2pt] at (2.5,0) {$y$};
+\end{tikzpicture}
+\figcap{Four rectangles $x\times y$ fit into a square of side $x+y$, and a square of side $x-y$ is left over. So $(x+y)^2\ge4xy$, with equality when $x=y$.}
+\end{fig}
+
+Now try induction from $n$ to $n+1$. Adding a number $x_{n+1}$ changes the arithmetic mean to $\frac{nA+x_{n+1}}{n+1}$ and the geometric mean to $\sqrt[n+1]{G^nx_{n+1}}$, and the hypothesis $G\le A$ does not compare these two new expressions in any visible way. Going from $2$ numbers to $4$ is different. The mean of four numbers is the mean of two means,
+\[
+  \frac{x_1+x_2+x_3+x_4}4=\frac12\Bigl(\frac{x_1+x_2}2+\frac{x_3+x_4}2\Bigr),\qquad
+  \sqrt[4]{x_1x_2x_3x_4}=\sqrt{\sqrt{x_1x_2}\,\sqrt{x_3x_4}},
+\]
+and the case $n=2$ can be used three times. In the same way $2^k$ numbers reduce to two groups of $2^{k-1}$. So the inequality is easy for $n=2,4,8,16,\dots$, and the other $n$ are the problem.
+
+Can we get $n=3$ from $n=4$? The case $n=4$ is a statement about four numbers, and we have three. So we add a fourth number, chosen so that the inequality for four numbers turns into the one for three. If the fourth number is $A=\frac{x_1+x_2+x_3}3$, the arithmetic mean of all four is again $A$. The case $n=4$ gives $A\ge\sqrt[4]{x_1x_2x_3A}$, so $A^4\ge x_1x_2x_3A$ and $A^3\ge x_1x_2x_3$. This works for every $n$: from $n+1$ numbers we get $n$.
+
+\begin{theorem*}[AM--GM inequality]\target{thm-amgm}
+  For positive real numbers $x_1,\dots,x_n$,
+  \[
+    \sqrt[n]{x_1x_2\cdots x_n}\le\frac{x_1+x_2+\dots+x_n}n,
+  \]
+  with equality only when $x_1=x_2=\dots=x_n$.
+\end{theorem*}
+\begin{proof}
+  Let $P(n)$ be the statement, including the equality case.
+  \begin{steps}
+    \ii \textbf{$P(2)$.} $\frac{a+b}2-\sqrt{ab}=\frac12(\sqrt a-\sqrt b)^2\ge0$, with equality only when $a=b$.
+    \ii \textbf{$P(m)$ implies $P(2m)$.} Let $A_1,G_1$ and $A_2,G_2$ be the means of $x_1,\dots,x_m$ and of $x_{m+1},\dots,x_{2m}$. The arithmetic mean of all $2m$ numbers is $\frac12(A_1+A_2)$ and the geometric mean is $\sqrt{G_1G_2}$. By $P(m)$ and $P(2)$,
+    \[
+      \sqrt{G_1G_2}\le\sqrt{A_1A_2}\le\tfrac12(A_1+A_2).
+    \]
+    Equality forces $G_1=A_1$, $G_2=A_2$ and $A_1=A_2$, so all $2m$ numbers are equal.
+    \ii \textbf{$P(n+1)$ implies $P(n)$.} Given $x_1,\dots,x_n$ with arithmetic mean $A$, apply $P(n+1)$ to $x_1,\dots,x_n,A$, whose arithmetic mean is $\frac{nA+A}{n+1}=A$. This gives $x_1\cdots x_n\cdot A\le A^{n+1}$, so $x_1\cdots x_n\le A^n$. Equality forces all $n+1$ numbers to be equal.
+    \ii \textbf{All $n$.} By Steps 1 and 2, $P(2^k)$ holds for every $k\ge1$. Given $n\ge2$, choose $k$ with $2^k\ge n$, and go down from $2^k$ to $n$ by Step 3. ($P(1)$ is trivial.) \qedhere
+  \end{steps}
+\end{proof}
+
+This method is due to Cauchy, who used it for exactly this inequality, and it is called \vocab{forward--backward induction} or \vocab{Cauchy induction}. Its parts are a forward step that reaches an infinite set of $n$ (here the powers of $2$), and a backward step from $n+1$ to $n$. It is worth trying when two groups of numbers combine more easily than a group and one extra number. The backward step usually adds a number that changes nothing, here the mean $A$ itself.
+
+\begin{caution}
+The backward step alone, or the forward step alone, proves nothing about all $n$. The backward step goes down, so it needs arbitrarily large $n$ to start from, and these come from the forward step.
+\end{caution}
+
+\subsection{A second inequality by the same method}
+
+\begin{example*}[P\&B \S1.2; Bu\c{s}neag, Maftei 1983]\target{ex-busneag}
+  Let $a_1,\dots,a_n$ be real numbers with $a_i\ge1$. Prove that
+  \[
+    \sum_{i=1}^n\frac1{1+a_i}\ge\frac{n}{1+\sqrt[n]{a_1a_2\cdots a_n}}.
+  \]
+\end{example*}
+
+The right side is what the left side would be if all $a_i$ were equal to their geometric mean. So the claim has the shape of \ilink{thm-amgm}{AM--GM}: replacing the numbers by their geometric mean does not increase the sum. As there, the geometric means of two groups combine into the geometric mean of all, so we try the same plan: $n=2$, doubling, and going down.
+
+For $n=2$ we clear denominators and expand. With $g=\sqrt{a_1a_2}$ the inequality $\frac1{1+a_1}+\frac1{1+a_2}\ge\frac2{1+g}$ becomes
+\[
+  (2+a_1+a_2)(1+g)\ge2(1+a_1+a_2+g^2),
+\]
+that is, $2g+(a_1+a_2)g\ge a_1+a_2+2g^2$. Moving everything to the left and factoring,
+\[
+  (g-1)(a_1+a_2-2g)\ge0.
+\]
+Both factors are nonnegative, the first because $a_1,a_2\ge1$ and the second by AM--GM for two numbers. This is where the hypothesis $a_i\ge1$ is used: for $a_1a_2<1$ the inequality turns around.
+
+\begin{soln}
+  \begin{steps}
+    \ii \textbf{$n=2$} is the calculation above.
+    \ii \textbf{From $m$ to $2m$.} Let $g_1$, $g_2$ be the geometric means of $a_1,\dots,a_m$ and of $a_{m+1},\dots,a_{2m}$; both are at least $1$, and $\sqrt{g_1g_2}$ is the geometric mean of all $2m$ numbers. By the case $m$ for each group and then the case $2$ for $g_1,g_2$,
+    \[
+      \sum_{i=1}^{2m}\frac1{1+a_i}\ge\frac{m}{1+g_1}+\frac{m}{1+g_2}\ge\frac{2m}{1+\sqrt{g_1g_2}}.
+    \]
+    \ii \textbf{From $n+1$ to $n$.} Let $g=\sqrt[n]{a_1\cdots a_n}\ge1$ and apply the case $n+1$ to $a_1,\dots,a_n,g$. Their geometric mean is $\sqrt[n+1]{g^n\cdot g}=g$, so
+    \[
+      \sum_{i=1}^n\frac1{1+a_i}+\frac1{1+g}\ge\frac{n+1}{1+g},
+    \]
+    and subtracting $\frac1{1+g}$ gives the case $n$.
+    \ii As for \ilink{thm-amgm}{AM--GM}, every $n$ is reached from a power of $2$ by going down. \qedhere
+  \end{steps}
+\end{soln}
+
+\begin{quickex}
+\target{quick-busneag}For $0<a_i\le1$ the inequality is reversed. Which line of the solution changes?
+\end{quickex}
+
+\begin{shortcuts}
+  \ii \textbf{An inequality between a mean of $n$ numbers and the same expression at the geometric (or arithmetic) mean.} Prove $n=2$, combine two groups for $2m$, and go down from $n+1$ to $n$ by adding the mean as an extra number (\ilink{thm-amgm}{AM--GM}, \ilink{ex-busneag}{P\&B \S1.2}).
+  \ii \textbf{A condition about two numbers and a claim about $n$ numbers.} The same plan may work: powers of $2$ first, then down.
+  \ii \textbf{The case $n=2$ of an inequality.} Clear denominators and factor; the factors show where each hypothesis is used.
+\end{shortcuts}
+
+\section{Recursion}
+
+\subsection{Fibonacci numbers}
+
+The \vocab{Fibonacci numbers} are defined by $F_0=0$, $F_1=1$ and $F_{n+1}=F_n+F_{n-1}$ for $n\ge1$:
+\[
+  0,\ 1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\ 144,\ \dots
+\]
+A sequence given by a rule that computes each term from earlier ones is \vocab{defined recursively}, and a proof about it is an induction along the rule. Since the rule uses two earlier terms, such proofs usually need two base cases, as in \ilink{ex-russia}{Russia 1995}. Engel lists fifteen identities for $F_n$ to be proved by induction. A direct induction on each needs its own calculation, so we first look for one fact from which most of them follow.
+
+Fibonacci numbers count something. In how many ways can a strip of $n$ unit cells be covered by squares ($1\times1$) and dominoes ($1\times2$)? Call the number $w_n$. Look at the last piece. If it is a square, the rest is a tiling of $n-1$ cells; if it is a domino, the rest is a tiling of $n-2$ cells. So $w_n=w_{n-1}+w_{n-2}$, and since $w_1=1$, $w_2=2$, we get $w_n=F_{n+1}$.
+
+\begin{fig}\target{fig-tilings}
+\begin{tikzpicture}[x=0.42cm,y=0.42cm]
+  \newcommand{\Sq}[2]{\InkRegion[inkblue]{(#1+0.08,#2+0.08) rectangle (#1+0.92,#2+0.92)}\InkStroke[inkblue,line width=0.5pt]{(#1+0.08,#2+0.08) rectangle (#1+0.92,#2+0.92)}}
+  \newcommand{\Dom}[2]{\InkRegion[inkred]{(#1+0.08,#2+0.08) rectangle (#1+1.92,#2+0.92)}\InkStroke[inkred,line width=0.5pt]{(#1+0.08,#2+0.08) rectangle (#1+1.92,#2+0.92)}}
+  % tilings of length 4 ending in a square (3)
+  \Sq{0}{6}\Sq{1}{6}\Sq{2}{6}\Sq{3}{6}
+  \Dom{0}{4.6}\Sq{2}{4.6}\Sq{3}{4.6}
+  \Sq{0}{3.2}\Dom{1}{3.2}\Sq{3}{3.2}
+  % ending in a domino (2)
+  \Sq{0}{1.4}\Sq{1}{1.4}\Dom{2}{1.4}
+  \Dom{0}{0}\Dom{2}{0}
+  \node[font=\footnotesize,anchor=west] at (4.6,4.75) {last piece a square: $w_3=3$};
+  \node[font=\footnotesize,anchor=west] at (4.6,1.25) {last piece a domino: $w_2=2$};
+  \node[font=\footnotesize] at (6,-1.2) {(a) the $w_4=5$ tilings of $4$ cells};
+  \begin{scope}[xshift=7.3cm,yshift=1.0cm]
+    \Sq{0}{3}\Dom{1}{3}\Sq{3}{3}\Dom{4}{3}\Sq{6}{3}
+    \Sq{0}{0.6}\Sq{1}{0.6}\Sq{2}{0.6}\Dom{3}{0.6}\Sq{5}{0.6}\Sq{6}{0.6}
+    \draw[ink guide,draw=black] (4,-0.3) -- (4,4.5);
+    \node[font=\footnotesize,anchor=west] at (7.4,3.5) {cut at $m$};
+    \node[font=\footnotesize,anchor=west] at (7.4,1.1) {domino across};
+    \node[font=\footnotesize] at (2,-0.9) {$m=4$};
+    \node[font=\footnotesize] at (5.5,-0.9) {$n=3$};
+    \node[font=\footnotesize] at (4.3,-2.2) {(b) a strip of $m+n$ cells};
+  \end{scope}
+\end{tikzpicture}
+\figcap{A tiling of a strip either breaks between cell $m$ and cell $m+1$, or a domino covers both.}
+\end{fig}
+
+Now cut a strip of $m+n$ cells after the $m$-th cell. A tiling either breaks there, and consists of a tiling of $m$ cells and one of $n$ cells, or has a domino on cells $m$ and $m+1$, and the rest consists of tilings of $m-1$ and $n-1$ cells. So $w_{m+n}=w_mt_n+w_{m-1}w_{n-1}$, which in terms of $F$ is the next fact.
+
+\begin{fact*}[Addition formula]\target{fact-fibadd}
+  For all $m\ge1$, $n\ge0$: \quad $F_{m+n}=F_{m+1}F_n+F_mF_{n-1}$, where $F_{-1}=1$.
+\end{fact*}
+\begin{proof}
+  For $m,n\ge1$ this is $w_{m+n-1}=w_mt_{n-1}+w_{m-1}w_{n-2}$ for a strip of $m+(n-1)$ cells, which is the count above (with $w_0=1$ for the empty strip and $w_{-1}=0$). For $n=0$ it reads $F_m=F_m$, since $F_0=0$ and $F_{-1}=1$.
+\end{proof}
+
+With the convention $F_{-1}=1$ the rule $F_{n+1}=F_n+F_{n-1}$ also holds for $n=0$. Three consequences of the addition formula follow.
+\begin{itemize}
+  \ii \target{fact-fibdouble}\textbf{Doubling (identity 9 in Engel's list; P\&B 24).} With the pairs of indices $(n,n)$ and $(n,n+1)$:
+  \[
+    F_{2n}=F_n(F_{n+1}+F_{n-1}),\qquad F_{2n+1}=F_{n+1}^2+F_n^2.
+  \]
+  From the first, $F_{2n}=F_n(F_n+2F_{n-1})=F_n^2+2F_{n-1}F_n$. Writing $n-1$ for $n$ in the second gives $F_{2n-1}=F_n^2+F_{n-1}^2$.
+  \ii \target{fact-fibdiv}\textbf{Divisibility (Engel's list, 12).} If $m\mid n$, then $F_m\mid F_n$. For $n=km$ use induction on $k$: $F_{(k+1)m}=F_{km+1}F_m+F_{km}F_{m-1}$, and both terms are divisible by $F_m$ if $F_m\mid F_{km}$.
+  \ii \textbf{Sums of the form $\sum F_i$ (Engel's list, 6).} Since $F_i=F_{i+2}-F_{i+1}$, the sum $F_1+\dots+F_n$ \vocab{telescopes}: all terms except $F_{n+2}-F_2$ cancel, and $F_1+\dots+F_n=F_{n+2}-1$.
+\end{itemize}
+
+\begin{caution}
+Other books start with $F_1=1$, $F_2=2$ (Engel 8.29) or with $f_1=f_2=1$ (ACPS). Before using an identity from a book, check which indexing it uses: with $F_1=1$, $F_2=2$ the addition formula reads differently.
+\end{caution}
+
+\subsection{Matrices, Cassini and Binet}
+
+The recursion $(F_{n+1},F_n)\mapsto(F_{n+2},F_{n+1})=(F_{n+1}+F_n,\,F_{n+1})$ is linear, so it is multiplication by a matrix. For $2\times2$ matrices, the product is
+\[
+  \begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}e&f\\g&h\end{pmatrix}=\begin{pmatrix}ae+bg&af+bh\\ce+dg&cf+dh\end{pmatrix},
+\]
+it is associative, and the \vocab{determinant} $\det\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}=ad-bc$ satisfies $\det(XY)=\det X\det Y$, which one checks by multiplying out.
+
+\begin{fact*}[Fibonacci matrix and Cassini's identity (Engel's list, 4 and 5)]\target{fact-cassini}
+  Let $M=\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$. For $n\ge1$,
+  \[
+    M^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix},\qquad\text{and hence}\qquad F_{n+1}F_{n-1}-F_n^2=(-1)^n.
+  \]
+\end{fact*}
+\begin{proof}
+  For $n=1$ the matrix is $M$, since $F_2=F_1=1$ and $F_0=0$. If it holds for $n$, then
+  \[
+    M^{n+1}=M^nM=\begin{pmatrix}F_{n+1}+F_n&F_{n+1}\\F_n+F_{n-1}&F_n\end{pmatrix}=\begin{pmatrix}F_{n+2}&F_{n+1}\\F_{n+1}&F_n\end{pmatrix}.
+  \]
+  Taking determinants, $F_{n+1}F_{n-1}-F_n^2=\det(M^n)=(\det M)^n=(-1)^n$.
+\end{proof}
+
+The matrix also gives the addition formula again, from $M^{m+n}=M^mM^n$ (compare the top right entries). Cassini's identity shows that consecutive Fibonacci numbers are relatively prime: a common divisor of $F_n$ and $F_{n+1}$ divides $F_{n+1}F_{n-1}-F_n^2=\pm1$, by \ilink{T3}{(T3)}.
+
+Is there a formula for $F_n$? A sequence of the form $x^n$ satisfies $F_{n+1}=F_n+F_{n-1}$ when $x^{n+1}=x^n+x^{n-1}$, that is, when $x^2=x+1$. This equation has the two roots
+\[
+  \alpha=\frac{1+\sqrt5}2\approx1.618,\qquad\beta=\frac{1-\sqrt5}2\approx-0.618,
+\]
+and every combination $c\alpha^n+d\beta^n$ satisfies the recursion too. We choose $c,d$ so that the first two terms are $0$ and $1$: $c+d=0$ and $c\alpha+d\beta=1$ give $c=-d=1/(\alpha-\beta)=1/\sqrt5$.
+
+\begin{fact*}[Binet's formula (Engel's list, 1)]\target{fact-binet}
+  For all $n\ge0$,
+  \[
+    F_n=\frac{\alpha^n-\beta^n}{\sqrt5}.
+  \]
+\end{fact*}
+\begin{proof}
+  Both sides are $0$ for $n=0$ and $1$ for $n=1$. If they agree for $n-1$ and $n$, they agree for $n+1$, because both sides satisfy the same recursion. This is strong induction with two base cases.
+\end{proof}
+
+Since $\abs{\beta}<1$, the term $\beta^n/\sqrt5$ has absolute value less than $1/2$, so $F_n$ is the integer closest to $\alpha^n/\sqrt5$, and $F_{n+1}/F_n\to\alpha$. The same method gives a formula for any sequence with $u_{n+1}=pu_n+qu_{n-1}$ whose equation $x^2=px+q$ has two different roots. Generating functions in Week~12 explain where such formulas come from.
+
+The quotients $F_{n+1}/F_n$ appear in one more of Engel's identities. The number $\alpha$ satisfies $\alpha=1+1/\alpha$. Putting this into itself again and again gives the continued fraction
+\[
+  \alpha=1+\cfrac{1}{1+\cfrac{1}{1+\cfrac1{1+\cdots}}},
+\]
+whose \vocab{convergents} are $c_1=1$, $c_{n+1}=1+1/c_n$, so $c_2=2$, $c_3=\frac32$, $c_4=\frac53$. They are $c_n=F_{n+1}/F_n$ (Engel's list, 14): this holds for $n=1$, and if $c_n=F_{n+1}/F_n$, then $c_{n+1}=1+\frac{F_n}{F_{n+1}}=\frac{F_{n+2}}{F_{n+1}}$. By Binet's formula they converge to $\alpha$.
+
+\subsection{Two identities read from pictures}
+
+\begin{fact*}[Sum of squares (Engel's list, 3)]\target{fact-fibsquares}
+  $F_1^2+F_2^2+\dots+F_n^2=F_nF_{n+1}$.
+\end{fact*}
+
+\begin{fig}\target{fig-fibsquares}
+\begin{tikzpicture}[scale=0.3]
+  % squares of sides 1,1,2,3,5,8 forming an 8 x 13 rectangle
+  \InkRegion[inkblue]{(5,3) rectangle (6,4)}
+  \InkRegion[inkred]{(5,4) rectangle (6,5)}
+  \InkRegion[inkgreen]{(6,3) rectangle (8,5)}
+  \InkRegion[inkamber]{(5,0) rectangle (8,3)}
+  \InkRegion[inkslate]{(0,0) rectangle (5,5)}
+  \InkRegion[inkblue]{(0,5) rectangle (8,13)}
+  \InkStroke[black!85,line width=0.6pt]{(0,0) rectangle (8,13)}
+  \InkStroke[black!85,line width=0.45pt]{(0,5) -- (8,5)}
+  \InkStroke[black!85,line width=0.45pt]{(5,0) -- (5,5)}
+  \InkStroke[black!85,line width=0.45pt]{(5,3) -- (8,3)}
+  \InkStroke[black!85,line width=0.45pt]{(6,3) -- (6,5)}
+  \InkStroke[black!85,line width=0.45pt]{(5,4) -- (6,4)}
+  \node[font=\footnotesize] at (4,9) {\InkLabel{$8^2$}};
+  \node[font=\footnotesize] at (2.5,2.5) {\InkLabel{$5^2$}};
+  \node[font=\footnotesize] at (6.5,1.5) {\InkLabel{$3^2$}};
+  \node[font=\footnotesize] at (7,4) {\InkLabel{$2^2$}};
+  \node[font=\footnotesize,below=2pt] at (4,0) {$8$};
+  \node[font=\footnotesize,left=2pt] at (0,6.5) {$13$};
+\end{tikzpicture}
+\figcap{The squares of sides $1,1,2,3,5,8$ fill a rectangle $8\times13$.}
+\end{fig}
+
+A rectangle $F_n\times F_{n+1}$ together with a square of side $F_{n+1}$ placed on its long side is a rectangle $F_{n+1}\times(F_n+F_{n+1})=F_{n+1}\times F_{n+2}$. So by induction, if the first $n$ squares fill $F_n\times F_{n+1}$, the first $n+1$ fill $F_{n+1}\times F_{n+2}$; the case $n=1$ is a single unit square. In symbols: $F_nF_{n+1}+F_{n+1}^2=F_{n+1}F_{n+2}$.
+
+\begin{fact*}[Fibonacci numbers as sums of binomial coefficients (Engel's list, 2)]\target{fact-fibbinom}
+  $F_n=\binom{n-1}0+\binom{n-2}1+\binom{n-3}2+\cdots$ for $n\ge1$ (the sum stops when the lower index exceeds the upper one).
+\end{fact*}
+\begin{proof}
+  Count the $w_{n-1}=F_n$ tilings of a strip of $n-1$ cells by the number $k$ of dominoes. Such a tiling has $n-1-2k$ squares, so $n-1-k$ pieces in all, and it is determined by choosing which $k$ of the $n-1-k$ pieces are dominoes. There are $\binom{n-1-k}{k}$ ways, and summing over $k$ gives the formula.
+\end{proof}
+The same identity can be proved by induction from \ilink{T5}{Pascal's rule}; the tilings show where the binomial coefficients come from.
+
+\subsection{The gcd of two Fibonacci numbers}
+
+\begin{theorem*}[$\gcd(F_m,F_n)=F_{\gcd(m,n)}$ (Engel's list, 13)]\target{thm-fibgcd}
+  For all $m,n\ge1$, $\gcd(F_m,F_n)=F_{\gcd(m,n)}$.
+\end{theorem*}
+
+Small cases first: $\gcd(F_6,F_9)=\gcd(8,34)=2=F_3$, and $\gcd(F_8,F_{12})=\gcd(21,144)=3=F_4$. The indices behave like the numbers themselves. How is $\gcd(m,n)$ computed? By the Euclidean algorithm, $\gcd(m,n)=\gcd(m,n-m)$, repeated until one number is $0$. So we would like to prove $\gcd(F_m,F_n)=\gcd(F_m,F_{n-m})$; then the gcd of the Fibonacci numbers follows the algorithm on the indices. The addition formula connects $F_n$ with $F_{n-m}$:
+\[
+  F_n=F_{(n-m)+m}=F_{n-m+1}F_m+F_{n-m}F_{m-1}.
+\]
+The first term is a multiple of $F_m$, so by \ilink{T3}{(T3)} $\gcd(F_m,F_n)=\gcd(F_m,F_{n-m}F_{m-1})$. The factor $F_{m-1}$ is relatively prime to $F_m$ by Cassini's identity, and \ilink{T4}{Euclid's lemma} removes it.
+
+\begin{proof}
+  We use strong induction on $m+n$. If $m=n$, both sides are $F_m$. Otherwise let $m<n$; the case $m>n$ is the same. By the calculation above and \ilink{T4}{(T4)} (a common divisor $d$ of $F_m$ and $F_{n-m}F_{m-1}$ is relatively prime to $F_{m-1}$, so $d\mid F_{n-m}$),
+  \[
+    \gcd(F_m,F_n)=\gcd(F_m,F_{n-m}).
+  \]
+  Since $m+(n-m)<m+n$, the induction hypothesis gives $\gcd(F_m,F_{n-m})=F_{\gcd(m,n-m)}=F_{\gcd(m,n)}$.
+\end{proof}
+
+This is an induction on two variables. The pair $(m,n)$ is replaced by $(m,n-m)$, which is smaller in the sum $m+n$, and so we induct on the sum and assume the statement for all pairs with a smaller sum. The theorem contains \ilink{fact-fibdiv}{divisibility} as a special case, and it gives a converse: if $F_m\mid F_n$ with $m\ge3$, then $F_{\gcd(m,n)}=F_m$, so $\gcd(m,n)=m$ and $m\mid n$.
+
+\subsection{Zeckendorf's representation}
+
+\begin{example*}[P\&B 23; Engel 8.29; Zeckendorf's theorem]\target{ex-zeckendorf}
+  Every positive integer is a sum of distinct Fibonacci numbers $F_k$ with $k\ge2$, no two of them consecutive in the sequence, and this representation is unique.
+\end{example*}
+
+Try to write numbers as sums of distinct Fibonacci numbers, starting with the largest one that fits: $17=13+4=13+3+1$ and $30=21+9=21+8+1$. This always seems to work. If $N$ is not a Fibonacci number and $F_k$ is the largest Fibonacci number with $F_k\le N$, the remainder $N-F_k$ is smaller than $N$, and by \ilink{thm-strong}{strong induction} it is a sum of distinct Fibonacci numbers. The question is whether $F_k$ could occur again in the representation of the remainder. It cannot, because $N<F_{k+1}$ gives
+\[
+  N-F_k<F_{k+1}-F_k=F_{k-1}.
+\]
+So the remainder is smaller than $F_{k-1}$, and its terms are at most $F_{k-2}$: neither $F_k$ nor its neighbor $F_{k-1}$ occurs.
+
+\begin{fig}\target{fig-zeckendorf}
+\begin{tikzpicture}[x=0.6cm,y=1cm]
+  \InkRegion[inkblue]{(13,-0.17) rectangle (21,0.17)}
+  \draw[figaxis] (-0.5,0) -- (22.5,0);
+  \draw[black] plot[only marks,mark=inkdot,mark size=1.8pt] coordinates {(1,0) (2,0) (3,0) (5,0) (8,0) (13,0) (21,0)};
+  \foreach \x in {1,2,3,5,8,13,21} \node[font=\footnotesize] at (\x,-0.42) {$\x$};
+  \draw[inkred] plot[only marks,mark=inkdot,mark size=2.2pt] coordinates {(17,0)};
+  \node[font=\footnotesize] at (17,0.45) {\InkLabel[inkred]{$N=17$}};
+  \draw[ink arrow,draw=inkred,shorten <=3pt,shorten >=3pt] (13,0.75) -- (17,0.75);
+  \node[font=\footnotesize] at (15,1.05) {\InkLabel[inkred]{$N-F_k=4$}};
+  \draw[ink guide,draw=inkslate] (13,-0.75) -- (21,-0.75);
+  \node[font=\footnotesize] at (17,-1.05) {length $F_{k-1}=8$};
+\end{tikzpicture}
+\figcap{A number between $F_k$ and $F_{k+1}$ is less than $F_{k-1}$ above $F_k$.}
+\end{fig}
+
+For uniqueness we need to know that distinct, non-consecutive Fibonacci numbers below $F_k$ add up to less than $F_k$. The largest candidates are $8+3+1=12$ below $13$ and $5+2=7$ below $8$, so the bound should be true, and in these cases it is reached up to $1$.
+
+\begin{soln}
+  \begin{steps}
+    \ii \textbf{A bound.} If $S$ is a sum of distinct, non-consecutive Fibonacci numbers $F_i$ with $2\le i<k$, then $S<F_k$. By induction on $k$: for $k\le3$ we have $S\le F_2=1<F_3$ or $S=0$. For larger $k$, if $S$ contains $F_{k-1}$, the other terms are $F_i$ with $i<k-2$, so by the hypothesis for $k-2$ they add up to less than $F_{k-2}$ and $S<F_{k-1}+F_{k-2}=F_k$. Otherwise all terms are below $F_{k-1}$ and $S<F_{k-1}\le F_k$.
+    \ii \textbf{Existence,} by strong induction on $N$. The Fibonacci numbers $F_2=1,F_3=2,\dots$ represent themselves. Otherwise let $F_k<N<F_{k+1}$. As computed above, $0<N-F_k<F_{k-1}$, so the representation of $N-F_k$ by the hypothesis uses only $F_i$ with $i\le k-2$, and adding $F_k$ gives a representation of $N$.
+    \ii \textbf{Uniqueness,} by strong induction on $N$. Let $F_k\le N<F_{k+1}$. A representation of $N$ whose largest term is $F_j$ with $j<k$ has a sum less than $F_{j+1}\le F_k\le N$ by Step~1, and one with $j>k$ has a sum at least $F_{k+1}>N$. So every representation contains $F_k$, and the rest is a representation of $N-F_k$, which is unique by the hypothesis (or empty if $N=F_k$). \qedhere
+  \end{steps}
+\end{soln}
+
+The proof is an algorithm, the \vocab{greedy algorithm}: always take the largest term that fits. The same idea gives the binary representation, with powers of $2$ in place of Fibonacci numbers, and in Week~4 it gives representations of fractions by unit fractions.
+
+\subsection{The Josephus problem}
+
+\begin{example*}[ACPS 2.2.24]\target{ex-josephus}
+  People numbered $1,2,\dots,n$ stand in a circle in this order. Going around, starting with person $2$, every second person is removed: $2,4,6,\dots$, and the counting continues around the circle among those who are left, until one person remains. Who is it? Call the number $j(n)$.
+\end{example*}
+
+For $n=6$ the order of removal is $2,4,6,3,1$, and $j(6)=5$. A table of $j(n)$:
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l*{16}{c}@{}}
+\toprule
+$n$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ & $13$ & $14$ & $15$ & $16$ \\
+\midrule
+$j(n)$ & $1$ & $1$ & $3$ & $1$ & $3$ & $5$ & $7$ & $1$ & $3$ & $5$ & $7$ & $9$ & $11$ & $13$ & $15$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The value is $1$ at every power of $2$, and between two powers of $2$ it goes up by $2$ each time. So we guess: if $n=2^r+\ell$ with $0\le\ell<2^r$, then $j(n)=2\ell+1$.
+
+Why should powers of $2$ matter? A removal of every second person halves the circle. After the first round with $n=2k$ people, the even numbers are gone, and $1,3,\dots,2k-1$ remain, with the counting starting again at $1$. This is the problem for $k$ people, with person $i$ of the small problem standing at place $2i-1$. So $j(2k)=2j(k)-1$. With $n=2k+1$, the round removes $2,4,\dots,2k$ and then $1$, and the next count starts at $3$. The remaining $3,5,\dots,2k+1$ form the problem for $k$ people, with person $i$ at place $2i+1$, and $j(2k+1)=2j(k)+1$.
+
+\begin{fig}\target{fig-josephus}
+\begin{tikzpicture}
+  \foreach \i in {1,...,10} {
+    \pgfmathsetmacro{\ang}{90-36*(\i-1)}
+    \coordinate (p\i) at (\ang:1.35);
+  }
+  \foreach \i in {2,4,6,8,10} \draw[inkslate] plot[only marks,mark=inkring,mark size=2.6pt,mark options={draw=inkslate,fill=white}] coordinates {(p\i)};
+  \foreach \i in {1,3,7,9} \draw[inkblue] plot[only marks,mark=inkdot,mark size=2.4pt] coordinates {(p\i)};
+  \draw[inkred] plot[only marks,mark=inkdot,mark size=2.6pt] coordinates {(p5)};
+  \foreach \i in {1,...,10} {
+    \pgfmathsetmacro{\ang}{90-36*(\i-1)}
+    \node[font=\footnotesize] at (\ang:1.8) {$\i$};
+  }
+  \foreach \i/\k in {1/1,3/2,5/3,7/4,9/5} {
+    \pgfmathsetmacro{\ang}{90-36*(\i-1)}
+    \node[font=\scriptsize] at (\ang:0.9) {\InkLabel[inkblue]{$\k$}};
+  }
+\end{tikzpicture}
+\figcap{After the first round with $n=10$, the people $1,3,5,7,9$ (inner numbers $1$ to $5$) start the problem for $5$. Since $j(5)=3$, the survivor is $5$.}
+\end{fig}
+
+\begin{soln}
+  We prove $j(2^r+\ell)=2\ell+1$ for $0\le\ell<2^r$ by strong induction on $n=2^r+\ell$. For $n=1$, $j(1)=1$. Let $n\ge2$. If $n=2k$, then $k=2^{r-1}+\ell/2$ with $0\le\ell/2<2^{r-1}$ ($\ell$ is even, since $2^r$ is), and
+  \[
+    j(n)=2j(k)-1=2(\ell+1)-1=2\ell+1.
+  \]
+  If $n=2k+1$, then $\ell$ is odd and $k=2^{r-1}+(\ell-1)/2$, so $j(n)=2j(k)+1=2\ell+1$.
+\end{soln}
+
+The step goes from $n$ to about $n/2$, which ordinary induction does not allow. In binary, $n=2^r+\ell$ is a $1$ followed by the digits of $\ell$, and $2\ell+1$ is the same digits with the leading $1$ moved to the end.
+
+\subsection{The Thue--Morse sequence}
+
+A sequence can also be defined by a rule for blocks. Start with $0$, and repeatedly append the complement of what is there (exchange $0$ and $1$):
+\[
+  0,\quad 01,\quad 0110,\quad 01101001,\quad 0110100110010110,\ \dots
+\]
+Each word is the beginning of the next one, so this defines an infinite sequence $t_0t_1t_2\dots=0110100110010110\dots$, the \vocab{Thue--Morse sequence}. The doubling rule says $t_{n+2^k}=1-t_n$ for $0\le n<2^k$. In terms of single terms, $t_0=0$, $t_{2n}=t_n$ and $t_{2n+1}=1-t_n$, and by induction on $n$, $t_n$ is the parity of the number of $1$s in the binary representation of $n$.
+
+\begin{fact*}[Prouhet's equal power sums]\target{fact-prouhet}
+  Let $A_k$ be the set of $n\in\{0,1,\dots,2^k-1\}$ with $t_n=0$, and $B_k$ those with $t_n=1$. Then for every $j<k$,
+  \[
+    \sum_{a\in A_k}a^j=\sum_{b\in B_k}b^j.
+  \]
+\end{fact*}
+For $k=3$ the sets are $A_3=\{0,3,5,6\}$ and $B_3=\{1,2,4,7\}$, and indeed $0+3+5+6=1+2+4+7=14$ and $0+9+25+36=1+4+16+49=70$, while the cubes give $368\ne416$.
+
+Why should this be true? The doubling rule says $A_{k+1}=A_k\cup(B_k+2^k)$ and $B_{k+1}=B_k\cup(A_k+2^k)$. In the difference of the power sums for $k+1$, the shifted elements contribute $\sum_{b\in B_k}(b+2^k)^j-\sum_{a\in A_k}(a+2^k)^j$. Expanding by the binomial theorem gives combinations of the differences for $k$ with lower powers, which are $0$ by induction.
+
+\begin{proof}
+  Write $D_k(j)=\sum_{A_k}x^j-\sum_{B_k}x^j$. For $k=1$, $A_1=\{0\}$, $B_1=\{1\}$ and $D_1(0)=1-1=0$. Suppose $D_k(i)=0$ for all $i<k$, and let $j<k+1$. Then
+  \[
+    D_{k+1}(j)=D_k(j)-\sum_{i=0}^{j}\binom ji2^{k(j-i)}D_k(i)=-\sum_{i=0}^{j-1}\binom ji 2^{k(j-i)}D_k(i),
+  \]
+  because the term $i=j$ cancels $D_k(j)$. Every $D_k(i)$ that is left has $i\le j-1\le k-1$, so it is $0$.
+\end{proof}
+
+\begin{shortcuts}
+  \ii \textbf{A sequence defined by a recursion.} Compute terms, guess a formula, and prove it along the recursion, with as many base cases as the recursion has earlier terms (\ilink{fact-binet}{Binet}).
+  \ii \textbf{An identity for Fibonacci numbers.} Try a special case of the \ilink{fact-fibadd}{addition formula}, Cassini's identity, the matrix $M^n$, or a telescoping sum; for products and squares, think of tilings or of the \ilink{fig-fibsquares}{rectangle of squares}.
+  \ii \textbf{A linear recursion $u_{n+1}=pu_n+qu_{n-1}$.} Try $u_n=x^n$; the roots of $x^2=px+q$ give the formula.
+  \ii \textbf{gcd of two terms of a sequence.} Imitate the Euclidean algorithm on the indices (\ilink{thm-fibgcd}{$\gcd(F_m,F_n)$}).
+  \ii \textbf{``Every positive integer is a sum of \dots''.} Take the largest term that fits and show that the remainder is too small to need it again (\ilink{ex-zeckendorf}{Zeckendorf}).
+  \ii \textbf{A process that halves (every second person, binary digits).} Find a recursion from $n$ to $n/2$ and use strong induction (\ilink{ex-josephus}{Josephus}).
+  \ii \textbf{A sequence built by doubling blocks.} Prove properties for blocks of length $2^k$ by induction on $k$ (\ilink{fact-prouhet}{Thue--Morse}).
+\end{shortcuts}
+
+\section{Recasting a problem}
+
+A problem can often be read in a second way, in which it is easier. Coloring the vertices of a triangulation solved the \ilink{ex-gallery}{gallery problem}, which did not mention colors. ACPS collects such changes under three names: draw a picture, recast the problem, change the point of view. We add a fourth one, working backwards.
+
+\subsection{Draw a picture}
+
+\begin{example*}[ACPS 2.1.2]\target{ex-monk}
+  A monk climbs a mountain. He starts at 8 am and reaches the summit at noon. He spends the night there, and the next day he starts down at 8 am along the same path and reaches the bottom at noon. Prove that there is a time between 8 am and noon at which he is at the same place on the path on both days.
+\end{example*}
+
+The two days happen at different times, but the question compares them at equal times. So draw both trips in one picture: the height (or the distance along the path from the bottom) against the time of day. The first day goes from the bottom at 8 to the top at 12, the second from the top at 8 to the bottom at 12.
+
+\begin{fig}\target{fig-monk}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.52\linewidth, height=4.8cm,
+  axis lines*=left, xmin=7.5, xmax=12.4, ymin=0, ymax=1.15,
+  xtick={8,10,12}, xticklabels={8 am,10 am,noon}, ytick={0,1}, yticklabels={base,summit},
+  xlabel={time}, ylabel={},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  clip=false]
+  \addplot[ink plot,draw=inkblue,domain=8:12,samples=60] {((x-8)/4)^0.6};
+  \addplot[ink plot,draw=inkred,domain=8:12,samples=60] {1-((x-8)/4)^2};
+  \addplot[only marks,mark=inkdot,black] coordinates {(10.1977,0.6981)};
+  \node[anchor=west,font=\footnotesize] at (axis cs:11.0,0.97) {\InkLabel[inkblue]{up}};
+  \node[anchor=west,font=\footnotesize] at (axis cs:11.4,0.32) {\InkLabel[inkred]{down}};
+\end{axis}
+\end{tikzpicture}
+\figcap{The two curves start at opposite ends and finish at opposite ends, so they cross.}
+\end{fig}
+
+\begin{soln}
+  Let $u(s)$ and $d(s)$ be the distances from the bottom along the path at time $s$ on the first and on the second day. The function $u-d$ is continuous, $u(8)-d(8)<0$ and $u(12)-d(12)>0$. By the \ilink{T9}{intermediate value theorem} $u(s)=d(s)$ for some $s$.
+\end{soln}
+
+\begin{example*}[ACPS 2.4.1]\target{ex-lattice}
+  How many ordered pairs of real numbers $(s,t)$ with $0<s,t<1$ are there such that both $3s+7t$ and $5s+t$ are integers?
+\end{example*}
+
+The pair $(s,t)$ can be drawn as a point in the unit square, but the conditions are about $3s+7t$ and $5s+t$. So we draw the point $(3s+7t,\,5s+t)=s(3,5)+t(7,1)$ instead. As $s,t$ run through $(0,1)$, it runs through the inside of the parallelogram with vertices $(0,0)$, $(3,5)$, $(10,6)$, $(7,1)$, and different pairs $(s,t)$ give different points, since the vectors $(3,5)$ and $(7,1)$ are not parallel. The conditions say that the point has integer coordinates, a \vocab{lattice point}.
+
+\begin{fig}\target{fig-lattice}
+\begin{tikzpicture}[scale=0.42]
+  \InkRegion[inkblue]{(0,0) -- (3,5) -- (10,6) -- (7,1) -- cycle}
+  \InkStroke[inkblue,line width=0.6pt]{(0,0) -- (3,5) -- (10,6) -- (7,1) -- cycle}
+  \foreach \x in {0,...,10} \foreach \y in {0,...,6} {
+    \pgfmathsetmacro{\s}{(\x-7*\y)/(-32)}
+    \pgfmathsetmacro{\t}{(3*\y-5*\x)/(-32)}
+    \pgfmathtruncatemacro{\ins}{(\s>0.001)&&(\s<0.999)&&(\t>0.001)&&(\t<0.999)}
+    \ifnum\ins=1
+      \draw[inkred] plot[only marks,mark=inkdot,mark size=1.5pt] coordinates {(\x,\y)};
+    \fi
+  }
+  \draw[black] plot[only marks,mark=inkdot,mark size=1.5pt] coordinates {(0,0) (3,5) (10,6) (7,1)};
+  \node[font=\footnotesize,left=3pt] at (0,0) {$(0,0)$};
+  \node[font=\footnotesize,left=3pt] at (3,5) {$(3,5)$};
+  \node[font=\footnotesize,right=3pt] at (10,6) {$(10,6)$};
+  \node[font=\footnotesize,right=3pt] at (7,1) {$(7,1)$};
+\end{tikzpicture}
+\figcap{The $31$ red lattice points inside the parallelogram correspond to the pairs $(s,t)$.}
+\end{fig}
+
+\begin{soln}
+  The map $(s,t)\mapsto(3s+7t,5s+t)$ is a bijection from the open unit square onto the inside of the parallelogram, and the pairs we want correspond to the lattice points inside. Counting them row by row ($y=1,\dots,5$, using the four sides) gives $6+6+7+6+6=31$. So there are $31$ pairs.
+\end{soln}
+
+Pick's theorem, which we prove in Week~27, gives the count from the area $32$ without a list.
+
+\subsection{Recast the problem}
+
+\begin{example*}[ACPS 2.4.2]\target{ex-chessboard}
+  Two diagonally opposite corner squares are removed from a chessboard. Can the remaining $62$ squares be covered by $31$ dominoes ($2\times1$)?
+\end{example*}
+
+Trying placements gives many cases. Recast the question as one about the two colors of the board: a domino covers one black and one white square, wherever it lies. The two removed corners have the same color, say white. So $31$ dominoes would cover $31$ white squares, but only $30$ are left. The answer is no. Colorings of this kind are the subject of Week~5.
+
+\begin{example*}[ACPS 2.4.4]\target{ex-trig}
+  Find a value of $x$ with $5\bigl(\sqrt{1-x}+\sqrt{1+x}\bigr)=6x+8\sqrt{1-x^2}$.
+\end{example*}
+
+The numbers $5$, $6$, $8$ and the roots $\sqrt{1-x^2}$, $\sqrt{1\pm x}$ suggest trigonometry: $6,8,10$ is a right triangle, and $\sqrt{1-\cos^2\theta}=\sin\theta$. With $x=\cos\theta$, $0\le\theta\le\pi$, the half-angle formulas $1-\cos\theta=2\sin^2\frac\theta2$ and $1+\cos\theta=2\cos^2\frac\theta2$ turn the equation into
+\[
+  5\sqrt2\Bigl(\sin\tfrac\theta2+\cos\tfrac\theta2\Bigr)=6\cos\theta+8\sin\theta.
+\]
+A combination $a\cos\theta+b\sin\theta$ is $\sqrt{a^2+b^2}\,\sin(\theta+\varphi)$ for the angle $\varphi$ with $\sin\varphi=a/\sqrt{a^2+b^2}$ and $\cos\varphi=b/\sqrt{a^2+b^2}$. So the left side is $10\sin(\frac\theta2+\frac\pi4)$, and the right side is $10\sin(\theta+\varphi)$ with $\sin\varphi=\frac35$, $\cos\varphi=\frac45$.
+
+\begin{soln}
+  It is enough to find $\theta\in[0,\pi]$ with $\frac\theta2+\frac\pi4=\theta+\varphi$, that is, $\theta=\frac\pi2-2\varphi$, which lies in $[0,\pi]$ because $\sin\varphi=\frac35<\sin\frac\pi4$. Then $x=\cos\theta=\sin2\varphi=2\cdot\frac35\cdot\frac45=\frac{24}{25}$. Check: $\sqrt{1-x}=\frac15$, $\sqrt{1+x}=\frac75$, $\sqrt{1-x^2}=\frac7{25}$, and both sides equal $8$. (The other way to make two sines equal, $\frac\theta2+\frac\pi4=\pi-\theta-\varphi$, gives a second solution, $x=\sin\frac{2\varphi}3\approx0.416$.)
+\end{soln}
+
+\begin{example*}[ACPS 2.4.5 and 2.4.17]\target{ex-planets}
+  There are $n\ge2$ planets in space, balls of the same radius $R$ that do not touch. A point on the surface of a planet is \vocab{private} if it cannot be seen from any other planet. Find the total area of the private points.
+\end{example*}
+
+For two planets the private points form one hemisphere on each, and the total is $4\pi R^2$, the area of one planet. Experiments with three planets give the same. ACPS recasts it as a statement about directions. Describe a point on a planet by the direction $u$ (a unit vector) from the center to the point. The point $p=c+Ru$ on the planet with center $c$ has the tangent plane $\{y: u\cdot y=u\cdot c+R\}$, and it can be seen exactly from points beyond this plane.
+
+\begin{fig}\target{fig-planets}
+\begin{tikzpicture}[scale=0.62]
+  \InkStroke[black!85,line width=0.6pt]{(0,0) circle (1)}
+  \InkStroke[black!85,line width=0.6pt]{(3.4,-0.9) circle (1)}
+  \InkStroke[black!85,line width=0.6pt]{(1.6,-3.1) circle (1)}
+  \draw[ink guide,draw=inkslate] (-1.8,1) -- (5.8,1);
+  \draw[ink guide,draw=inkslate] (-1.8,0.1) -- (5.8,0.1);
+  \draw[ink guide,draw=inkslate] (-1.8,-2.1) -- (5.8,-2.1);
+  \draw[inkred] plot[only marks,mark=inkdot,mark size=2.2pt] coordinates {(0,1)};
+  \draw[inkslate] plot[only marks,mark=inkring,mark size=2.2pt,mark options={draw=inkslate,fill=white}] coordinates {(3.4,0.1) (1.6,-2.1)};
+  \draw[figvec] (-2.6,-1.8) -- (-2.6,-0.3);
+  \node[font=\footnotesize,left=2pt] at (-2.6,-1.05) {$u$};
+  \node[font=\footnotesize,above=2pt] at (0,1.05) {\InkLabel[inkred]{private}};
+\end{tikzpicture}
+\figcap{In the direction $u$ only the top point of the highest planet is private; the other planets reach beyond the tangent planes of their own top points.}
+\end{fig}
+
+\begin{soln}
+  Let $P$ be the planet with center $c$. If $u\cdot c'\ne u\cdot c$ for all other centers $c'$, then the point $p=c+Ru$ is seen from the planet with center $c'$ if and only if $u\cdot c'>u\cdot c$. Indeed, if $u\cdot c'>u\cdot c$, the point $c'+Ru$ lies beyond the tangent plane at $p$; walk from $p$ towards it, and the first planet met on this segment (perhaps a third one) has a point that sees $p$. If $u\cdot c'<u\cdot c$ for all other centers, every other planet lies on the other side of the tangent plane, except possibly a point on it, which cannot see $p$ without passing through $P$.
+
+  So the point in direction $u$ is private exactly on the planet whose center has the largest value of $u\cdot c$, if there is only one such planet. For a fixed direction $u$ this happens on exactly one planet, except for the directions $u$ perpendicular to some $c-c'$; these form finitely many great circles, of area $0$. Hence, direction by direction, the private points cover the sphere of directions exactly once, and their total area is $4\pi R^2$.
+\end{soln}
+
+\subsection{Change the point of view}
+
+\begin{example*}[ACPS 2.4.6]\target{ex-hat}
+  A swimmer dives from a bridge into a river and swims upstream for $1$ hour at constant speed relative to the water. She turns and swims downstream at the same speed. Her hat fell into the water as she dived, and she catches it at a second bridge $1$ mile downstream from the first. What is the speed of the current?
+\end{example*}
+
+Equations with the speed of the swimmer and of the current work, but look at the water instead of the banks: in the frame of the water, the hat stands still, the swimmer swims away from it for $1$ hour and back at the same speed, so she reaches it after $2$ hours. In these $2$ hours the hat travels $1$ mile with the water. The current is $\frac12$ mile per hour. In \xlink{week01}{ex-lockers}{the lockers} of Week~1 the change of view was from rounds to lockers; here it is from the banks to the water.
+
+\subsection{Working backwards}
+
+When a problem asks whether a final state can be reached, ask what the state before it must have been, and before that. This works when each state has few possible predecessors (Engel 14.3).
+
+\begin{example*}[Engel 14.20]\target{ex-1993}
+  Starting with $1,9,9,3$, a sequence of digits is continued by writing the last digit of the sum of the four preceding terms: $1,9,9,3,2,3,7,5,\dots$. Will the four digits $7,3,6,7$ ever appear consecutively?
+\end{example*}
+
+Computing forward we see no $7,3,6,7$ for a long time, and even a long computation would not answer ``never''. But the rule can be inverted: from four consecutive terms $a_{n+1},\dots,a_{n+4}$, the term before them is the last digit of $a_{n+4}-a_{n+1}-a_{n+2}-a_{n+3}$. So the sequence can be continued backwards, uniquely. Going back from $1,9,9,3$ gives
+\[
+  \dots,\ 7,\ 3,\ 6,\ 7,\ 3,\ 9,\ 5,\ 4,\ 1,\ 9,\ 9,\ 3.
+\]
+
+\begin{soln}
+  There are only $10^4$ possible blocks of four consecutive digits, so some block occurs twice among the first $10^4+1$ blocks. Each block determines the next one and the previous one. So if the block at place $i$ equals the block at place $i+p$ with $p>0$, then going forward and backward from it, the whole two-sided sequence repeats with period $p$. The block $7,3,6,7$ occurs before $1,9,9,3$ in the backward continuation, so it occurs again a suitable multiple of $p$ places later, after the start. The answer is yes.
+\end{soln}
+
+\begin{example*}[Engel 14.17]\target{ex-circle}
+  Four ones and five zeros are written around a circle. In one step, between any two neighbors we write $1$ if they are equal and $0$ if they are different, and then erase the old numbers. Can we ever reach nine ones?
+\end{example*}
+
+Suppose we reach nine ones. Before that step, all neighbors were equal, so all nine numbers were equal; they were not ones, since this is the first time, so they were nine zeros. Before that, all neighbors were different, so the numbers alternated around the circle. On a circle of nine places this is impossible: going once around, the values $0,1,0,1,\dots$ would return after nine steps with the other value. So from this start (or any start other than nine zeros) nine ones cannot be reached.
+
+\begin{shortcuts}
+  \ii \textbf{Two processes that happen at different times.} Draw both against time in one picture (\ilink{ex-monk}{the monk}).
+  \ii \textbf{Conditions saying that some linear expressions are integers.} Draw the point with those coordinates and count lattice points (\ilink{ex-lattice}{ACPS 2.4.1}).
+  \ii \textbf{$\sqrt{1-x^2}$, $\sqrt{1\pm x}$, Pythagorean numbers.} Substitute $x=\cos\theta$.
+  \ii \textbf{A tiling or covering question.} Find a coloring for which every piece covers the same colors (\ilink{ex-chessboard}{the chessboard}).
+  \ii \textbf{Motion relative to something that moves.} Use the frame in which it stands still (\ilink{ex-hat}{the hat}).
+  \ii \textbf{``Can this state be reached?'', or a reversible rule.} Work backwards (\ilink{ex-circle}{the circle}); a reversible rule on finitely many states is periodic (\ilink{ex-1993}{the digits}).
+\end{shortcuts}
+
+\section{Problem set}
+
+\subsection*{Graded set}
+
+\begin{prob}\target{prob-1}\textbf{Problem 1 (P\&B 26).}\ Show that an isosceles triangle with one angle of $120^\circ$ can be dissected into $n$ triangles similar to it, for every $n\ge4$.\end{prob}
+\begin{prob}\target{prob-2}\textbf{Problem 2 (P\&B 28).}\ The vertices of a convex polygon are colored by at least three colors such that no two consecutive vertices have the same color. Prove that one can dissect the polygon into triangles by diagonals that do not cross and whose endpoints have different colors.\end{prob}
+\begin{prob}\target{prob-3}\textbf{Problem 3 (P\&B 30).}\ Prove that any positive integer can be represented as $\pm1^2\pm2^2\pm\dots\pm n^2$ for some positive integer $n$ and some choice of the signs.\end{prob}
+\begin{prob}\target{prob-4}\textbf{Problem 4 (P\&B 31).}\ Let $f\colon\RR\to\RR$ be a function satisfying $f\bigl(\frac{x_1+x_2}2\bigr)=\frac{f(x_1)+f(x_2)}2$ for all $x_1,x_2$. Prove that
+\[
+  f\Bigl(\frac{x_1+x_2+\dots+x_n}n\Bigr)=\frac{f(x_1)+f(x_2)+\dots+f(x_n)}n
+\]
+for all $x_1,\dots,x_n$.\end{prob}
+\begin{prob}\target{prob-5}\textbf{Problem 5 (Engel 8.11).}\ Let $a_n$ be the number of words of length $n$ from the alphabet $\{0,1\}$ which do not have two $1$s at distance $2$ apart. Find $a_n$ in terms of the Fibonacci numbers.\end{prob}
+\begin{prob}\target{prob-6}\textbf{Problem 6 (Engel 8.22).}\ Consider all subsets of $\{1,2,\dots,N\}$ which do not contain two neighboring elements. Prove that the sum of the squares of the products of the numbers in these subsets is $(N+1)!-1$. (For $N=3$: $1^2+2^2+3^2+(1\cdot3)^2=23=4!-1$.)\end{prob}
+\begin{prob}\target{prob-7}\textbf{Problem 7 (Engel 8.34).}\ Find a closed formula for the sequence defined by
+\[
+  a_1=1,\qquad a_{n+1}=\frac1{16}\Bigl(1+4a_n+\sqrt{1+24a_n}\Bigr).
+\]\end{prob}
+\begin{prob}\target{prob-8}\textbf{Problem 8 (Engel 8.39).}\ Let $x_1,x_2$ be the roots of $x^2+px-1=0$, where $p$ is an odd integer, and let $y_n=x_1^n+x_2^n$ for $n\ge0$. Prove that $y_n$ and $y_{n+1}$ are relatively prime integers.\end{prob}
+\begin{prob}\target{prob-9}\textbf{Challenge 9 (Engel 8.24).}\ Let $a_1\le a_2\le\dots\le a_n$ be positive integers with $\frac1{a_1}+\dots+\frac1{a_n}=1$. Prove that $a_n<2^{n!}$.\end{prob}
+\begin{prob}\target{prob-10}\textbf{Challenge 10 (ACPS 2.3.35; IMO 1997).}\ An $n\times n$ matrix whose entries come from the set $S=\{1,2,\dots,2n-1\}$ is called a silver matrix if, for each $i=1,\dots,n$, the $i$-th row and the $i$-th column together contain all elements of $S$. Show that silver matrices exist for infinitely many values of $n$.\end{prob}
+
+\subsection*{Extra practice}
+
+\begin{prob}\target{prob-X1}\textbf{X1 (P\&B 25; Engel identity 11).}\ Prove that $F_{3n}=F_{n+1}^3+F_n^3-F_{n-1}^3$ for $n\ge1$.\end{prob}
+\begin{prob}\target{prob-X2}\textbf{X2 (Engel identities 7, 8; ACPS 2.3.32(a),(b)).}\ Prove that
+\begin{align*}
+  F_1+F_3+\dots+F_{2n+1}&=F_{2n+2}, & 1+F_2+F_4+\dots+F_{2n}&=F_{2n+1},\\
+  F_nF_{n+1}-F_{n-2}F_{n-1}&=F_{2n-1}\ (n\ge2), & F_{n+1}F_{n+2}-F_nF_{n+3}&=(-1)^n.
+\end{align*}\end{prob}
+\begin{prob}\target{prob-X3}\textbf{X3 (Engel identity 10).}\ Prove that $F_1F_2+F_2F_3+\dots+F_{2n-1}F_{2n}=F_{2n}^2$.\end{prob}
+\begin{prob}\target{prob-X4}\textbf{X4 (Engel identity 15, corrected).}\ Let $\alpha=\frac{1+\sqrt5}2$. Prove that
+\[
+  \sum_{k=0}^\infty\frac1{F_{2^k}}=4-\alpha,\qquad\sum_{n=1}^\infty\frac{(-1)^{n+1}}{F_nF_{n+1}}=\alpha-1,\qquad\prod_{n=2}^\infty\Bigl(1+\frac{(-1)^n}{F_n^2}\Bigr)=\alpha.
+\]
+(Engel prints the first sum as $\sum_{n\ge1}1/F_n$, which is about $3.36$.)\end{prob}
+\begin{prob}\target{prob-X5}\textbf{X5 (ACPS 2.3.32(c)).}\ Prove that $F_n<2^n$ for all $n\ge1$.\end{prob}
+\begin{prob}\target{prob-X6}\textbf{X6 (P\&B 27).}\ Show that for all $n>3$ there exists an $n$-gon whose sides are not all equal and such that the sum of the distances from any interior point to each of the sides is constant.\end{prob}
+\begin{prob}\target{prob-X7}\textbf{X7 (P\&B 32).}\ Show that if $a_1,\dots,a_n$ are nonnegative numbers, then
+\[
+  (1+a_1)(1+a_2)\cdots(1+a_n)\ge\bigl(1+\sqrt[n]{a_1a_2\cdots a_n}\bigr)^n.
+\]\end{prob}
+\begin{prob}\target{prob-X8}\textbf{X8 (Engel 8.10(d)).}\ The triangles of a triangulation of a polygon can be colored with two colors so that two triangles sharing a side have different colors.\end{prob}
+\begin{prob}\target{prob-X9}\textbf{X9 (Engel 8.14).}\ Find a closed form for the expression with $n$ radicals
+\[
+  a_n=\sqrt{2+\sqrt{2+\dots+\sqrt{2+\sqrt2}}}.
+\]\end{prob}
+\begin{prob}\target{prob-X10}\textbf{X10 (Engel 8.15; ACPS 2.3.28, Germany 1995).}\ Let $\alpha$ be a real number such that $\alpha+1/\alpha$ is an integer. Prove that $\alpha^n+1/\alpha^n$ is an integer for every $n\in\NN$.\end{prob}
+\begin{prob}\target{prob-X11}\textbf{X11 (Engel 8.19).}\ Prove that if $z+1/z=2\cos\theta$, then $z^n+1/z^n=2\cos n\theta$ for all $n\in\NN$.\end{prob}
+\begin{prob}\target{prob-X12}\textbf{X12 (Engel 8.27).}\ $n$ points on a circle are labeled $a$ or $b$. Prove that there are at most $(3n+4)/2$ chords which join differently labeled points and which do not intersect inside the circle.\end{prob}
+\begin{prob}\target{prob-X13}\textbf{X13 (ACPS 2.3.11).}\ Let $a,b,c$ be integers with $a^2+b^2=c^2$. Give two proofs that $abc$ is even: (a) by parity cases; (b) by contradiction.\end{prob}
+\begin{prob}\target{prob-X14}\textbf{X14 (ACPS 2.3.12).}\ (a) Prove that $\sqrt3$ is irrational. (b) Prove that $\sqrt6$ is irrational. (c) If you try to prove that $\sqrt{49}$ is irrational by the same argument, where does it break down?\end{prob}
+\begin{prob}\target{prob-X15}\textbf{X15 (ACPS 2.3.13, 2.3.14).}\ (a) Prove that there is no smallest positive real number. (b) Prove that $\log_{10}2$ is irrational.\end{prob}
+\begin{prob}\target{prob-X16}\textbf{X16 (ACPS 2.3.15).}\ Prove that $\sqrt2+\sqrt3$ is irrational.\end{prob}
+\begin{prob}\target{prob-X17}\textbf{X17 (ACPS 2.3.16).}\ Can the complex numbers be ordered? That is, is there a relation $<$ on $\CC$ such that for any two numbers exactly one of $z<w$, $z=w$, $w<z$ holds, which is transitive, and which satisfies: $z<w$ implies $z+u<w+u$, and $0<z$, $0<w$ imply $0<zw$?\end{prob}
+\begin{prob}\target{prob-X18}\textbf{X18 (ACPS 2.3.17, 2.3.18).}\ (a) Prove that if $a$ is rational and $b$ is irrational, then $a+b$ is irrational. (b) True or false: if $a$ and $b$ are irrational, then $a^b$ is irrational?\end{prob}
+\begin{prob}\target{prob-X19}\textbf{X19 (ACPS 2.3.22; Putnam 1995).}\ Let $S$ be a set of real numbers closed under multiplication. Let $T$ and $U$ be disjoint subsets of $S$ whose union is $S$. Given that the product of any three (not necessarily distinct) elements of $T$ is in $T$ and that the product of any three elements of $U$ is in $U$, show that at least one of $T$, $U$ is closed under multiplication.\end{prob}
+\begin{prob}\target{prob-X20}\textbf{X20 (ACPS 2.2.13, 2.3.23).}\ Prove by induction that $n$ lines in general position (no two parallel, no three through a point) divide the plane into $(n^2+n+2)/2$ regions.\end{prob}
+\begin{prob}\target{prob-X21}\textbf{X21 (ACPS 2.3.24, 2.3.25).}\ (a) Prove that a set with $n$ elements has $2^n$ subsets. (b) Prove that $a^{n-1}+a^{n-2}+\dots+1=\frac{a^n-1}{a-1}$ for $a\ne1$.\end{prob}
+\begin{prob}\target{prob-X22}\textbf{X22 (ACPS 2.3.26).}\ Prove that $\abs{z_1+\dots+z_n}\le\abs{z_1}+\dots+\abs{z_n}$ for real or complex numbers, after first proving the triangle inequality $\abs{a+b}\le\abs a+\abs b$.\end{prob}
+\begin{prob}\target{prob-X23}\textbf{X23 (ACPS 2.3.27, 2.3.29).}\ (a) Show that $6\mid7^n-1$ for all $n\ge1$. (b) Prove Bernoulli's inequality: if $x>-1$, $x\ne0$ and $n\ge2$, then $(1+x)^n>1+nx$.\end{prob}
+\begin{prob}\target{prob-X24}\textbf{X24 (ACPS 2.2.11, 2.3.30).}\ A function $f\colon\NN\to\NN$ satisfies $f(1)=1$, $f(2n)=f(n)$ and $f(2n+1)=f(2n)+1$. Prove that $f(n)$ is the number of $1$s in the binary representation of $n$.\end{prob}
+\begin{prob}\target{prob-X25}\textbf{X25 (ACPS 2.4.7, 2.4.8).}\ (a) Prove with a picture that if $T$ is a triangular number ($1,3,6,10,\dots$), then $8T+1$ is a square. (b) Prove with a picture that $1^3+2^3+\dots+n^3=(1+2+\dots+n)^2$.\end{prob}
+\begin{prob}\target{prob-X26}\textbf{X26 (ACPS 2.4.9).}\ Prove that the positive integers that are not powers of $2$ are exactly those that can be written as a sum of at least two consecutive positive integers.\end{prob}
+\begin{prob}\target{prob-X27}\textbf{X27 (ACPS 2.4.10).}\ Pat's train normally arrives at the station at 5 pm, where Sal, driving from home at constant speed, picks Pat up. One day Pat arrives at 4 pm and starts walking home along Sal's route. Sal, who left home at the usual time, meets Pat, turns around at once, and they arrive home $10$ minutes earlier than usual. How many minutes did Pat walk?\end{prob}
+\begin{prob}\target{prob-X28}\textbf{X28 (ACPS 2.4.12).}\ At sunrise Pat starts biking from A to B, and Dana from B to A, each at constant speed. They pass at noon. Pat reaches B at 5 pm and Dana reaches A at 11:15 pm. When was sunrise?\end{prob}
+\begin{prob}\target{prob-X29}\textbf{X29 (ACPS 2.4.13).}\ A bug crawls in the plane from $(7,11)$ to $(-17,-3)$. It moves at $1$ unit per second everywhere except in the open second quadrant ($x<0<y$), where it moves at $\frac12$ unit per second. Find the fastest path.\end{prob}
+\begin{prob}\target{prob-X30}\textbf{X30 (ACPS 2.4.14, 2.4.15).}\ (a) When, after 12 o'clock, do the hour and minute hands of a clock first meet again? (b) Sonia walks up an up-moving escalator. Walking one step per second she takes $20$ steps to reach the top; walking two steps per second she takes $32$ steps. How many steps does the escalator have?\end{prob}
+\begin{prob}\target{prob-X31}\textbf{X31 (ACPS 2.4.18; Putnam 1984).}\ Find the minimum value of
+\[
+  (u-v)^2+\Bigl(\sqrt{2-u^2}-\frac9v\Bigr)^2
+\]
+for $0<u<\sqrt2$ and $v>0$.\end{prob}
+\begin{prob}\target{prob-X32}\textbf{X32 (ACPS 2.4.19).}\ A bug on a corner of a unit cube wants to crawl on the surface to the opposite corner. What is the length of the shortest path?\end{prob}
+\begin{prob}\target{prob-X33}\textbf{X33 (ACPS 2.4.20; AIME 2006).}\ Real numbers $x,y,z$ satisfy
+\[
+  x=\sqrt{y^2-\tfrac1{16}}+\sqrt{z^2-\tfrac1{16}},\quad y=\sqrt{z^2-\tfrac1{25}}+\sqrt{x^2-\tfrac1{25}},\quad z=\sqrt{x^2-\tfrac1{36}}+\sqrt{y^2-\tfrac1{36}}.
+\]
+Find $x+y+z$.\end{prob}
+\begin{prob}\target{prob-X34}\textbf{X34 (ACPS 2.4.23).}\ For $n\ge1$ let $S_n$ be the minimum of $\sum_{k=1}^n\sqrt{(2k-1)^2+a_k^2}$ over positive $a_1,\dots,a_n$ with $a_1+\dots+a_n=17$. Find $S_{10}$.\end{prob}
+\begin{prob}\target{prob-X35}\textbf{X35 (Engel 14.18).}\ There are $n$ weights $m_1>m_2>\dots>m_n$ and a two-pan balance. The weights are put on the pans one by one, and after each weighing we write $L$ or $R$ according to which pan is heavier. Prove that every word in $L$ and $R$ of length $n$ can be obtained.\end{prob}
+\begin{prob}\target{prob-X36}\textbf{X36 (Engel 14.19).}\ In $n$ glasses there is initially the same amount of water. In one step you may pour from any glass into any other glass as much water as the second glass already contains. For which $n$ can all the water be collected in one glass?\end{prob}
+\begin{prob}\target{prob-X37}\textbf{X37 (Engel 14.21).}\ In how many ways can $1,2,\dots,n$ be arranged in a row so that each number is either larger than all numbers before it or smaller than all numbers before it?\end{prob}
+
+\section*{Hints for the extra practice}
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X1}{X1}} Write $F_{3n}=F_{2n+n}$ with the addition formula, then use the doubling formulas.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X3}{X3}} Go from $n$ to $n+1$: two terms are added, and $F_{2n+2}^2-F_{2n}^2$ factors.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X4}{X4}} For the first sum, show $\frac1{F_{2m}}=\frac{F_{m-1}}{F_m}-\frac{F_{2m-1}}{F_{2m}}$ for even $m$. For the second, compare $\frac{F_{n+2}}{F_{n+1}}-\frac{F_{n+1}}{F_n}$ with Cassini. For the product, write each factor with Cassini.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X6}{X6}} The sum of the distances to two parallel lines is constant between them.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X7}{X7}} Forward--backward induction, as for AM--GM; for $n=2$ expand both sides.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X8}{X8}} Color the vertices with three colors $1,2,3$ first. In which direction does $1\to2\to3$ go around a triangle?
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X12}{X12}} A chord that is not between neighboring points cuts the points into two groups; use strong induction and prove the stronger bound $(3n-4)/2$.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X17}{X17}} Where would $i$ be, compared with $0$?
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X19}{X19}} Suppose neither is closed: $t_1t_2\in U$ and $u_1u_2\in T$. Look at $t_1t_2u_1u_2$ in two ways.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X29}{X29}} Compare a path through the second quadrant with the path through the origin between the same two points of the axes.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X31}{X31}} The expression is the squared distance between a point of a circle and a point of a hyperbola.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X33}{X33}} Each square root is a leg of a right triangle. Find a triangle with sides $x,y,z$ and heights $\frac14,\frac15,\frac16$.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X34}{X34}} Each term is the length of a vector $(2k-1,a_k)$; put the vectors end to end.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X35}{X35}} Work backwards: take the weights off the pans instead of putting them on.
+
+\par\medskip\noindent\textbf{\hyperlink{prob-X36}{X36}} Work backwards from the final state, and look at the denominators when the total is $1$.
+
+\end{document}
