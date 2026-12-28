@@ -59,5 +59,29 @@
   "type": "patch",
   "key": "week01-pset",
   "due": "2026-12-27T23:59:00-08:00"
+ },
+ {
+  "id": "2026-12-28-week02-notes",
+  "type": "material",
+  "key": "week02-notes",
+  "title": "Week 2 notes: Strong Induction and Recursion",
+  "description": "Reading: P&B 1.2 (strong induction to the end of the section); ACPS 2.3 (strong induction), 2.4; Engel, Chapter 8 and Section 14.3. Extra-practice solutions are linked on the course site.",
+  "topic": "Week 2: Strong Induction and Recursion",
+  "links": [
+   "https://aoyun2.github.io/putnam-course/week02/notes.pdf"
+  ]
+ },
+ {
+  "id": "2026-12-28-week02-pset",
+  "type": "assignment",
+  "key": "week02-pset",
+  "title": "Week 2 Problem Set: Strong Induction and Recursion",
+  "description": "8 required problems (10 points each) and 2 challenge problems (bonus, half their score). Upload a PDF or photos, one problem per page, and click Turn in. Do not read published solutions until this is graded. If you cannot solve a problem, submit an investigation log for up to 3 points. Work up to 48 hours late gets 80% credit.",
+  "maxPoints": 80,
+  "due": "2027-01-03T23:59:00-08:00",
+  "topic": "Week 2: Strong Induction and Recursion",
+  "links": [
+   "https://aoyun2.github.io/putnam-course/week02/pset.pdf"
+  ]
  }
 ]
