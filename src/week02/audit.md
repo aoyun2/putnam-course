@@ -1,6 +1,6 @@
 # Week 2 audit: Strong Induction and Recursion
 
-Written 28 December 2026 (scheduled Monday 9:50 am run).
+Written 28 December 2026 (scheduled Monday 9:50 am run). Later that day Aaron pushed the course back one week: the Week 2 materials stay posted, the set is due Sun 10 Jan 2027 and Quiz 2 is on Mon 11 Jan.
 
 ## Week, sources, objectives
 
