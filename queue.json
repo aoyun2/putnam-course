@@ -83,5 +83,17 @@
   "links": [
    "https://aoyun2.github.io/putnam-course/week02/pset.pdf"
   ]
+ },
+ {
+  "id": "2026-12-28-week01-pset-due-shift",
+  "type": "patch",
+  "key": "week01-pset",
+  "due": "2027-01-03T23:59:00-08:00"
+ },
+ {
+  "id": "2026-12-28-week02-pset-due-shift",
+  "type": "patch",
+  "key": "week02-pset",
+  "due": "2027-01-10T23:59:00-08:00"
  }
 ]
